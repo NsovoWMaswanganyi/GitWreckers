@@ -1,0 +1,89 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Default.master.cs" Inherits="GitWreckers_Draft.Default" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+       
+    </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="Stylesheet.css" rel="Stylesheet"type="text/css" >
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="page">
+            <header>
+                <!-- The circle thingy on the left -->
+                <div class="logo">
+                    <asp:Image ID="Logo" runat="server" ImageUrl="~/Images/Logo.png" CssClass="imageLogo"/>
+                    <h2>MarineCore</h2>
+                </div>
+                <div class="profile">
+                    <i class="bi bi-person-circle"></i>
+                    <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
+                </div>
+                
+                <nav>
+                    <asp:Menu ID="NavigationBar" runat="server" DataSourceID="SiteMapDataSource1" StaticDisplayLevels="2" Orientation="Horizontal">
+                       
+                    </asp:Menu> 
+                    <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" />
+
+                </nav>
+                    <!--<Items>
+                            <asp:MenuItem Text="Home" ToolTip="Welcome" Value="Home"></asp:MenuItem>
+                            <asp:MenuItem Text="Customers" ToolTip="Manage Customers" Value="Customer"></asp:MenuItem>
+                            <asp:MenuItem Text="Services" ToolTip="Manage Services" Value="Services"></asp:MenuItem>
+                            <asp:MenuItem Text="Invoices" ToolTip="Manage Invoices" Value="Invoices"></asp:MenuItem>
+                            <asp:MenuItem Text="Parts" ToolTip="Manage parts" Value="Parts"></asp:MenuItem>
+                            <asp:MenuItem Text="Service Request" ToolTip="Manage service request" Value="Service Request"></asp:MenuItem>
+                        </Items>
+                    <a href="Default.aspx">Home</a>
+                    <a href="Customers.aspx">Customers</a>
+                    <a href="Services.aspx">Services</a>
+                    <a href="Invoices.aspx">Invoices</a>
+                    <a href="Parts.aspx">Parts</a>
+                    <a href="Requets.aspx">Service Requests</a>-->
+                    <!-- Search Box -->
+                    <div class="search-container">
+                        <asp:TextBox ID="TextBox1" runat="server" placeholder="*engineReg"></asp:TextBox>
+                        <!--<i class="fa-solid fa-magnifying-glass"></i>-->
+                        <button type="button" onclick="searchEngine()">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    <!-- Logout Button...can someone please fix the button -->
+                <div class="signOut">
+
+<button class="logout-btn" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i>
+    Logout</button>
+                </div>
+                    
+                
+            </header>
+
+            <div class="mainContainer">
+                <h1>
+                    <asp:ContentPlaceHolder ID="PageTitle" runat="server">
+                    </asp:ContentPlaceHolder>
+                </h1>
+                <asp:ContentPlaceHolder ID="menuLinks" runat="server">
+                </asp:ContentPlaceHolder>
+                <div class="container">
+                    <section class="mainContent">
+                        <asp:ContentPlaceHolder ID="mainPlaceHolder" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </section>
+                    <section class="secondContent">
+                        <!-- Insert the engine picture displayed on our UIs -->
+                        <asp:Image ID="Image2" runat="server"  ImageUrl="~/Images/Engine-placeholder.png" CssClass="image" /> 
+                    </section>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
