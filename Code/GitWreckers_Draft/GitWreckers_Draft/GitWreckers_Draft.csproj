@@ -70,7 +70,11 @@
     <Content Include="CustomerTest.aspx" />
     <Content Include="Images\Engine-placeholder - Copy.png" />
     <Content Include="Images\Engine-placeholder.png" />
+    <Content Include="Images\logn_img.png" />
     <Content Include="Images\Logo.png" />
+    <Content Include="Images\out_door.png" />
+    <Content Include="Login.aspx" />
+    <Content Include="Logout.aspx" />
     <Content Include="StyleSheet.css" />
     <Content Include="Test.aspx" />
     <Content Include="Web.config" />
@@ -88,6 +92,20 @@
     </Compile>
     <Compile Include="Default.Master.designer.cs">
       <DependentUpon>Default.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Site.Master.cs">

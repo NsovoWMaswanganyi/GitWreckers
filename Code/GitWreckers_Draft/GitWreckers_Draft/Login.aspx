@@ -1,0 +1,50 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="GitWreckers_Draft.Login" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+    <link href="Stylesheet.css" rel="Stylesheet"type="text/css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+                 <div class="logo_login">
+                    <asp:Image ID="Logo" runat="server" ImageUrl="~/Images/Logo.png" CssClass="imageLogo"/>
+                    <h2>MarineCore</h2>
+                </div>
+            <div>
+                <asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
+                <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />
+            </div>
+            <div class="login_container">
+                <section class="login_flex_details">
+                    <asp:Label ID="Label2" runat="server" Text="Username: "></asp:Label><br />
+                    <asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder>
+                    <asp:TextBox ID="username_text" runat="server"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="username_text"></asp:RequiredFieldValidator>
+                    <asp:Label ID="Label3" runat="server" Text="Password: "></asp:Label><br />
+                    <asp:TextBox ID="password_text" runat="server" TextMode="Password"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="password_text"></asp:RequiredFieldValidator>
+                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" /><br />
+                  
+                    <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />
+                </section>
+                <section>
+                    <div class="side_image_text_vroom">
+                        <asp:Image ID="Image1" runat="server" ImageUrl="~/Images/logn_img.png" /> 
+                        <h3>Restoring the vroom to your glory</h3>
+                    </div>
+                </section>
+
+            </div>
+            <div>
+                <i class="bi bi-question-circle"></i>
+            </div>
+
+        </div>
+    </form>
+</body>
+</html>

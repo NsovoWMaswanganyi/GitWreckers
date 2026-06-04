@@ -65,11 +65,19 @@ nav {
     width: 68%;
 }
 .secondContent {
+    display:list-item;
     width: 30%;
 }
-.image{
-     position: fixed;
+
+.second_content_image_settings{
+    display: flex;
+    position: fixed;
+    flex-wrap: wrap;
 }
+.second_content_image_settings i{
+    bottom: 0;
+}
+
 .logo {
     display: flex;
 }
@@ -87,9 +95,42 @@ nav {
 .profile i{
     display: block;
 }
-.bi-person-circle, .bi-bell, .bi-download {
+.bi-person-circle, .bi-bell, .bi-download, .bi-gear, .bi-question-circle, .bi-arrow-bar-left {
     font-size: 48px;
 }
 h1{
     text-align: center;
+}
+
+
+/*Log In page*/
+.generic_button{
+    border-radius: 3px;
+    text-align: center;
+}
+.side_image_text_vroom{
+    display: block;
+}
+.login_container{
+    display: flex;
+}
+.login_flex_details{
+    flex: 1;
+}
+.logo_login{
+    align-content: center;
+    text-align: center;
+}
+.generic_button{
+    border-radius: 25px;
+    height: 5em;
+    background: none;
+}
+/*Log out*/
+.white_door_slate {
+    background: white;
+    width: 584px;
+    border-radius: 25px;
+    width: 50%; /* Or any specific width */
+    margin-inline: auto; /* Shorthand for margin-left/right: auto */
 }

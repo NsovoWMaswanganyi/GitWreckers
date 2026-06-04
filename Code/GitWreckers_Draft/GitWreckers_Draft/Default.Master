@@ -78,8 +78,13 @@
                         </asp:ContentPlaceHolder>
                     </section>
                     <section class="secondContent">
-                        <!-- Insert the engine picture displayed on our UIs -->
-                        <asp:Image ID="Image2" runat="server"  ImageUrl="~/Images/Engine-placeholder.png" CssClass="image" /> 
+                        <div class="second_content_image_settings">
+                                <!-- Insert the engine picture displayed on our UIs -->
+                        <asp:Image ID="Image2" runat="server"  ImageUrl="~/Images/Engine-placeholder.png" /> 
+                        
+                            <i class="bi bi-gear"></i>
+                        </div>
+                        
                     </section>
                 </div>
             </div>
