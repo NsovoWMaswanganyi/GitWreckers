@@ -11,6 +11,10 @@ body {
     --headers-text: #5881A6;
     --functioning-buttons: #887bb0;
 }
+*{
+    padding:0;
+    margin: 0;
+}
 header {
     position: fixed;
     top: 0;
@@ -104,33 +108,73 @@ h1{
 
 
 /*Log In page*/
-.generic_button{
-    border-radius: 3px;
-    text-align: center;
-}
+
 .side_image_text_vroom{
     display: block;
 }
 .login_container{
     display: flex;
+
 }
-.login_flex_details{
-    flex: 1;
+.login_flex_details {
+    padding-top: 100px;
+    width: 50%;
+    margin: 0 auto;
 }
 .logo_login{
-    align-content: center;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    width: 100px;
+    margin: 0 auto;
+    opacity: 0.5;
 }
-.generic_button{
-    border-radius: 25px;
-    height: 5em;
+.login_buttons {
+    display: flex;
+    align-items: center;
+    width: 150px;
+    margin: 0 auto;
+
+}
+
+.generic_button {
+    border-radius: 12em;
+    height: 4em;
     background: none;
+    margin: 1em;
+}
+.corner_footer {
+    bottom: 0;/*Needs work*/
+    right: 0;
+}
+.all_textboxes {
+    height: 40px;
+    width: 392px;
+    border-radius: 20px;
+    border: lightblue thin solid ;
+    font-family: Roboto;
+    font-size: medium;
 }
 /*Log out*/
 .white_door_slate {
+    text-align: center; 
+    line-height: 50px;
     background: white;
-    width: 584px;
     border-radius: 25px;
-    width: 50%; /* Or any specific width */
-    margin-inline: auto; /* Shorthand for margin-left/right: auto */
+    width: 30%;
+    margin: 0 auto;
+    height: 30em;
+}
+.logout-buttons {
+    background-color: var(--buttons);
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    padding: 1em;
+    height: 40px;
+    width: 392px;
+    margin: 0.4em;
+}
+.logout_image_door {
+    width: 150px;
+    align-items: center;
 }

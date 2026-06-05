@@ -15,20 +15,19 @@
                     <asp:Image ID="Logo" runat="server" ImageUrl="~/Images/Logo.png" CssClass="imageLogo"/>
                     <h2>MarineCore</h2>
                 </div>
-            <div>
+            <div class="login_buttons">
                 <asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
                 <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />
             </div>
             <div class="login_container">
                 <section class="login_flex_details">
                     <asp:Label ID="Label2" runat="server" Text="Username: "></asp:Label><br />
-                    <asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder>
-                    <asp:TextBox ID="username_text" runat="server"></asp:TextBox><br />
-                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="username_text"></asp:RequiredFieldValidator>
+                    <asp:TextBox ID="username_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="username_text"></asp:RequiredFieldValidator><br />
                     <asp:Label ID="Label3" runat="server" Text="Password: "></asp:Label><br />
-                    <asp:TextBox ID="password_text" runat="server" TextMode="Password"></asp:TextBox><br />
-                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="password_text"></asp:RequiredFieldValidator>
-                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" /><br />
+                    <asp:TextBox ID="password_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="password_text"></asp:RequiredFieldValidator><br />
+                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" /><br />
                   
                     <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />
                 </section>
@@ -40,7 +39,7 @@
                 </section>
 
             </div>
-            <div>
+            <div class="corner_footer">
                 <i class="bi bi-question-circle"></i>
             </div>
 

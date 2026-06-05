@@ -19,11 +19,11 @@
             </div>  
             </div>
             <div class="white_door_slate">
-                <asp:Image ID="Image1" runat="server" ImageUrl="~/Images/out_door.png" />
-                <h6>Oh no! You’re about to leave...
-                    Are you sure</h6>
-                <asp:Button ID="cancel_logout" runat="server" Text="Cancel" /><br />
-                <asp:Button ID="logging_out" runat="server" Text="Yes, Log me out" />
+                <asp:Image ID="Image1" runat="server" ImageUrl="~/Images/out_door.png" CssClass="logout_image_door" />
+                <h3>Oh no! You’re about to leave...<br />Are you sure?</h3>
+                <br />
+                <asp:Button ID="cancel_logout" runat="server" Text="Cancel" CssClass="logout-buttons"/><br />
+                <asp:Button ID="logging_out" runat="server" Text="Yes, Log me out" CssClass="logout-buttons"/>
             </div>
             <div>
                 <i class="bi bi-question-circle"></i>
