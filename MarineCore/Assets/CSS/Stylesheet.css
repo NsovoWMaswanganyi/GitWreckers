@@ -1,0 +1,197 @@
+﻿
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Roboto;
+}
+:root {
+    --bg-color: #85d2d0;
+    --buttons: #73412f;
+    --text-color: #1F3042;
+    --headers-text: #5881A6;
+    --functioning-buttons: #887bb0;
+}
+*{
+    padding:0;
+    margin: 0;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /*padding: 4rem 12% 4rem;*/
+    background: var(--bg-color);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+    border-bottom: white double thin;
+    height: 100px;
+}
+
+nav {
+    display: flex;
+}
+    nav a {
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-color);
+        text-decoration: none;
+        padding-right: 20px;
+        padding-left: 20px;
+        padding: 4px 7px 2px 4px;
+        margin: 2px;
+        padding: 8px 16px;
+    }
+    nav a:hover {
+        background-color: white;
+        border-radius: 12em;
+        font-size: x-small;
+        
+        
+    }
+
+.logout-btn {
+    background-color: var(--buttons);
+    color: white;
+    /*    font-weight: bold;
+    border-radius: 12em;
+    padding: 1.3em;*/
+
+    padding: 0.75em 1.25em;
+    border: none;
+    border-radius: 0.5em;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.container {
+    display: flex;
+    /*margin: 0 auto;*/
+}
+.mainContent {
+    flex: 1;
+    width: 68%;
+}
+.secondContent {
+    display:list-item;
+    width: 30%;
+}
+
+.second_content_image_settings{
+    display: flex;
+    position: fixed;
+    flex-wrap: wrap;
+}
+.second_content_image_settings i{
+    bottom: 0;
+}
+
+.logo {
+    display: flex;
+}
+.imageLogo{
+    width: 50px;
+    margin: 1em;
+}
+.mainContainer {
+    margin-top: 100px;
+}
+
+.profile{
+    display: inline-block;
+}
+.profile i{
+    display: block;
+}
+.bi-person-circle, .bi-bell, .bi-download, .bi-gear, .bi-question-circle, .bi-arrow-bar-left {
+    font-size: 48px;
+}
+h1{
+    text-align: center;
+}
+
+
+/*Log In page*/
+
+.side_image_text_vroom{
+    display: block;
+}
+.login_container{
+    display: flex;
+
+}
+.login_flex_details {
+    padding-top: 100px;
+    width: 50%;
+    margin: 0 auto;
+}
+.logo_login{
+    display: flex;
+    align-items: center;
+    width: 100px;
+    margin: 0 auto;
+    opacity: 0.5;
+}
+.login_buttons {
+    display: flex;
+    align-items: center;
+    width: 150px;
+    margin: 0 auto;
+
+}
+
+.generic_button {
+    /*    border-radius: 12em;
+    height: 4em;
+    background: none;
+    margin: 1em;*/
+
+    padding: 0.75em 1.25em;
+    border: none;
+    border-radius: 0.5em;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+}
+.corner_footer {
+    bottom: 0;/*Needs work*/
+    right: 0;
+}
+.all_textboxes {
+    height: 40px;
+    width: 392px;
+    border-radius: 20px;
+    border: lightblue thin solid ;
+    font-family: Roboto;
+    font-size: medium;
+}
+/*Log out*/
+.white_door_slate {
+    text-align: center; 
+    line-height: 50px;
+    background: white;
+    border-radius: 25px;
+    width: 30%;
+    margin: 0 auto;
+    height: 30em;
+}
+.logout-buttons {
+    background-color: var(--buttons);
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    padding: 1em;
+    height: 40px;
+    width: 392px;
+    margin: 0.4em;
+}
+.logout_image_door {
+    width: 150px;
+    align-items: center;
+}
