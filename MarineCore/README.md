@@ -1,6 +1,6 @@
 
 
-## Proposed File Structure
+## Current File Structure
 
 ```plaintext
 MarineCore/
