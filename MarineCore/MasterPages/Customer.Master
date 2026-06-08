@@ -1,0 +1,82 @@
+﻿<%@ Master Language="C#"  AutoEventWireup="true" CodeBehind="Customer.Master.cs" Inherits="MarineCore.MasterPages.Customer" %>
+
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+
+<head runat="server">
+<meta charset="utf-8" />    
+
+    <title>
+        <asp:ContentPlaceHolder ID="title" runat="server"></asp:ContentPlaceHolder>
+    </title>
+
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
+    
+</head>
+
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="page">
+                <header>
+        <!-- The circle thingy on the left -->
+        <div class="logo">
+            <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
+            <h2>MarineCore</h2>
+        </div>
+        <div class="profile">
+            <i class="bi bi-person-circle"></i>
+            <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
+        </div>
+        
+        <nav>
+            <asp:Menu ID="CustomerNavBar" runat="server"  Orientation="Horizontal" >
+                <Items>
+                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home"></asp:MenuItem>
+                    <asp:MenuItem Text="Register engine" ToolTip="Engine registration" Value="Register engine"></asp:MenuItem>
+                    <asp:MenuItem Text="View Engine" ToolTip="View registered engines" Value="View Engine"></asp:MenuItem>
+                    <asp:MenuItem Text="Book Service" ToolTip="Make a service booking" Value="Book Service"></asp:MenuItem>
+                </Items>
+            </asp:Menu>
+        </nav>
+                <!--Download invoice-->
+        <div class="notification-container">
+            <asp:Label ID="Label2" runat="server" Text="Download invoice"></asp:Label>
+            <i class="bi bi-download"></i>
+        </div>
+                     <!--Notification bell-->
+        <div class="notification-container">
+            <i class="bi bi-bell"></i>
+        </div>
+         
+           
+        <div class="signOut">
+            <button class="logout-btn" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i>
+            Logout</button>
+        </div>
+    </header>
+    <div class="mainContainer">
+        <h1>
+            <asp:ContentPlaceHolder ID="PageTitle" runat="server">
+            </asp:ContentPlaceHolder>
+        </h1>
+        <asp:ContentPlaceHolder ID="menuLinks" runat="server">
+        </asp:ContentPlaceHolder>
+        <section class="mainContent">
+            <asp:ContentPlaceHolder ID="mainPlaceHolder" runat="server">
+            </asp:ContentPlaceHolder>
+        </section>
+        <section class="secondContent">
+            <!-- Insert the engine picture displayed on our UIs -->
+            <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder - Copy.png" CssClass="image" />
+        </section>
+    </div>
+</div>
+
+    </form>
+</body>
+
+
+</html>
