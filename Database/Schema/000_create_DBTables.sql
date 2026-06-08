@@ -96,7 +96,7 @@ GO
 CREATE TABLE ServiceNote (
     noteCode INT PRIMARY KEY,
     guideline VARCHAR(255),
-    signatur VARCHAR(100),                          -- DISCUSS =======================
+    signatur VARCHAR(100),                          -- DISCUSS ======================= REMOVE
     observations VARCHAR(255),
     serviceDate DATE,
     workPerformed VARCHAR(255),
@@ -120,7 +120,7 @@ GO
 -- =========================
 -- INVOICE
 -- =========================
-CREATE TABLE Invoice (
+CREATE TABLE Invoice (                  -- Remember attr: method, amount from Payment
     invoiceID INT PRIMARY KEY,
     workshopName VARCHAR(100),
     jobNumberReference VARCHAR(50),
@@ -139,12 +139,12 @@ GO
 -- =========================
 -- PAYMENT
 -- =========================
-CREATE TABLE Payment (
+CREATE TABLE Payment (          --Remove this table
     paymentID INT PRIMARY KEY,
-    method VARCHAR(50),
+    method VARCHAR(50),           
     status VARCHAR(50),
     amount DECIMAL(10,2),
-    paymentDate DATE,          -- DISCUSS =======================
+    paymentDate DATE,          
     invoiceID INT,
     FOREIGN KEY (invoiceID) REFERENCES Invoice(invoiceID)
 );
