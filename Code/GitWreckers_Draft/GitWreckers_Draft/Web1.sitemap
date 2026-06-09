@@ -1,8 +1,0 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
-  <siteMapNode url="~/Home.aspx" title="Home"  description="Home page">
-    <siteMapNode url="~/Register.aspx" title="Register Engine"  description="Engine registration" />
-    <siteMapNode url="~/EngineView.aspx" title="View Engine"  description="View registered engines" />
-	  <siteMapNode url="~/BookService.aspx" title="Book Service"  description="Make a service booking" />
-  </siteMapNode>
-</siteMap>
