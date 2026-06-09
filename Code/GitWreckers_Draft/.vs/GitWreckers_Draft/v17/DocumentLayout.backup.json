@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "C:\\NMU Bcom(Computer Science and Info System)\\3rd year\\1st semester\\WRRV301\\GitWreckers\\Code\\GitWreckers_Draft\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|C:\\NMU Bcom(Computer Science and Info System)\\3rd year\\1st semester\\WRRV301\\GitWreckers\\Code\\GitWreckers_Draft\\gitwreckers_draft\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "AbsoluteMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|c:\\nmu bcom(computer science and info system)\\3rd year\\1st semester\\wrrv301\\gitwreckers\\code\\gitwreckers_draft\\gitwreckers_draft\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|solutionrelative:gitwreckers_draft\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|c:\\nmu bcom(computer science and info system)\\3rd year\\1st semester\\wrrv301\\gitwreckers\\code\\gitwreckers_draft\\gitwreckers_draft\\logout.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "AbsoluteMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|C:\\NMU Bcom(Computer Science and Info System)\\3rd year\\1st semester\\WRRV301\\GitWreckers\\Code\\GitWreckers_Draft\\gitwreckers_draft\\logout.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{B219E2F0-27F2-4562-B54E-2C5C056ED8A2}|GitWreckers_Draft\\GitWreckers_Draft.csproj|solutionrelative:gitwreckers_draft\\logout.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
     {
@@ -46,8 +46,7 @@
               "RelativeToolTip": "GitWreckers_Draft\\Logout.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-06-04T19:22:56.781Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-04T19:22:56.781Z"
             },
             {
               "$type": "Document",
@@ -85,8 +84,7 @@
               "RelativeToolTip": "GitWreckers_Draft\\Default.Master",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-05-23T22:12:47.165Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-23T22:12:47.165Z"
             },
             {
               "$type": "Document",
@@ -98,8 +96,7 @@
               "RelativeToolTip": "GitWreckers_Draft\\StyleSheet.css",
               "ViewState": "AgIAAG4AAAAAAAAAAADwv4AAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-05-24T09:31:58.069Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-24T09:31:58.069Z"
             },
             {
               "$type": "Document",

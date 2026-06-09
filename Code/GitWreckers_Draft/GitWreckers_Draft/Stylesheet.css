@@ -56,9 +56,17 @@ nav {
 .logout-btn {
     background-color: var(--buttons);
     color: white;
-    font-weight: bold;
+    /*    font-weight: bold;
     border-radius: 12em;
-    padding: 1.3em;
+    padding: 1.3em;*/
+
+    padding: 0.75em 1.25em;
+    border: none;
+    border-radius: 0.5em;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 .container {
     display: flex;
@@ -137,10 +145,19 @@ h1{
 }
 
 .generic_button {
-    border-radius: 12em;
+    /*    border-radius: 12em;
     height: 4em;
     background: none;
-    margin: 1em;
+    margin: 1em;*/
+
+    padding: 0.75em 1.25em;
+    border: none;
+    border-radius: 0.5em;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
 }
 .corner_footer {
     bottom: 0;/*Needs work*/

@@ -2,7 +2,7 @@
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    font-family: Roboto;
+    font-family: Verdana;
 }
 :root {
     --bg-color: #85d2d0;
@@ -34,24 +34,22 @@ header {
 nav {
     display: flex;
 }
-    nav a {
-        justify-content: space-between;
-        align-items: center;
-        color: var(--text-color);
-        text-decoration: none;
-        padding-right: 20px;
-        padding-left: 20px;
-        padding: 4px 7px 2px 4px;
-        margin: 2px;
-        padding: 8px 16px;
-    }
-    nav a:hover {
-        background-color: white;
-        border-radius: 12em;
-        font-size: x-small;
-        
-        
-    }
+nav a {
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);    
+    text-decoration: none;              
+    margin: 1em;        
+    padding: 1em;
+}
+nav a:hover {      
+    padding: 1em;
+    background-color: white;        
+    border-radius: 3em;
+    transition: 0.5s ease-in-out;
+    transform: scale(1.05);
+}
+    
 
 .logout-btn {
     background-color: var(--buttons);
@@ -81,43 +79,78 @@ nav {
     width: 30%;
 }
 
-.second_content_image_settings{
-    display: flex;
-    position: fixed;
-    flex-wrap: wrap;
-}
-.second_content_image_settings i{
-    bottom: 0;
-}
 
-.logo {
-    display: flex;
-}
-.imageLogo{
-    width: 50px;
-    margin: 1em;
-}
+
 .mainContainer {
     margin-top: 100px;
+}
+.mainContainer h1 {
+    text-align: center;
+}
+/*Customer.Master CSS*/
+
+.notification-container button{
+    background: white;
+    opacity: 0.8;
+    border-radius: 2em;
+    padding: 0.5em;
+    cursor:pointer;
+
+}
+.bi-download {
+    font-size: 2em;
+}
+/*Admin.Master CSS*/
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.imageLogo {
+    width: 50px;
+    margin: 1em;
 }
 
 .profile{
     display: inline-block;
+
 }
 .profile i{
     display: block;
 }
-.bi-person-circle, .bi-bell, .bi-download, .bi-gear, .bi-question-circle, .bi-arrow-bar-left {
+.bi-person-circle, .bi-bell, .bi-gear, .bi-question-circle, .bi-arrow-bar-left {
     font-size: 48px;
 }
-h1{
-    text-align: center;
+
+
+.search-container{
+    display: flex;
+}
+.search-container button, .second_content_image_settings button, .container-notification  button, .profile button{
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.search-container input[type=text]{
+    border-radius: 12em;
+    height: 2em;
+    padding-left: 1em;
+    border: lightblue double solid;
+}
+.bi-search{
+    font-size: 30px;
+}
+.second_content_image_settings{
+    display: block;
+    position: fixed;  
+}
+.second_content_image_settings img{
+    width: 370px;
 }
 
 
 /*Log In page*/
-
-.side_image_text_vroom{
+.side_image_text_vroom {
     display: block;
 }
 .login_container{
