@@ -89,6 +89,8 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Database\01Schema\000_create_DBTables.sql" />
+    <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Default.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\Logout.aspx" />
@@ -189,9 +191,7 @@
     <Content Include="Web1.sitemap" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Database\Migrations\" />
-    <Folder Include="Database\Schema\" />
-    <Folder Include="Database\Seed\" />
+    <Folder Include="Database\03Seed\" />
     <Folder Include="Pages\Admin\" />
     <Folder Include="Pages\Customer\" />
   </ItemGroup>
