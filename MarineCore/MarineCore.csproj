@@ -92,6 +92,7 @@
     <Content Include="Database\01Schema\000_create_DBTables.sql" />
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Default.aspx" />
+    <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -125,6 +126,13 @@
     </Compile>
     <Compile Include="MasterPages\Customer.Master.designer.cs">
       <DependentUpon>Customer.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminDashboard.aspx.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminDashboard.aspx.designer.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Authentication\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>
@@ -192,7 +200,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Database\03Seed\" />
-    <Folder Include="Pages\Admin\" />
     <Folder Include="Pages\Customer\" />
   </ItemGroup>
   <PropertyGroup>
