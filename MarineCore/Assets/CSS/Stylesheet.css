@@ -86,6 +86,7 @@ nav a:hover {
 }
 .mainContainer h1 {
     text-align: center;
+    font-weight: bold;
 }
 /*Customer.Master CSS*/
 
@@ -186,11 +187,15 @@ nav a:hover {
     padding: 0.75em 1.25em;
     border: none;
     border-radius: 0.5em;
-    font-size: 1rem;
-    font-weight: bold;
+    font-size: 1.3rem;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    margin: 1em;
+    background: none;
 
+}
+.generic_button:hover{
+    background-color: white;
+    transition: 0.3s ease-in-out;
 }
 .corner_footer {
     bottom: 0;/*Needs work*/
@@ -203,6 +208,7 @@ nav a:hover {
     border: lightblue thin solid ;
     font-family: Roboto;
     font-size: medium;
+    padding-left: 1em;
 }
 /*Log out*/
 .white_door_slate {

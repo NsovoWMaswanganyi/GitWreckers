@@ -12,7 +12,7 @@
     <form id="form1" runat="server">
         <div>
                  <div class="logo_login">
-                    <asp:Image ID="Logo" runat="server" ImageUrl="~/Images/Logo.png" CssClass="imageLogo"/>
+                    <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
                     <h2>MarineCore</h2>
                 </div>
             <div class="login_buttons">
@@ -21,12 +21,12 @@
             </div>
             <div class="login_container">
                 <section class="login_flex_details">
-                    <asp:Label ID="Label2" runat="server" Text="Username: "></asp:Label><br />
-                    <asp:TextBox ID="username_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes"></asp:TextBox><br />
-                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="username_text"></asp:RequiredFieldValidator><br />
-                    <asp:Label ID="Label3" runat="server" Text="Password: "></asp:Label><br />
-                    <asp:TextBox ID="password_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
-                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="password_text"></asp:RequiredFieldValidator><br />
+                    <asp:Label ID="lblUsername" runat="server" Text="Username: "></asp:Label><br />
+                    <asp:TextBox ID="txtUsername_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="txtUsername_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
+                    <asp:Label ID="lblPassword" runat="server" Text="Password: "></asp:Label><br />
+                    <asp:TextBox ID="txtPassword_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
                     <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" /><br />
                   
                     <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />

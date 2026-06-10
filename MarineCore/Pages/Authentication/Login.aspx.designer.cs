@@ -51,22 +51,22 @@ namespace MarineCore.Pages.Authentication
         protected global::System.Web.UI.WebControls.Button signUp;
 
         /// <summary>
-        /// Label2 control.
+        /// lblUsername control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label2;
+        protected global::System.Web.UI.WebControls.Label lblUsername;
 
         /// <summary>
-        /// username_text control.
+        /// txtUsername_text control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox username_text;
+        protected global::System.Web.UI.WebControls.TextBox txtUsername_text;
 
         /// <summary>
         /// RequiredFieldValidator1 control.
@@ -78,22 +78,22 @@ namespace MarineCore.Pages.Authentication
         protected global::System.Web.UI.WebControls.RequiredFieldValidator RequiredFieldValidator1;
 
         /// <summary>
-        /// Label3 control.
+        /// lblPassword control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label3;
+        protected global::System.Web.UI.WebControls.Label lblPassword;
 
         /// <summary>
-        /// password_text control.
+        /// txtPassword_text control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox password_text;
+        protected global::System.Web.UI.WebControls.TextBox txtPassword_text;
 
         /// <summary>
         /// RequiredFieldValidator2 control.

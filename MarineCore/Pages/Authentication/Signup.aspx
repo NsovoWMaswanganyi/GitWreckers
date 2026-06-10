@@ -1,0 +1,81 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Signup.aspx.cs" Inherits="MarineCore.Pages.Authentication.Signup" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+<link href="/Assets/CSS/Stylesheet.css" rel="Stylesheet"type="text/css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+         <div class="logo_login">
+            <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
+            <h2>MarineCore</h2>
+        </div>
+    <div class="login_buttons">
+        <asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
+        <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />
+    </div>
+    <div class="login_container">
+        <section class="login_flex_details">
+            <table>
+                <tr>
+                    <td>
+                        <asp:Label ID="lblFname" runat="server" Text="First Name: "></asp:Label>
+                        <asp:TextBox ID="txtFname" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server" ErrorMessage="Enter your First Name" ControlToValidate="txtFname" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                    
+                    </td>
+                    <td>
+                        <asp:Label ID="lblLname" runat="server" Text="Last Name: "></asp:Label>
+                        <asp:TextBox ID="txtLname" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ErrorMessage="Enter your Last Name" ControlToValidate="txtLname" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                    
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                         <asp:Label ID="lblEmail" runat="server" Text="Email: "></asp:Label>
+                    <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="all_textboxes"></asp:TextBox>
+                    <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ErrorMessage="Enter a valid email address" ControlToValidate="txtEmail" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                       
+                    </td>
+                    <td>
+                        <asp:Label ID="lblCellPhone" runat="server" Text="Cellphone Number: "></asp:Label>
+                        <asp:TextBox ID="txtCell_Phone" runat="server" TextMode="Phone" CssClass="all_textboxes"></asp:TextBox>
+                    
+                    </td>
+                    
+                </tr>
+                <tr>
+                    <td>
+                        <asp:Label ID="lblPhysical_Address" runat="server" Text="Physical Address"></asp:Label>
+                        <asp:TextBox ID="txtPhysical_Address" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ErrorMessage="Enter an address" ControlToValidate="txtPhysical_Address" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                         
+                    </td>
+                </tr>
+            </table>
+            <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" /><br />
+          
+            <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />
+        </section>
+        <section>
+            <div class="side_image_text_vroom">
+                <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/logn_img.png" /> 
+                <h3>Restoring the vroom to your glory</h3>
+            </div>
+        </section>
+
+    </div>
+    <div class="corner_footer">
+        <i class="bi bi-question-circle"></i>
+    </div>
+
+</div>
+    </form>
+</body>
+</html>

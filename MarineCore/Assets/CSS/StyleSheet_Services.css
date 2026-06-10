@@ -1,0 +1,30 @@
+﻿:root {
+    --bg-color: #85d2d0;
+    --buttons: #73412f;
+    --text-color: #1F3042;
+    --headers-text: #5881A6;
+    --functioning-buttons: #887bb0;
+}
+.search_bar_menu_links{
+    display: flex;
+    align-items: center;
+}
+.second_action_purple_menu_links ul li a{
+    background-color: var(--functioning-buttons);
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    margin: 2em 2em 0em 2em;
+    padding: 1em;
+    text-align: center;
+
+}
+.second_action_purple_menu_links ul li ul li a {
+    background-color: var(--headers-text);
+    color: var(--text-color);
+    border-top: black thin dotted;
+    font-size: x-small;
+    margin: 0em 0em 0em 15em;
+}
+
+

@@ -1,0 +1,34 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Services.aspx.cs" Inherits="MarineCore.Pages.Admin.Services" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
+    Manage Services
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
+    Services
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <div class="search_bar_menu_links">
+        <div class="search-container">
+            <asp:TextBox ID="TextBox1" runat="server" placeholder="Service ID" TextMode="Search"></asp:TextBox>
+            <button onclick="searchEngine()"><i class="bi bi-search"></i></button>
+        </div>
+        <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
+            <Items>
+                <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket"></asp:MenuItem>
+                <asp:MenuItem Text="Update Service Request" ToolTip="Update Service Request" Value="Update Service Request"></asp:MenuItem>
+                <asp:MenuItem Text="Update Docket" ToolTip="Docket Update" Value="Update Docket">
+                    <asp:MenuItem Text="Capture Service Notes" ToolTip="Service Notes" Value="Capture Service Notes"></asp:MenuItem>
+                    <asp:MenuItem Text="Record Parts Used" ToolTip="Used Parts" Value="Record Parts Used"></asp:MenuItem>
+                </asp:MenuItem>
+            </Items>
+        </asp:Menu>
+    </div>
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
+    <div>
+        <asp:ListView ID="ListView1" runat="server"></asp:ListView>
+    </div>
+
+    
+
+
+</asp:Content>
