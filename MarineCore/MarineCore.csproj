@@ -98,6 +98,7 @@
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Pages\Authentication\Signup.aspx" />
+    <Content Include="Pages\Customer\CustomerDashboard.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -165,6 +166,13 @@
     <Compile Include="Pages\Authentication\Signup.aspx.designer.cs">
       <DependentUpon>Signup.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Customer\CustomerDashboard.aspx.cs">
+      <DependentUpon>CustomerDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\CustomerDashboard.aspx.designer.cs">
+      <DependentUpon>CustomerDashboard.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestAdmin.aspx.cs">
       <DependentUpon>TestAdmin.aspx</DependentUpon>
@@ -217,7 +225,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Database\03Seed\" />
-    <Folder Include="Pages\Customer\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
