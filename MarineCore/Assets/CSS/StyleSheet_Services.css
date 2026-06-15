@@ -23,8 +23,42 @@
     background-color: var(--headers-text);
     color: var(--text-color);
     border-top: black thin dotted;
-    font-size: x-small;
+    font-size: small;
     margin: 0em 0em 0em 15em;
+}
+.small_div_engine_picture section {
+    background-color: lightgray;
+    border-radius: 3em;
+    padding: 1em;
+    width: 40%;
+    line-height: 3em;
+}
+.small_div_engine_picture {
+    border: none;
+}
+.small_div_engine_picture ol li{
+    font-weight: bold;
+    font-size: medium;
+    border: none;
+}
+.small_div_engine_picture section article {
+    background-color: white;
+    border-radius: 2em;
+    padding: 3em;
+     width: 100%;
+     margin: 0 auto;
+     line-height: 3em;
+}
+.functioning_button_purple {
+    background-color: var(--functioning-buttons);
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    margin: 1em 2em 0em 1em;
+    padding: 0.2em;
+    text-align: center;
+    font-size: small;
+    border: none;
 }
 
 

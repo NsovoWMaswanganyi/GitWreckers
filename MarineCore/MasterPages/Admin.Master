@@ -70,6 +70,7 @@
     <div class="mainContainer">
         <h1>
             <asp:ContentPlaceHolder ID="PageTitle" runat="server">
+
             </asp:ContentPlaceHolder>
         </h1>
         <asp:ContentPlaceHolder ID="menuLinks" runat="server">
@@ -77,6 +78,7 @@
         <div class="container">
             <section class="mainContent">
                 <asp:ContentPlaceHolder ID="mainPlaceHolder" runat="server">
+
                 </asp:ContentPlaceHolder>
             </section>
             <section class="secondContent">
