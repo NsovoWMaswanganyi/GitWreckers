@@ -25,7 +25,28 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div>
-        <asp:ListView ID="ListView1" runat="server"></asp:ListView>
+        <asp:ListView ID="ListView1" runat="server" DataSourceID="service_div_engine">
+                <LayoutTemplate>
+            <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
+        </LayoutTemplate>
+        <ItemTemplate>
+            <div class="small_div_engine_picture">
+                <ol>
+                    <li> <%# "Service ID: "+Eval("serviceID") %></li>
+                </ol>
+                <section>
+                    <article>
+                        <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
+                      <!--     <%# Eval("pictureOfEngine") %> -->
+                    </article>
+                    <asp:Button ID="btnService_Details" runat="server" Text="View Details" CssClass="functioning_button_purple" />
+                </section>
+            </div>
+        </ItemTemplate>
+        </asp:ListView>
+        
+        <!--<AlternartingItemTemplate></AlternartingItemTemplate>-->
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDBConnectionString %>" ProviderName="<%$ ConnectionStrings:MarineCoreDBConnectionString.ProviderName %>" SelectCommand="SELECT Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo;"></asp:SqlDataSource>
     </div>
 
     
