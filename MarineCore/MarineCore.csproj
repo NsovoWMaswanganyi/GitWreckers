@@ -94,6 +94,7 @@
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Default.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
+    <Content Include="Pages\Admin\ServiceDetails.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\Logout.aspx" />
@@ -136,6 +137,13 @@
     </Compile>
     <Compile Include="Pages\Admin\AdminDashboard.aspx.designer.cs">
       <DependentUpon>AdminDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceDetails.aspx.cs">
+      <DependentUpon>ServiceDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceDetails.aspx.designer.cs">
+      <DependentUpon>ServiceDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Services.aspx.cs">
       <DependentUpon>Services.aspx</DependentUpon>
