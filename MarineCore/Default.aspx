@@ -20,13 +20,6 @@
                    <h2>MarineCore</h2>
                 </div>
 
-                <div class="profile">
-                  <button>
-                    <i class="bi bi-person-circle"></i>
-                    <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
-                  </button>                    
-                </div>
-
                 <nav>
                    <asp:Menu ID="CustomerNavBar" runat="server"  Orientation="Horizontal"  >
                      <Items>
