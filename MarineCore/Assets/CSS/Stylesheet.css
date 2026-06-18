@@ -136,7 +136,7 @@ nav a:hover {
     border-radius: 12em;
     height: 2em;
     padding-left: 1em;
-    border: lightblue double solid;
+    border: lightblue thin solid;
 }
 .bi-search{
     font-size: 30px;

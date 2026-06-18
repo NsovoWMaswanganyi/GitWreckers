@@ -15,31 +15,31 @@ namespace MarineCore.Pages.Admin
     {
 
         /// <summary>
-        /// TextBox1 control.
+        /// txtSearchService control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TextBox1;
+        protected global::System.Web.UI.WebControls.TextBox txtSearchService;
 
         /// <summary>
-        /// Menu1 control.
+        /// Inside_Service_Menu control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Menu Menu1;
+        protected global::System.Web.UI.WebControls.Menu Inside_Service_Menu;
 
         /// <summary>
-        /// ListView1 control.
+        /// ListViewService control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.ListView ListView1;
+        protected global::System.Web.UI.WebControls.ListView ListViewService;
 
         /// <summary>
         /// service_div_engine control.

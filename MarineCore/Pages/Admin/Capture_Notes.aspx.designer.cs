@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MarineCore
+namespace MarineCore.Pages.Admin
 {
 
 
-    public partial class Default
+    public partial class Capture_Notes
     {
     }
 }

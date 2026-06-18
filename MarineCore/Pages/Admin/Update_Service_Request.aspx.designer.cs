@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace MarineCore
+namespace MarineCore.Pages.Admin
 {
 
 
-    public partial class TestAdmin
+    public partial class Update_Service_Request
     {
     }
 }
