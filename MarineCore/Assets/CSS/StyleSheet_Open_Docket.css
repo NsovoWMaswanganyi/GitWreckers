@@ -1,0 +1,18 @@
+﻿:root {
+    --bg-color: #85d2d0;
+    --buttons: #73412f;
+    --text-color: #1F3042;
+    --headers-text: #5881A6;
+    --functioning-buttons: #887bb0;
+}
+.similar_background_div {
+    margin-top: 2em;
+    padding: 9em;/*---remove this----*/
+    background-color: white;
+}
+.back_to_search_service{
+    text-decoration: none;
+    color: white;
+    font-size: large;
+    font-style: italic;
+}

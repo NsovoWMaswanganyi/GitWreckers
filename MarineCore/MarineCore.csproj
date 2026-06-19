@@ -68,6 +68,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\CSS\Stylesheet.css" />
+    <Content Include="Assets\CSS\StyleSheet_Open_Docket.css" />
     <Content Include="Assets\CSS\StyleSheet_Services.css" />
     <Content Include="Assets\Images\Engine-placeholder - Copy.png" />
     <Content Include="Assets\Images\Engine-placeholder.png" />

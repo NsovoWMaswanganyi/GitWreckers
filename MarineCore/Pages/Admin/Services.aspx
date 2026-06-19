@@ -9,13 +9,13 @@
     <div class="search_bar_menu_links">
         <div class="search-container">
             <asp:TextBox ID="txtSearchService" runat="server" placeholder="Service ID" TextMode="Search" AutoPostBack="True"></asp:TextBox>
-            <button onclick="searchEngine()"><i class="bi bi-search"></i></button>
+            <!--<button onclick="searchEngine()"><i class="bi bi-search"></i></button>-->
         </div>
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
                 <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket" NavigateUrl="~/Pages/Admin/Open_Service_Docket.aspx"></asp:MenuItem>
                 <asp:MenuItem Text="Update Service Request" ToolTip="Update Service Request" Value="Update Service Request" NavigateUrl="~/Pages/Admin/Update_Service_Request.aspx"></asp:MenuItem>
-                <asp:MenuItem Text="Update Docket" ToolTip="Docket Update" Value="Update Docket">
+                <asp:MenuItem Text="Update Docket" ToolTip="Docket Update" Value="Update Docket" Selectable="False">
                     <asp:MenuItem Text="Capture Service Notes" ToolTip="Service Notes" Value="Capture Service Notes" NavigateUrl="~/Pages/Admin/Capture_Notes.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Record Parts Used" ToolTip="Used Parts" Value="Record Parts Used" NavigateUrl="~/Pages/Admin/Record_Part_Used.aspx"></asp:MenuItem>
                 </asp:MenuItem>
@@ -62,12 +62,12 @@
                     </article>
                     <div class="each_other_purple_buttons">
                         <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                        <asp:Button ID="btnSelect" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />
+                        <asp:Button ID="btnSelectCancel" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />
                     </div>
                     
                 </section>
             </div>   
-                    <span>Selected!</span>
+                    <!--<span>Selected!</span>-->
                 </div>
                     
             </SelectedItemTemplate>

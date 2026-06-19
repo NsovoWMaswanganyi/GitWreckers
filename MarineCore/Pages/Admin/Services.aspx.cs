@@ -12,30 +12,21 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
-            /*using (SqlConnection conn = new SqlConnection(connectionString))
+            /*if ((string)Session["Service_SpecificID"] != null)
             {
-                SqlCommand cmd = new SqlCommand("SELECT YourBlobColumn FROM YourTable WHERE Id = @Id", conn);
-                cmd.Parameters.AddWithValue("@Id", 1);
+                foreach (ListViewItem item in ListViewService.Items)
+                {
+                    Button btn = (Button)item.FindControl("btnSelect"); 
 
-                conn.Open();
-                byte[] imageBytes = (byte[])cmd.ExecuteScalar();
-
-                // Save to disk or use as a memory stream
-                System.IO.File.WriteAllBytes(@"C:\Images\decoded_image.jpg", imageBytes);
+                    if (btn != null && btn.CommandArgument.ToString() == (string)Session["Service_SpecificID"])
+                    {
+                        btnSelect.CommandArgument="Select";
+                        break; 
+                    }
+                }
             }*/
-            // Every single time the page loads, check our server memory
-            if (Session["IsMenuActive"] != null && (bool)Session["IsMenuActive"] == true)
-            {
-                // Keep it active!
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
 
-            }
-            else
-            {
-                // Keep it normal
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
-            }
+
 
         }
         protected void ListViewService_ItemCommand(object sender, ListViewCommandEventArgs e)
@@ -64,6 +55,7 @@ namespace MarineCore.Pages.Admin
                 // ASP.NET will now continue on and automatically activate 
                 // your SelectedItemTemplate for this row!
             }
+            
         }
       
         protected void ListViewService_SelectedIndexChanged(object sender, EventArgs e)

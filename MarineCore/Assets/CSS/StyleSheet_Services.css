@@ -35,6 +35,11 @@
     font-size: small;
     margin: 0em 0em 0em 15em;
 }
+.second_action_purple_menu_links ul li a.selected, .second_action_purple_menu_links ul li ul li a.selected {
+    background-color: white !important;
+    color: var(--headers-text) !important;
+    
+}
 .small_div_engine_picture p{
     font-weight: bold;
 }
@@ -47,6 +52,7 @@
 }
 .small_div_engine_picture {
     border: none;
+    margin-top: 2em;
 }
 .small_div_engine_picture ol li{
     font-weight: bold;
@@ -113,9 +119,9 @@
     opacity: 0.8;
     background-color: lightblue;
     border-radius: 2em;
+    margin-top: 2em;
     padding: 1em;
-    align-items:center;
-    
+    align-items: center;
 }
 .selction_of_service div{
     width: 100%;

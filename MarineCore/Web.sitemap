@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
-  <siteMapNode url="Home.asap" title="Home"  description="Home page">
-    <siteMapNode url="Customer.aspx" title="Customer"  description="Manage Customer" />
+  <siteMapNode url="~/Pages/Admin/Home.aspx" title="Home"  description="Home page">
+    <siteMapNode url="~/Pages/Admin/Customer.aspx" title="Customer"  description="Manage Customer" />
     <siteMapNode url="~/Pages/Admin/Services.aspx" title="Services"  description="Manage Service" />
-	  <siteMapNode url="Invoices.aspx" title="Invoices"  description="Manage Invoices" />
-	  <siteMapNode url="Parts.aspx" title="Parts"  description="Manage Parts" />
-	  <siteMapNode url="ServiceRequest.aspx" title="Service Request"  description="Manage service request" />
+	  <siteMapNode url="~/Pages/Admin/Invoices.aspx" title="Invoices"  description="Manage Invoices" />
+	  <siteMapNode url="~/Pages/Admin/Parts.aspx" title="Parts"  description="Manage Parts" />
+	  <siteMapNode url="~/Pages/Admin/ServiceRequest.aspx" title="Service Request"  description="Manage service request" />
   </siteMapNode>
 </siteMap>
