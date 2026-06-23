@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
         <div class="search-container">
-            <asp:TextBox ID="txtSearchService" runat="server" placeholder="Service ID" TextMode="Search" AutoPostBack="True"></asp:TextBox>
+            <asp:TextBox ID="txtSearchService" runat="server" placeholder="Engine SerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
             <!--<button onclick="searchEngine()"><i class="bi bi-search"></i></button>-->
         </div>
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
@@ -25,6 +25,7 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div>
+        <asp:Button ID="btnNew_Service" runat="server" Text="+New Service" OnClick="btnNew_Service_Click" />
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
             <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
@@ -32,7 +33,7 @@
         <ItemTemplate>
             <div class="small_div_engine_picture">
                 <p>
-                    <%# Container.DataItemIndex +1+": Service ID: "+Eval("serviceID") %>
+                    <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")  %>
                 </p>
                 <section>
                     <article>
@@ -53,7 +54,7 @@
                 <div class="selction_of_service">
                      <div class="small_div_engine_picture">
                 <p>
-                    <%# Container.DataItemIndex +1+": Service ID: "+Eval("serviceID") %>
+                    <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")%>
                 </p>
                 <section>
                     <article>
@@ -81,7 +82,7 @@
         
         <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
         
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDBConnectionString %>" ProviderName="<%$ ConnectionStrings:MarineCoreDBConnectionString.ProviderName %>" SelectCommand="SELECT Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE (Service.serviceID LIKE '%' + @SearchService + '%');">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDBConnectionString %>" ProviderName="<%$ ConnectionStrings:MarineCoreDBConnectionString.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE (Engine.engineSerialNo LIKE '%' + @SearchService + '%');">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             </SelectParameters>

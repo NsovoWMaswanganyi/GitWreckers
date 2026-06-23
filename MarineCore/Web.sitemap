@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
-  <siteMapNode url="~/Pages/Admin/Home.aspx" title="Home"  description="Home page">
+  <siteMapNode url="~/Pages/Admin/AdminDashboard.aspx" title="Home"  description="Home page">
     <siteMapNode url="~/Pages/Admin/Customer.aspx" title="Customer"  description="Manage Customer" />
     <siteMapNode url="~/Pages/Admin/Services.aspx" title="Services"  description="Manage Service" />
 	  <siteMapNode url="~/Pages/Admin/Invoices.aspx" title="Invoices"  description="Manage Invoices" />

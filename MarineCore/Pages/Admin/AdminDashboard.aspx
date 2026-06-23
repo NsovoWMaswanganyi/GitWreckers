@@ -3,11 +3,13 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
     <%-- I'll Add Page Title --%>
+    Dashboard
 </asp:Content>
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     <%-- I think this is supposed to be Page Heading --%>
+    Dashboard
 </asp:Content>
 
 
@@ -17,7 +19,7 @@
 
     <!-- Dashboard Title -->
     <div class="text-center mb-4">
-        <h2 class="fw-bold">Dashboard</h2>
+        <!--<h2 class="fw-bold">Dashboard</h2>-->
     </div>
 
     <!-- Section Header -->

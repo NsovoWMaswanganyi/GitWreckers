@@ -25,6 +25,27 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="similar_background_div">
-        <asp:Label ID="lblMessage" runat="server" Text="Label"></asp:Label>
+
+        
+        
+        <asp:Label ID="lblServiceID" runat="server" Text="Service ID: "></asp:Label><br />
+        <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" CssClass="all_input_textbox"></asp:TextBox><br />
+        
+        <asp:Label ID="lblDateFinished" runat="server" Text="Date Finished:" ></asp:Label><br />
+        <asp:TextBox ID="txtDateFinished" runat="server" TextMode="Date" CssClass="all_input_textbox"></asp:TextBox><br />
+        <asp:Label ID="lblProblem" runat="server" Text="Problem Solvable: "></asp:Label><br />
+        <asp:DropDownList ID="DropDownListSolvable" runat="server" CssClass="all_input_textbox">
+            <asp:ListItem>Yes</asp:ListItem>
+            <asp:ListItem>No</asp:ListItem>
+        </asp:DropDownList><br />
+        <asp:Label ID="lblAddiditional" runat="server" Text="Additional problems (If any): "></asp:Label><br />
+        <asp:TextBox ID="txtAddProblems" runat="server" TextMode="MultiLine" Rows="10" Columns="50" CssClass="all_input_textbox"></asp:TextBox><br />
+       <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+
+        <div>
+        <asp:Button ID="btnOpenDocket" runat="server" Text="Submit" OnClick="Open_Docket_Service_Click" CssClass="functioning_button_purple"/>
+
+
+        </div>
     </div>
 </asp:Content>

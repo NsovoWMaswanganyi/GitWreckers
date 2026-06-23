@@ -7,12 +7,41 @@
 }
 .similar_background_div {
     margin-top: 2em;
-    padding: 9em;/*---remove this----*/
+    padding: 2em;
     background-color: white;
+    
 }
 .back_to_search_service{
     text-decoration: none;
     color: white;
     font-size: large;
     font-style: italic;
+}
+.all_input_textbox{
+    border-radius: 4em;
+    padding: 1em;
+    border: lightblue medium solid;
+    margin: 1em;
+}
+.similar_background_div input {
+    border-radius: 4em;
+    padding: 1em;
+    border: lightblue medium solid;
+    margin: 1em;
+}
+.similar_background_div div{
+    text-align: end;
+    
+}
+.all_input_dropdown {/*Trying to style the dropdown list*/
+    width: 140px;
+    height: 36px;
+    border: 2px solid #8fd3d3;
+    border-radius: 18px;
+    background-color: white;
+    padding: 4px 12px;
+    font-size: 18px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
 }

@@ -12,22 +12,7 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            /*if ((string)Session["Service_SpecificID"] != null)
-            {
-                foreach (ListViewItem item in ListViewService.Items)
-                {
-                    Button btn = (Button)item.FindControl("btnSelect"); 
-
-                    if (btn != null && btn.CommandArgument.ToString() == (string)Session["Service_SpecificID"])
-                    {
-                        btnSelect.CommandArgument="Select";
-                        break; 
-                    }
-                }
-            }*/
-
-
-
+          
         }
         protected void ListViewService_ItemCommand(object sender, ListViewCommandEventArgs e)
         {
@@ -64,6 +49,14 @@ namespace MarineCore.Pages.Admin
             Session["IsMenuActive"] = true;
             
             Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
+        }
+
+        protected void btnNew_Service_Click(object sender, EventArgs e)
+        {
+            Session["IsMenuActive"] = true;
+            Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
+            Response.Redirect("Open_Service_Docket.aspx");
+
         }
     }
 }
