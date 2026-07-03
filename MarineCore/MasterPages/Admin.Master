@@ -12,9 +12,11 @@
 
     <%-- Using the Bootstrap Packages instead of the CDN link --%>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Services.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Open_Docket.css"/>  
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
 </head>
 
 
@@ -30,7 +32,7 @@
                     <div class="profile">
                         <button>
                             <i class="bi bi-person-circle"></i>
-                            <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
+                            <asp:Label ID="Label1" runat="server" Text="Guest"></asp:Label>
                         </button>
                         
                     </div>

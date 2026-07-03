@@ -43,12 +43,22 @@
 .small_div_engine_picture p{
     font-weight: bold;
 }
+.small_div_engine_picture section:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 500px var(--functioning-buttons);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
 .small_div_engine_picture section {
     background-color: lightgray;
     border-radius: 3em;
     padding: 1em;
     width: 40%;
     line-height: 3em;
+}
+.div_select_service{
+    background: none;
+    text-decoration: none;
 }
 .small_div_engine_picture {
     border: none;
@@ -59,13 +69,13 @@
     font-size: medium;
     border: none;
 }
-.small_div_engine_picture section article {
+.service_article {
     background-color: white;
     border-radius: 2em;
     padding: 3em;
-     width: 100%;
-     margin: 0 auto;
-     line-height: 3em;
+    width: 100%;
+    margin: 0 auto;
+    line-height: 3em;
 }
 .functioning_button_purple {
     background-color: var(--functioning-buttons);
@@ -102,7 +112,7 @@
     padding-left: 0.5em;
     border: lightblue thin solid;
 }
-.each_other_purple_buttons{
+.each_other_purple_buttons{/*might have to remove this*/
     display: flex;
     align-items: center;
 }

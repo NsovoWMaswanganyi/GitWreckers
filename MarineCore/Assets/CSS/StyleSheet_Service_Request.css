@@ -1,0 +1,20 @@
+﻿:root {
+    --bg-color: #85d2d0;
+    --buttons: #73412f;
+    --text-color: #1F3042;
+    --headers-text: #5881A6;
+    --functioning-buttons: #887bb0;
+}
+.form-select:hover {
+    border-color: var(--headers-text);
+}
+.form-select:focus {
+    border-color: var(--functioning-buttons); 
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+}
+#btnViewInvoice:focus {
+    background-color: #007bff; 
+    border: 2px solid #0056b3; 
+    outline: 3px solid #80bdff; 
+    box-shadow: 0 0 500px var(--functioning-buttons);
+}

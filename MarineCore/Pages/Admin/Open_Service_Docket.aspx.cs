@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
-using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Globalization;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Xml.Linq;
 
 namespace MarineCore.Pages.Admin
 {
@@ -70,15 +65,16 @@ namespace MarineCore.Pages.Admin
         }
         protected void Open_Docket_Service_Click(object sender, EventArgs e)
         {
-            string serviceID = txtServiceID.Text;
-            string dFinished = txtDateFinished.Text;
-            string solveProblem = DropDownListSolvable.SelectedValue;
-            string addProblem = txtAddProblems.Text;
-            string start_date = DateTime.Today.ToString("yyyy-MM-dd");
-            TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd",CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-            int total_hours = (int) totalTime.TotalHours;
             if (Page.IsValid)
-            {           
+            {
+                string serviceID = txtServiceID.Text;
+                string dFinished = txtDateFinished.Text;
+                string solveProblem = DropDownListSolvable.SelectedValue;
+                string addProblem = txtAddProblems.Text;
+                string start_date = DateTime.Today.ToString("yyyy-MM-dd");
+                TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd",CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                int total_hours = (int) totalTime.TotalHours;
+                       
                 string cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
                 string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";
 

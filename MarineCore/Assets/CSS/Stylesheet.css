@@ -182,12 +182,11 @@ nav a.selected {
 .login_buttons {
     display: flex;
     align-items: center;
-    width: 150px;
-    margin: 0 auto;
+    justify-content: center;
 
 }
 
-.generic_button {
+.generic_button ul li a{
     /*    border-radius: 12em;
     height: 4em;
     background: none;
@@ -197,12 +196,15 @@ nav a.selected {
     border: none;
     border-radius: 0.5em;
     font-size: 1.3rem;
-    cursor: pointer;
     margin: 1em;
     background: none;
 
 }
-.generic_button:hover{
+.generic_button ul li a:hover{
+    background-color: white;
+    transition: 0.3s ease-in-out;
+}
+.generic_button ul li a:focus{
     background-color: white;
     transition: 0.3s ease-in-out;
 }

@@ -7,9 +7,9 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
-             <div>
-     <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><- Back</asp:LinkButton>
- </div>
+            <div>
+    <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
+</div>
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>
             <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket" NavigateUrl="~/Pages/Admin/Open_Service_Docket.aspx"></asp:MenuItem>
@@ -24,6 +24,27 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="similar_background_div">
-        <asp:Label ID="lblMessage" runat="server" Text="Label"></asp:Label>
+        <asp:Label ID="lblService" runat="server" Text="Service ID: "></asp:Label><br />
+        <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True"></asp:TextBox><br />
+        <asp:Label ID="lblDate" runat="server" Text="Date: "></asp:Label><br />
+        <asp:TextBox ID="txtDate" runat="server" TextMode="Date"></asp:TextBox><br />
+        <!--<asp:Label ID="lblT" runat="server" Text="Label"></asp:Label>
+        <asp:TextBox ID="TextBox2" runat="server"></asp:TextBox>-->
+        
+        <asp:Label ID="lblStatus" runat="server" Text="Service Status: "></asp:Label><br />
+        <asp:DropDownList ID="DropDownList_Status" runat="server" CssClass="form-select form-select-md">
+            <asp:ListItem Text="Received" ></asp:ListItem>
+            <asp:ListItem Text="In Progress" ></asp:ListItem>
+            <asp:ListItem Text="Awaiting parts" ></asp:ListItem>
+            <asp:ListItem Text="Completed" ></asp:ListItem>
+            <asp:ListItem Text="Collected" ></asp:ListItem>
+            </asp:DropDownList>
+       
+        <div>
+            <asp:Button ID="btnViewInvoice" runat="server" Text="View Invoice generated" Visible="false" ClientIDMode="Static" CssClass="functioning_button_purple" OnClick="btnViewInvoice_Click"/>
+            <asp:Button ID="btnUpdate_Service" runat="server" Text="Update" CssClass="functioning_button_purple" OnClick="btnUpdate_Service_Click" />
+        </div>
+        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+
     </div>
 </asp:Content>

@@ -16,8 +16,14 @@
                     <h2>MarineCore</h2>
                 </div>
             <div class="login_buttons">
-                <asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
-                <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />
+                <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2">
+                    <Items>
+                        <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In"></asp:MenuItem>
+                        <asp:MenuItem Text="Sign Up" ToolTip="Register" Value="Sign Up"></asp:MenuItem>
+                    </Items>
+                </asp:Menu>
+                <!--<asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
+                <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />-->
             </div>
             <div class="login_container">
                 <section class="login_flex_details">

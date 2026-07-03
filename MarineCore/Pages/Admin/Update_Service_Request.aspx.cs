@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Globalization;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -28,7 +31,8 @@ namespace MarineCore.Pages.Admin
             if (Session["Service_SpecificID"] != null)
             {
                 string receivedValue = Session["Service_SpecificID"].ToString();
-                lblMessage.Text = "The value from session is: " + receivedValue;
+                //lblMessage.Text = "The value from session is: " + receivedValue;
+                txtServiceID.Text = receivedValue;
             }
             SetSelectedMenuItem();
         }
@@ -59,6 +63,88 @@ namespace MarineCore.Pages.Admin
                     item.Selected = true;
                 }
             }
+        }
+
+        protected void btnUpdate_Service_Click(object sender, EventArgs e)
+        {
+            /*Still need updates*/
+            if (Page.IsValid)
+            {
+                string serviceID = txtServiceID.Text;
+                string dateUpdated = txtDate.Text;
+                string service_status = DropDownList_Status.SelectedValue;
+                
+                string time_update = DateTime.Now.ToString("HH:mm:ss");
+                
+
+                string cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
+                string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
+            //Update the sqlCommand
+                using (SqlConnection connection = new SqlConnection(cs))
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@serviceID", serviceID);
+                    command.Parameters.AddWithValue("@updateDate", dateUpdated +" "+ time_update);
+                    command.Parameters.AddWithValue("@serviceStatus", service_status);
+                    if (service_status == "Completed")
+                    {
+                        try
+                        {
+                            connection.Open();
+                            int code = command.ExecuteNonQuery();
+                            connection.Close();
+                            if (code == 1)
+                            {
+                                btnViewInvoice.Visible = true;
+                                // 3. Inject JavaScript to focus the element once it renders in the browser
+                               // string script = "setTimeout(function() { var btn= document.getElementById('"+btnViewInvoice.ClientID+"');" +
+                                //    "if(btn) {btn.classList.add('invoice_focus'); btn.focus();} }, 0);";
+                                //ScriptManager.RegisterStartupScript(this, this.GetType(), "focusBtn", script, true);
+                                ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
+
+                                lblMessage.Text = "Service completed. Notification sent and invoice generated";
+
+                            }
+                            else
+                                lblMessage.Text = "Something went wrong, service request not updated";
+
+
+                        }
+                        catch (SqlException ex)
+                        {
+                            lblMessage.Text = "Something went wrong: " + ex.Message;
+
+                        }
+                    }
+                    else
+                    {
+                        try
+                        {
+                            connection.Open();
+                            int code = command.ExecuteNonQuery();
+                            connection.Close();
+                            if (code == 1)
+                                lblMessage.Text = "Service request updated succesfully";
+                            else
+                                lblMessage.Text = "Something went wrong, service request not updated";
+
+                        }
+                        catch (SqlException ex)
+                        {
+                            lblMessage.Text = "Something went wrong: " + ex.Message;
+
+                        }
+                    }
+
+
+                }
+
+            }
+        }
+
+        protected void btnViewInvoice_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/Pages/Admin/Preview_Invoice.aspx");
         }
     }
 }

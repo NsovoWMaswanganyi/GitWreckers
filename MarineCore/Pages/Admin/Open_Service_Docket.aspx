@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
         <div>
-            <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><- Back</asp:LinkButton>
+            <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
         </div>
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>
@@ -34,7 +34,7 @@
         <asp:Label ID="lblDateFinished" runat="server" Text="Date Finished:" ></asp:Label><br />
         <asp:TextBox ID="txtDateFinished" runat="server" TextMode="Date" CssClass="all_input_textbox"></asp:TextBox><br />
         <asp:Label ID="lblProblem" runat="server" Text="Problem Solvable: "></asp:Label><br />
-        <asp:DropDownList ID="DropDownListSolvable" runat="server" CssClass="all_input_textbox">
+        <asp:DropDownList ID="DropDownListSolvable" runat="server" CssClass="form-select form-select-md">
             <asp:ListItem>Yes</asp:ListItem>
             <asp:ListItem>No</asp:ListItem>
         </asp:DropDownList><br />
