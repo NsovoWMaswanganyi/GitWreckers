@@ -72,6 +72,7 @@
     <Content Include="Assets\CSS\StyleSheet_Services.css" />
     <Content Include="Assets\Images\Engine-placeholder - Copy.png" />
     <Content Include="Assets\Images\Engine-placeholder.png" />
+    <Content Include="Assets\Images\homePicture.png" />
     <Content Include="Assets\Images\logn_img.png" />
     <Content Include="Assets\Images\Logo.png" />
     <Content Include="Assets\Images\out_door.png" />
@@ -93,6 +94,7 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Database\01Schema\000_create_DBTables.sql" />
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
+    <Content Include="Default.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
@@ -114,6 +116,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
     <Compile Include="MasterPages\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
