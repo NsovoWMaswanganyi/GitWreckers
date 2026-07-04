@@ -9,6 +9,15 @@
     display: flex;
     align-items: center;
 }
+.second_action_purple_menu_links {
+    pointer-events: none; /* prevent clicks while blurred */
+    opacity: 0.6; /* visually indicate disabled */
+}
+
+.second_action_purple_menu_links.active {
+    pointer-events: auto;
+    opacity: 1;
+}
 .second_action_purple_menu_links ul li a{
     background-color: var(--functioning-buttons);
     color: white;
@@ -26,6 +35,14 @@
     font-size: small;
     margin: 0em 0em 0em 15em;
 }
+.second_action_purple_menu_links ul li a.selected, .second_action_purple_menu_links ul li ul li a.selected {
+    background-color: white !important;
+    color: var(--headers-text) !important;
+    
+}
+.small_div_engine_picture p{
+    font-weight: bold;
+}
 .small_div_engine_picture section {
     background-color: lightgray;
     border-radius: 3em;
@@ -35,6 +52,7 @@
 }
 .small_div_engine_picture {
     border: none;
+    margin-top: 2em;
 }
 .small_div_engine_picture ol li{
     font-weight: bold;
@@ -60,5 +78,55 @@
     font-size: small;
     border: none;
 }
+.empty_Service{
+    
+    border-bottom: var(--headers-text) double thick;
+    text-align: center;
+    
+}
+.empty_Service p{
+    margin-top: 4em;
+    font-size: 3em;
+}
+.search-container{
+    display: flex;
+}
+.search-container button{
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.search-container input[type=search]{
+    border-radius: 12em;
+    height: 2.5em;
+    padding-left: 0.5em;
+    border: lightblue thin solid;
+}
+.each_other_purple_buttons{
+    display: flex;
+    align-items: center;
+}
+.each_other_purple_buttons input{
+    border-radius: 1em;
+}
+.selction_of_service span{
+    color: black;
+    font-weight: bold;
+    font-size: large;
+}
+.selction_of_service {
+    display: flex;
+    opacity: 0.8;
+    background-color: lightblue;
+    border-radius: 2em;
+    margin-top: 2em;
+    padding: 1em;
+    align-items: center;
+}
+.selction_of_service div{
+    width: 100%;
+    margin: 0 auto;
+}
+
 
 
