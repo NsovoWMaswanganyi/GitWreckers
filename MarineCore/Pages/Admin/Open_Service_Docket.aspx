@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
         <div>
-            <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
+            <asp:LinkButton ID="btnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
         </div>
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>

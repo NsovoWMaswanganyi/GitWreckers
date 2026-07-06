@@ -35,6 +35,12 @@ namespace MarineCore.Pages.Admin
                 //lblMessage.Text = "The value from session is: " + receivedValue;
                 txtServiceID.Text = receivedValue;
             }
+            if (Session["Invoice_Generating"] !=null && (bool)Session["Invoice_Generating"] == true)
+            {
+                btnViewInvoice.Visible = true;  //When an invoice has been generated that means that the notification has also been sent
+                LbtnNotification.Visible = true;
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
+            }
             SetSelectedMenuItem();
         }
         private void SetSelectedMenuItem()
@@ -78,11 +84,17 @@ namespace MarineCore.Pages.Admin
                 string time_update = DateTime.Now.ToString("HH:mm:ss");
                 string exception_case = "";
 
+                Session["Invoice_Generating"] = false;
+                btnViewInvoice.Visible = false;
+                LbtnNotification.Visible = false; 
+
                 Controller controller = new Controller();
                 int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
                 if (code == 1)
                 {
                     btnViewInvoice.Visible = true;
+                    LbtnNotification.Visible = true;
+                    Session["Invoice_Generating"] = true;
                     // 3. Inject JavaScript to focus the element once it renders in the browser
                     // string script = "setTimeout(function() { var btn= document.getElementById('"+btnViewInvoice.ClientID+"');" +
                     //    "if(btn) {btn.classList.add('invoice_focus'); btn.focus();} }, 0);";
@@ -91,17 +103,17 @@ namespace MarineCore.Pages.Admin
 
                     lblMessage.Text = "Service completed. Notification sent and invoice generated";
                 } else if (code == 2) {
-                    btnViewInvoice.Visible = false;
+                    
                     lblMessage.Text = "Service request updated succesfully";
                 
                 }else if (code == -1)
                 {
-                    btnViewInvoice.Visible = false;
+                    
                     lblMessage.Text = "Something went wrong, service request not updated";
                 }
                 else
                 {
-                    btnViewInvoice.Visible = false;
+                    
                     lblMessage.Text = "Something went wrong: " + exception_case;
                 }
 

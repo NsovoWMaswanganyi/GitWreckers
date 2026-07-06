@@ -28,7 +28,8 @@ namespace MarineCore.Pages.Admin
             if (Session["Service_SpecificID"] != null)
             {
                 string receivedValue = Session["Service_SpecificID"].ToString();
-                lblMessage.Text = "The value from session is: " + receivedValue;
+                txtServiceID.Text = receivedValue;
+                //lblMessage.Text = "The value from session is: " + receivedValue;
             }
             SetSelectedMenuItem();
         }
@@ -55,6 +56,11 @@ namespace MarineCore.Pages.Admin
             {
                 SetSelectedRecursively(child, currentPage);
             }
+        }
+
+        protected void btnCapture_Service_Note_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

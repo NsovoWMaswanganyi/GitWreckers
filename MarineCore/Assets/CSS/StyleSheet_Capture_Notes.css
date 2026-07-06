@@ -1,0 +1,13 @@
+﻿
+.service_notes_capturing{
+    display: flex;
+}
+.service_notes_capturing section img{
+    width: 500px;
+}
+.service_notes_capturing section input {
+    border-radius: 4em;
+    padding: 1em;
+    border: lightblue medium solid;
+    margin: 1em;
+}

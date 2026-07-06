@@ -81,11 +81,43 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\CSS\Stylesheet.css" />
+    <Content Include="Assets\CSS\StyleSheet_Capture_Notes.css" />
+    <Content Include="Assets\CSS\StyleSheet_Notification_Sample.css" />
     <Content Include="Assets\CSS\StyleSheet_Service_Request.css" />
     <Content Include="Assets\CSS\StyleSheet_Open_Docket.css" />
     <Content Include="Assets\CSS\StyleSheet_Services.css" />
     <Content Include="Assets\Images\Engine-placeholder - Copy.png" />
     <Content Include="Assets\Images\Engine-placeholder.png" />
+    <Content Include="Assets\Images\Engine_Parts\Check_Valve.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Clutch_Dog.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Connecting_Rod_Kit.png" />
+    <Content Include="Assets\Images\Engine_Parts\con_rod_bearing.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Crank_Shaft.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Cylider.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Cyl_Head_Gasket.png" />
+    <Content Include="Assets\Images\Engine_Parts\Engine_Camshaft.png" />
+    <Content Include="Assets\Images\Engine_Parts\Fuel_Filter.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Fuel_Pump_Assy.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Gasket_Kit.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Gear.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Ignition_Coil.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Impeller.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Inner_Cover_Exhaust.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Needle_Bearing.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Nozzle.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Oil_seal.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Piston_Pin_Clips.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\piston_ringset.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Reed_valve.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Skeg.jpeg" />
+    <Content Include="Assets\Images\Engine_Parts\Solenoid.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\customers.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine-placeholder.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\image_Capture_Service_Notes.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\search.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\searchColor.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Tropical Treasures_ Island Adventure Color Inspirations.jpg" />
     <Content Include="Assets\Images\logn_img.png" />
     <Content Include="Assets\Images\Logo.png" />
     <Content Include="Assets\Images\out_door.png" />
@@ -4287,6 +4319,7 @@
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
+    <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
@@ -4335,6 +4368,13 @@
     </Compile>
     <Compile Include="Pages\Admin\Capture_Notes.aspx.designer.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Notification_Sample.aspx.cs">
+      <DependentUpon>Notification_Sample.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Notification_Sample.aspx.designer.cs">
+      <DependentUpon>Notification_Sample.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Open_Service_Docket.aspx.cs">
       <DependentUpon>Open_Service_Docket.aspx</DependentUpon>
@@ -4430,6 +4470,8 @@
     <Content Include="Content\node_modules\bootstrap-icons\README.md" />
     <Content Include="Content\package-lock.json" />
     <Content Include="Content\package.json" />
+    <Content Include="Assets\Images\Engine_Parts\Cylinder liner.webp" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\180.webp" />
     <None Include="packages.config" />
     <Content Include="Scripts\bootstrap.min.js.map" />
     <Content Include="Scripts\bootstrap.js.map" />

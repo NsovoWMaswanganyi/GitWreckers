@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
@@ -11,13 +12,14 @@ namespace MarineCore.Models
 {
     public class Controller
     {            
-       private readonly string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
+        private readonly static string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
+        private readonly static SqlConnection connection = new SqlConnection(cs);
 
         public int Open_service_docket(string serviceID, string addProblem, string start_date, string solveProblem, string dFinished, int total_hours)
         {
             string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";
 
-            using (SqlConnection connection = new SqlConnection(cs))
+            
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
@@ -39,8 +41,6 @@ namespace MarineCore.Models
         public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
-            //Update the sqlCommand
-            using (SqlConnection connection = new SqlConnection(cs))
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
@@ -90,6 +90,35 @@ namespace MarineCore.Models
 
 
             }
+        }
+        public string[] NotificationDetails(string serviceID)
+        {
+            string[] values = new string[3];
+            //testing values
+            values[0] = "reader[workPerformed].ToString()";
+            values[1] = "reader[jobNumberReference].ToString()";
+            values[2] = "reader[totalAmount].ToString()";
+            /*string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.invoiceID"; //finish the query
+
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        values[0] = reader["workPerformed"].ToString();
+                        values[1]= reader["jobNumberReference"].ToString();
+                        values[2]= reader["totalAmount"].ToString();
+                        
+                    }
+                }
+                
+
+            }*/
+            return values;
+            
         }
     }
 }

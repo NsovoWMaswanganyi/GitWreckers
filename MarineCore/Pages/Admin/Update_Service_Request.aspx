@@ -24,7 +24,16 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="similar_background_div">
-        <asp:Label ID="lblService" runat="server" Text="Service ID: "></asp:Label><br />
+
+        <asp:Label ID="lblService" runat="server" Text="Service ID: "></asp:Label>
+            <asp:LinkButton ID="LbtnNotification" runat="server" ToolTip="View Sent Notification" CssClass="notification_sample" Visible="false" PostBackUrl="~/Pages/Admin/Notification_Sample.aspx">
+                <span class="bell-wrap">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="bell-dot"></span>
+                </span>
+
+            </asp:LinkButton>
+        <br />
         <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True"></asp:TextBox><br />
         <asp:Label ID="lblDate" runat="server" Text="Date: "></asp:Label><br />
         <asp:TextBox ID="txtDate" runat="server" TextMode="Date"></asp:TextBox><br />
@@ -43,6 +52,7 @@
         <div>
             <asp:Button ID="btnViewInvoice" runat="server" Text="View Invoice generated" Visible="false" ClientIDMode="Static" CssClass="functioning_button_purple" OnClick="btnViewInvoice_Click"/>
             <asp:Button ID="btnUpdate_Service" runat="server" Text="Update" CssClass="functioning_button_purple" OnClick="btnUpdate_Service_Click" />
+        
         </div>
         <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
 

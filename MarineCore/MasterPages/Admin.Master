@@ -17,6 +17,8 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Services.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Open_Docket.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Notification_Sample.css"/>  
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
 </head>
 
 
