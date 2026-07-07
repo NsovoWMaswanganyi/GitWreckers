@@ -13,12 +13,18 @@
         <div>
          <div class="logo_login">
             <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
-            <h2>MarineCore</h2>
+            <h1>MarineCore</h1>
         </div>
     <div class="login_buttons">
-        <asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
-        <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />
-    </div>
+    <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2" StaticSelectedStyle-CssClass="menu-selected" DynamicMenuItemStyle-CssClass="menu-dropdown">
+        <Items>
+            <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In" NavigateUrl="~/Pages/Authentication/Login.aspx"></asp:MenuItem>
+            <asp:MenuItem Text="Sign Up" ToolTip="Register" Value="Sign Up" NavigateUrl="~/Pages/Authentication/Signup.aspx"></asp:MenuItem>
+        </Items>
+    </asp:Menu>
+    <!--<asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
+    <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />-->
+</div>
     <div class="login_container">
         <section class="login_flex_details">
             <table>

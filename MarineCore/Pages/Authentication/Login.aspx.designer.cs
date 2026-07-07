@@ -123,13 +123,13 @@ namespace MarineCore.Pages.Authentication
         protected global::System.Web.UI.WebControls.Button btnSubmit;
 
         /// <summary>
-        /// Label1 control.
+        /// lblMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label Label1;
+        protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
         /// Image1 control.

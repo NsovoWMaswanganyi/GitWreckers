@@ -117,7 +117,7 @@ nav a.selected {
 }
 
 .imageLogo {
-    width: 50px;
+    width: 100px;
     margin: 1em;
 }
 
@@ -175,9 +175,8 @@ nav a.selected {
 .logo_login{
     display: flex;
     align-items: center;
-    width: 100px;
-    margin: 0 auto;
-    opacity: 0.5;
+    justify-content: center;
+    opacity: 0.6;
 }
 .login_buttons {
     display: flex;
@@ -187,22 +186,22 @@ nav a.selected {
 }
 
 .generic_button ul li a{
-    /*    border-radius: 12em;
-    height: 4em;
-    background: none;
-    margin: 1em;*/
-
     padding: 0.75em 1.25em;
     border: none;
     border-radius: 0.5em;
     font-size: 1.3rem;
     margin: 1em;
     background: none;
+    color: black;
 
 }
 .generic_button ul li a:hover{
     background-color: white;
     transition: 0.3s ease-in-out;
+}
+.generic_button ul li a.selected{
+    background-color: white !important;
+    transition: 0.3s ease-in-out !important;
 }
 .generic_button ul li a:focus{
     background-color: white;

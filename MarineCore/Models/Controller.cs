@@ -2,9 +2,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
+using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -15,6 +18,28 @@ namespace MarineCore.Models
         private readonly static string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
         private readonly static SqlConnection connection = new SqlConnection(cs);
 
+        public int MarineCore_Login(string username, string password)
+        {
+
+            string sqlCommand = "SELECT * FROM [Users] WHERE [Username] = @name AND [UserPassword] = @password";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@name", username);
+                //string hashedPassword = FormsAuthentication.HashPasswordForStoringInConfigFile(password, "SHA1");
+                //Hashing is for final product, but for now the passwords in the DB are not hashed so it is like this
+                command.Parameters.AddWithValue("@password", password);
+                SqlDataAdapter dataAdapter = new SqlDataAdapter();
+                dataAdapter.SelectCommand = command;
+                DataSet users = new DataSet();
+                dataAdapter.Fill(users);
+                if (users.Tables[0].Rows.Count > 0)
+                {
+                    return 1;
+                }
+                else return -1;    
+            }         
+            
+        }
         public int Open_service_docket(string serviceID, string addProblem, string start_date, string solveProblem, string dFinished, int total_hours)
         {
             string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";
@@ -38,7 +63,7 @@ namespace MarineCore.Models
 
             }
         }
-        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string exception)
+        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string[] exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -62,7 +87,7 @@ namespace MarineCore.Models
                     }
                     catch (SqlException ex)
                     {
-                        exception = ex.Message;
+                        exception[0] = ex.Message;
                         return -2;
 
                     }
@@ -82,7 +107,8 @@ namespace MarineCore.Models
                     }
                     catch (SqlException ex)
                     {
-                        exception = ex.Message;
+                        
+                        exception[0] = ex.Message;
                         return -2;
 
                     }
@@ -119,6 +145,38 @@ namespace MarineCore.Models
             }*/
             return values;
             
+        }
+        public int Capture_Service_Note(string serviceID, string serviceNoteDate, string observations,string guidelines, string workPerformed, string[] exceptionOccur)
+        {
+            string sqlCommand = "INSERT into [ServiceNote] VALUES (@guidelines, @observations, @serviceNoteDate, @workPerformed, @serviceID)";
+
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                command.Parameters.AddWithValue("@serviceNoteDate", serviceNoteDate);
+                command.Parameters.AddWithValue("@observations", observations);
+                command.Parameters.AddWithValue("@guidelines", guidelines);
+                command.Parameters.AddWithValue("@workPerformed", workPerformed);
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+                    if (code == 1)
+                        return 1;
+                    else
+                        return -1;
+
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+
+                }
+
+            }
         }
     }
 }

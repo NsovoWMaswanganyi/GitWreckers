@@ -82,7 +82,7 @@ namespace MarineCore.Pages.Admin
                 string service_status = DropDownList_Status.SelectedValue;
                 
                 string time_update = DateTime.Now.ToString("HH:mm:ss");
-                string exception_case = "";
+                string[] exception_case = new string[1];
 
                 Session["Invoice_Generating"] = false;
                 btnViewInvoice.Visible = false;
@@ -114,7 +114,7 @@ namespace MarineCore.Pages.Admin
                 else
                 {
                     
-                    lblMessage.Text = "Something went wrong: " + exception_case;
+                    lblMessage.Text = "Something went wrong: " + exception_case[0];
                 }
 
             }

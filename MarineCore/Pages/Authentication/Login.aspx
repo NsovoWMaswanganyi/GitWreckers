@@ -13,13 +13,13 @@
         <div>
                  <div class="logo_login">
                     <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
-                    <h2>MarineCore</h2>
+                    <h1>MarineCore</h1>
                 </div>
             <div class="login_buttons">
-                <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2">
+                <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2" StaticSelectedStyle-CssClass="generic_button-selected" DynamicMenuItemStyle-CssClass="generic_button-dropdown">
                     <Items>
-                        <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In"></asp:MenuItem>
-                        <asp:MenuItem Text="Sign Up" ToolTip="Register" Value="Sign Up"></asp:MenuItem>
+                        <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In" NavigateUrl="~/Pages/Authentication/Login.aspx"></asp:MenuItem>
+                        <asp:MenuItem Text="Sign Up" ToolTip="Register" Value="Sign Up" NavigateUrl="~/Pages/Authentication/Signup.aspx"></asp:MenuItem>
                     </Items>
                 </asp:Menu>
                 <!--<asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
@@ -33,9 +33,9 @@
                     <asp:Label ID="lblPassword" runat="server" Text="Password: "></asp:Label><br />
                     <asp:TextBox ID="txtPassword_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
                     <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
-                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" /><br />
+                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" OnClick="btnSubmit_Click" /><br />
                   
-                    <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />
+                    <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label><br />
                 </section>
                 <section>
                     <div class="side_image_text_vroom">

@@ -96,6 +96,24 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtObservations;
 
         /// <summary>
+        /// lblGuidelines control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblGuidelines;
+
+        /// <summary>
+        /// txtGuidelines control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGuidelines;
+
+        /// <summary>
         /// lblWorkPerformed control.
         /// </summary>
         /// <remarks>
