@@ -82,6 +82,7 @@
   <ItemGroup>
     <Content Include="Assets\CSS\Stylesheet.css" />
     <Content Include="Assets\CSS\StyleSheet_Capture_Notes.css" />
+    <Content Include="Assets\CSS\StyleSheet_HomePage.css" />
     <Content Include="Assets\CSS\StyleSheet_Notification_Sample.css" />
     <Content Include="Assets\CSS\StyleSheet_Service_Request.css" />
     <Content Include="Assets\CSS\StyleSheet_Open_Docket.css" />
@@ -111,13 +112,30 @@
     <Content Include="Assets\Images\Engine_Parts\Reed_valve.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Skeg.jpeg" />
     <Content Include="Assets\Images\Engine_Parts\Solenoid.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\call-icon.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\call-icon.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\customers.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine-placeholder.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\groupPeople.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\groupPeople.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\helmet.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\hourglass.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\image_Capture_Service_Notes.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\magnifyingGlass.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\magnifyingGlass.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\mechanics.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\mrMarai.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\oilCan.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\oilCan.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\search.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\searchColor.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\shield.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\shieldWithBolt.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\spanner.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Tropical Treasures_ Island Adventure Color Inspirations.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\wrench.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\wrench.jpg" />
     <Content Include="Assets\Images\logn_img.png" />
     <Content Include="Assets\Images\Logo.png" />
     <Content Include="Assets\Images\out_door.png" />
@@ -4317,6 +4335,7 @@
     <Content Include="Content\node_modules\bootstrap-icons\icons\zoom-out.svg" />
     <Content Include="Database\01Schema\000_create_DBTables.sql" />
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
+    <Content Include="Default.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
@@ -4340,6 +4359,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
     <Compile Include="MasterPages\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4472,6 +4498,7 @@
     <Content Include="Content\package.json" />
     <Content Include="Assets\Images\Engine_Parts\Cylinder liner.webp" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\180.webp" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\call-icon.webp" />
     <None Include="packages.config" />
     <Content Include="Scripts\bootstrap.min.js.map" />
     <Content Include="Scripts\bootstrap.js.map" />
