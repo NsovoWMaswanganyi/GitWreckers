@@ -178,5 +178,93 @@ namespace MarineCore.Models
 
             }
         }
+
+        /*CAPTURE PAYMENT ---Aziswa*/
+        public int Capture_Payment(string invoiceId, string method, string amount, string paymentDate, string status, string[] exceptionOccur)
+        {
+            string sqlCommand = @"INSERT INTO [Payment] (invoiceID, method, amount, date, status) 
+                           VALUES (@invoiceID, @method, @amount, @date, @status)";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@invoiceID", invoiceId);
+                command.Parameters.AddWithValue("@method", method);
+                command.Parameters.AddWithValue("@amount", amount);
+                command.Parameters.AddWithValue("@date", paymentDate);
+                command.Parameters.AddWithValue("@status", status);
+
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    if (code == 1)
+                        return 1;   
+                    else
+                        return -1; 
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;  
+                }
+            }
+        }
+
+        public int CheckInvoiceExists(string invoiceId, string[] exceptionOccur)
+        {
+            string sqlCommand = "SELECT COUNT(*) FROM [Invoice] WHERE invoiceID = @invoiceID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@invoiceID", invoiceId);
+
+                try
+                {
+                    connection.Open();
+                    int count = (int)command.ExecuteScalar();
+                    connection.Close();
+
+                    if (count > 0)
+                        return 1;   
+                    else
+                        return -1;  
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;      
+                }
+            }
+        }
+
+        public int UpdateInvoicePaymentStatus(string invoiceId, string status, string[] exceptionOccur)
+        {
+            string sqlCommand = "UPDATE [Invoice] SET isPaid = @status WHERE invoiceID = @invoiceID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@status", status);
+                command.Parameters.AddWithValue("@invoiceID", invoiceId);
+
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    if (code == 1)
+                        return 1;   
+                    else
+                        return -1;  
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;     
+                }
+            }
+        }
     }
 }

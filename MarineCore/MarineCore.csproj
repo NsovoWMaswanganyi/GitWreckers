@@ -4319,6 +4319,7 @@
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
+    <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
@@ -4368,6 +4369,13 @@
     </Compile>
     <Compile Include="Pages\Admin\Capture_Notes.aspx.designer.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Capture_Payment.aspx.cs">
+      <DependentUpon>Capture_Payment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Capture_Payment.aspx.designer.cs">
+      <DependentUpon>Capture_Payment.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Notification_Sample.aspx.cs">
       <DependentUpon>Notification_Sample.aspx</DependentUpon>
