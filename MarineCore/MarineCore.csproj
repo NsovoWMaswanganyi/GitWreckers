@@ -4335,6 +4335,9 @@
     <Content Include="Content\node_modules\bootstrap-icons\icons\zoom-out.svg" />
     <Content Include="Database\01Schema\000_create_DBTables.sql" />
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
+    <Content Include="Database\02Migrations\001_update_ServiceDocket_Table.sql" />
+    <Content Include="Database\02Migrations\002_update_Service_Table.sql" />
+    <Content Include="Database\03Seed\000_populate_dataDBTables.sql" />
     <Content Include="Default.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
@@ -4527,9 +4530,7 @@
     <Content Include="Web.sitemap" />
     <Content Include="Web1.sitemap" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Database\03Seed\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
