@@ -5,6 +5,6 @@
     <siteMapNode url="~/Pages/Admin/Services.aspx" title="Services"  description="Manage Service" />
 	  <siteMapNode url="~/Pages/Admin/Invoices.aspx" title="Invoices"  description="Manage Invoices" />
 	  <siteMapNode url="~/Pages/Admin/Parts.aspx" title="Parts"  description="Manage Parts" />
-	  <siteMapNode url="~/Pages/Admin/ServiceRequest.aspx" title="Service Request"  description="Manage service request" />
+	  <siteMapNode url="~/Pages/Admin/PendingServiceRequests.aspx" title="Service Request"  description="Manage service request" />
   </siteMapNode>
 </siteMap>
