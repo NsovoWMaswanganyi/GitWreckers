@@ -45,3 +45,30 @@
     -webkit-appearance: none;
     -moz-appearance: none;
 }
+
+.add_customer_circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--functioning-buttons);
+    color: white;
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.add_customer_circle:hover {
+    background-color: #6d6d9f;
+    transform: scale(1.08);
+}
+.search_bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}

@@ -35,7 +35,8 @@
                         
                     </div>
                     <nav>
-                        <asp:Menu ID="NavigationBar" runat="server" DataSourceID="SiteMapDataSource1" StaticDisplayLevels="2" Orientation="Horizontal" StaticSelectedStyle-CssClass="menu-selected" DynamicMenuItemStyle-CssClass="menu-dropdown">
+                        <asp:Menu ID="NavigationBar" runat="server" DataSourceID="SiteMapDataSource1" StaticDisplayLevels="2" 
+                            Orientation="Horizontal" StaticSelectedStyle-CssClass="menu-selected" DynamicMenuItemStyle-CssClass="menu-dropdown">
                             
                         </asp:Menu> 
                         <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" />
