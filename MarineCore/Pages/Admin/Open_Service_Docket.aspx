@@ -42,7 +42,7 @@
         <asp:TextBox ID="txtAddProblems" runat="server" TextMode="MultiLine" Rows="10" Columns="50" CssClass="all_input_textbox"></asp:TextBox><br />
        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
 
-        <div>
+        <div class="similar_background_div_buttons">
         <asp:Button ID="btnOpenDocket" runat="server" Text="Submit" OnClick="Open_Docket_Service_Click" CssClass="functioning_button_purple"/>
 
 
