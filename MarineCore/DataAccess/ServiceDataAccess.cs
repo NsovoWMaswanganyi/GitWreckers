@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using MarineCore.Models;
+
+namespace MarineCore.DataAccess
+{
+    /// <summary>
+    /// Lightweight DTO for the "currently being serviced" list shown on A400 when the
+    /// customer arrives without a specific engine already chosen. Combines a Service
+    /// row with its engine's model number for display purposes only - this is NOT a
+    /// database table, just a convenient shape for the repeater to bind to.
+    /// </summary>
+    public class ActiveServiceListItem
+    {
+        public string EngineSerialNo { get; set; }
+        public string ModelNo { get; set; }
+        public int ServiceID { get; set; }
+        public string ServiceStatus { get; set; }
+        public DateTime DateReceived { get; set; }
+    }
+
+    /// <summary>
+    /// Handles all database access for the Service entity.
+    /// Used by A400 (View service status) and, later, by the Manage Service use cases (C1xx-C10xx).
+    /// </summary>
+    public static class ServiceDataAccess
+    {
+        /// <summary>
+        /// Returns, for each of the customer's engines that currently has an active
+        /// service (i.e. its most recent service status is anything other than
+        /// "Collected"), that most recent service record. Used for A400 step 1 when the
+        /// customer lands on this page directly rather than via a specific engine from A300.
+        /// </summary>
+        public static List<ActiveServiceListItem> GetActiveServicesByCustomer(int customerId)
+        {
+            var results = new List<ActiveServiceListItem>();
+
+            const string query = @"
+                SELECT s.serviceID, s.engineSerialNo, s.serviceStatus, s.dateReceived, e.modelNo
+                FROM Service s
+                INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
+                INNER JOIN (
+                    SELECT engineSerialNo, MAX(dateReceived) AS LatestDate
+                    FROM Service
+                    GROUP BY engineSerialNo
+                ) latest ON latest.engineSerialNo = s.engineSerialNo
+                         AND latest.LatestDate = s.dateReceived
+                WHERE e.customerID = @CustomerID
+                  AND s.serviceStatus <> 'Collected'";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        results.Add(new ActiveServiceListItem
+                        {
+                            ServiceID = Convert.ToInt32(reader["serviceID"]),
+                            EngineSerialNo = reader["engineSerialNo"].ToString(),
+                            ServiceStatus = reader["serviceStatus"].ToString(),
+                            DateReceived = Convert.ToDateTime(reader["dateReceived"]),
+                            ModelNo = reader["modelNo"].ToString()
+                        });
+                    }
+                }
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Returns the most recent service record for a specific engine, or null if
+        /// that engine has no service history yet.
+        /// </summary>
+        public static Service GetLatestServiceForEngine(string engineSerialNo)
+        {
+            const string query = @"
+                SELECT TOP 1 serviceID, engineSerialNo, dateReceived, typeOfService,
+                       reasonForService, estimatedCompletionDate, serviceStatus
+                FROM Service
+                WHERE engineSerialNo = @EngineSerialNo
+                ORDER BY dateReceived DESC";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new Service
+                        {
+                            ServiceID = Convert.ToInt32(reader["serviceID"]),
+                            EngineSerialNo = reader["engineSerialNo"].ToString(),
+                            DateReceived = Convert.ToDateTime(reader["dateReceived"]),
+                            TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
+                            ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
+                            EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
+                                ? (DateTime?)null
+                                : Convert.ToDateTime(reader["estimatedCompletionDate"]),
+                            ServiceStatus = reader["serviceStatus"].ToString()
+                        };
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
+}

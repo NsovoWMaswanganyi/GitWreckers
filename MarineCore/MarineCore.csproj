@@ -4353,6 +4353,7 @@
     <Content Include="Pages\Authentication\Signup.aspx" />
     <Content Include="Pages\Customer\CustomerDashboard.aspx" />
     <Content Include="Pages\Customer\ViewEngines.aspx" />
+    <Content Include="Pages\Customer\ViewServiceStatus.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -4365,6 +4366,7 @@
   <ItemGroup>
     <Compile Include="DataAccess\DbHelper.cs" />
     <Compile Include="DataAccess\EngineDataAccess.cs" />
+    <Compile Include="DataAccess\ServiceDataAccess.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4388,6 +4390,7 @@
     </Compile>
     <Compile Include="Models\Controller.cs" />
     <Compile Include="Models\Engine.cs" />
+    <Compile Include="Models\Service.cs" />
     <Compile Include="Pages\Admin\AdminDashboard.aspx.cs">
       <DependentUpon>AdminDashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4485,6 +4488,13 @@
     </Compile>
     <Compile Include="Pages\Customer\ViewEngines.aspx.designer.cs">
       <DependentUpon>ViewEngines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\ViewServiceStatus.aspx.cs">
+      <DependentUpon>ViewServiceStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\ViewServiceStatus.aspx.designer.cs">
+      <DependentUpon>ViewServiceStatus.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
