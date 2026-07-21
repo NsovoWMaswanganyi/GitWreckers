@@ -1,0 +1,55 @@
+﻿
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  margin: 40px auto;
+  perspective: 1000px;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  background: #007bff;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.paper {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    height: 85px;
+    background: #c7c4c4;
+    border-radius: 6px;
+    z-index: 2;
+    animation: paperMove 2s infinite ease-in-out;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #4da3ff;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  transform-origin: top center;
+  z-index: 3;
+  backface-visibility: hidden;
+  animation: flapOpenClose 2s infinite ease-in-out;
+}
+.notification_animation_sent{
+    display: block;
+}
+.notification_animation_sent input[type=text]{
+    font-style: italic;
+}
+
+@keyframes flapOpenClose {
+    0%, 100% { transform: rotateX(0deg); }
+  50% { transform: rotateX(180deg); }
+}
+
+@keyframes paperMove {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}

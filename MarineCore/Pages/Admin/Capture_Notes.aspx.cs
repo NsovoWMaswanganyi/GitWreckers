@@ -1,5 +1,7 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -28,7 +30,8 @@ namespace MarineCore.Pages.Admin
             if (Session["Service_SpecificID"] != null)
             {
                 string receivedValue = Session["Service_SpecificID"].ToString();
-                lblMessage.Text = "The value from session is: " + receivedValue;
+                txtServiceID.Text = receivedValue;
+                //lblMessage.Text = "The value from session is: " + receivedValue;
             }
             SetSelectedMenuItem();
         }
@@ -55,6 +58,26 @@ namespace MarineCore.Pages.Admin
             {
                 SetSelectedRecursively(child, currentPage);
             }
+        }
+
+        protected void btnCapture_Service_Note_Click(object sender, EventArgs e)
+        {
+            string serviceID = txtServiceID.Text;
+            string serviceNoteDate = txtServiceDate.Text;
+            string observations = txtObservations.Text;
+            string guidelines = txtGuidelines.Text;
+            string workPerformed = txtWorkPerformed.Text;
+            string[] exceptionOccur = new string[1];
+
+            Controller controller = new Controller();
+            int code=controller.Capture_Service_Note(serviceID,serviceNoteDate,observations,guidelines,workPerformed,exceptionOccur);
+
+            if (code == 1)
+                lblMessage.Text = "Service Note captured succesfully";
+            else if (code == -1)
+                lblMessage.Text = "Something went wrong, service note not captured";
+            else
+                lblMessage.Text = "Something went wrong: " + exceptionOccur[0];
         }
     }
 }

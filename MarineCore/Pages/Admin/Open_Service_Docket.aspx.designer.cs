@@ -15,13 +15,13 @@ namespace MarineCore.Pages.Admin
     {
 
         /// <summary>
-        /// lBtnBack control.
+        /// btnBack control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton lBtnBack;
+        protected global::System.Web.UI.WebControls.LinkButton btnBack;
 
         /// <summary>
         /// Inside_Service_Menu control.

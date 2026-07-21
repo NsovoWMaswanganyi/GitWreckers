@@ -11,7 +11,35 @@ namespace MarineCore.Pages.Authentication
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            SetSelectedMenuItem();
+        }
+        private void SetSelectedMenuItem()
+        {
+            string currentPage = Request.Url.AbsolutePath.ToLower();
 
+            foreach (MenuItem item in loginSignUpNavBar.Items)
+            {
+                SetSelectedRecursively(item, currentPage);
+            }
+        }
+
+        private void SetSelectedRecursively(MenuItem item, string currentPage)
+        {
+            if (item.NavigateUrl != null && item.NavigateUrl.ToLower().Contains(currentPage))
+            {
+                item.Selected = true;
+            }
+
+            foreach (MenuItem child in item.ChildItems)
+            {
+                SetSelectedRecursively(child, currentPage);
+
+                // Keep parent selected when child is active
+                if (child.Selected)
+                {
+                    item.Selected = true;
+                }
+            }
         }
     }
 }

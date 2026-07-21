@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using MarineCore.Models;
+using System;
 using System.Configuration;
-using System.Data.OleDb;
 using System.Data.SqlClient;
 using System.Globalization;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Xml.Linq;
 
 namespace MarineCore.Pages.Admin
 {
@@ -70,37 +66,22 @@ namespace MarineCore.Pages.Admin
         }
         protected void Open_Docket_Service_Click(object sender, EventArgs e)
         {
-            string serviceID = txtServiceID.Text;
-            string dFinished = txtDateFinished.Text;
-            string solveProblem = DropDownListSolvable.SelectedValue;
-            string addProblem = txtAddProblems.Text;
-            string start_date = DateTime.Today.ToString("yyyy-MM-dd");
-            TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd",CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-            int total_hours = (int) totalTime.TotalHours;
             if (Page.IsValid)
-            {           
-                string cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
-                string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";
+            {
+                string serviceID = txtServiceID.Text;
+                string dFinished = txtDateFinished.Text;
+                string solveProblem = DropDownListSolvable.SelectedValue;
+                string addProblem = txtAddProblems.Text;
+                string start_date = DateTime.Today.ToString("yyyy-MM-dd");
+                TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd",CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                int total_hours = (int) totalTime.TotalHours;
 
-                using (SqlConnection connection = new SqlConnection(cs))
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.AddWithValue("@serviceID", serviceID);
-                    command.Parameters.AddWithValue("@problemEncountered", addProblem);
-                    command.Parameters.AddWithValue("@startDate", start_date);
-                    command.Parameters.AddWithValue("@probSolvable", solveProblem);
-                    command.Parameters.AddWithValue("@endDate", dFinished);
-                    command.Parameters.AddWithValue("@totalTime", total_hours);
-                    connection.Open();
-                    int code = command.ExecuteNonQuery();
-                    connection.Close();
-                    if (code == 1)
-                        lblMessage.Text = "Service docket created succesfully";
-                    else
-                        lblMessage.Text = "Something went wrong, service docket not created";
-
-                }
-
+                Controller controller = new Controller();
+                int code = controller.Open_service_docket(serviceID, addProblem, start_date, solveProblem, dFinished, total_hours);
+                if (code == 1)
+                     lblMessage.Text = "Service docket created succesfully";
+                else
+                     lblMessage.Text = "Something went wrong, service docket not created";
             }
         
 

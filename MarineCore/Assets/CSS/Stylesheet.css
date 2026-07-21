@@ -117,7 +117,7 @@ nav a.selected {
 }
 
 .imageLogo {
-    width: 50px;
+    width: 100px;
     margin: 1em;
 }
 
@@ -175,34 +175,35 @@ nav a.selected {
 .logo_login{
     display: flex;
     align-items: center;
-    width: 100px;
-    margin: 0 auto;
-    opacity: 0.5;
+    justify-content: center;
+    opacity: 0.6;
 }
 .login_buttons {
     display: flex;
     align-items: center;
-    width: 150px;
-    margin: 0 auto;
+    justify-content: center;
 
 }
 
-.generic_button {
-    /*    border-radius: 12em;
-    height: 4em;
-    background: none;
-    margin: 1em;*/
-
+.generic_button ul li a{
     padding: 0.75em 1.25em;
     border: none;
     border-radius: 0.5em;
     font-size: 1.3rem;
-    cursor: pointer;
     margin: 1em;
     background: none;
+    color: black;
 
 }
-.generic_button:hover{
+.generic_button ul li a:hover{
+    background-color: white;
+    transition: 0.3s ease-in-out;
+}
+.generic_button ul li a.selected{
+    background-color: white !important;
+    transition: 0.3s ease-in-out !important;
+}
+.generic_button ul li a:focus{
     background-color: white;
     transition: 0.3s ease-in-out;
 }
@@ -243,3 +244,74 @@ nav a.selected {
     width: 150px;
     align-items: center;
 }
+
+/*Capture Payment*/
+
+.search_bar_menu_links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.payment-box {
+    width: 100%;
+    max-width: 700px;
+    background: white;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 1px 5px rgba(0,0,0,.08);
+    margin-top: 20px;
+}
+
+.paymentLabel {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+}
+
+.paymentRadios {
+    display: flex;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.paymentTextbox {
+    width: 188px;
+    height: 38px;
+    border: none;
+    border-radius: 18px;
+    background: #e8e8e8;
+    padding-left: 14px;
+    margin-top: 8px;
+}
+
+.paymentTextbox::placeholder {
+    color: #85d2d0;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 550;
+}
+
+.buttonRow {
+    display: flex;
+    gap: 12px;
+    margin-top: 1em;
+}
+
+.saveButton {
+    background: #9A7FD8;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+}
+
+.cancelButton {
+    background: #f3f3f3;
+    color: #444;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 22px;
+}
+

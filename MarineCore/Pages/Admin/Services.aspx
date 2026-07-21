@@ -36,16 +36,18 @@
                     <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")  %>
                 </p>
                 <section>
-                    <article>
+                    
+                    <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
+                        <article class="service_article">
                         <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
                       <!--     <%# Eval("pictureOfEngine") %> -->
                     </article>
                     <div class="each_other_purple_buttons">
                         <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
                         <!--<asp:Button ID="btnService_Select" runat="server" Text="Select Service" OnClientClick='<%# "return saveAndGo(\"" +Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                     <asp:Button ID="btnSelect" runat="server" Text="Select" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>'  CssClass="functioning_button_purple" />
+                     <!--<asp:Button ID="btnSelect" runat="server" Text="Select" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>'  CssClass="functioning_button_purple" />-->
                     </div>
-                    
+                    </asp:LinkButton>
                 </section>
             </div>
             
@@ -57,16 +59,18 @@
                     <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")%>
                 </p>
                 <section>
-                    <article>
-                        <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
-                      <!--     <%# Eval("pictureOfEngine") %> -->
-                    </article>
+                     <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
+                     <article class="service_article">
+                     <asp:Image ID="Image1" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
+                    <!--     <%# Eval("pictureOfEngine") %> -->
+                     </article>
                     <div class="each_other_purple_buttons">
-                        <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                        <asp:Button ID="btnSelectCancel" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />
+                    <asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
+                    <!--<asp:Button ID="Button2" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />-->
                     </div>
-                    
+                     </asp:LinkButton>
                 </section>
+                
             </div>   
                     <!--<span>Selected!</span>-->
                 </div>
