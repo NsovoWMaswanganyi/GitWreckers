@@ -19,6 +19,7 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Notification_Sample.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Record_Parts_Used.css"/>  
 </head>
 
 
@@ -66,7 +67,7 @@
             <div class="search-container">
                 <asp:TextBox ID="TextBox1" runat="server" placeholder="engineReg"></asp:TextBox>
                 <button onclick="searchEngine()">
-                    <i class="bi bi-search"></i>
+                    <!--<i class="bi bi-search"></i>-->
                 </button>
             </div>
             <div class="signOut">

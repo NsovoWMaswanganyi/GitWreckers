@@ -42,7 +42,7 @@
                 <asp:TextBox ID="txtGuidelines" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
             <asp:Label ID="lblWorkPerformed" runat="server" Text="Worked Performed: "></asp:Label><br />
                 <asp:TextBox ID="txtWorkPerformed" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
-            <div>
+            <div class="similar_background_div_buttons">
                 <asp:Button ID="btnCapture_Service_Note" runat="server" ToolTip="Capture Service Note" Text="Capture" CssClass="functioning_button_purple" OnClick="btnCapture_Service_Note_Click"/>
             </div>
         <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>

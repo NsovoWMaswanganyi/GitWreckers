@@ -35,13 +35,13 @@
     border: lightblue medium solid;
     margin: 1em;
 }
-.similar_background_div div {
+.similar_background_div_buttons {
     margin-top: 2em;
     display: flex;
     align-items: center;
     justify-content: end;   
 }
-.similar_background_div div input{
+.similar_background_div_buttons input{
     border: none;
     padding: 1.3em;
 }
