@@ -4320,10 +4320,13 @@
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
+    <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
+    <Content Include="Pages\Admin\Customer_Information.aspx" />
+    <Content Include="Pages\Admin\Register_Engine.aspx" />
     <Content Include="Pages\Admin\ServiceDetails.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
     <Content Include="Pages\Admin\Update_Service_Request.aspx" />
@@ -4331,6 +4334,7 @@
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Pages\Authentication\Signup.aspx" />
     <Content Include="Pages\Customer\CustomerDashboard.aspx" />
+    <Content Include="Pages\Admin\ManageCustomer.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -4370,6 +4374,13 @@
     <Compile Include="Pages\Admin\Capture_Notes.aspx.designer.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Admin\Capture_Payment.aspx.cs">
+      <DependentUpon>Capture_Payment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Capture_Payment.aspx.designer.cs">
+      <DependentUpon>Capture_Payment.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Admin\Notification_Sample.aspx.cs">
       <DependentUpon>Notification_Sample.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4397,6 +4408,20 @@
     </Compile>
     <Compile Include="Pages\Admin\Record_Part_Used.aspx.designer.cs">
       <DependentUpon>Record_Part_Used.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Customer_Information.aspx.cs">
+      <DependentUpon>Customer_Information.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Customer_Information.aspx.designer.cs">
+      <DependentUpon>Customer_Information.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Register_Engine.aspx.cs">
+      <DependentUpon>Register_Engine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Register_Engine.aspx.designer.cs">
+      <DependentUpon>Register_Engine.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>
@@ -4446,6 +4471,13 @@
     </Compile>
     <Compile Include="Pages\Customer\CustomerDashboard.aspx.designer.cs">
       <DependentUpon>CustomerDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ManageCustomer.aspx.cs">
+      <DependentUpon>ManageCustomer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ManageCustomer.aspx.designer.cs">
+      <DependentUpon>ManageCustomer.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
