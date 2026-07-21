@@ -49,7 +49,7 @@
             <asp:ListItem Text="Collected" ></asp:ListItem>
             </asp:DropDownList>
        
-        <div>
+        <div class="similar_background_div_buttons">
             <asp:Button ID="btnViewInvoice" runat="server" Text="View Invoice generated" Visible="false" ClientIDMode="Static" CssClass="functioning_button_purple" OnClick="btnViewInvoice_Click"/>
             <asp:Button ID="btnUpdate_Service" runat="server" Text="Update" CssClass="functioning_button_purple" OnClick="btnUpdate_Service_Click" />
         

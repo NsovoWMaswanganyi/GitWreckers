@@ -1,21 +1,14 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
-using System.Data.OleDb;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using System.Web.Security;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
 {
     public class Controller
     {            
-        private readonly static string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDBConnectionString"].ConnectionString;
+        private readonly static string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
         private readonly static SqlConnection connection = new SqlConnection(cs);
 
         public int MarineCore_Login(string username, string password)
@@ -176,6 +169,160 @@ namespace MarineCore.Models
 
                 }
 
+            }
+        }
+        public void LinkDataList(DataList DataList_engine_parts, string[] exception_occur)
+        {
+            string sqlCommand = "SELECT * FROM Part";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    using (SqlDataAdapter dataAdapter = new SqlDataAdapter(command))
+                    {
+                        DataTable dataTable = new DataTable();
+
+                        try
+                        {
+                            connection.Open();
+                            dataAdapter.Fill(dataTable);
+                            DataList_engine_parts.DataSource = dataTable;
+                            DataList_engine_parts.DataBind();
+                        }
+                        catch (Exception ex)
+                        {
+                            exception_occur[0] =ex.Message;
+                        }
+                    }
+                }
+            
+        }
+        /*public void DocketID_Link(DropDownList ddlDocketID, string filterCriteria)
+        {
+            string query = "SELECT docketID FROM ServiceDocket WHERE serviceID = @FilterText";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                // Safely inject the textbox filter string to completely prevent SQL Injection attacks
+                command.Parameters.AddWithValue("@FilterText", filterCriteria);
+
+                using (SqlDataAdapter data_adapter = new SqlDataAdapter(command))
+                {
+                    DataTable data_table = new DataTable();
+                    try
+                    {
+                        connection.Open();
+                        data_adapter.Fill(data_table);
+
+                        // 6. Bind the isolated filtered data table to this row's unique dropdown control
+                        ddlDocketID.DataSource = data_table;
+                        ddlDocketID.DataTextField = "docketID"; // Text visible to user
+                        //ddlDocketID.DataValueField = "IdColumn";    // Unique underlying ID key
+                        ddlDocketID.DataBind();
+
+                        // 7. Add a friendly default selector top-index value
+                        ddlDocketID.Items.Insert(0, new ListItem("-- Select an Option --", ""));
+                    }
+                    catch (Exception ex)
+                    {
+                        // Log or render tracking runtime syntax issues safely
+                        ddlDocketID.Items.Insert(0, new ListItem("Error loading options...", ""));
+                    }
+                }
+            }
+        }*/
+        public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
+        {
+            string outcome_of_Quantity = Quantity_CheckDB(partID,quantity);
+            if (outcome_of_Quantity != "false")
+            {
+                 string sqlCommand = "INSERT into [PartsUsed] VALUES (@partID, @docketID, @quantity)";
+
+
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@partID", partID);
+                    command.Parameters.AddWithValue("@docketID", docketID);
+                    command.Parameters.AddWithValue("@quantity", quantity);
+
+                    try
+                    {
+                        connection.Open();
+                        int code = command.ExecuteNonQuery();
+                        connection.Close();
+                        if (code == 1)
+                            return 1;
+                        else
+                            return -1;
+
+                    }
+                    catch (SqlException ex)
+                    {
+                        exceptionOccur[0] = ex.Message;
+                        return -2;
+
+                    }
+                }
+                
+
+            }
+            return 0;
+
+            
+        }
+        private string Quantity_CheckDB(string partID,string quantity)
+        {
+            //bool recordExists = false;
+            int databaseValue = 0;
+            int newQuantity = 0;
+            string query = "SELECT quantityInHand FROM Part WHERE partID =" + partID;
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        databaseValue = Convert.ToInt32(result);
+                        newQuantity = int.Parse(quantity);
+                        if (newQuantity < databaseValue) return "true";
+
+                    }
+                    return databaseValue + "";
+                }
+                catch (Exception ex)
+                {
+                    // Handle database exceptions/log errors here
+                    return "false";
+                }
+            }
+        }
+        public string Compare_Quantity_Values(int databaseValue, bool recordExists, CustomValidator CustomValidator_DB_Quantity, ServerValidateEventArgs args, string partID)
+        {
+            string query = "SELECT quantityInHand FROM Part WHERE partID ="+partID;
+
+            using (SqlCommand cmd = new SqlCommand(query, connection))
+            {
+                try
+                {
+                    connection.Open();
+                    object result = cmd.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        databaseValue = Convert.ToInt32(result);
+                        recordExists = true;
+                        
+                    }
+                    return databaseValue+"";    
+                }
+                catch (Exception ex)
+                {
+                    // Handle database exceptions/log errors here
+                    CustomValidator_DB_Quantity.ErrorMessage = "Database connection failed during validation.";
+                    args.IsValid = false;
+                    return "false";
+                }
             }
         }
     }
