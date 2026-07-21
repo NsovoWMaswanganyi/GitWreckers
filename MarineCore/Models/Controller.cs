@@ -33,6 +33,73 @@ namespace MarineCore.Models
             }         
             
         }
+        public int MariceCore_SignUp(string fName, string lName, string email, string contact, string address, string password,string[] exceptionOccur)
+        {
+            string sqlCommand = "INSERT into [Customer] VALUES (@firstName, @lastName, @email, @cellNumber, @address)";
+            int execute_Result = MarineCore_Register(email, password,exceptionOccur);
+            if (execute_Result == 1)
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@firstName", fName);
+                    command.Parameters.AddWithValue("@lastName", lName);
+                    command.Parameters.AddWithValue("@email", email);
+                    command.Parameters.AddWithValue("@cellNumber", contact);
+                    command.Parameters.AddWithValue("@address", address);
+                    try
+                    {
+                        connection.Open();
+                        int code = command.ExecuteNonQuery();
+                        connection.Close();
+                        if (code == 1)
+                            return 1;
+                        else
+                            return -1;
+
+                    }
+                    catch (SqlException ex)
+                    {
+                        exceptionOccur[0] = ex.Message;
+                        return -2;
+
+                    }
+                }
+            }
+            else
+            {
+                return -2;
+            }
+
+                
+        }
+        private int MarineCore_Register(string email, string password, string[] exceptionOccur)
+        {
+            string sqlCommand = "INSERT into [Users] (Username, UserPassword) VALUES (@email, @password)";
+
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@email", email);
+                command.Parameters.AddWithValue("@password", password);
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+                    if (code == 1)
+                        return 1;
+                    else
+                        return -1;
+
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+
+                }
+            }
+        }
         public int Open_service_docket(string serviceID, string addProblem, string start_date, string solveProblem, string dFinished, int total_hours)
         {
             string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";

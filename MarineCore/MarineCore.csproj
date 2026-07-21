@@ -82,6 +82,7 @@
   <ItemGroup>
     <Content Include="Assets\CSS\Stylesheet.css" />
     <Content Include="Assets\CSS\StyleSheet_Capture_Notes.css" />
+    <Content Include="Assets\CSS\StyleSheet_HomePage.css" />
     <Content Include="Assets\CSS\StyleSheet_Notification_Sample.css" />
     <Content Include="Assets\CSS\StyleSheet_Record_Parts_Used.css" />
     <Content Include="Assets\CSS\StyleSheet_Service_Request.css" />
@@ -4318,6 +4319,7 @@
     <Content Include="Content\node_modules\bootstrap-icons\icons\zoom-out.svg" />
     <Content Include="Database\01Schema\000_create_DBTables.sql" />
     <Content Include="Database\02Migrations\000_update_DBTables.sql" />
+    <Content Include="Home.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
@@ -4345,6 +4347,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
     <Compile Include="MasterPages\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
