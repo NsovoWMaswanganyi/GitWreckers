@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -40,6 +41,27 @@ namespace MarineCore.Pages.Authentication
                     item.Selected = true;
                 }
             }
+        }
+
+        protected void btnSubmit_Click(object sender, EventArgs e)
+        {
+            string firstName = txtFname.Text;
+            string lastName = txtLname.Text;
+            string email = txtEmail.Text;
+            string cellPhone = txtCell_Phone.Text;
+            string physicalAddress = txtPhysical_Address.Text;
+            string password = txtPassword.Text;
+            Controller controller = new Controller();
+            string[] exception = new string[1];
+            int code = controller.MariceCore_SignUp(firstName, lastName, email, cellPhone, physicalAddress, password,exception);
+            if(code == 1)
+                {
+                /*Session["Name"] = txtUsername.Text;*/
+                Response.Redirect("~/Pages/Authentication/Login.aspx");
+
+                //FormsAuthentication.RedirectFromLoginPage(txtUsername_text.Text, true);
+            }
+            else lblMessage.Text = "Invalid login credentials: " + exception[0];
         }
     }
 }

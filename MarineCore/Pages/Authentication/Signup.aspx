@@ -63,11 +63,17 @@
                         <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ErrorMessage="Enter an address" ControlToValidate="txtPhysical_Address" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                          
                     </td>
+                    <td>
+                        <asp:Label ID="lblPassword" runat="server" Text="Password:"></asp:Label>
+                        <asp:TextBox ID="txtPassword" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="RequiredFieldValidato8" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                         
+                    </td>
                 </tr>
             </table>
-            <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" /><br />
+            <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" OnClick="btnSubmit_Click" /><br />
           
-            <asp:Label ID="Label1" runat="server" Text=""></asp:Label><br />
+            <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label><br />
         </section>
         <section>
             <div class="side_image_text_vroom">

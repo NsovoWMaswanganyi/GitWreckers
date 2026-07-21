@@ -13,6 +13,7 @@
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
+    <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
     
 </head>
 
@@ -35,8 +36,8 @@
         <nav>
             <asp:Menu ID="CustomerNavBar" runat="server"  Orientation="Horizontal"  >
                 <Items>
-                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home"></asp:MenuItem>
-                    <asp:MenuItem Text="Dashboad" ToolTip="Dashboad" Value="Dashboad"></asp:MenuItem>
+                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home" NavigateUrl="~/Pages/Customer/Home.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Dashboad" ToolTip="Dashboad" Value="Dashboad" NavigateUrl="~/Pages/Customer/CustomerDashboard.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Register engine" ToolTip="Engine registration" Value="Register engine"></asp:MenuItem>
                     <asp:MenuItem Text="View Engine" ToolTip="View registered engines" Value="View Engine"></asp:MenuItem>
                     <asp:MenuItem Text="Book Service" ToolTip="Make a service booking" Value="Book Service"></asp:MenuItem>
