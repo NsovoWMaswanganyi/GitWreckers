@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -254,7 +255,8 @@ namespace MarineCore.Models
                             dataAdapter.Fill(dataTable);
                             DataList_engine_parts.DataSource = dataTable;
                             DataList_engine_parts.DataBind();
-                        }
+                            connection.Close();
+                    }
                         catch (Exception ex)
                         {
                             exception_occur[0] =ex.Message;
@@ -299,46 +301,59 @@ namespace MarineCore.Models
         }*/
         public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
         {
-            string outcome_of_Quantity = Quantity_CheckDB(partID,quantity);
-            if (outcome_of_Quantity != "false")
+            string[] outcome_of_Quantity = Quantity_CheckDB(partID,quantity).Split(',');
+            if (outcome_of_Quantity[0] != "false")
             {
-                 string sqlCommand = "INSERT into [PartsUsed] VALUES (@partID, @docketID, @quantity)";
-
-
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                if (Decrease_Part_QuantityAtHand(partID, outcome_of_Quantity[1]))
                 {
-                    command.Parameters.AddWithValue("@partID", partID);
-                    command.Parameters.AddWithValue("@docketID", docketID);
-                    command.Parameters.AddWithValue("@quantity", quantity);
-
-                    try
+                    string sqlCommand = "INSERT into [PartUsed] VALUES (@partID, @docketID, @quantity)";
+                    using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                     {
-                        connection.Open();
-                        int code = command.ExecuteNonQuery();
-                        connection.Close();
-                        if (code == 1)
-                            return 1;
-                        else
-                            return -1;
+                        command.Parameters.AddWithValue("@partID", partID);
+                        command.Parameters.AddWithValue("@docketID", docketID);
+                        command.Parameters.AddWithValue("@quantity", quantity);
 
-                    }
-                    catch (SqlException ex)
-                    {
-                        exceptionOccur[0] = ex.Message;
-                        return -2;
+                        try
+                        {
+                            connection.Open();
+                            int code = command.ExecuteNonQuery();
+                            connection.Close();
+                            if (code == 1)
+                                return 1;
+                            else
+                                return -1;
+                        }
+                        catch (SqlException ex)
+                        {
+                            exceptionOccur[0] = ex.Message;
+                            return -2;
 
+                        }
                     }
                 }
+                else return -1;
+                 
                 
 
             }
-            return 0;
+            else
+            {
+                if (outcome_of_Quantity[1] == "1")
+                    return 2;
+                else if (outcome_of_Quantity[1] == "0")
+                    return -1;
+                else
+                {
+                    exceptionOccur[0] = outcome_of_Quantity[1];
+                    return -2;
+                }
+            }
+                
 
             
         }
         private string Quantity_CheckDB(string partID,string quantity)
         {
-            //bool recordExists = false;
             int databaseValue = 0;
             int newQuantity = 0;
             string query = "SELECT quantityInHand FROM Part WHERE partID =" + partID;
@@ -349,21 +364,48 @@ namespace MarineCore.Models
                 {
                     connection.Open();
                     object result = command.ExecuteScalar();
+                    connection.Close();
                     if (result != null && result != DBNull.Value)
                     {
                         databaseValue = Convert.ToInt32(result);
-                        newQuantity = int.Parse(quantity);
-                        if (newQuantity < databaseValue) return "true";
+                        newQuantity = Convert.ToInt32(quantity);
+                        if (newQuantity < databaseValue && newQuantity > 0)
+                        {
+                            int value = databaseValue - newQuantity;
+                            return "true," + value;
+                        }
+                        else if (newQuantity > databaseValue) return "false,1";
 
                     }
-                    return databaseValue + "";
+                    return "false,0";
                 }
                 catch (Exception ex)
                 {
                     // Handle database exceptions/log errors here
-                    return "false";
+                    return "false,"+ex.Message;
                 }
             }
+        }
+        private bool Decrease_Part_QuantityAtHand(string partID, string newQuantity)
+        {
+            string sqlCommand = "UPDATE Part SET quantityInHand = @NewQuantity WHERE partID = @partID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@NewQuantity", newQuantity);
+                command.Parameters.AddWithValue("@partID",partID);
+                try { 
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                    connection.Close();
+                    return true;
+                }catch(Exception ex)
+                {
+                    return false;
+                }
+                
+            }
+
         }
         public string Compare_Quantity_Values(int databaseValue, bool recordExists, CustomValidator CustomValidator_DB_Quantity, ServerValidateEventArgs args, string partID)
         {
@@ -375,6 +417,7 @@ namespace MarineCore.Models
                 {
                     connection.Open();
                     object result = cmd.ExecuteScalar();
+                    connection.Close();
                     if (result != null && result != DBNull.Value)
                     {
                         databaseValue = Convert.ToInt32(result);

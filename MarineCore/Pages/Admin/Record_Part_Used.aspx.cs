@@ -28,24 +28,15 @@ namespace MarineCore.Pages.Admin
                 // Keep it normal
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
-
-            // Check if the server memory has our saved value
             
             SetSelectedMenuItem();
             if (!IsPostBack)
             {
-
                 SetInitialRow();
                 Controller controller=new Controller();
-                
                 controller.LinkDataList(DataList_engine_parts, new string[1]);
-                //lblMessage.Text = "I arrived"; /// come back to check why  the datalist keep on disappearing
             }
-            /*if (Session["Service_SpecificID"] != null)
-            {
-                string receivedValue = Session["Service_SpecificID"].ToString();
-                ServiceID_link(receivedValue);
-            }   */ 
+ 
                 
         }
         private void SetSelectedMenuItem()
@@ -150,36 +141,13 @@ namespace MarineCore.Pages.Admin
                 }
             }
         }
-        /*private void ServiceID_link(string receivedValue)
-        {
-            if (rptFields_Parts.Items.Count > 0)
-            {
-                int lastRowIndex = rptFields_Parts.Items.Count - 1;
-                RepeaterItem lastRow = rptFields_Parts.Items[lastRowIndex];
-                TextBox serviceID = (TextBox)lastRow.FindControl("txtServiceID");
-                if (serviceID != null)
-                     serviceID.Text = receivedValue;               
-                if (ViewState["CurrentTable"] != null) 
-                {
-                    DataTable data_table = (DataTable)ViewState["CurrentTable"];
-                    if (data_table.Rows.Count > lastRowIndex)
-                    {
-                        data_table.Rows[lastRowIndex]["serviceID"] = serviceID;
-                        ViewState["CurrentTable"] = data_table; 
-                    }
-                }
-            }
-            else
-            {
-                lblMessage.Text = "No active entry rows found inside the layout container to populate..";
-            }
-        }*/
+        
         protected void DataList_engine_parts_ItemCommand(object source, DataListCommandEventArgs e)
         {
-            if (e.CommandName == "CellClick") //linking the part clicking with the textboxes
+            if (e.CommandName == "CellClick")
             {
                 string[] argument = e.CommandArgument.ToString().Split(',');
-                
+               
                 if (rptFields_Parts.Items.Count > 0)// Verify that your Repeater actually has items rendered on the screen
                 {
                     //Identify the absolute last item index (Total items minus 1)
@@ -187,22 +155,10 @@ namespace MarineCore.Pages.Admin
 
                     //Target the specific RepeaterItem container representing that last row
                     RepeaterItem lastRow = rptFields_Parts.Items[lastRowIndex];
-
-                    //target the individual TextBox controls inside that row container
                     TextBox partID = (TextBox)lastRow.FindControl("txtPartID");
                     TextBox partName = (TextBox)lastRow.FindControl("txtPartName");
                     //TextBox serviceID = (TextBox)lastRow.FindControl("txtServiceID");
 
-                    //drop your values directly into the Text attributes
-                    /*if (serviceID != null) //adding the serviceID as you click the  image
-                    {
-                        if (Session["Service_SpecificID"] != null)
-                        {
-                            string receivedValue = Session["Service_SpecificID"].ToString();
-                            serviceID.Text = receivedValue;
-                        }
-                        
-                    }*/
 
                     //drop your values directly into the Text attributes
                     if (partID != null)
@@ -236,7 +192,6 @@ namespace MarineCore.Pages.Admin
 
         protected void btnRecord_Service_Click(object sender, EventArgs e)
         {
-            //DataTable data_table = (DataTable)ViewState["CurrentTable"];
 
             // Loop through the fields to grab final values for your database
             foreach (RepeaterItem item in rptFields_Parts.Items)
@@ -246,118 +201,37 @@ namespace MarineCore.Pages.Admin
                      TextBox partID = (TextBox)item.FindControl("txtPartID");
                      DropDownList docketID = (DropDownList)item.FindControl("DropDownList_docketID");
                      TextBox partQuantity = (TextBox)item.FindControl("txtPartQuantity");
+                    //lblMessage.Text = partID.Text +", "+ docketID.SelectedValue+", "+partQuantity.Text;
 
-                    // Execute database INSERT here using txtName.Text and txtQty.Text
                     Controller controller = new Controller();
                     string[] exceptionOccur = new string[1];
                     int code = controller.Record_Used_Parts(partID.Text, docketID.SelectedValue,partQuantity.Text, exceptionOccur);
                     if (code == 1)
                         lblMessage.Text = "Used Parts recorded succesfully";
+                    else if (code == 2)
+                    {
+                        lblMessage.Text = "Insufficient quantity.";
+                         break;
+                    }
+                       
                     else if (code == -1)
+                    {
                         lblMessage.Text = "Something went wrong, used parts not recorded";
+                        break;
+                    }
+
                     else
+                    {
                         lblMessage.Text = "Something went wrong: " + exceptionOccur[0];
+                        break;
+                    }
+                        
                 }
             }
 
             
         }
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        protected void CustomValidator_DB_Quantity_ServerValidate(object source, ServerValidateEventArgs args)
-        {
-            CustomValidator CustomValidator_DB_Quantity = (CustomValidator)source;// 1. Cast the source to get the specific validator firing right now
 
-            // 1. Safely parse the user input to a number
-            if (!decimal.TryParse(args.Value, out decimal userValue))
-            {
-                CustomValidator_DB_Quantity.ErrorMessage = "Please enter a valid numeric value.";
-                args.IsValid = false;
-                return;
-            }
-            
-            RepeaterItem currentRow = (RepeaterItem)CustomValidator_DB_Quantity.NamingContainer;//Get the exact Repeater Row hosting this validator
-            TextBox partID = (TextBox)currentRow.FindControl("txtPartID");// Find the sibling textbox directly within this row (No loops!)
-            int databaseValue = 0;
-            bool recordExists = false;
-
-            // 2. Fetch the comparison threshold from the database
-            Controller controller = new Controller();
-            string outcome=controller.Compare_Quantity_Values(databaseValue, recordExists, CustomValidator_DB_Quantity, args, partID.Text);//part id
-            if (outcome != "false")
-            {
-                databaseValue = Convert.ToInt32(outcome);
-                recordExists = true;
-            }
-            else
-            {
-                args.IsValid = false;
-            }
-
-            // 3. Fallback check if no reference record exists
-            if (!recordExists)
-            {
-                CustomValidator_DB_Quantity.ErrorMessage = "Validation criteria record not found...";
-                args.IsValid = false;
-                return;
-            }
-
-            // 4. Perform your exact dynamic mathematical checks (<, >, or =)
-            if (userValue < databaseValue)
-                args.IsValid = true;
-            
-            else if (userValue == databaseValue)
-                // Alternately: Handle exact equality match rules
-                args.IsValid = true;
-            
-            else
-            {
-                // Fail rule if value drops below the baseline (< DB Value)
-                CustomValidator_DB_Quantity.ErrorMessage = $"Value must be less than or equal to the stock in hand ({databaseValue}).";
-                args.IsValid = false;
-            }
-        }
-        protected void txtPartQuantity_TextChanged(object sender, EventArgs e)
-        {
-            // 1. Identify which specific TextBox triggered the loss of focus
-            TextBox quantity = (TextBox)sender;
-
-            // 2. Grab the specific Repeater row holding that TextBox
-            RepeaterItem currentRow = (RepeaterItem)quantity.NamingContainer;
-
-            // 3. Find the CustomValidator sitting inside that same row
-            CustomValidator rowValidator = (CustomValidator)currentRow.FindControl("CustomValidator_DB_Quantity");
-
-            if (rowValidator != null)
-            {
-                // 4. Force the validator to run its OnServerValidate method immediately
-                rowValidator.Validate();
-            }
-        }
         /*protected void rptFields_Parts_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {
             // 1. Ensure we are dealing with standard Data rows, ignoring Header/Footer layouts
