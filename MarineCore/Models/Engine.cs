@@ -6,8 +6,6 @@ using System.Web;
 namespace MarineCore.Models
 {
 
-
-
     public class Engine
     {
         public string EngineSerialNo { get; set; }
