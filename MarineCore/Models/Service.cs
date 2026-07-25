@@ -19,6 +19,7 @@ namespace MarineCore.Models
     ///   reasonForService
     ///   estimatedCompletionDate
     ///   serviceStatus
+    ///   dateLastUpdated
     /// </summary>
     /// 
     // There is chance that the service class may need to be updated due to changes in the DB schema. 
@@ -34,6 +35,6 @@ namespace MarineCore.Models
         public string ServiceStatus { get; set; }
 
         // This represent the changes made by  SQL Script 004
-        public DateTime? dateLastUpdated { get; set; }
+        public DateTime? DateLastUpdated { get; set; }
     }
 }
