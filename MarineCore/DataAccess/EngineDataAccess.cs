@@ -16,6 +16,9 @@ namespace MarineCore.DataAccess
     {
         /// <summary>
         /// Returns every engine registered under a given customer.
+        /// Deliberately does NOT select pictureOfEngine itself (that's a potentially
+        /// large varbinary(MAX) column) - only a cheap "does one exist" flag, so the
+        /// list page can decide whether to render an image or a placeholder.
         /// </summary>
         public static List<Engine> GetEnginesByCustomer(int customerId)
         {
@@ -23,7 +26,8 @@ namespace MarineCore.DataAccess
 
             const string query = @"
                 SELECT engineSerialNo, customerID, modelNo, yearOfManufacture,
-                       horsepower, fuelType, notes
+                       horsePower, fuelType, notes,
+                       CASE WHEN pictureOfEngine IS NULL THEN 0 ELSE 1 END AS hasPicture
                 FROM Engine
                 WHERE customerID = @CustomerID";
 
@@ -47,13 +51,14 @@ namespace MarineCore.DataAccess
 
         /// <summary>
         /// Returns a single engine by its serial number (primary key), or null if
-        /// no matching engine exists.
+        /// no matching engine exists. Same "no BLOB in the list query" approach as above.
         /// </summary>
         public static Engine GetEngineBySerial(string engineSerialNo)
         {
             const string query = @"
                 SELECT engineSerialNo, customerID, modelNo, yearOfManufacture,
-                       horsepower, fuelType, notes
+                       horsePower, fuelType, notes,
+                       CASE WHEN pictureOfEngine IS NULL THEN 0 ELSE 1 END AS hasPicture
                 FROM Engine
                 WHERE engineSerialNo = @EngineSerialNo";
 
@@ -76,8 +81,38 @@ namespace MarineCore.DataAccess
         }
 
         /// <summary>
+        /// Fetches ONLY the raw image bytes for one engine. This is the one method
+        /// allowed to touch the pictureOfEngine column, and it's only ever called by
+        /// ImageHandler.ashx when a browser actually requests that image - never as
+        /// part of loading a list or detail page.
+        /// </summary>
+        public static byte[] GetEnginePictureBytes(string engineSerialNo)
+        {
+            const string query = @"
+                SELECT pictureOfEngine
+                FROM Engine
+                WHERE engineSerialNo = @EngineSerialNo";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
+
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+
+                if (result == null || result == DBNull.Value)
+                {
+                    return null;
+                }
+
+                return (byte[])result;
+            }
+        }
+
+        /// <summary>
         /// Maps the current row of a SqlDataReader to an Engine object.
-        /// Kept as one shared method so both queries above build the object the same way.
+        /// Note: PictureOfEngine is intentionally left null here - see GetEnginePictureBytes.
         /// </summary>
         private static Engine MapEngine(SqlDataReader reader)
         {
@@ -87,9 +122,10 @@ namespace MarineCore.DataAccess
                 CustomerID = Convert.ToInt32(reader["customerID"]),
                 ModelNo = reader["modelNo"].ToString(),
                 YearOfManufacture = Convert.ToInt32(reader["yearOfManufacture"]),
-                Horsepower = Convert.ToInt32(reader["horsepower"]),
+                Horsepower = Convert.ToInt32(reader["horsePower"]),
                 FuelType = reader["fuelType"] == DBNull.Value ? "" : reader["fuelType"].ToString(),
-                Notes = reader["notes"] == DBNull.Value ? "" : reader["notes"].ToString()
+                Notes = reader["notes"] == DBNull.Value ? "" : reader["notes"].ToString(),
+                HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1
             };
         }
     }
