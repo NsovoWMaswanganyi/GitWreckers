@@ -14,13 +14,13 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
 
     <div class="search_bar_menu_links">
 
-        <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
+        <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
 
             <Items>
 
                 <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
                 <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
-                <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" Selectable="False" />
+                <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" Selectable="False"/>
 
             </Items>
 
@@ -32,6 +32,7 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
+<div class="paymentContainer">
 <div class="payment-box" >
 
     <div class="mb-4">
@@ -88,6 +89,7 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
     </div>
 
 </div>
+</div>
 
      <div class="buttonRow">
 
@@ -95,6 +97,7 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
      <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="cancelButton" />
 
  </div>
+
 
  <asp:Label ID="lblFeedback" runat="server" Visible="false" />
 

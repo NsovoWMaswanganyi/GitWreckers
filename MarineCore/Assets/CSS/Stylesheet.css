@@ -247,11 +247,28 @@ nav a.selected {
 
 /*Capture Payment*/
 
-.search_bar_menu_links {
+.capture_menu_links ul li a {
+    background-color: #9A7FD8;
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    margin: 2em 2em 0em 2em;
+    padding: 1em;
+    
+}
+
+.capture_menu_links ul li ul li a {
+    background-color: #9A7FD8;
+    color: white;
+    border-top: black thin dotted;
+    font-size: small;
+    margin: 0em 0em 0em 15em;
+}
+
+.capture_menu_links {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 10px;
+    justify-content: center; 
+    width: 100%;
 }
 
 .payment-box {
@@ -262,7 +279,15 @@ nav a.selected {
     padding: 22px;
     box-shadow: 0 1px 5px rgba(0,0,0,.08);
     margin-top: 20px;
+    justify-content: center;
 }
+
+.paymentContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 
 .paymentLabel {
     font-size: 15px;
@@ -297,6 +322,7 @@ nav a.selected {
     display: flex;
     gap: 12px;
     margin-top: 1em;
+    padding-left: 6.5em;
 }
 
 .saveButton {
@@ -315,55 +341,50 @@ nav a.selected {
     padding: 7px 22px;
 }
 
-/*Pending Service Requests*/
-.marineTable {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.white-background {
-    background: white;
-    padding: 0;
-    width: 100%;
-    box-shadow: 0 1px 3px rgba(0,0,0,.15);
-}
-
-.page-message {
-    font-weight: 600;
-    color: #1F3042;
-}
-
-.marine-table th {
-    border-top: 3px solid black;
-    border-bottom: 3px solid black;
-    padding: 12px;
-}
-
-.marine-table td {
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
-}
-
-.page-search-box {
-    width: 188px;
-    height: 38px;
-    border: none;
-    padding-left: 18px;
-    padding-right: 45px;
-    border-radius: 18px;
-    box-sizing: border-box;
-}
-
-.searchBtn {
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    font-size: 22px;
+.capture_menu_links a.selected {
+    background-color: white;
     color: black;
-    cursor: pointer;
-    text-decoration: none;
 }
 
+@media screen and (max-width: 768px) {
+    .payment-box {
+        width: 90%;
+    }
 
+    .buttonRow {
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .paymentRadios {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .capture_menu_links ul li a {
+        margin: 1em 0.5em 0 0.5em;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .payment-box {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .paymentTextbox {
+        width: 100%;
+        max-width: none;
+    }
+
+    .buttonRow {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .saveButton,
+    .cancelButton {
+        width: 180px;
+    }
+}

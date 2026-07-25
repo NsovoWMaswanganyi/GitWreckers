@@ -36,9 +36,6 @@ namespace MarineCore.Pages.Admin
 
                 // 2. Store it in Session memory for the next page to use
                 Session["Service_SpecificID"] = valueToPass;
-
-                // ASP.NET will now continue on and automatically activate 
-                // your SelectedItemTemplate for this row!
             }
             
         }

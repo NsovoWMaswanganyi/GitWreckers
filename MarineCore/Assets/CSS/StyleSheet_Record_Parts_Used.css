@@ -1,0 +1,80 @@
+﻿:root {
+    --bg-color: #85d2d0;
+    --buttons: #73412f;
+    --text-color: #1F3042;
+    --headers-text: #5881A6;
+    --functioning-buttons: #887bb0;
+}
+
+.used_part_entry input {
+    border-radius: 4em;
+    padding: 1em;
+    border: lightblue medium solid;
+    margin: 1em;
+}
+.used_part_entry{
+    border-bottom: black medium solid;
+}
+.service_part_used_add_another {
+    text-decoration: none;
+    font-size: large;
+    color: black;
+    font-weight: bold;
+}
+.bi-plus-circle{
+    font-weight: bold;
+    
+}
+.service_parts_used{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.engine_parts_datalist {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 15px;
+}
+.engine_parts_datalist td {
+    width: 25%;
+    padding: 0;
+}
+.engine_part_btn {
+    display: block !important;
+    text-align: center;
+    padding: 30px 15px;
+    background-color: #fcfcfc;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 300;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+.engine_part_btn:hover {
+    border-color: var(--buttons);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.engine_part_btn:hover .tooltip_text_dataList {
+    visibility: visible;
+    opacity: 1;
+}
+.tooltip_text_dataList {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 105%; /* Position above the cell */
+    opacity: 0;
+    transition: opacity 0.3s;
+    
+}

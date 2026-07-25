@@ -1,10 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
   <siteMapNode url="~/Pages/Admin/AdminDashboard.aspx" title="Home"  description="Home page">
-    <siteMapNode url="~/Pages/Admin/Customer.aspx" title="Customer"  description="Manage Customer" />
+    <siteMapNode url="~/Pages/Admin/ManageCustomer.aspx" title="Customers"  description="Manage Customer" />
     <siteMapNode url="~/Pages/Admin/Services.aspx" title="Services"  description="Manage Service" />
 	  <siteMapNode url="~/Pages/Admin/Invoices.aspx" title="Invoices"  description="Manage Invoices" />
 	  <siteMapNode url="~/Pages/Admin/Parts.aspx" title="Parts"  description="Manage Parts" />
 	  <siteMapNode url="~/Pages/Admin/PendingServiceRequests.aspx" title="Service Request"  description="Manage service request" />
   </siteMapNode>
+	<!-- Made a few changes to the site map!
+	     I renamed the Customers page to ManageCustomer and title to Customers-->
 </siteMap>

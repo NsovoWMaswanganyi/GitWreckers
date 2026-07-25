@@ -56,7 +56,7 @@
         </div>
 
 
-        <div>
+        <div class="similar_background_div_buttons">
         <asp:Button ID="btnDone_Notification_View" runat="server" ToolTip="[X] Close notification view" Text="Done" CssClass="functioning_button_purple" OnClick="btnDone_Notification_View_Click" />
     </div>
     </div>

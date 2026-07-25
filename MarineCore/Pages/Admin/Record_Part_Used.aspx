@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
              <div>
-    <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
+    <asp:LinkButton ID="lBtnBack" runat="server" CausesValidation="false" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
 </div>
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>
@@ -24,6 +24,63 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="similar_background_div">
-        <asp:Label ID="lblMessage" runat="server" Text="Label"></asp:Label>
+        <div class="service_parts_used">
+            <section>
+                <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                    <ContentTemplate>
+                        <asp:Repeater ID="rptFields_Parts" runat="server">
+                            <ItemTemplate>
+                                <div class="used_part_entry">
+                                    <asp:Label ID="lblserviceID" runat="server" Text="Service ID: "></asp:Label><br />
+                                    <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" Text='<%# Eval("serviceID") %>'></asp:TextBox><br />
+                                    <asp:Label ID="lblDocketID" runat="server" Text="Docket ID: "></asp:Label><br />        
+                                    <asp:DropDownList ID="DropDownList_docketID" runat="server" CssClass="form-select form-select-md" DataSourceID="srcFilteredDropdown" DataTextField="docketID">
+                                        
+                                    </asp:DropDownList><br />
+                                    <asp:SqlDataSource ID="srcFilteredDropdown" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT docketID FROM ServiceDocket WHERE (serviceID LIKE '%' + @FilterText + '%');">
+                                        <SelectParameters>
+                                        <asp:ControlParameter ControlID="txtServiceID" Name="FilterText" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false"/>
+                                        </SelectParameters>
+                                    </asp:SqlDataSource><br/>
+                                    <asp:Label ID="lblPartID" runat="server" Text="Part ID: "></asp:Label><br />
+                                    <asp:TextBox ID="txtPartID" runat="server" Text='<%# Eval("partID") %>' ></asp:TextBox><br />
+                                    <asp:Label ID="lblPartName" runat="server" Text="Part Name: "></asp:Label><br />
+                                    <asp:TextBox ID="txtPartName" runat="server" Text='<%# Eval("partName") %> ' ></asp:TextBox><br />
+                                    <asp:Label ID="lblPartQuantity" runat="server" Text="Quantity: "></asp:Label><br />
+                                    <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true"></asp:TextBox><br />
+                                </div>
+                            </ItemTemplate>
+                        </asp:Repeater>
+
+                    </ContentTemplate>
+
+
+                </asp:UpdatePanel>
+
+            </section>
+            <section>
+                <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="lbtnCell" runat="server" CausesValidation="false" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
+                             <asp:Image ID="imgEnginePart" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfPart")) %>' Width="80px" AlternateText="Engine Part Image"/>
+                             <p><%# Eval("partName") %></p>
+                             <div class="tooltip_text_dataList">
+                                 Part ID: <%# Eval("partID") %><br />
+                                 Unit Cost: R<%# Eval("unitCost") %><br />
+                                 Markup %: R<%# Eval("markupPercentage") %><br />
+                                 Total quantity: <%# Eval("quantityInHand") %>
+                             </div>
+                        </asp:LinkButton>
+                    </ItemTemplate>
+                </asp:DataList>
+            </section>
+        </div> 
+        <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
+        <div class="similar_background_div_buttons">
+             <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click"/>
+
+        </div>
+        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
     </div>
 </asp:Content>

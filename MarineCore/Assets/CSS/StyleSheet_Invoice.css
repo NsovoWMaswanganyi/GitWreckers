@@ -1,0 +1,192 @@
+﻿.invoice-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+}
+
+    .invoice-card .card-body {
+        padding: 40px;
+    }
+
+/* ======================================================
+   HEADER
+====================================================== */
+
+.company-name {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1F3042;
+}
+
+.company-address {
+    color: #5881A6;
+    font-size: 14px;
+}
+
+.invoice-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #1F3042;
+}
+
+.invoice-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.invoice-icon-small {
+    width: 24px;
+    height: 24px;
+}
+
+/* ======================================================
+   SECTION TITLES
+====================================================== */
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #5881A6;
+    margin-bottom: 15px;
+}
+
+.invoice-info {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* ======================================================
+   BADGES
+====================================================== */
+
+.badge {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.badge-warning {
+    background: #EAB308;
+    color: #fff;
+}
+
+.badge-parts {
+    background: #8B6F47;
+    color: #fff;
+}
+
+.bg-primary {
+    background: #5881A6 !important;
+}
+
+.bg-success {
+    background: #10B981 !important;
+}
+
+.bg-info {
+    background: #06B6D4 !important;
+}
+
+.bg-danger {
+    background: #DC2626 !important;
+}
+
+/* ======================================================
+   SERVICES
+====================================================== */
+
+.invoice-services {
+    margin-top: 20px;
+}
+
+.service-group {
+    border-left: 3px solid #e5e7eb;
+    padding-left: 18px;
+}
+
+.service-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 15px;
+}
+
+    .service-item:last-child {
+        border-bottom: none;
+    }
+
+    .service-item span:last-child {
+        font-weight: 600;
+    }
+
+/* ======================================================
+   TOTALS
+====================================================== */
+
+.table-borderless td {
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.table-borderless tr:last-child td {
+    font-size: 18px;
+    color: #1F3042;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.btn {
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-send {
+    background: #8B6F47;
+    color: #fff;
+    border: none;
+}
+
+    .btn-send:hover {
+        background: #705736;
+        color: #fff;
+    }
+
+.btn-outline-secondary,
+.btn-outline-dark {
+    background: #fff;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.invoice-footer {
+    color: #5881A6;
+    font-size: 14px;
+}
+
+/* ======================================================
+   PRINT
+====================================================== */
+
+@media print {
+
+    body {
+        background: #fff;
+    }
+
+    .btn {
+        display: none;
+    }
+
+    .invoice-card {
+        box-shadow: none;
+        border: none;
+    }
+}

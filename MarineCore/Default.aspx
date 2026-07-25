@@ -4,7 +4,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title></title>
+    <title>Home</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
 </head>
@@ -31,7 +31,7 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
-                <a href="#" class="login-btn">Client Login</a>
+                <a href="Pages\Authentication\Login.aspx" class="login-btn">Client Login</a>
             </div>
         </header>
 
@@ -55,7 +55,7 @@
                     </p>
                     <div class="hero-buttons">
                         <a href="#services" class="primary-btn">Explore Our Services</a>
-                        <a href="#" class="secondary-btn">Client Portal Login</a> <!-- Will change it later to take the user to the login page-->
+                        <a href="Pages\Authentication\Login.aspx" class="secondary-btn">Client Portal Login</a> <!-- Will change it later to take the user to the login page-->
                     </div>
                 </div>
                 <div class="hero-features">
