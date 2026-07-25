@@ -51,6 +51,24 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Panel pnlDetails;
 
         /// <summary>
+        /// imgEngineDetail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Image imgEngineDetail;
+
+        /// <summary>
+        /// iconEngineDetail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl iconEngineDetail;
+
+        /// <summary>
         /// litSerialNo control.
         /// </summary>
         /// <remarks>

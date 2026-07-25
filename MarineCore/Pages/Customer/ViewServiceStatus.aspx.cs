@@ -98,6 +98,7 @@ namespace MarineCore.Pages.Customer
                 litReason.Text = "-";
                 litDateReceived.Text = "-";
                 litEstCompletion.Text = "-";
+                litLastUpdated.Text = "-";
                 lblStatusBadge.Text = "No service on record";
                 lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 bg-secondary";
             }
@@ -109,6 +110,9 @@ namespace MarineCore.Pages.Customer
                 litEstCompletion.Text = service.EstimatedCompletionDate.HasValue
                     ? service.EstimatedCompletionDate.Value.ToString("dd MMM yyyy")
                     : "To be confirmed";
+                litLastUpdated.Text = service.DateLastUpdated.HasValue
+                    ? service.DateLastUpdated.Value.ToString("dd MMM yyyy, HH:mm")
+                    : "-";
                 lblStatusBadge.Text = service.ServiceStatus;
                 lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 " + GetStatusBadgeClass(service.ServiceStatus);
             }

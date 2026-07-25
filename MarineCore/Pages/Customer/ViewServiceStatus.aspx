@@ -9,7 +9,9 @@
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div class="container mt-4">
+     <div class="container mt-4">
+
+        
 
         <%-- ==================== LIST VIEW ====================
              Shown only when the customer arrives at this page directly (no engine
@@ -81,6 +83,9 @@
 
                         <dt class="col-sm-4">Estimated Completion</dt>
                         <dd class="col-sm-8"><asp:Literal ID="litEstCompletion" runat="server" /></dd>
+
+                        <dt class="col-sm-4">Last Updated</dt>
+                        <dd class="col-sm-8"><asp:Literal ID="litLastUpdated" runat="server" /></dd>
                     </dl>
                 </div>
                 <div class="card-footer">

@@ -31,7 +31,16 @@
                         <div class="card h-100 shadow-sm">
                             <div class="card-body text-center">
                                 <div class="mb-3">
-                                    <i class="bi bi-gear-wide-connected" style="font-size: 3rem; color: #5881A6;"></i>
+                                    <%-- Real picture, only rendered when the engine actually has one --%>
+                                    <asp:Image ID="imgEngine" runat="server" CssClass="img-fluid rounded"
+                                        style="max-height: 150px; object-fit: cover;"
+                                        Visible='<%# Convert.ToBoolean(Eval("HasPicture")) %>'
+                                        ImageUrl='<%# "~/Handlers/ImageHandler.ashx?entity=engine&id=" + Server.UrlEncode(Eval("EngineSerialNo").ToString()) %>'
+                                        AlternateText='<%# Eval("ModelNo") %>' />
+
+                                    <%-- Fallback icon when no picture is stored for this engine --%>
+                                    <i class="bi bi-gear-wide-connected" style="font-size: 3rem; color: #5881A6;"
+                                        runat="server" Visible='<%# !Convert.ToBoolean(Eval("HasPicture")) %>'></i>
                                 </div>
                                 <h5 class="card-title"><%# Eval("ModelNo") %></h5>
                                 <p class="card-text text-muted mb-1">
@@ -62,6 +71,14 @@
                     Engine Details
                 </div>
                 <div class="card-body">
+
+                    <div class="text-center mb-4">
+                        <asp:Image ID="imgEngineDetail" runat="server" CssClass="img-fluid rounded"
+                            style="max-height: 220px; object-fit: cover;" />
+                        <i id="iconEngineDetail" runat="server" class="bi bi-gear-wide-connected"
+                            style="font-size: 5rem; color: #5881A6;"></i>
+                    </div>
+
                     <dl class="row mb-0">
                         <dt class="col-sm-4">Serial Number</dt>
                         <dd class="col-sm-8"><asp:Literal ID="litSerialNo" runat="server" /></dd>
