@@ -247,11 +247,28 @@ nav a.selected {
 
 /*Capture Payment*/
 
-.search_bar_menu_links {
+.capture_menu_links ul li a {
+    background-color: #9A7FD8;
+    color: white;
+    font-weight: bold;
+    border-radius: 12em;
+    margin: 2em 2em 0em 2em;
+    padding: 1em;
+    
+}
+
+.capture_menu_links ul li ul li a {
+    background-color: #9A7FD8;
+    color: white;
+    border-top: black thin dotted;
+    font-size: small;
+    margin: 0em 0em 0em 15em;
+}
+
+.capture_menu_links {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 10px;
+    justify-content: center; 
+    width: 100%;
 }
 
 .payment-box {
@@ -262,7 +279,15 @@ nav a.selected {
     padding: 22px;
     box-shadow: 0 1px 5px rgba(0,0,0,.08);
     margin-top: 20px;
+    justify-content: center;
 }
+
+.paymentContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 
 .paymentLabel {
     font-size: 15px;
@@ -297,6 +322,7 @@ nav a.selected {
     display: flex;
     gap: 12px;
     margin-top: 1em;
+    padding-left: 6.5em;
 }
 
 .saveButton {
@@ -315,3 +341,50 @@ nav a.selected {
     padding: 7px 22px;
 }
 
+.capture_menu_links a.selected {
+    background-color: white;
+    color: black;
+}
+
+@media screen and (max-width: 768px) {
+    .payment-box {
+        width: 90%;
+    }
+
+    .buttonRow {
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .paymentRadios {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .capture_menu_links ul li a {
+        margin: 1em 0.5em 0 0.5em;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .payment-box {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .paymentTextbox {
+        width: 100%;
+        max-width: none;
+    }
+
+    .buttonRow {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .saveButton,
+    .cancelButton {
+        width: 180px;
+    }
+}
