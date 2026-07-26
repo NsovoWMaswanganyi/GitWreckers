@@ -4351,6 +4351,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataAccess\CustomerDataAccess.cs" />
     <Compile Include="DataAccess\DbHelper.cs" />
     <Compile Include="DataAccess\EngineDataAccess.cs" />
     <Compile Include="DataAccess\ServiceDataAccess.cs" />
@@ -4503,6 +4504,7 @@
     </Compile>
     <Compile Include="Pages\Customer\ViewServiceStatus.aspx.designer.cs">
       <DependentUpon>ViewServiceStatus.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Admin\ManageCustomer.aspx.cs">
       <DependentUpon>ManageCustomer.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
