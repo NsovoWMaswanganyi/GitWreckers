@@ -2,6 +2,8 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
+
+    <h2 class="mb-4 text-center">Registered Engines</h2>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
 </asp:Content>
@@ -11,7 +13,7 @@
 
     <div class="container mt-4">
 
-        <h2 class="mb-4 text-center">Registered Engines</h2>
+        
 
         <%-- ==================== LIST VIEW ==================== --%>
         <asp:Panel ID="pnlList" runat="server">
