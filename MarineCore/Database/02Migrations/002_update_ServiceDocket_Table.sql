@@ -25,7 +25,7 @@ CREATE TABLE Users (
     CreatedAt DATETIME DEFAULT GETDATE()
 );
 -- ====================
---deleting the password columkn in the customer table
+--deleting the password column in the customer table
 -- ====================
 
 ALTER TABLE Customer

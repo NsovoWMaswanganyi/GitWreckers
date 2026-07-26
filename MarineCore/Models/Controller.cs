@@ -182,10 +182,10 @@ namespace MarineCore.Models
         {
             string[] values = new string[3];
             //testing values
-            values[0] = "reader[workPerformed].ToString()";
-            values[1] = "reader[jobNumberReference].ToString()";
-            values[2] = "reader[totalAmount].ToString()";
-            /*string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.invoiceID"; //finish the query
+            //values[0] = "reader[workPerformed].ToString()";
+            //values[1] = "reader[jobNumberReference].ToString()";
+            //values[2] = "reader[totalAmount].ToString()";
+            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID"; 
 
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -203,7 +203,7 @@ namespace MarineCore.Models
                 }
                 
 
-            }*/
+            }
             return values;
             
         }
@@ -407,34 +407,68 @@ namespace MarineCore.Models
             }
 
         }
-        public string Compare_Quantity_Values(int databaseValue, bool recordExists, CustomValidator CustomValidator_DB_Quantity, ServerValidateEventArgs args, string partID)
-        {
-            string query = "SELECT quantityInHand FROM Part WHERE partID ="+partID;
 
-            using (SqlCommand cmd = new SqlCommand(query, connection))
+        public void LoadServices(string serviceID, Repeater rptCategories)
+        {
+
+            //string sql = "SELECT * FROM ServiceDocket INNER JOIN Service ON Service.serviceID=ServiceDocket.serviceID WHERE serviceID=@serviceID";
+            string sql = "SELECT servicePrice,serviceTypePerformed,problemSolved, problemEncountered FROM ServiceDocket WHERE serviceID=@serviceID";
+
+            using (SqlCommand command = new SqlCommand(sql, connection))
             {
-                try
-                {
-                    connection.Open();
-                    object result = cmd.ExecuteScalar();
-                    connection.Close();
-                    if (result != null && result != DBNull.Value)
-                    {
-                        databaseValue = Convert.ToInt32(result);
-                        recordExists = true;
-                        
-                    }
-                    return databaseValue+"";    
-                }
-                catch (Exception ex)
-                {
-                    // Handle database exceptions/log errors here
-                    CustomValidator_DB_Quantity.ErrorMessage = "Database connection failed during validation.";
-                    args.IsValid = false;
-                    return "false";
-                }
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+
+                SqlDataAdapter data_adapter = new SqlDataAdapter(command);
+
+                DataTable data_table = new DataTable();
+
+                data_adapter.Fill(data_table);
+
+                rptCategories.DataSource = data_table;
+
+                rptCategories.DataBind();
+
             }
+            //CalculateTotals(invoiceId);
+
         }
+        public string[] Invoice_Info_Query(string[] invoiceDetails,string serviceID)
+        {
+            string sqlCommand = "SELECT * FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Invoice.serviceID=@serviceID";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    
+                    while (reader.Read())
+                    {
+                        //invoice
+                        invoiceDetails[0] = reader["invoiceID"].ToString();
+                        invoiceDetails[1] = reader["workshopName"].ToString();
+                        invoiceDetails[2] = reader["invoiceDate"].ToString();
+                        invoiceDetails[3] = reader["subTotal"].ToString();
+                        invoiceDetails[4] = reader["TotalAmount"].ToString();
+                        invoiceDetails[5] = reader["isPayed"].ToString();
+                        invoiceDetails[10] = reader["VAT"].ToString();
+                        //customer
+                        invoiceDetails[6] = reader["customerFname"].ToString()+" "+reader["customerLname"].ToString();
+                        invoiceDetails[7] = reader["physicalAddress"].ToString();
+                        //Engine
+                        invoiceDetails[8] = reader["modelNo"].ToString();
+                        invoiceDetails[9] = reader["fuelType"].ToString();
+
+                    }
+                    connection.Close();
+                }
+
+
+            }
+            return invoiceDetails;
+        }
+        
+        
         /*CAPTURE PAYMENT ---Aziswa*/
         public int Capture_Payment(string invoiceId, string method, string amount, string paymentDate, string status, string[] exceptionOccur)
         {

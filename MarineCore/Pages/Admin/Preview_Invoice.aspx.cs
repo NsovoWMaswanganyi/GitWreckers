@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using MarineCore.Models;
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -19,41 +20,42 @@ namespace MarineCore.Pages.Admin
             }
             if (!IsPostBack)
             {
-                LoadInvoice();
+                if (Session["Service_SpecificID"] != null)
+                {
+                    string receivedValue = Session["Service_SpecificID"].ToString();
+                    LoadInvoice(receivedValue);
+                    LoadServices(receivedValue);
+                    LoadServices(receivedValue);
+                }
+               
             }
 
         }
-        private void LoadInvoice()
+        private void LoadInvoice(string serviceID)
         {
-            //=========================
             // Company
-            //=========================
+            string[] invoiceDetails = new string[15];
+            Controller controller = new Controller();
+            controller.Invoice_Info_Query(invoiceDetails,serviceID);
+            lblInvoiceNumber.Text = invoiceDetails[0];
+            if (invoiceDetails[5] == "True")
+                lblStatus.Text = "Paid";
+            else
+                lblStatus.Text = "Pending";
 
-            lblInvoiceNumber.Text = "INV-2026-001";
-            lblStatus.Text = "Pending";
-
-            //=========================
             // Customer
-            //=========================
+            lblCustomerName.Text = invoiceDetails[6];
+            lblVesselName.Text = invoiceDetails[9];
+            lblVesselModel.Text = invoiceDetails[8];
 
-            lblCustomerName.Text = "John Smith";
-            lblVesselName.Text = "Sea Explorer";
-            lblVesselModel.Text = "Yamaha F250";
-
-            //=========================
             // Dates
-            //=========================
-
-            lblInvoiceDate.Text = DateTime.Now.ToString("dd MMM yyyy");
+            lblInvoiceDate.Text = invoiceDetails[2];
             lblDueDate.Text = DateTime.Now.AddDays(14).ToString("dd MMM yyyy");
 
-            //=========================
             // Totals
-            //=========================
-
-            decimal subtotal = 6270.00m;
-            decimal vat = subtotal * 0.15m;
-            decimal total = subtotal + vat;
+            double subtotal = double.Parse(invoiceDetails[3]);
+            double vat = double.Parse(invoiceDetails[10]);
+            double total = double.Parse(invoiceDetails[4]);
 
             lblSubtotal.Text = subtotal.ToString("C");
             lblVAT.Text = vat.ToString("C");
@@ -80,6 +82,80 @@ namespace MarineCore.Pages.Admin
             // TODO:
             // Send invoice by email
         }
+        protected string GetBadge(string category)
+        {
+            switch (category)
+            {
+                case "Routine Maintenance":
+                    return "bg-primary";
 
+                case "Inspection":
+                    return "bg-success";
+
+                case "Repair":
+                    return "bg-danger";
+
+                case "Parts":
+                    return "badge-parts";
+
+                case "Labour":
+                    return "bg-info";
+
+                default:
+                    return "bg-secondary";
+            }
+        }
+        private void LoadServices(string serviceID)
+        {
+            Controller controller = new Controller();
+            controller.LoadServices(serviceID, rptCategories);
+
+           
+           //CalculateTotals(invoiceId);
+
+        }
+        
+        /*
+        private void CalculateTotals(int invoiceId)
+        {
+            using (SqlConnection con =
+                new SqlConnection(connectionString))
+            {
+                string sql = @"
+
+        SELECT
+
+            SUM(Price)
+
+        FROM ServiceItems
+
+        WHERE InvoiceID=@InvoiceID";
+
+                SqlCommand cmd =
+                    new SqlCommand(sql, con);
+
+                cmd.Parameters.AddWithValue(
+                    "@InvoiceID",
+                    invoiceId);
+
+                con.Open();
+
+                decimal subtotal =
+                    Convert.ToDecimal(cmd.ExecuteScalar());
+
+                decimal vat = subtotal * 0.15m;
+
+                decimal total = subtotal + vat;
+
+                lblSubtotal.Text =
+                    "R " + subtotal.ToString("N2");
+
+                lblVAT.Text =
+                    "R " + vat.ToString("N2");
+
+                lblTotal.Text =
+                    "R " + total.ToString("N2");
+            }
+        }*/
     }
 }
