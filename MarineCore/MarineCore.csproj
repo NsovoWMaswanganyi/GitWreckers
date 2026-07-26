@@ -4531,6 +4531,7 @@
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Pages\Authentication\Signup.aspx" />
     <Content Include="Pages\Customer\CustomerDashboard.aspx" />
+    <Content Include="Pages\Customer\MakePayment.aspx" />
     <Content Include="Pages\Customer\SubmitServiceRequest.aspx" />
     <Content Include="Pages\Customer\ViewEngines.aspx" />
     <Content Include="Pages\Customer\ViewServiceStatus.aspx" />
@@ -4546,6 +4547,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataAccess\CustomerDataAccess.cs" />
+    <Compile Include="DataAccess\InvoiceDataAccess.cs" />
     <Compile Include="DataAccess\ServiceRequestDataAccess.cs" />
     <Compile Include="Handlers\ImageHandler.ashx.cs">
       <DependentUpon>ImageHandler.ashx</DependentUpon>
@@ -4571,6 +4573,7 @@
     <Compile Include="Models\Controller.cs" />
     <Compile Include="Models\Customer.cs" />
     <Compile Include="Models\Engine.cs" />
+    <Compile Include="Models\Invoice.cs" />
     <Compile Include="Models\Service.cs" />
     <Compile Include="Models\ServiceRequest.cs" />
     <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
@@ -4685,6 +4688,13 @@
     </Compile>
     <Compile Include="Pages\Customer\CustomerDashboard.aspx.designer.cs">
       <DependentUpon>CustomerDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\MakePayment.aspx.cs">
+      <DependentUpon>MakePayment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\MakePayment.aspx.designer.cs">
+      <DependentUpon>MakePayment.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Customer\SubmitServiceRequest.aspx.cs">
       <DependentUpon>SubmitServiceRequest.aspx</DependentUpon>
