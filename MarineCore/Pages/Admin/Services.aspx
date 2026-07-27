@@ -25,7 +25,7 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div>
-        <asp:Button ID="btnNew_Service" runat="server" Text="+New Service" OnClick="btnNew_Service_Click" />
+        <!--<asp:Button ID="btnNew_Service" runat="server" Text="+New Service" OnClick="btnNew_Service_Click" />-->
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
             <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
@@ -33,7 +33,7 @@
         <ItemTemplate>
             <div class="small_div_engine_picture">
                 <p>
-                    <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")  %>
+                    #<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %>
                 </p>
                 <section>
                     
