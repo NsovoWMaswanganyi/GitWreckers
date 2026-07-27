@@ -37,7 +37,7 @@ namespace MarineCore.Pages.Admin
             string[] invoiceDetails = new string[15];
             Controller controller = new Controller();
             controller.Invoice_Info_Query(invoiceDetails,serviceID);
-            lblInvoiceNumber.Text = invoiceDetails[0];
+            lblInvoiceNumber.Text = "INV-2026-"+invoiceDetails[0];
             if (invoiceDetails[5] == "True")
                 lblStatus.Text = "Paid";
             else
@@ -53,9 +53,17 @@ namespace MarineCore.Pages.Admin
             lblDueDate.Text = DateTime.Now.AddDays(14).ToString("dd MMM yyyy");
 
             // Totals
-            double subtotal = double.Parse(invoiceDetails[3]);
-            double vat = double.Parse(invoiceDetails[10]);
-            double total = double.Parse(invoiceDetails[4]);
+            double subtotal = 0;
+
+            if (invoiceDetails[3]!=null)
+                subtotal = double.Parse(invoiceDetails[3]);
+            double vat = subtotal * 0.15;
+            if (invoiceDetails[10]!=null)
+                vat = double.Parse(invoiceDetails[10]);
+            double total = subtotal + vat;
+            if (invoiceDetails[4]!=null)
+                total = double.Parse(invoiceDetails[4]);
+             
 
             lblSubtotal.Text = subtotal.ToString("C");
             lblVAT.Text = vat.ToString("C");

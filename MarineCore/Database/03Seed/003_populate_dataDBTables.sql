@@ -39,10 +39,10 @@ GO
 INSERT INTO Service VALUES
 ('2026-05-01', 'Routine Maintenance', 'Annual check-up and oil change', '2026-05-05', 'Completed', '0T123456'),
 ('2026-05-03', 'Repair', 'Fuel pump malfunction', '2026-05-10', 'Awaiting Parts', '6G4-X-1005452'),
-('2026-05-07', 'Inspection', 'Customer reported unusual noise', '2026-05-09', 'In Progress', '1A234567'),
+('2026-05-07', 'Inspection', 'Customer reported unusual noise', '2026-05-09', 'In Progress', '1A234567'), -- 1003
 ('2026-05-10', 'Upgrade', 'Performance tuning requested', '2026-05-15', 'Received', '0F765432'),
 ('2026-05-12', 'Repair', 'Overheating issue', '2026-05-18', 'In Progress', '6H5-Y-2006789'),
-('2026-05-15', 'Routine Maintenance', 'Battery system diagnostics', '2026-05-20', 'Collected', '0R987654');
+('2026-05-15', 'Routine Maintenance', 'Battery system diagnostics', '2026-05-20', 'Collected', '0R987654'); -- 1005
 GO
 
 INSERT INTO ServiceDocket VALUES

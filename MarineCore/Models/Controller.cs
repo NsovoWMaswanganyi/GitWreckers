@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -101,9 +102,9 @@ namespace MarineCore.Models
                 }
             }
         }
-        public int Open_service_docket(string serviceID, string addProblem, string start_date, string solveProblem, string dFinished, int total_hours)
+        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,string servicePrice, string probSolved, string dFinished, int total_hours)
         {
-            string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolvable, @endDate, @totalTime)";
+            string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolved, @endDate, @totalTime, @serviceType, @servicePrice)";
 
             
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -111,16 +112,18 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 command.Parameters.AddWithValue("@problemEncountered", addProblem);
                 command.Parameters.AddWithValue("@startDate", start_date);
-                command.Parameters.AddWithValue("@probSolvable", solveProblem);
+                command.Parameters.AddWithValue("@probSolved", probSolved);
                 command.Parameters.AddWithValue("@endDate", dFinished);
+                command.Parameters.AddWithValue("@serviceType", serviceType);
+                command.Parameters.AddWithValue("@servicePrice", servicePrice);
                 command.Parameters.AddWithValue("@totalTime", total_hours);
                 connection.Open();
                 int code = command.ExecuteNonQuery();
-                connection.Close();
                 if (code == 1)
                     return 1;  
                 else
                     return -1;  
+                connection.Close();
 
             }
         }
@@ -181,27 +184,23 @@ namespace MarineCore.Models
         public string[] NotificationDetails(string serviceID)
         {
             string[] values = new string[3];
-            //testing values
-            //values[0] = "reader[workPerformed].ToString()";
-            //values[1] = "reader[jobNumberReference].ToString()";
-            //values[2] = "reader[totalAmount].ToString()";
-            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID"; 
-
-
+            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID WHERE Service.serviceID=@serviceID";
+            
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
                 connection.Open();
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        values[0] = reader["workPerformed"].ToString();
-                        values[1]= reader["jobNumberReference"].ToString();
-                        values[2]= reader["totalAmount"].ToString();
+                        values[0] = reader["jobNumberReference"].ToString();
+                        values[1]= "R "+reader["totalAmount"].ToString();
+                        values[2]= reader["workPerformed"].ToString();
                         
                     }
                 }
-                
+                connection.Close();
 
             }
             return values;
@@ -265,40 +264,6 @@ namespace MarineCore.Models
                 }
             
         }
-        /*public void DocketID_Link(DropDownList ddlDocketID, string filterCriteria)
-        {
-            string query = "SELECT docketID FROM ServiceDocket WHERE serviceID = @FilterText";
-
-            using (SqlCommand command = new SqlCommand(query, connection))
-            {
-                // Safely inject the textbox filter string to completely prevent SQL Injection attacks
-                command.Parameters.AddWithValue("@FilterText", filterCriteria);
-
-                using (SqlDataAdapter data_adapter = new SqlDataAdapter(command))
-                {
-                    DataTable data_table = new DataTable();
-                    try
-                    {
-                        connection.Open();
-                        data_adapter.Fill(data_table);
-
-                        // 6. Bind the isolated filtered data table to this row's unique dropdown control
-                        ddlDocketID.DataSource = data_table;
-                        ddlDocketID.DataTextField = "docketID"; // Text visible to user
-                        //ddlDocketID.DataValueField = "IdColumn";    // Unique underlying ID key
-                        ddlDocketID.DataBind();
-
-                        // 7. Add a friendly default selector top-index value
-                        ddlDocketID.Items.Insert(0, new ListItem("-- Select an Option --", ""));
-                    }
-                    catch (Exception ex)
-                    {
-                        // Log or render tracking runtime syntax issues safely
-                        ddlDocketID.Items.Insert(0, new ListItem("Error loading options...", ""));
-                    }
-                }
-            }
-        }*/
         public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
         {
             string[] outcome_of_Quantity = Quantity_CheckDB(partID,quantity).Split(',');
@@ -434,40 +399,72 @@ namespace MarineCore.Models
         }
         public string[] Invoice_Info_Query(string[] invoiceDetails,string serviceID)
         {
-            string sqlCommand = "SELECT * FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Invoice.serviceID=@serviceID";
+            string sqlCommand = "SELECT * FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Engine.engineSerialNo=@engineNumber AND Invoice.serviceID=@serviceID";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
+                string engineNumber = EngineSerialNumber(serviceID);
                 command.Parameters.AddWithValue("@serviceID", serviceID);
-                connection.Open();
-                using (SqlDataReader reader = command.ExecuteReader())
+                if (engineNumber != "0")
                 {
-                    
-                    while (reader.Read())
+                    command.Parameters.AddWithValue("@engineNumber", engineNumber);
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
                     {
-                        //invoice
-                        invoiceDetails[0] = reader["invoiceID"].ToString();
-                        invoiceDetails[1] = reader["workshopName"].ToString();
-                        invoiceDetails[2] = reader["invoiceDate"].ToString();
-                        invoiceDetails[3] = reader["subTotal"].ToString();
-                        invoiceDetails[4] = reader["TotalAmount"].ToString();
-                        invoiceDetails[5] = reader["isPayed"].ToString();
-                        invoiceDetails[10] = reader["VAT"].ToString();
-                        //customer
-                        invoiceDetails[6] = reader["customerFname"].ToString()+" "+reader["customerLname"].ToString();
-                        invoiceDetails[7] = reader["physicalAddress"].ToString();
-                        //Engine
-                        invoiceDetails[8] = reader["modelNo"].ToString();
-                        invoiceDetails[9] = reader["fuelType"].ToString();
 
+                        while (reader.Read())
+                        {
+                            //invoice
+                            invoiceDetails[0] = reader["invoiceID"].ToString();
+                            invoiceDetails[1] = reader["workshopName"].ToString();
+                            invoiceDetails[2] = reader["invoiceDate"].ToString();
+                            invoiceDetails[3] = reader["subTotal"].ToString();
+                            invoiceDetails[4] = reader["TotalAmount"].ToString();
+                            invoiceDetails[5] = reader["isPayed"].ToString();
+
+                            //customer
+                            invoiceDetails[6] = reader["customerFname"].ToString() + " " + reader["customerLname"].ToString();
+                            invoiceDetails[7] = reader["physicalAddress"].ToString();
+                            //Engine
+                            invoiceDetails[8] = reader["modelNo"].ToString();
+                            invoiceDetails[9] = reader["fuelType"].ToString();
+                            invoiceDetails[10] = reader["VAT"].ToString();
+                        }
+                        connection.Close();
                     }
-                    connection.Close();
                 }
+               
 
 
             }
             return invoiceDetails;
         }
-        
+        private string EngineSerialNumber(string serviceID)
+        {
+            string sqlCommand = "SELECT engineSerialNo FROM Service WHERE serviceID=@serviceID";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    connection.Close();
+                    if (result != null && result != DBNull.Value)
+                    {
+
+                        return result.ToString();
+
+                    }
+                    return "0";
+                }
+                catch (Exception ex)
+                {
+                    // Handle database exceptions/log errors here
+                    return "0";
+                }
+                //return invoiceDetails;
+            }
+        }
         
         /*CAPTURE PAYMENT ---Aziswa*/
         public int Capture_Payment(string invoiceId, string method, string amount, string paymentDate, string status, string[] exceptionOccur)

@@ -18,9 +18,8 @@ GO
 INSERT INTO Invoice VALUES
 ('MarineCore Auto Workshop',      'MCW-2026-001', '2026-07-01', 5000.00, 1, 750.00, 5750.00, 1, 1000, 'Cash', 5750.00),
 ('MarineCore Auto Workshop', 'MCW-2026-005', '2026-07-10', 2700.00, 0,  405.00, 3105.00, 5, 1004, NULL, 0.00),
-('MarineCore Auto Workshop',      'MCW-2026-006', '2026-07-12', 5000.00, 1, 750.00, 5750.00, 6, 1005, 'Debit Card',  5750.00);
+('MarineCore Auto Workshop',      'MCW-2026-006', '2026-07-12', 5000.00, 1, 750.00, 5750.00, 3, 1005, 'Debit Card',  5750.00);
 GO
-
 
 
 UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', SET problemSolved='Oil leak repaired'  WHERE docketID=100;

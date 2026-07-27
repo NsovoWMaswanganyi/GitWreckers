@@ -69,22 +69,76 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtDateFinished;
 
         /// <summary>
-        /// lblProblem control.
+        /// lblServiceTypePerformed control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblProblem;
+        protected global::System.Web.UI.WebControls.Label lblServiceTypePerformed;
 
         /// <summary>
-        /// DropDownListSolvable control.
+        /// DropDownListService control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList DropDownListSolvable;
+        protected global::System.Web.UI.WebControls.DropDownList DropDownListService;
+
+        /// <summary>
+        /// lblOtherService control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblOtherService;
+
+        /// <summary>
+        /// txtOtherService control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtOtherService;
+
+        /// <summary>
+        /// lblServicePrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblServicePrice;
+
+        /// <summary>
+        /// txtServicePrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtServicePrice;
+
+        /// <summary>
+        /// lblProbSolved control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblProbSolved;
+
+        /// <summary>
+        /// txtProbSolved control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtProbSolved;
 
         /// <summary>
         /// lblAddiditional control.

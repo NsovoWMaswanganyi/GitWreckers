@@ -30,14 +30,25 @@
         
         <asp:Label ID="lblServiceID" runat="server" Text="Service ID: "></asp:Label><br />
         <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" CssClass="all_input_textbox"></asp:TextBox><br />
-        
         <asp:Label ID="lblDateFinished" runat="server" Text="Date Finished:" ></asp:Label><br />
         <asp:TextBox ID="txtDateFinished" runat="server" TextMode="Date" CssClass="all_input_textbox"></asp:TextBox><br />
-        <asp:Label ID="lblProblem" runat="server" Text="Problem Solvable: "></asp:Label><br />
-        <asp:DropDownList ID="DropDownListSolvable" runat="server" CssClass="form-select form-select-md">
-            <asp:ListItem>Yes</asp:ListItem>
-            <asp:ListItem>No</asp:ListItem>
+        
+        
+        <asp:Label ID="lblServiceTypePerformed" runat="server" Text="Service type: " ></asp:Label><br />
+        <asp:DropDownList ID="DropDownListService" runat="server" AutoPostBack="true" OnSelectedIndexChanged="DropDownListService_SelectedIndexChanged" CssClass="form-select form-select-md">
+            <asp:ListItem>Routine Maintanance</asp:ListItem>
+            <asp:ListItem>Inspection</asp:ListItem>
+            <asp:ListItem>Repair</asp:ListItem>
+            <asp:ListItem>Overhaul</asp:ListItem>
+            <asp:ListItem>Other</asp:ListItem>
         </asp:DropDownList><br />
+        <asp:Label ID="lblOtherService" runat="server" Text="Specify the type of service:" Visible="False" ></asp:Label><br />
+        <asp:TextBox ID="txtOtherService" runat="server" CssClass="all_input_textbox" Visible="False"></asp:TextBox><br />
+        <asp:Label ID="lblServicePrice" runat="server" Text="Service Price: " ></asp:Label><br />
+        <asp:TextBox ID="txtServicePrice" runat="server" TextMode="Number" CssClass="all_input_textbox"></asp:TextBox><br />
+        <asp:Label ID="lblProbSolved" runat="server" Text="Problem Solved:" ></asp:Label><br />
+        <asp:TextBox ID="txtProbSolved" runat="server" CssClass="all_input_textbox"></asp:TextBox><br />
+
         <asp:Label ID="lblAddiditional" runat="server" Text="Additional problems (If any): "></asp:Label><br />
         <asp:TextBox ID="txtAddProblems" runat="server" TextMode="MultiLine" Rows="10" Columns="50" CssClass="all_input_textbox"></asp:TextBox><br />
        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>

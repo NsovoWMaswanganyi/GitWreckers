@@ -17,7 +17,7 @@ namespace MarineCore.Pages.Admin
             {
                 // Keep it active!
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
-                
+
             }
             else
             {
@@ -70,24 +70,42 @@ namespace MarineCore.Pages.Admin
             {
                 string serviceID = txtServiceID.Text;
                 string dFinished = txtDateFinished.Text;
-                string solveProblem = DropDownListSolvable.SelectedValue;
+                string serviceType = DropDownListService.SelectedValue;
+                if (serviceType == "Other")
+                    serviceType = txtOtherService.Text;
                 string addProblem = txtAddProblems.Text;
+                string servicePrice = txtServicePrice.Text;
+                string probSolved = txtProbSolved.Text;
                 string start_date = DateTime.Today.ToString("yyyy-MM-dd");
-                TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd",CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-                int total_hours = (int) totalTime.TotalHours;
+                TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd", CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                int total_hours = (int)totalTime.TotalHours;
 
                 Controller controller = new Controller();
-                int code = controller.Open_service_docket(serviceID, addProblem, start_date, solveProblem, dFinished, total_hours);
+                int code = controller.Open_service_docket(serviceID, addProblem, start_date, serviceType, servicePrice, probSolved, dFinished, total_hours);
                 if (code == 1)
-                     lblMessage.Text = "Service docket created succesfully";
+                    lblMessage.Text = "Service docket created succesfully";
                 else
-                     lblMessage.Text = "Something went wrong, service docket not created";
+                    lblMessage.Text = "Something went wrong, service docket not created";
             }
-        
 
 
-        //lblMessage.Text=serviceID+" | "+dFinished+" | "+solveProblem+" | "+addProblem+" | "+start_date+" | "+total_hours;
 
+            //lblMessage.Text=serviceID+" | "+dFinished+" | "+solveProblem+" | "+addProblem+" | "+start_date+" | "+total_hours;
+
+        }
+        protected void DropDownListService_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (DropDownListService.SelectedValue == "Other")
+            {
+                txtOtherService.Visible = true;
+                lblOtherService.Visible = true;
+            }
+            else
+            {
+                txtOtherService.Visible = false;
+                lblOtherService.Visible = false;
+                txtOtherService.Text = "";
+            }
         }
     }
 }
