@@ -63,3 +63,88 @@
     background: none;
     text-decoration: none;
 }
+
+/*Pending Service Requests*/
+.marineTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.white-background {
+    background: white;
+    padding: 0;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+
+.page-message {
+    font-weight: 600;
+    color: #1F3042;
+}
+
+.marine-table th {
+    border-top: 3px solid black;
+    border-bottom: 3px solid black;
+    padding: 13px;
+}
+
+.marine-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.page-search-box {
+    width: 188px;
+    height: 38px;
+    border: none;
+    padding-left: 18px;
+    padding-right: 45px;
+    border-radius: 18px;
+    box-sizing: border-box;
+}
+
+.input-group {
+    max-width: 300px; 
+}
+
+.content-card i{
+    color: black;
+}
+
+.form-control:focus {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.searchButton {
+    background-color: #fff;
+    border: none;
+    color: black;
+}
+
+@media (max-width: 768px) {
+    .white-background {
+        width: 120%;
+        display: block;
+    }
+
+
+}
+
+@media (max-width: 576px) {
+    .white-background {
+        width: 110%;
+        overflow-x: auto;
+    }
+
+    .marine-table {
+        min-width: 600px;
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .secondContent {
+        display: none !important;
+    }
+}
