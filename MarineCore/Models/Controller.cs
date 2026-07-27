@@ -102,9 +102,9 @@ namespace MarineCore.Models
                 }
             }
         }
-        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,string servicePrice, string probSolved, string dFinished, int total_hours)
+        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,decimal servicePrice, string probSolved, string dFinished, int total_hours)
         {
-            string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolved, @endDate, @totalTime, @serviceType, @servicePrice)";
+            string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolved, @endDate, @totalTime, @servicePrice,@serviceType )";
 
             
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -115,15 +115,16 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@probSolved", probSolved);
                 command.Parameters.AddWithValue("@endDate", dFinished);
                 command.Parameters.AddWithValue("@serviceType", serviceType);
-                command.Parameters.AddWithValue("@servicePrice", servicePrice);
+                command.Parameters.Add("@servicePrice", SqlDbType.Decimal).Value = servicePrice;
                 command.Parameters.AddWithValue("@totalTime", total_hours);
                 connection.Open();
                 int code = command.ExecuteNonQuery();
+                connection.Close();
                 if (code == 1)
                     return 1;  
                 else
                     return -1;  
-                connection.Close();
+                
 
             }
         }

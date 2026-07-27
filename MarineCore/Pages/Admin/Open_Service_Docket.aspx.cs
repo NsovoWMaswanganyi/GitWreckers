@@ -74,7 +74,16 @@ namespace MarineCore.Pages.Admin
                 if (serviceType == "Other")
                     serviceType = txtOtherService.Text;
                 string addProblem = txtAddProblems.Text;
-                string servicePrice = txtServicePrice.Text;
+                decimal servicePrice;
+                // 1. Convert the text to a decimal safely
+                if (!decimal.TryParse(txtServicePrice.Text, out servicePrice))
+                {
+                    // Stops the process if the text isn't a valid number at all (e.g. blank)
+                    lblMessage.Text = "Please enter a valid number.";
+                    return;
+                }
+
+                
                 string probSolved = txtProbSolved.Text;
                 string start_date = DateTime.Today.ToString("yyyy-MM-dd");
                 TimeSpan totalTime = DateTime.ParseExact(dFinished, "yyyy-MM-dd", CultureInfo.InvariantCulture) - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);

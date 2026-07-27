@@ -5,15 +5,12 @@ GO
 -- Adding a servicePrice column in the ServiceDocket table
 -- =========================
 ALTER TABLE ServiceDocket
-Add servicePrice DECIMAL(10,2);
+Add servicePrice DECIMAL(10,2), serviceTypePerformed VARCHAR(50);;
 GO
 
-ALTER TABLE ServiceDocket
-Add serviceTypePerformed VARCHAR(50);
-GO
 
 ---  ============
--- Go to the Design of Invoice and change the indentity specification and have the seed as 1001 and increment by 1
+-- Go to the Design of Invoice and change the identity specification and have the seed as 1001 and increment by 1
 ---- ================
 INSERT INTO Invoice VALUES
 ('MarineCore Auto Workshop',      'MCW-2026-001', '2026-07-01', 5000.00, 1, 750.00, 5750.00, 1, 1000, 'Cash', 5750.00),
@@ -21,14 +18,12 @@ INSERT INTO Invoice VALUES
 ('MarineCore Auto Workshop',      'MCW-2026-006', '2026-07-12', 5000.00, 1, 750.00, 5750.00, 3, 1005, 'Debit Card',  5750.00);
 GO
 
-
-UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', SET problemSolved='Oil leak repaired'  WHERE docketID=100;
-UPDATE ServiceDocket SET serviceTypePerformed='Repair', SET problemSolved='Fuel pump replaced' WHERE docketID=101;
-UPDATE ServiceDocket SET serviceTypePerformed='Inspection', SET problemSolved='Resolved cylinder knocking' WHERE docketID=102;
-UPDATE ServiceDocket SET serviceTypePerformed='Upgrade', SET problemSolved='Performance tuning completed' WHERE docketID=103;
-UPDATE ServiceDocket SET serviceTypePerformed='Repair', SET problemSolved='Cleared coolant system blockage' WHERE docketID=104;
-UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', SET problemSolved='Replaced faulty battery' WHERE docketID=105;
-UPDATE ServiceDocket SET serviceTypePerformed='Overhaul', SET problemSolved='Testing cost' WHERE docketID=107;
+UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', problemSolved='Oil leak repaired'  WHERE docketID=100;
+UPDATE ServiceDocket SET serviceTypePerformed='Repair', problemSolved='Fuel pump replaced' WHERE docketID=101;
+UPDATE ServiceDocket SET serviceTypePerformed='Inspection', problemSolved='Resolved cylinder knocking' WHERE docketID=102;
+UPDATE ServiceDocket SET serviceTypePerformed='Upgrade', problemSolved='Performance tuning completed' WHERE docketID=103;
+UPDATE ServiceDocket SET serviceTypePerformed='Repair', problemSolved='Cleared coolant system blockage' WHERE docketID=104;
+UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', problemSolved='Replaced faulty battery' WHERE docketID=105;
 GO
 
 -- ==========================
