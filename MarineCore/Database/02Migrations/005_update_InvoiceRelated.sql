@@ -43,7 +43,6 @@ UPDATE ServiceDocket SET servicePrice = 3500.00 WHERE serviceTypePerformed = 'Up
 UPDATE ServiceDocket SET servicePrice = 1200.00 WHERE serviceTypePerformed = 'Overhaul';
 GO
 
-
 -- =========================
 -- Rename problemSolvable column
 -- =========================
