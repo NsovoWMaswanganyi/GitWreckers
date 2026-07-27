@@ -522,5 +522,128 @@ namespace MarineCore.Models
                 }
             }
         }
+
+        // PENDING SERVICE REQUESTS - Aziswa
+
+        public DataTable GetPendingServiceRequests(string[] exceptionOccur)
+        {
+                          string sqlCommand = @"SELECT 
+                          sr.serviceID AS RequestID,
+                          sr.serviceDescription AS Issue,
+                          c.customerFname + ' ' + c.customerLname AS Customer,
+                          e.modelNo AS EngineModel
+                          FROM ServiceRequest sr
+                          INNER JOIN Engine e ON sr.engineModel = e.modelNo
+                          INNER JOIN Customer c ON e.customerID = c.customerID
+                          WHERE sr.status = 'Pending'
+                          ORDER BY sr.serviceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable SearchPendingRequests(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT 
+                            sr.serviceID AS RequestID,
+                            sr.serviceDescription AS Issue,
+                            c.customerFname + ' ' + c.customerLname AS Customer,
+                            e.modelNo AS EngineModel
+                          FROM ServiceRequest sr
+                          INNER JOIN Engine e ON sr.engineModel = e.modelNo
+                          INNER JOIN Customer c ON e.customerID = c.customerID
+                          WHERE sr.status = 'Pending'
+                            AND (sr.serviceID LIKE @searchTerm 
+                                 OR sr.serviceDescription LIKE @searchTerm
+                                 OR c.customerFname LIKE @searchTerm
+                                 OR c.customerLname LIKE @searchTerm
+                                 OR e.modelNo LIKE @searchTerm)
+                          ORDER BY sr.serviceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetServiceRequestDetails(string requestId, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT 
+                            sr.serviceID AS RequestID,
+                            c.customerFName + ' ' + c.customerLName AS Customer
+                            e.modelNo AS EngineModel,
+                            s.serviceStatus AS Status,
+                            sr.serviceDescription AS ServiceDescription,
+                            s.dateReceived,
+                            s.typeOfService,
+                            s.reasonForService,
+                            s.estimatedCompletionDate
+                          FROM ServiceRequest sr
+                          INNER JOIN Service s ON sr.serviceID = s.serviceID
+                          INNER JOIN Engine e ON s.engineSerialNo = e.engineSerialNo
+                          INNER JOIN Customer c ON e.customerID = c.customerID
+                          WHERE sr.serviceID = @requestId";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
     }
 }

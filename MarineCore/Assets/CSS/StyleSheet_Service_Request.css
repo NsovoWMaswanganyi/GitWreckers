@@ -85,7 +85,7 @@
 .marine-table th {
     border-top: 3px solid black;
     border-bottom: 3px solid black;
-    padding: 12px;
+    padding: 13px;
 }
 
 .marine-table td {
@@ -120,4 +120,31 @@
     background-color: #fff;
     border: none;
     color: black;
+}
+
+@media (max-width: 768px) {
+    .white-background {
+        width: 120%;
+        display: block;
+    }
+
+
+}
+
+@media (max-width: 576px) {
+    .white-background {
+        width: 110%;
+        overflow-x: auto;
+    }
+
+    .marine-table {
+        min-width: 600px;
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .secondContent {
+        display: none !important;
+    }
 }
