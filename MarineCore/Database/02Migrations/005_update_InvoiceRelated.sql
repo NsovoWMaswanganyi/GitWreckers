@@ -44,3 +44,17 @@ EXEC sp_rename 'ServiceDocket.problemSolvable', 'problemSolved', 'COLUMN';
 GO
 
 
+-- =======================
+-- remove the typeOfService in the Service table
+-- =========================
+ALTER TABLE Service
+DROP COLUMN typeOfService;
+GO
+
+-- ====================
+-- Some additional info
+-- ====================
+
+INSERT INTO ServiceDocket VALUES ('There were no additional problems except the ones stated.',1004,'2026-07-27','Overhauling','2026-07-31','96','1200.00','Overhaul');
+INSERT INTO ServiceDocket VALUES ('There were no additional problems except the ones stated.',1004,'2026-07-28','Repaired','2026-07-29','24','1234.00','Repair');
+GO
