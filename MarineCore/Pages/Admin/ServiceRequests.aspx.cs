@@ -1,12 +1,15 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using MarineCore.Models;
 
 namespace MarineCore.Pages.Admin
 {
-    public partial class PendingServiceRequests : System.Web.UI.Page
+    public partial class ServiceRequests : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {

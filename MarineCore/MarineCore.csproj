@@ -116,6 +116,7 @@
     <Content Include="Assets\Images\Engine_Parts\Skeg.jpeg" />
     <Content Include="Assets\Images\Engine_Parts\Solenoid.jpg" />
     <Content Include="Assets\Images\file.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\back-icon.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\customers.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine-placeholder.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine.png" />
@@ -4526,7 +4527,9 @@
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
     <Content Include="Pages\Admin\Customer_Information.aspx" />
     <Content Include="Pages\Admin\Register_Engine.aspx" />
+    <Content Include="Pages\Admin\ReviewServiceRequest.aspx" />
     <Content Include="Pages\Admin\ServiceDetails.aspx" />
+    <Content Include="Pages\Admin\ServiceRequests.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
     <Content Include="Pages\Admin\Update_Service_Request.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
@@ -4649,12 +4652,26 @@
     <Compile Include="Pages\Admin\Register_Engine.aspx.designer.cs">
       <DependentUpon>Register_Engine.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Admin\ReviewServiceRequest.aspx.cs">
+      <DependentUpon>ReviewServiceRequest.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ReviewServiceRequest.aspx.designer.cs">
+      <DependentUpon>ReviewServiceRequest.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.designer.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceRequests.aspx.cs">
+      <DependentUpon>ServiceRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceRequests.aspx.designer.cs">
+      <DependentUpon>ServiceRequests.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Services.aspx.cs">
       <DependentUpon>Services.aspx</DependentUpon>
