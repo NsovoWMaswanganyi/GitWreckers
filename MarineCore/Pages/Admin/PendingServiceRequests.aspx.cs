@@ -51,7 +51,7 @@ namespace MarineCore.Pages.Admin
             if (gvRequests.SelectedRow != null)
             {
                 string requestId = gvRequests.SelectedRow.Cells[0].Text;
-                Response.Redirect($"~/Pages/Admin/ViewServiceRequest.aspx?id={requestId}");
+                Response.Redirect($"~/Pages/Admin/ReviewServiceRequest.aspx?id={requestId}");
             }
         }
 
