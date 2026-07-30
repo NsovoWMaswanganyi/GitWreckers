@@ -11,7 +11,7 @@ namespace MarineCore.Pages.Admin
 {
 
 
-    public partial class PendingServiceRequests
+    public partial class ServiceRequests
     {
 
         /// <summary>

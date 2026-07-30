@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Drawing;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
@@ -555,20 +556,27 @@ namespace MarineCore.Models
             }
         }
 
-        // PENDING SERVICE REQUESTS - Aziswa
+        // SERVICE REQUESTS - Aziswa
 
-        public DataTable GetPendingServiceRequests(string[] exceptionOccur)
+        public DataTable GetAllServiceRequests(string[] exceptionOccur)
         {
                           string sqlCommand = @"SELECT 
-                          sr.serviceID AS RequestID,
-                          sr.serviceDescription AS Issue,
-                          c.customerFname + ' ' + c.customerLname AS Customer,
-                          e.modelNo AS EngineModel
-                          FROM ServiceRequest sr
-                          INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                          INNER JOIN Customer c ON e.customerID = c.customerID
-                          WHERE sr.status = 'Pending'
-                          ORDER BY sr.serviceID";
+                            sr.serviceID AS RequestID,
+                            sr.serviceDescription AS Issue,
+                            c.customerFname + ' ' + c.customerLname AS Customer,
+                            e.modelNo AS EngineModel,
+                            sr.serviceRequestStatus AS Status
+                            FROM ServiceRequest sr
+                            INNER JOIN Engine e ON sr.engineModel = e.modelNo
+                            INNER JOIN Customer c ON e.customerID = c.customerID
+                            ORDER BY 
+                            CASE sr.serviceRequestStatus
+                                WHEN 'Pending' THEN 1
+                                WHEN 'Accepted' THEN 2
+                                WHEN 'Declined' THEN 3
+                                ELSE 4
+                            END,
+                            sr.serviceID";
 
             DataTable dt = new DataTable();
 
@@ -592,23 +600,31 @@ namespace MarineCore.Models
             }
         }
 
-        public DataTable SearchPendingRequests(string searchTerm, string[] exceptionOccur)
+        public DataTable SearchAllServiceRequests(string searchTerm, string[] exceptionOccur)
         {
             string sqlCommand = @"SELECT 
                             sr.serviceID AS RequestID,
                             sr.serviceDescription AS Issue,
                             c.customerFname + ' ' + c.customerLname AS Customer,
-                            e.modelNo AS EngineModel
+                            e.modelNo AS EngineModel,
+                            sr.serviceRequestStatus AS Status
                           FROM ServiceRequest sr
                           INNER JOIN Engine e ON sr.engineModel = e.modelNo
                           INNER JOIN Customer c ON e.customerID = c.customerID
-                          WHERE sr.status = 'Pending'
-                            AND (sr.serviceID LIKE @searchTerm 
+                          WHERE (sr.serviceID LIKE @searchTerm 
                                  OR sr.serviceDescription LIKE @searchTerm
                                  OR c.customerFname LIKE @searchTerm
                                  OR c.customerLname LIKE @searchTerm
+                                 OR sr.serviceRequestStatus LIKE @searchTerm
                                  OR e.modelNo LIKE @searchTerm)
-                          ORDER BY sr.serviceID";
+                          ORDER BY 
+                            CASE sr.serviceRequestStatus
+                                WHEN 'Pending' THEN 1
+                                WHEN 'Accepted' THEN 2
+                                WHEN 'Declined' THEN 3
+                                ELSE 4
+                            END,
+                            sr.serviceID";
 
             DataTable dt = new DataTable();
 
@@ -637,19 +653,22 @@ namespace MarineCore.Models
         public DataTable GetServiceRequestDetails(string requestId, string[] exceptionOccur)
         {
             string sqlCommand = @"SELECT 
-                            sr.serviceID AS RequestID,
-                            c.customerFName + ' ' + c.customerLName AS Customer
-                            e.modelNo AS EngineModel,
-                            s.serviceStatus AS Status,
-                            sr.serviceDescription AS ServiceDescription,
-                            s.dateReceived,
-                            s.typeOfService,
-                            s.reasonForService,
-                            s.estimatedCompletionDate
-                          FROM ServiceRequest sr
-                          INNER JOIN Service s ON sr.serviceID = s.serviceID
-                          INNER JOIN Engine e ON s.engineSerialNo = e.engineSerialNo
-                          INNER JOIN Customer c ON e.customerID = c.customerID
+                            sr.serviceID AS RequestID, 
+                            c.customerFname + ' ' + c.customerLname AS Customer, 
+                            c.emailAddress AS EmailAddress, 
+                            c.cellphoneNo AS Phone, 
+                            c.physicalAddress AS Address, 
+                            e.modelNo AS EngineModel, 
+                            e.engineSerialNo AS SerialNo, 
+                            e.horsePower AS Horsepower, 
+                            e.fuelType AS FuelType, 
+                            e.yearOfManufacture AS Year, 
+                            sr.serviceDescription AS Description, 
+                            sr.serviceRequestStatus AS Status,
+                            sr.comment AS Comment
+                          FROM ServiceRequest sr 
+                          INNER JOIN Engine e ON sr.engineModel = e.modelNo 
+                          INNER JOIN Customer c ON e.customerID = c.customerID 
                           WHERE sr.serviceID = @requestId";
 
             DataTable dt = new DataTable();
@@ -675,6 +694,100 @@ namespace MarineCore.Models
             {
                 exceptionOccur[0] = ex.Message;
                 return null;
+            }
+        }
+
+
+
+        /*Review Service Request*/
+        public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
+        {
+            string sqlCommand = @" 
+                                DECLARE @engineSerialNo NVARCHAR(50);
+                                SELECT @engineSerialNo = e.engineSerialNo
+                                FROM ServiceRequest sr
+                                INNER JOIN Engine e ON sr.engineModel = e.modelNo
+                                WHERE sr.serviceID = @requestId;
+
+                                INSERT INTO Service (
+                                  serviceID,
+                                  dateReceived,
+                                  reasonForService,
+                                  estimatedCompletionDate,
+                                  serviceStatus,
+                                  engineSerialNo,
+                                  dateLastUpdated)
+                               SELECT 
+                               @requestId,
+                               GETDATE(),
+                               sr.serviceDescription,
+                               DATEADD(day, 7, GETDATE()),
+                              'In Progress',
+                               @engineSerialNo,
+                               GETDATE()
+                               FROM ServiceRequest sr
+                               WHERE sr.serviceID = @requestId;
+
+                               UPDATE ServiceRequest 
+                               SET serviceRequestStatus = 'Accepted', 
+                               comment = @reason 
+                               WHERE serviceID = @requestId;
+                               ";
+
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+                    command.Parameters.AddWithValue("@reason", reason);
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    int rows = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    if (rows > 0)
+                        return 1;
+                    else
+                        return -1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return -2;
+            }
+        }
+
+
+        public int DeclineServiceRequest(string requestId, string reason, string[] exceptionOccur)
+        {
+            try
+            {
+                string sqlCommand = "UPDATE ServiceRequest SET serviceRequestStatus = 'Declined', comment = @reason WHERE serviceID = @requestId";
+
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+                    command.Parameters.AddWithValue("@reason", reason);
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    int rows = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    return rows > 0 ? 1 : -1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return -2;
             }
         }
     }

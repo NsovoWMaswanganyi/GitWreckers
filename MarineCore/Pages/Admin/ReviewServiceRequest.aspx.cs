@@ -1,0 +1,152 @@
+﻿using System;
+using System.Data;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using MarineCore.Models;
+
+namespace MarineCore.Pages.Admin
+{
+    public partial class ReviewServiceRequest : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                string requestId = Request.QueryString["id"];
+
+                if (string.IsNullOrEmpty(requestId))
+                {
+                    Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
+                    return;
+                }
+
+                LoadRequestDetails(requestId);
+            }
+        }
+
+        private void LoadRequestDetails(string requestId)
+        {
+            Controller controller = new Controller();
+            string[] exceptionOccur = new string[1];
+
+            DataTable dt = controller.GetServiceRequestDetails(requestId, exceptionOccur);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                lblMessage.Text = "Request not found or an error occurred.";
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+                return;
+            }
+
+            DataRow row = dt.Rows[0];
+
+            lblRequestID.Text = row["RequestID"].ToString();
+            lblCustomer.Text = row["Customer"].ToString();
+            lblEmail.Text = row["EmailAddress"].ToString();
+            lblPhone.Text = row["Phone"].ToString();
+            lblAddress.Text = row["Address"].ToString();
+            lblEngineModel.Text = row["EngineModel"].ToString();
+            lblSerialNo.Text = row["SerialNo"].ToString();
+            lblHorsepower.Text = row["Horsepower"].ToString();
+            lblFuelType.Text = row["FuelType"].ToString();
+            lblYear.Text = row["Year"].ToString();
+            lblDescription.Text = row["Description"].ToString();
+
+            string status = row["Status"].ToString();
+
+            if (status == "Pending")
+            {
+                btnAccept.Enabled = true;
+                btnDecline.Enabled = true;
+                txtReason.Enabled = true;
+                lblStatusMessage.Text = "This request is pending review.";
+                lblStatusMessage.CssClass = "text-warning";
+            }
+            else
+            {
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+                lblStatusMessage.Text = $"This request has been {status.ToLower()}.";
+                lblStatusMessage.CssClass = status == "Accepted" ? "text-success" : "text-danger";
+            }
+        }
+
+        protected void btnAccept_Click(object sender, EventArgs e)
+        {
+            string requestId = Request.QueryString["id"];
+
+            if (string.IsNullOrEmpty(requestId))
+            {
+                Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
+                return;
+            }
+
+            Controller controller = new Controller();
+            string[] exceptionOccur = new string[1];
+
+            int result = controller.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
+
+            if (result == 1)
+            {
+                lblMessage.Text = $"Service request {requestId} has been ACCEPTED successfully!";
+                lblMessage.CssClass = "alert alert-success";
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+            }
+            else if (result == -2)
+            {
+                lblMessage.Text = "Database error: " + exceptionOccur[0];
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+            }
+            else
+            {
+                lblMessage.Text = "Failed to accept request. Please try again.";
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+            }
+        }
+
+        protected void btnDecline_Click(object sender, EventArgs e)
+        {
+            string requestId = Request.QueryString["id"];
+
+            if (string.IsNullOrEmpty(requestId))
+            {
+                Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
+                return;
+            }
+
+            Controller controller = new Controller();
+            string[] exceptionOccur = new string[1];
+
+            int result = controller.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
+
+            if (result == 1)
+            {
+                lblMessage.Text = $"Service request {requestId} has been DECLINED.";
+                lblMessage.CssClass = "alert alert-warning";
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+            }
+            else if (result == -2)
+            {
+                lblMessage.Text = "Database error: " + exceptionOccur[0];
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+            }
+            else
+            {
+                lblMessage.Text = "Failed to decline request. Please try again.";
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+            }
+        }
+    }
+}

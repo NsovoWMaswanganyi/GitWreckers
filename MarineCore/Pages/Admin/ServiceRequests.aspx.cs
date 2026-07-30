@@ -1,27 +1,30 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using MarineCore.Models;
 
 namespace MarineCore.Pages.Admin
 {
-    public partial class PendingServiceRequests : System.Web.UI.Page
+    public partial class ServiceRequests : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                LoadPendingRequests();
+                LoadServiceRequests();
             }
         }
 
-        private void LoadPendingRequests()
+        private void LoadServiceRequests()
         {
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetPendingServiceRequests(exceptionOccur);
+            DataTable dt = controller.GetAllServiceRequests(exceptionOccur);
 
             if (dt == null)
             {
@@ -61,14 +64,14 @@ namespace MarineCore.Pages.Admin
 
             if (string.IsNullOrEmpty(searchTerm))
             {
-                LoadPendingRequests();
+                LoadServiceRequests();
                 return;
             }
 
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchPendingRequests(searchTerm, exceptionOccur);
+            DataTable dt = controller.SearchAllServiceRequests(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
