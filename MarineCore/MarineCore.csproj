@@ -4536,6 +4536,7 @@
     <Content Include="Pages\Authentication\Signup.aspx" />
     <Content Include="Pages\Customer\CustomerDashboard.aspx" />
     <Content Include="Pages\Customer\MakePayment.aspx" />
+    <Content Include="Pages\Customer\RegistrationConfirmation.aspx" />
     <Content Include="Pages\Customer\SubmitServiceRequest.aspx" />
     <Content Include="Pages\Customer\ViewEngines.aspx" />
     <Content Include="Pages\Customer\ViewServiceStatus.aspx" />
@@ -4713,6 +4714,13 @@
     </Compile>
     <Compile Include="Pages\Customer\MakePayment.aspx.designer.cs">
       <DependentUpon>MakePayment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\RegistrationConfirmation.aspx.cs">
+      <DependentUpon>RegistrationConfirmation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\RegistrationConfirmation.aspx.designer.cs">
+      <DependentUpon>RegistrationConfirmation.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Customer\SubmitServiceRequest.aspx.cs">
       <DependentUpon>SubmitServiceRequest.aspx</DependentUpon>
