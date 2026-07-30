@@ -79,11 +79,10 @@
                             <span class="details-label">Description:</span> 
                             <asp:Label ID="lblDescription" runat="server" CssClass="details-value" Text=""></asp:Label> 
                         </div> 
-                        <div class="details-row"> 
-                            <span class="details-label">Request Type:</span> 
-                            <asp:Label ID="lblRequestType" runat="server" CssClass="details-value" Text=""></asp:Label> 
-                        </div> 
+                        
                     </div> 
+
+                    <asp:Label ID="lblStatusMessage" runat="server" CssClass="mb-2 d-block fw-bold"></asp:Label>
  
                     <div class="reason-section pt-5"> 
                        <asp:TextBox ID="txtReason" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control reason-textbox" placeholder="Please provide a reason for your final decision:"></asp:TextBox> 

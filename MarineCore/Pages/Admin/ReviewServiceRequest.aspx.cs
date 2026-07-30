@@ -52,7 +52,25 @@ namespace MarineCore.Pages.Admin
             lblFuelType.Text = row["FuelType"].ToString();
             lblYear.Text = row["Year"].ToString();
             lblDescription.Text = row["Description"].ToString();
-            lblRequestType.Text = row["RequestType"].ToString();
+
+            string status = row["Status"].ToString();
+
+            if (status == "Pending")
+            {
+                btnAccept.Enabled = true;
+                btnDecline.Enabled = true;
+                txtReason.Enabled = true;
+                lblStatusMessage.Text = "This request is pending review.";
+                lblStatusMessage.CssClass = "text-warning";
+            }
+            else
+            {
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+                lblStatusMessage.Text = $"This request has been {status.ToLower()}.";
+                lblStatusMessage.CssClass = status == "Accepted" ? "text-success" : "text-danger";
+            }
         }
 
         protected void btnAccept_Click(object sender, EventArgs e)
@@ -68,16 +86,16 @@ namespace MarineCore.Pages.Admin
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            // This now creates the Service record 
-            int result = controller.AcceptServiceRequest(requestId, exceptionOccur);
+            int result = controller.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
 
             if (result == 1)
             {
-                lblMessage.Text = $"Service request {requestId} has been ACCEPTED successfully!"; 
+                lblMessage.Text = $"Service request {requestId} has been ACCEPTED successfully!";
                 lblMessage.CssClass = "alert alert-success";
                 lblMessage.Visible = true;
                 btnAccept.Enabled = false;
                 btnDecline.Enabled = false;
+                txtReason.Enabled = false;
             }
             else if (result == -2)
             {
@@ -106,7 +124,7 @@ namespace MarineCore.Pages.Admin
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            int result = controller.DeclineServiceRequest(requestId, exceptionOccur);
+            int result = controller.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
 
             if (result == 1)
             {
@@ -115,6 +133,7 @@ namespace MarineCore.Pages.Admin
                 lblMessage.Visible = true;
                 btnAccept.Enabled = false;
                 btnDecline.Enabled = false;
+                txtReason.Enabled = false;
             }
             else if (result == -2)
             {

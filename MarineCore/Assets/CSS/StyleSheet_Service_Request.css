@@ -64,7 +64,7 @@
     text-decoration: none;
 }
 
-/*Pending Service Requests*/
+/*Service Requests*/
 .marineTable {
     width: 100%;
     border-collapse: collapse;
@@ -122,6 +122,7 @@
     border: none;
     color: black;
 }
+
 
 @media (max-width: 768px) {
     .white-background {

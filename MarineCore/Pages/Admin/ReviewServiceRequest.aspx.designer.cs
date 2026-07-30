@@ -114,13 +114,13 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Label lblDescription;
 
         /// <summary>
-        /// lblRequestType control.
+        /// lblStatusMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblRequestType;
+        protected global::System.Web.UI.WebControls.Label lblStatusMessage;
 
         /// <summary>
         /// txtReason control.

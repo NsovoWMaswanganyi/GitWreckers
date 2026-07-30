@@ -32,8 +32,9 @@
             <Columns>
                 <asp:BoundField DataField="RequestID" HeaderText="Request ID" />
                 <asp:BoundField DataField="Customer" HeaderText="Customer" />
-                <asp:BoundField DataField="Issue" HeaderText="Service Description" />
                 <asp:BoundField DataField="EngineModel" HeaderText="Engine Model" />
+                <asp:BoundField DataField="Status" HeaderText="Status" />
+
 
             </Columns>
         </asp:GridView>

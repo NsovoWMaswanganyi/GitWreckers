@@ -4522,7 +4522,6 @@
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
-    <Content Include="Pages\Admin\PendingServiceRequests.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
     <Content Include="Pages\Admin\Customer_Information.aspx" />
@@ -4616,13 +4615,6 @@
     </Compile>
     <Compile Include="Pages\Admin\Open_Service_Docket.aspx.designer.cs">
       <DependentUpon>Open_Service_Docket.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Pages\Admin\PendingServiceRequests.aspx.cs">
-      <DependentUpon>PendingServiceRequests.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Pages\Admin\PendingServiceRequests.aspx.designer.cs">
-      <DependentUpon>PendingServiceRequests.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Preview_Invoice.aspx.cs">
       <DependentUpon>Preview_Invoice.aspx</DependentUpon>

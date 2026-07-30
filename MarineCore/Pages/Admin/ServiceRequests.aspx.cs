@@ -15,16 +15,16 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                LoadPendingRequests();
+                LoadServiceRequests();
             }
         }
 
-        private void LoadPendingRequests()
+        private void LoadServiceRequests()
         {
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetPendingServiceRequests(exceptionOccur);
+            DataTable dt = controller.GetAllServiceRequests(exceptionOccur);
 
             if (dt == null)
             {
@@ -64,14 +64,14 @@ namespace MarineCore.Pages.Admin
 
             if (string.IsNullOrEmpty(searchTerm))
             {
-                LoadPendingRequests();
+                LoadServiceRequests();
                 return;
             }
 
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchPendingRequests(searchTerm, exceptionOccur);
+            DataTable dt = controller.SearchAllServiceRequests(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
