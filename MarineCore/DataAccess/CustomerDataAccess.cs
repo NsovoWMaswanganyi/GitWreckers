@@ -5,6 +5,16 @@ using MarineCore.Models;
 
 namespace MarineCore.DataAccess
 {
+    public class Customer
+    {
+        public int customerID { get; set; }
+        public string customerFname { get; set; }
+        public string customerLname { get; set; }
+        public string postalAddress { get; set; }
+        public string physicalAddress { get; set; }
+        public string phoneNumber { get; set; }
+        public string email { get; set; }
+    }
     /// <summary>
     /// Minimal data access for the Customer entity - only a simple lookup-by-ID, used
     /// by A200 for read-only display.
@@ -14,9 +24,9 @@ namespace MarineCore.DataAccess
     /// merge this GetCustomerById method into that file rather than keeping both files -
     /// two classes named MarineCore.DataAccess.CustomerDataAccess will fail to compile.
     /// </summary>
-    public static class CustomerDataAccess
+    public class CustomerDataAccess
     {
-        public static Customer GetCustomerById(int customerId)
+        public Customer GetCustomerById(int customerId)
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
@@ -48,6 +58,66 @@ namespace MarineCore.DataAccess
             }
 
             return null;
+        }
+        public DataTable getAllCustomers()
+        {
+            DataTable allCustomers = new DataTable();
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                string query = @"
+                    SELECT customerID, customerFname, customerLname
+                    FROM Customer
+                    ORDER BY customerLname, customerFname";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                
+                SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+                adapter.Fill(allCustomers);
+            }
+
+            return allCustomers;
+        }
+        public DataTable searchCustomer(string searchText)
+        {
+            DataTable matchingCustomers = new DataTable();
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                string query = @"
+                    SELECT customerID, customerFname, customerLname
+                    FROM Customer
+                    WHERE customerFname LIKE @Search
+                       OR customerLname LIKE @Search";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@Search", "%" + searchText + "%");
+
+                SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+                adapter.Fill(matchingCustomers);
+            }
+
+            return matchingCustomers;
+        }
+        public bool updateCustomer(int customerID, string cellphoneNo, string emailAddress)
+        {
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                string query = @"UPDATE Customer
+                         SET cellphoneNo = @cellphoneNo,
+                             emailAddress = @emailAddress
+                         WHERE customerID = @customerID";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+
+                cmd.Parameters.AddWithValue("@cellphoneNo", cellphoneNo);
+                cmd.Parameters.AddWithValue("@emailAddress", emailAddress);
+                cmd.Parameters.AddWithValue("@customerID", customerID);
+
+                conn.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
         }
     }
 }
