@@ -70,5 +70,8 @@
     </asp:Table>
     
     <asp:Button ID="btnSubmit" runat="server" Text="Submit" />
+    <br />
+
+    <asp:Label ID="lblMessage" runat="server" ForeColor="Green"></asp:Label>
 
 </asp:Content>

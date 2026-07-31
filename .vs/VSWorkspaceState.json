@@ -6,6 +6,6 @@
     "\\MarineCore\\Database\\02Migrations",
     "\\MarineCore\\Database\\03Seed"
   ],
-  "SelectedNode": "\\MarineCore\\Database\\03Seed\\000_populate_dataDBTables.sql",
+  "SelectedNode": "\\MarineCore\\Database\\02Migrations\\002_update_Service_Table.sql",
   "PreviewInSolutionExplorer": false
 }
