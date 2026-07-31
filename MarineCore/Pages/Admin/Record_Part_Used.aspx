@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
              <div>
-    <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
+    <asp:LinkButton ID="lBtnBack" runat="server" CausesValidation="false" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
 </div>
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>
@@ -49,7 +49,6 @@
                                     <asp:TextBox ID="txtPartName" runat="server" Text='<%# Eval("partName") %> ' ></asp:TextBox><br />
                                     <asp:Label ID="lblPartQuantity" runat="server" Text="Quantity: "></asp:Label><br />
                                     <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true"></asp:TextBox><br />
-                                    <!--<asp:CustomValidator ID="CustomValidator_DB_Quantity" runat="server" OnServerValidate="CustomValidator_DB_Quantity_ServerValidate" ErrorMessage="Value greater than the current stock" ControlToValidate="txtPartQuantity" ForeColor="Red"></asp:CustomValidator>-->
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>
@@ -63,7 +62,7 @@
             <section>
                 <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
                     <ItemTemplate>
-                        <asp:LinkButton ID="lbtnCell" runat="server" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
+                        <asp:LinkButton ID="lbtnCell" runat="server" CausesValidation="false" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
                              <asp:Image ID="imgEnginePart" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfPart")) %>' Width="80px" AlternateText="Engine Part Image"/>
                              <p><%# Eval("partName") %></p>
                              <div class="tooltip_text_dataList">
@@ -77,7 +76,7 @@
                 </asp:DataList>
             </section>
         </div> 
-        <asp:LinkButton ID="LbtnAdd_Parts" runat="server" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
+        <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
         <div class="similar_background_div_buttons">
              <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click"/>
 

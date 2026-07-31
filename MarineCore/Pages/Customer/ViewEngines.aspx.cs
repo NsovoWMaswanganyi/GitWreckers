@@ -79,6 +79,19 @@ namespace MarineCore.Pages.Customer
             litFuelType.Text = engine.FuelType;
             litNotes.Text = string.IsNullOrWhiteSpace(engine.Notes) ? "-" : engine.Notes;
 
+            if (engine.HasPicture)
+            {
+                imgEngineDetail.ImageUrl = "~/Handlers/ImageHandler.ashx?entity=engine&id=" +
+                    Server.UrlEncode(engine.EngineSerialNo);
+                imgEngineDetail.Visible = true;
+                iconEngineDetail.Visible = false;
+            }
+            else
+            {
+                imgEngineDetail.Visible = false;
+                iconEngineDetail.Visible = true;
+            }
+
             // A400 (View service status) takes the engine serial number as a query string parameter
             lnkViewServiceStatus.NavigateUrl = "ViewServiceStatus.aspx?serialNo=" +
                 Server.UrlEncode(engine.EngineSerialNo);

@@ -12,7 +12,10 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-          
+            if (Session["Invoice_Generating"] != null && (bool)Session["Invoice_Generating"] == true)
+            {
+                Session["Invoice_Generating"] = false;
+            }
         }
         protected void ListViewService_ItemCommand(object sender, ListViewCommandEventArgs e)
         {

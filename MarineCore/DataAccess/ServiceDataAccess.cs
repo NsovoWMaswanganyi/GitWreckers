@@ -77,16 +77,18 @@ namespace MarineCore.DataAccess
 
         /// <summary>
         /// Returns the most recent service record for a specific engine, or null if
-        /// that engine has no service history yet.
+        /// that engine has no service history yet. Ties (same dateReceived) are broken
+        /// by the highest serviceID, on the assumption that a later-inserted row is the
+        /// more recent one.
         /// </summary>
         public static Service GetLatestServiceForEngine(string engineSerialNo)
         {
             const string query = @"
-                SELECT TOP 1 serviceID, engineSerialNo, dateReceived, typeOfService,
-                       reasonForService, estimatedCompletionDate, serviceStatus
+                SELECT TOP 1 serviceID, engineSerialNo, dateReceived,
+                       reasonForService, estimatedCompletionDate, serviceStatus, dateLastUpdated
                 FROM Service
                 WHERE engineSerialNo = @EngineSerialNo
-                ORDER BY dateReceived DESC";
+                ORDER BY dateReceived DESC, serviceID DESC";
 
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -103,12 +105,15 @@ namespace MarineCore.DataAccess
                             ServiceID = Convert.ToInt32(reader["serviceID"]),
                             EngineSerialNo = reader["engineSerialNo"].ToString(),
                             DateReceived = Convert.ToDateTime(reader["dateReceived"]),
-                            TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
+                            //TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
                             ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
                             EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
                                 ? (DateTime?)null
                                 : Convert.ToDateTime(reader["estimatedCompletionDate"]),
-                            ServiceStatus = reader["serviceStatus"].ToString()
+                            ServiceStatus = reader["serviceStatus"].ToString(),
+                            DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value
+                                ? (DateTime?)null
+                                : Convert.ToDateTime(reader["dateLastUpdated"])
                         };
                     }
                 }
