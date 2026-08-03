@@ -46,12 +46,12 @@ namespace MarineCore.DataAccess
                     {
                         return new Customer
                         {
-                            CustomerID = Convert.ToInt32(reader["customerID"]),
-                            CustomerFname = reader["customerFname"].ToString(),
-                            CustomerLname = reader["customerLname"].ToString(),
-                            PhysicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
-                            CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
-                            EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
+                            customerID = Convert.ToInt32(reader["customerID"]),
+                            customerFname = reader["customerFname"].ToString(),
+                            customerLname = reader["customerLname"].ToString(),
+                            physicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
+                            phoneNumber = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
+                            email = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
                         };
                     }
                 }

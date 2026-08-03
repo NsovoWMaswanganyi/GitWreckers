@@ -47,12 +47,16 @@ namespace MarineCore.Pages.Admin
 
             if (updated)
             {
-                lblMessage.Text = "Customer updated successfully.";
+                lblMessage.Text = "Your information was successfully updated.";
             }
             else
             {
                 lblMessage.Text = "Update failed.";
             }
+        }
+        protected void btnRegisterEngine_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/Pages/Admin/RegisterEngine.aspx?id=" + Request.QueryString["id"]);
         }
     }
 }
