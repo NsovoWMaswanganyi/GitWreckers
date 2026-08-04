@@ -1,22 +1,12 @@
 --  ======================
 -- DO THIS BEFORE RUNNING THIS
 
--- 1. Run the 001_update_ServiceDocket_Table file in the migration folder
-
--- 2. In Object Explorer, expand your database → expand Tables.
--- 3. Right‑click the table you want to modify → choose Design. [The tables are Service, ServiceDocket, ServiceNote, ServiceRequest, Part. Do each one by one]
--- 4. In the design grid, click on the column you want to set as identity (usually a primary key like ID). [e.g for the Service table it'll be the serviceID]
--- 5. In the Column Properties pane (bottom of the window):
--- 6.Find Identity Specification. Expand it.
--- 7. Set (Is Identity) to Yes.
--- 8. Set Identity Increment (default is 1). [Leave it as 1]
--- 9. Set Identity Seed (default is 1). [For Service, make it 1000] [For ServiceDocket, make it 100] [For ServiceNote, leave it as 1] [For ServiceRequest, make it 1000] [For Part, make it 200001]
--- 10. Save the changes (Ctrl+S or click the save icon).
--- 11. There is an image in the assets folder which is called engine_picture.png and a folder called Engine_Parts, move them to the root of your C drive [C:\engine_picture.png] [C:\Engine_Parts\...]
---12. Now you can run it
+-- 1. There is an image in the assets folder which is called engine_picture.png and a folder called Engine_Parts, move them to the root of your C drive [C:\engine_picture.png] [C:\Engine_Parts\...]
+--2. Now you can run it
 
 USE MarineCoreDB;
 GO
+
 
 INSERT INTO Customer VALUES ('Liam', 'Johnson', 'liamjohnson@gmail.com', '+27 82 345 6789', '45 Ocean View Drive, Summerstrand, Port Elizabeth, South Africa'),
 ('Sophia', 'Miller', 'sophiamiller@yahoo.com', '+27 83 987 6543', '12 Greenfields Avenue, Rondebosch, Cape Town, South Africa'),

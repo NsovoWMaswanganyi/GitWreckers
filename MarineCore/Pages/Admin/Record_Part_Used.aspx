@@ -32,6 +32,7 @@
                         <asp:Repeater ID="rptFields_Parts" runat="server">
                             <ItemTemplate>
                                 <div class="used_part_entry">
+                                    <asp:LinkButton ID="LbtnDelete_Parts" runat="server" CausesValidation="false" OnClick="LbtnDelete_Parts_Click" CssClass="notification_sample"><i class="bi bi-dash-circle"></i></asp:LinkButton>
                                     <asp:Label ID="lblserviceID" runat="server" Text="Service ID: "></asp:Label><br />
                                     <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" Text='<%# Eval("serviceID") %>'></asp:TextBox><br />
                                     <asp:Label ID="lblDocketID" runat="server" Text="Docket ID: "></asp:Label><br />        

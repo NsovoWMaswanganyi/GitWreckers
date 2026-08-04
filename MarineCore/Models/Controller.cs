@@ -183,6 +183,88 @@ namespace MarineCore.Models
 
             }
         }
+        public int Invoice_Generation(string serviceID, string jobRefNum, string invoiceDate, string[] exceptionOccur)
+        {
+            string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
+            string sqlCommand = "INSERT into [Invoice] (workshopName, jobNumberReference, invoiceDate, subTotal, isPayed, VAT, customerID, serviceID)  VALUES ('MarineCore Auto Workshop', @jobRefNum, @date, @subTotal, 0, @VAT ,@customerID, @serviceID)";
+
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@jobRefNum", "MCW-2026-"+jobRefNum);
+                command.Parameters.AddWithValue("@date", invoiceDate);
+                command.Parameters.AddWithValue("@customerID", InvoiceValues[0]);
+                command.Parameters.AddWithValue("@subTotal", InvoiceValues[1] + InvoiceValues[2]);
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                command.Parameters.AddWithValue("@VAT", (double.Parse(InvoiceValues[1]) + double.Parse(InvoiceValues[2]))*0.15);
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+                    if (code == 1)
+                        return 1;
+                    else
+                        return -1;
+
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+
+                }
+
+            }
+        }
+        private string[] InvoiceGenerateInfo(string serviceID)
+        {
+            string[] values = new string[3];
+            string sqlCommand = "SELECT customerID FROM ServiceRequest WHERE serviceID=@serviceID";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    connection.Close();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        values[0]=result.ToString();
+                        CalculatingTotal(values, serviceID);
+                    }
+                    
+                }
+                catch (Exception ex)
+                {
+                    // Handle database exceptions/log errors here
+                    values[0] = "0";
+                }
+                return values;
+            }
+        }
+        private void CalculatingTotal(string[] values, string serviceID)
+        {
+            string sqlCommand = "SELECT (SELECT SUM(servicePrice) FROM ServiceDocket WHERE serviceID = @serviceID) AS ServicePrice, (SELECT SUM(Parts.unitCost * PartsUsed.quantityUsed) FROM PartUsed PartsUsed INNER JOIN Part Parts ON PartsUsed.partID = Parts.partID INNER JOIN ServiceDocket ServiceDock ON PartsUsed.docketID = ServiceDock.docketID WHERE ServiceDock.serviceID = @serviceID) AS PartPrice";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+
+                    while (reader.Read())
+                    {
+                        
+                        values[1] = reader["ServicePrice"].ToString();
+                        values[2] = reader["PartPrice"].ToString();
+                    }
+                    connection.Close();
+                }
+                
+            }
+        }
         public string[] NotificationDetails(string serviceID)
         {
             string[] values = new string[3];
@@ -268,40 +350,41 @@ namespace MarineCore.Models
         }
         public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
         {
-            string[] outcome_of_Quantity = Quantity_CheckDB(partID,quantity).Split(',');
+
+            string[] outcome_of_Quantity = Quantity_CheckDB(partID, quantity).Split(',');
             if (outcome_of_Quantity[0] != "false")
             {
-                if (Decrease_Part_QuantityAtHand(partID, outcome_of_Quantity[1]))
+                connection.Open();
+                SqlTransaction transaction = connection.BeginTransaction();
+                try
                 {
-                    string sqlCommand = "INSERT into [PartUsed] VALUES (@partID, @docketID, @quantity)";
-                    using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                    Decrease_Part_QuantityAtHand(partID, outcome_of_Quantity[1], transaction);
+                    PartsUsedInsert(partID, docketID, quantity, transaction);
+                    transaction.Commit();
+                    return 1;
+                }
+                catch (Exception ex)
+                {
+                    try
                     {
-                        command.Parameters.AddWithValue("@partID", partID);
-                        command.Parameters.AddWithValue("@docketID", docketID);
-                        command.Parameters.AddWithValue("@quantity", quantity);
-
-                        try
-                        {
-                            connection.Open();
-                            int code = command.ExecuteNonQuery();
-                            connection.Close();
-                            if (code == 1)
-                                return 1;
-                            else
-                                return -1;
-                        }
-                        catch (SqlException ex)
-                        {
-                            exceptionOccur[0] = ex.Message;
-                            return -2;
-
-                        }
+                        transaction.Rollback();
+                        exceptionOccur[0] =  ex.Message;
+                        return -11;
+                    }
+                    catch (Exception rollbackEx)
+                    {
+                        exceptionOccur[0] = rollbackEx.Message + ex.Message;
+                        return -2;
                     }
                 }
-                else return -1;
-                 
+                finally
+                {
+                    if (connection != null && connection.State != System.Data.ConnectionState.Closed)
+                    {
+                        connection.Close();
+                    }
+                }
                 
-
             }
             else
             {
@@ -315,6 +398,8 @@ namespace MarineCore.Models
                     return -2;
                 }
             }
+
+            
                 
 
             
@@ -327,59 +412,58 @@ namespace MarineCore.Models
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
-                try
+                connection.Open();
+                object result = command.ExecuteScalar();
+                connection.Close();
+                if (result != null && result != DBNull.Value)
                 {
-                    connection.Open();
-                    object result = command.ExecuteScalar();
-                    connection.Close();
-                    if (result != null && result != DBNull.Value)
+                    databaseValue = Convert.ToInt32(result);
+                    newQuantity = Convert.ToInt32(quantity);
+                    if (newQuantity < databaseValue && newQuantity > 0)
                     {
-                        databaseValue = Convert.ToInt32(result);
-                        newQuantity = Convert.ToInt32(quantity);
-                        if (newQuantity < databaseValue && newQuantity > 0)
-                        {
-                            int value = databaseValue - newQuantity;
-                            return "true," + value;
-                        }
-                        else if (newQuantity > databaseValue) return "false,1";
-
+                        int value = databaseValue - newQuantity;
+                        return "true," + value;
                     }
-                    return "false,0";
+                    else if (newQuantity > databaseValue || newQuantity < 0) return "false,1";
+
                 }
-                catch (Exception ex)
-                {
-                    // Handle database exceptions/log errors here
-                    return "false,"+ex.Message;
-                }
+                return "false,0";
             }
         }
-        private bool Decrease_Part_QuantityAtHand(string partID, string newQuantity)
+        private void Decrease_Part_QuantityAtHand(string partID, string newQuantity, SqlTransaction transaction)
         {
             string sqlCommand = "UPDATE Part SET quantityInHand = @NewQuantity WHERE partID = @partID";
 
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection, transaction))
             {
                 command.Parameters.AddWithValue("@NewQuantity", newQuantity);
                 command.Parameters.AddWithValue("@partID",partID);
-                try { 
-                    connection.Open();
-                    command.ExecuteNonQuery();
-                    connection.Close();
-                    return true;
-                }catch(Exception ex)
-                {
-                    return false;
-                }
-                
+                //connection.Open();
+                command.ExecuteNonQuery();
+                //connection.Close();
+
             }
 
+        }
+        private void PartsUsedInsert(string partID,string docketID, string quantity, SqlTransaction transaction)
+        {
+            string sqlCommand = "INSERT into [PartUsed] VALUES (@docketID, @partID, @quantity)";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection, transaction))
+            {
+                command.Parameters.AddWithValue("@partID", partID);
+                command.Parameters.AddWithValue("@docketID", docketID);
+                command.Parameters.AddWithValue("@quantity", quantity);
+                //connection.Open();
+                command.ExecuteNonQuery();
+                //connection.Close();
+            }
         }
 
         public void LoadServices(string serviceID, Repeater rptCategories)
         {
 
             //string sql = "SELECT * FROM ServiceDocket INNER JOIN Service ON Service.serviceID=ServiceDocket.serviceID WHERE serviceID=@serviceID";
-            string sql = "SELECT servicePrice,serviceTypePerformed,problemSolved, problemEncountered FROM ServiceDocket WHERE serviceID=@serviceID";
+            string sql = "SELECT docketID, servicePrice,serviceTypePerformed,problemSolved, problemEncountered FROM ServiceDocket WHERE serviceID=@serviceID";
 
             using (SqlCommand command = new SqlCommand(sql, connection))
             {
@@ -396,8 +480,26 @@ namespace MarineCore.Models
                 rptCategories.DataBind();
 
             }
-            //CalculateTotals(invoiceId);
+        }
+        public void LoadPartsUSed(string docketID, Repeater rptPartsUSed)
+        {
+            string sql = "SELECT PartUsed.quantityUsed, Part.partName, Part.unitCost FROM Part INNER JOIN PartUsed ON PartUsed.partID=Part.partID WHERE PartUsed.docketID=@docketID";
 
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.AddWithValue("@docketID", docketID);
+
+                SqlDataAdapter data_adapter = new SqlDataAdapter(command);
+
+                DataTable data_table = new DataTable();
+
+                data_adapter.Fill(data_table);
+
+                rptPartsUSed.DataSource = data_table;
+
+                rptPartsUSed.DataBind();
+
+            }
         }
         public string[] Invoice_Info_Query(string[] invoiceDetails,string serviceID)
         {

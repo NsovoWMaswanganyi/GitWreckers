@@ -8,14 +8,16 @@ ALTER TABLE ServiceDocket
 Add servicePrice DECIMAL(10,2), serviceTypePerformed VARCHAR(50);;
 GO
 
-
----  ============
--- Go to the Design of Invoice and change the identity specification and have the seed as 1001 and increment by 1
----- ================
 INSERT INTO Invoice VALUES
 ('MarineCore Auto Workshop',      'MCW-2026-001', '2026-07-01', 5000.00, 1, 750.00, 5750.00, 1, 1000, 'Cash', 5750.00),
 ('MarineCore Auto Workshop', 'MCW-2026-005', '2026-07-10', 2700.00, 0,  405.00, 3105.00, 5, 1004, NULL, 0.00),
 ('MarineCore Auto Workshop',      'MCW-2026-006', '2026-07-12', 5000.00, 1, 750.00, 5750.00, 3, 1005, 'Debit Card',  5750.00);
+GO
+
+-- =========================
+-- Rename problemSolvable column
+-- =========================
+EXEC sp_rename 'ServiceDocket.problemSolvable', 'problemSolved', 'COLUMN';
 GO
 
 UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', problemSolved='Oil leak repaired'  WHERE docketID=100;
@@ -37,11 +39,6 @@ UPDATE ServiceDocket SET servicePrice = 3500.00 WHERE serviceTypePerformed = 'Up
 UPDATE ServiceDocket SET servicePrice = 1200.00 WHERE serviceTypePerformed = 'Overhaul';
 GO
 
--- =========================
--- Rename problemSolvable column
--- =========================
-EXEC sp_rename 'ServiceDocket.problemSolvable', 'problemSolved', 'COLUMN';
-GO
 
 
 -- =======================

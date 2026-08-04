@@ -4615,7 +4615,13 @@
     <Compile Include="Handlers\ImageHandler.ashx.cs">
       <DependentUpon>ImageHandler.ashx</DependentUpon>
     </Compile>
-    <Compile Include="Home.aspx.designer.cs" />
+    <Compile Include="Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
     <Compile Include="DataAccess\DbHelper.cs" />
     <Compile Include="DataAccess\EngineDataAccess.cs" />
     <Compile Include="DataAccess\ServiceDataAccess.cs" />

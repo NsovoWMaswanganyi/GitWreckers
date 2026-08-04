@@ -91,6 +91,7 @@
         <div class="service-group mb-4">
             <span class='badge <%# GetBadge(Eval("serviceTypePerformed").ToString()) %>'>
                 <%# Eval("serviceTypePerformed") %>
+                <asp:Label ID="lblDocketID" runat="server" Text='<%# Eval("docketID") %>' Visible="false"></asp:Label>
             </span>
             <div class="service-item d-flex justify-content-between">
     <span>
@@ -102,12 +103,30 @@
     </strong>
 
 </div>
+            <h4 class='badge <%# GetBadge(Eval("serviceTypePerformed").ToString()) %>'>Parts</h4><br />
+            <asp:Repeater ID="rptPartsUsed" runat="server">
+                <ItemTemplate>
+                     <div class="service-item d-flex justify-content-between">
+                
+                <span>
+                   <h6> <%# Eval("partName") %></h6>                  
+                    
+                </span>
+                <div>
+                    <i><%# Eval("quantityUsed") %> x R<%# Eval("unitCost") %></i><br />
+                    <b><%# String.Format("R {0:N2}", Convert.ToInt32(Eval("quantityUsed")) * Convert.ToInt32(Eval("unitCost"))) %></b>
+                </div>
+            </div>   
+                </ItemTemplate>
+            </asp:Repeater>
+            
 
         </div>
 
     </ItemTemplate>
 
 </asp:Repeater>
+
 
 <!-- =======TOTALS========= -->
 
