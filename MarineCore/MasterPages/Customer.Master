@@ -36,7 +36,7 @@
         <nav>
             <asp:Menu ID="CustomerNavBar" runat="server"  Orientation="Horizontal"  >
                 <Items>
-                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home" NavigateUrl="~/Pages/Customer/Home.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home" NavigateUrl="~/Home.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Dashboad" ToolTip="Dashboad" Value="Dashboad" NavigateUrl="~/Pages/Customer/CustomerDashboard.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Register engine" ToolTip="Engine registration" Value="Register engine"></asp:MenuItem>
                     <asp:MenuItem Text="View Engine" ToolTip="View registered engines" Value="View Engine"></asp:MenuItem>

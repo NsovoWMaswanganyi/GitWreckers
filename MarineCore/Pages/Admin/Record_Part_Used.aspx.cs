@@ -140,6 +140,29 @@ namespace MarineCore.Pages.Admin
                     rptFields_Parts.DataBind();
                 }
             }
+            else
+            {
+                DataTable dtCurrentTable =  new DataTable();
+                DataRow drCurrentRow = null;
+
+                string receivedValue = "";
+                if (Session["Service_SpecificID"] != null)
+                    receivedValue = Session["Service_SpecificID"].ToString();
+
+                drCurrentRow = dtCurrentTable.NewRow();
+                drCurrentRow["serviceID"] = receivedValue;
+                drCurrentRow["partID"] = string.Empty;
+                drCurrentRow["docketID"] = string.Empty;
+                drCurrentRow["partName"] = string.Empty;
+                drCurrentRow["quantity"] = string.Empty;
+                dtCurrentTable.Rows.Add(drCurrentRow);
+
+                // Save back to ViewState and refresh UI
+                ViewState["CurrentTable"] = dtCurrentTable;
+                rptFields_Parts.DataSource = dtCurrentTable;
+                rptFields_Parts.DataBind();
+                lblMessage.Text = "Added a new record";
+            }
         }
         
         protected void DataList_engine_parts_ItemCommand(object source, DataListCommandEventArgs e)
@@ -150,17 +173,13 @@ namespace MarineCore.Pages.Admin
                
                 if (rptFields_Parts.Items.Count > 0)// Verify that your Repeater actually has items rendered on the screen
                 {
-                    //Identify the absolute last item index (Total items minus 1)
                     int lastRowIndex = rptFields_Parts.Items.Count - 1;
 
                     //Target the specific RepeaterItem container representing that last row
                     RepeaterItem lastRow = rptFields_Parts.Items[lastRowIndex];
                     TextBox partID = (TextBox)lastRow.FindControl("txtPartID");
                     TextBox partName = (TextBox)lastRow.FindControl("txtPartName");
-                    //TextBox serviceID = (TextBox)lastRow.FindControl("txtServiceID");
 
-
-                    //drop your values directly into the Text attributes
                     if (partID != null)
                     {
                         partID.Text = argument[0];
@@ -177,7 +196,6 @@ namespace MarineCore.Pages.Admin
                         {
                             data_table.Rows[lastRowIndex]["partID"] = partID;
                             data_table.Rows[lastRowIndex]["partName"] = partName;
-                            //data_table.Rows[lastRowIndex]["serviceID"] = serviceID;
                             ViewState["CurrentTable"] = data_table; // Save updated data state back to ViewState memory
                         }
                     }
@@ -190,6 +208,30 @@ namespace MarineCore.Pages.Admin
             }
         }
 
+        protected void LbtnDelete_Parts_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = (LinkButton)sender;
+            RepeaterItem item = (RepeaterItem)btn.NamingContainer;
+            int itemIndex = item.ItemIndex;
+
+            DataTable data_table = (DataTable)ViewState["CurrentTable"];
+
+            if (data_table != null && data_table.Rows.Count > itemIndex)
+            {
+                if (data_table.Rows.Count > 1)
+                {
+                    data_table.Rows[itemIndex].Delete();
+                    data_table.AcceptChanges();
+                    ViewState["CurrentTable"] = data_table;
+
+                    rptFields_Parts.DataSource = data_table;
+                    rptFields_Parts.DataBind();
+                }
+                else lblMessage.Text = "This is the last record and you need it to record parts used.";
+               
+            }
+
+        }
         protected void btnRecord_Service_Click(object sender, EventArgs e)
         {
 
@@ -201,7 +243,7 @@ namespace MarineCore.Pages.Admin
                      TextBox partID = (TextBox)item.FindControl("txtPartID");
                      DropDownList docketID = (DropDownList)item.FindControl("DropDownList_docketID");
                      TextBox partQuantity = (TextBox)item.FindControl("txtPartQuantity");
-                    //lblMessage.Text = partID.Text +", "+ docketID.SelectedValue+", "+partQuantity.Text;
+                    //lblMessage.Text += partID.Text +", "+ docketID.SelectedValue+", "+partQuantity.Text+ " |  " ;
 
                     Controller controller = new Controller();
                     string[] exceptionOccur = new string[1];
@@ -217,6 +259,11 @@ namespace MarineCore.Pages.Admin
                     else if (code == -1)
                     {
                         lblMessage.Text = "Something went wrong, used parts not recorded";
+                        break;
+                    }
+                    else if (code == -11)
+                    {
+                        lblMessage.Text = "Something went wrong and rolled back changes, used parts not recorded | " + exceptionOccur[0];
                         break;
                     }
 

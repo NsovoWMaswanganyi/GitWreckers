@@ -26,6 +26,7 @@ namespace MarineCore.Pages.Admin
                     LoadInvoice(receivedValue);
                     LoadServices(receivedValue);
                     LoadServices(receivedValue);
+                    LoadPartsUsedInServiceDocket();
                 }
                
             }
@@ -117,53 +118,20 @@ namespace MarineCore.Pages.Admin
         {
             Controller controller = new Controller();
             controller.LoadServices(serviceID, rptCategories);
-
-           
-           //CalculateTotals(invoiceId);
-
         }
-        
-        /*
-        private void CalculateTotals(int invoiceId)
+        private void LoadPartsUsedInServiceDocket()
         {
-            using (SqlConnection con =
-                new SqlConnection(connectionString))
+            Controller controller = new Controller();
+            foreach (RepeaterItem item in rptCategories.Items)
             {
-                string sql = @"
+                if (item.ItemType == ListItemType.Item || item.ItemType == ListItemType.AlternatingItem)
+                {
+                    Label docketID = (Label)item.FindControl("lblDocketID");
+                    Repeater rptPartsUsed = (Repeater)item.FindControl("rptPartsUsed");
 
-        SELECT
-
-            SUM(Price)
-
-        FROM ServiceItems
-
-        WHERE InvoiceID=@InvoiceID";
-
-                SqlCommand cmd =
-                    new SqlCommand(sql, con);
-
-                cmd.Parameters.AddWithValue(
-                    "@InvoiceID",
-                    invoiceId);
-
-                con.Open();
-
-                decimal subtotal =
-                    Convert.ToDecimal(cmd.ExecuteScalar());
-
-                decimal vat = subtotal * 0.15m;
-
-                decimal total = subtotal + vat;
-
-                lblSubtotal.Text =
-                    "R " + subtotal.ToString("N2");
-
-                lblVAT.Text =
-                    "R " + vat.ToString("N2");
-
-                lblTotal.Text =
-                    "R " + total.ToString("N2");
+                    controller.LoadPartsUSed(docketID.Text, rptPartsUsed);
+                }
             }
-        }*/
+        }
     }
 }

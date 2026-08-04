@@ -74,13 +74,13 @@ namespace MarineCore.Pages.Admin
 
         protected void btnUpdate_Service_Click(object sender, EventArgs e)
         {
-            /*Still need updates*/
             if (Page.IsValid)
             {
                 string serviceID = txtServiceID.Text;
                 string dateUpdated = txtDate.Text;
                 string service_status = DropDownList_Status.SelectedValue;
-                
+                string invoiceDate = DateTime.Today.ToString("yyyy-MM-dd");
+
                 string time_update = DateTime.Now.ToString("HH:mm:ss");
                 string[] exception_case = new string[1];
 
@@ -92,6 +92,8 @@ namespace MarineCore.Pages.Admin
                 int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
                 if (code == 1)
                 {
+
+                    controller.Invoice_Generation(serviceID, serviceID, invoiceDate, exception_case);
                     btnViewInvoice.Visible = true;
                     LbtnNotification.Visible = true;
                     Session["Invoice_Generating"] = true;
