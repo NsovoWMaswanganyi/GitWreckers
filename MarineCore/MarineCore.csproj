@@ -4436,6 +4436,7 @@
     <Content Include="Database\02Migrations\006_update_ServiceRequest_Table.sql" />
     <Content Include="Database\03Seed\003_populate_dataDBTables.sql" />
     <Content Include="Database\03Seed\007_addCustomers_and_ServiceRequests.sql" />
+    <Content Include="Home.aspx" />
     <Content Include="packages\bootstrap.5.3.8\bootstrap.png" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.css" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.min.css" />
@@ -4615,7 +4616,13 @@
     <Compile Include="Handlers\ImageHandler.ashx.cs">
       <DependentUpon>ImageHandler.ashx</DependentUpon>
     </Compile>
-    <Compile Include="Home.aspx.designer.cs" />
+    <Compile Include="Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
     <Compile Include="DataAccess\DbHelper.cs" />
     <Compile Include="DataAccess\EngineDataAccess.cs" />
     <Compile Include="DataAccess\ServiceDataAccess.cs" />
