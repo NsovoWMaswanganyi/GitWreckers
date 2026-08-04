@@ -273,7 +273,10 @@ namespace MarineCore.Models
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
                     while (reader.Read())
