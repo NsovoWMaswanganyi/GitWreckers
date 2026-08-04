@@ -4436,6 +4436,7 @@
     <Content Include="Database\02Migrations\006_update_ServiceRequest_Table.sql" />
     <Content Include="Database\03Seed\003_populate_dataDBTables.sql" />
     <Content Include="Database\03Seed\007_addCustomers_and_ServiceRequests.sql" />
+    <Content Include="Home.aspx" />
     <Content Include="packages\bootstrap.5.3.8\bootstrap.png" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.css" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.min.css" />
