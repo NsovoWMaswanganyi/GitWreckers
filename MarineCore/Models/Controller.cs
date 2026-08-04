@@ -564,19 +564,19 @@ namespace MarineCore.Models
                             sr.serviceID AS RequestID,
                             sr.serviceDescription AS Issue,
                             c.customerFname + ' ' + c.customerLname AS Customer,
-                            e.modelNo AS EngineModel,
+                            sr.engineModel AS EngineModel,
                             sr.serviceRequestStatus AS Status
                             FROM ServiceRequest sr
-                            INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                            INNER JOIN Customer c ON e.customerID = c.customerID
-                            ORDER BY 
-                            CASE sr.serviceRequestStatus
+                            INNER JOIN Customer c
+                            ON sr.customerID = c.customerID
+                               ORDER BY
+                               CASE sr.serviceRequestStatus
                                 WHEN 'Pending' THEN 1
                                 WHEN 'Accepted' THEN 2
                                 WHEN 'Declined' THEN 3
                                 ELSE 4
-                            END,
-                            sr.serviceID";
+                                END,
+                                sr.serviceID";
 
             DataTable dt = new DataTable();
 
@@ -606,27 +606,29 @@ namespace MarineCore.Models
                             sr.serviceID AS RequestID,
                             sr.serviceDescription AS Issue,
                             c.customerFname + ' ' + c.customerLname AS Customer,
-                            e.modelNo AS EngineModel,
+                            sr.engineModel AS EngineModel,
                             sr.serviceRequestStatus AS Status
-                          FROM ServiceRequest sr
-                          INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                          INNER JOIN Customer c ON e.customerID = c.customerID
-                          WHERE (sr.serviceID LIKE @searchTerm 
-                                 OR sr.serviceDescription LIKE @searchTerm
-                                 OR c.customerFname LIKE @searchTerm
-                                 OR c.customerLname LIKE @searchTerm
-                                 OR sr.serviceRequestStatus LIKE @searchTerm
-                                 OR e.modelNo LIKE @searchTerm)
-                          ORDER BY 
+                            FROM ServiceRequest sr
+                            INNER JOIN Customer c
+                            ON sr.customerID = c.customerID
+                            WHERE (
+                            CAST(sr.serviceID AS VARCHAR(20)) LIKE @searchTerm
+                            OR sr.serviceDescription LIKE @searchTerm
+                            OR c.customerFname LIKE @searchTerm
+                            OR c.customerLname LIKE @searchTerm
+                            OR sr.engineModel LIKE @searchTerm
+                            OR sr.serviceRequestStatus LIKE @searchTerm
+                            )
+                            ORDER BY
                             CASE sr.serviceRequestStatus
-                                WHEN 'Pending' THEN 1
-                                WHEN 'Accepted' THEN 2
-                                WHEN 'Declined' THEN 3
-                                ELSE 4
+                            WHEN 'Pending' THEN 1
+                            WHEN 'Accepted' THEN 2
+                            WHEN 'Declined' THEN 3
+                            ELSE 4
                             END,
                             sr.serviceID";
 
-            DataTable dt = new DataTable();
+                   DataTable dt = new DataTable();
 
             try
             {
@@ -658,7 +660,7 @@ namespace MarineCore.Models
                             c.emailAddress AS EmailAddress, 
                             c.cellphoneNo AS Phone, 
                             c.physicalAddress AS Address, 
-                            e.modelNo AS EngineModel, 
+                            sr.engineModel AS EngineModel, 
                             e.engineSerialNo AS SerialNo, 
                             e.horsePower AS Horsepower, 
                             e.fuelType AS FuelType, 
@@ -667,8 +669,8 @@ namespace MarineCore.Models
                             sr.serviceRequestStatus AS Status,
                             sr.comment AS Comment
                           FROM ServiceRequest sr 
-                          INNER JOIN Engine e ON sr.engineModel = e.modelNo 
-                          INNER JOIN Customer c ON e.customerID = c.customerID 
+                          INNER JOIN Customer c ON sr.customerID = c.customerID 
+                          INNER JOIN Engine e ON sr.customerID = e.customerID AND sr.engineModel = e.modelNo
                           WHERE sr.serviceID = @requestId";
 
             DataTable dt = new DataTable();
