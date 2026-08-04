@@ -177,16 +177,7 @@
     transition: 0.3s;
 }
 
-.back {
-    width: 70px;
-    height: auto;
-    cursor: pointer;
-    position: absolute;
-    left: 20px;
-    top: 18%;
-    transform: translateY(-50%);
-    cursor: pointer;
-}
+
 
 .details-label {
     font-weight: bold;

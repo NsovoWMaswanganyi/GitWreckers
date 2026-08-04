@@ -388,3 +388,14 @@ nav a.selected {
         width: 180px;
     }
 }
+
+.back {
+    width: 70px;
+    height: auto;
+    cursor: pointer;
+    position: absolute;
+    left: 20px;
+    top: 18%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
