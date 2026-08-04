@@ -30,6 +30,29 @@ namespace MarineCore.Services
             WriteToLog(logFolderPath, message);
         }
 
+        /// <summary>
+        /// A900 (Generate registration confirmation): sends the customer their portal
+        /// login credentials after an account is created.
+        ///
+        /// Deliberately takes username/temporaryPassword as parameters rather than
+        /// generating or looking them up itself - actually creating those values is
+        /// the Users table's job (A600), which the team is still finalising. When A600
+        /// is ready, it should call this same method with whatever it generates; this
+        /// method's job is only to send/log the notification, never to decide the
+        /// credentials.
+        /// </summary>
+        public static void SendWelcomeEmail(
+            string logFolderPath, int customerId, string username, string temporaryPassword, string emailAddress)
+        {
+            string message = string.Format(
+                "[{0}] SIMULATED EMAIL to {1} (CustomerID {2}) - Welcome to MarineCore! " +
+                "Your login details: Username: {3} | Temporary Password: {4}. " +
+                "Please log in and change your password.",
+                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), emailAddress, customerId, username, temporaryPassword);
+
+            WriteToLog(logFolderPath, message);
+        }
+
         private static void WriteToLog(string logFolderPath, string message)
         {
             try

@@ -128,5 +128,45 @@ namespace MarineCore.DataAccess
                 HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1
             };
         }
+        public static bool AddEngine(Engine engine)
+        {
+            const string query = @"
+        INSERT INTO Engine
+        (
+            engineSerialNo,
+            customerID,
+            modelNo,
+            yearOfManufacture,
+            horsepower,
+            fuelType,
+            notes
+        )
+        VALUES
+        (
+            @EngineSerialNo,
+            @CustomerID,
+            @ModelNo,
+            @YearOfManufacture,
+            @Horsepower,
+            @FuelType,
+            @Notes
+        )";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engine.EngineSerialNo;
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = engine.CustomerID;
+                cmd.Parameters.Add("@ModelNo", SqlDbType.VarChar, 50).Value = engine.ModelNo;
+                cmd.Parameters.Add("@YearOfManufacture", SqlDbType.Int).Value = engine.YearOfManufacture;
+                cmd.Parameters.Add("@Horsepower", SqlDbType.Int).Value = engine.Horsepower;
+                cmd.Parameters.Add("@FuelType", SqlDbType.VarChar, 50).Value = engine.FuelType;
+                cmd.Parameters.Add("@Notes", SqlDbType.VarChar).Value = engine.Notes;
+
+                conn.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
     }
 }
