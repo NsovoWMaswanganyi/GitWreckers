@@ -665,23 +665,17 @@ namespace MarineCore.Models
 
         public DataTable GetAllServiceRequests(string[] exceptionOccur)
         {
-                          string sqlCommand = @"SELECT 
-                            sr.serviceID AS RequestID,
-                            sr.serviceDescription AS Issue,
-                            c.customerFname + ' ' + c.customerLname AS Customer,
-                            e.modelNo AS EngineModel,
-                            sr.serviceRequestStatus AS Status
-                            FROM ServiceRequest sr
-                            INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                            INNER JOIN Customer c ON e.customerID = c.customerID
-                            ORDER BY 
-                            CASE sr.serviceRequestStatus
-                                WHEN 'Pending' THEN 1
-                                WHEN 'Accepted' THEN 2
-                                WHEN 'Declined' THEN 3
-                                ELSE 4
-                            END,
-                            sr.serviceID";
+                          string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest)
+                          SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                          FROM RankedRequests rr
+                          INNER JOIN Customer c ON rr.customerID = c.customerID
+                          INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                          ORDER BY rr.serviceID";
 
             DataTable dt = new DataTable();
 
@@ -689,6 +683,11 @@ namespace MarineCore.Models
             {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
                     if (connection.State == System.Data.ConnectionState.Closed)
                     {
                         connection.Open();
@@ -707,37 +706,38 @@ namespace MarineCore.Models
 
         public DataTable SearchAllServiceRequests(string searchTerm, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT 
-                            sr.serviceID AS RequestID,
-                            sr.serviceDescription AS Issue,
-                            c.customerFname + ' ' + c.customerLname AS Customer,
-                            e.modelNo AS EngineModel,
-                            sr.serviceRequestStatus AS Status
-                          FROM ServiceRequest sr
-                          INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                          INNER JOIN Customer c ON e.customerID = c.customerID
-                          WHERE (sr.serviceID LIKE @searchTerm 
-                                 OR sr.serviceDescription LIKE @searchTerm
+            string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine
+                              ),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest
+                             )
+                               SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                               FROM RankedRequests rr
+                               INNER JOIN Customer c ON rr.customerID = c.customerID
+                               INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                               WHERE (CAST(rr.serviceID AS VARCHAR(20)) LIKE @searchTerm
+                                 OR rr.serviceDescription LIKE @searchTerm
                                  OR c.customerFname LIKE @searchTerm
                                  OR c.customerLname LIKE @searchTerm
-                                 OR sr.serviceRequestStatus LIKE @searchTerm
-                                 OR e.modelNo LIKE @searchTerm)
-                          ORDER BY 
-                            CASE sr.serviceRequestStatus
-                                WHEN 'Pending' THEN 1
-                                WHEN 'Accepted' THEN 2
-                                WHEN 'Declined' THEN 3
-                                ELSE 4
-                            END,
-                            sr.serviceID";
+                                 OR re.modelNo LIKE @searchTerm
+                                 OR rr.serviceRequestStatus LIKE @searchTerm)
+                          ORDER BY rr.serviceID";
 
             DataTable dt = new DataTable();
 
-            try
-            {
+             try
+             {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
                     command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
 
                     if (connection.State == System.Data.ConnectionState.Closed)
                     {
@@ -757,24 +757,18 @@ namespace MarineCore.Models
 
         public DataTable GetServiceRequestDetails(string requestId, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT 
-                            sr.serviceID AS RequestID, 
-                            c.customerFname + ' ' + c.customerLname AS Customer, 
-                            c.emailAddress AS EmailAddress, 
-                            c.cellphoneNo AS Phone, 
-                            c.physicalAddress AS Address, 
-                            e.modelNo AS EngineModel, 
-                            e.engineSerialNo AS SerialNo, 
-                            e.horsePower AS Horsepower, 
-                            e.fuelType AS FuelType, 
-                            e.yearOfManufacture AS Year, 
-                            sr.serviceDescription AS Description, 
-                            sr.serviceRequestStatus AS Status,
-                            sr.comment AS Comment
-                          FROM ServiceRequest sr 
-                          INNER JOIN Engine e ON sr.engineModel = e.modelNo 
-                          INNER JOIN Customer c ON e.customerID = c.customerID 
-                          WHERE sr.serviceID = @requestId";
+            string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest)
+
+                          SELECT rr.serviceID AS RequestID, c.customerFname + ' ' + c.customerLname AS Customer, c.emailAddress AS EmailAddress, c.cellphoneNo AS Phone, c.physicalAddress AS Address, re.modelNo AS EngineModel, re.engineSerialNo AS SerialNo, re.horsePower AS Horsepower, re.fuelType AS FuelType, re.yearOfManufacture AS Year, rr.serviceDescription AS Description, rr.serviceRequestStatus AS Status, rr.comment AS Comment
+                          FROM RankedRequests rr
+                          INNER JOIN Customer c ON rr.customerID = c.customerID
+                          INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                          WHERE rr.serviceID = @requestId";
 
             DataTable dt = new DataTable();
 
@@ -783,6 +777,11 @@ namespace MarineCore.Models
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
                     command.Parameters.AddWithValue("@requestId", requestId);
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
 
                     if (connection.State == System.Data.ConnectionState.Closed)
                     {
@@ -806,66 +805,52 @@ namespace MarineCore.Models
 
         /*Review Service Request*/
         public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
-        {
-            string sqlCommand = @" 
-                                DECLARE @engineSerialNo NVARCHAR(50);
-                                SELECT @engineSerialNo = e.engineSerialNo
-                                FROM ServiceRequest sr
-                                INNER JOIN Engine e ON sr.engineModel = e.modelNo
-                                WHERE sr.serviceID = @requestId;
+{
+            string sqlCommand = @"DECLARE @customerID INT, @engineSerialNo NVARCHAR(50);
 
-                                INSERT INTO Service (
-                                  serviceID,
-                                  dateReceived,
-                                  reasonForService,
-                                  estimatedCompletionDate,
-                                  serviceStatus,
-                                  engineSerialNo,
-                                  dateLastUpdated)
-                               SELECT 
-                               @requestId,
-                               GETDATE(),
-                               sr.serviceDescription,
-                               DATEADD(day, 7, GETDATE()),
-                              'In Progress',
-                               @engineSerialNo,
-                               GETDATE()
-                               FROM ServiceRequest sr
-                               WHERE sr.serviceID = @requestId;
+                          -- Get customerID from the request
+                          SELECT @customerID = customerID FROM ServiceRequest WHERE serviceID = @requestId;
 
-                               UPDATE ServiceRequest 
-                               SET serviceRequestStatus = 'Accepted', 
-                               comment = @reason 
-                               WHERE serviceID = @requestId;
-                               ";
+                          -- Get the first engine for this customer (ordered by engineSerialNo)
+                          SELECT TOP 1 @engineSerialNo = engineSerialNo
+                          FROM Engine
+                          WHERE customerID = @customerID
+                          ORDER BY engineSerialNo;
 
+                          INSERT INTO Service (serviceID, dateReceived, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
+                          VALUES (@requestId, GETDATE(), DATEADD(day, 7, GETDATE()), 'Received', @engineSerialNo, GETDATE());
+
+                          UPDATE ServiceRequest
+                          SET serviceRequestStatus = 'Accepted',
+                              comment = @reason
+                          WHERE serviceID = @requestId;";
 
             try
-            {
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.AddWithValue("@requestId", requestId);
-                    command.Parameters.AddWithValue("@reason", reason);
+         {
+        using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+        {
+            command.Parameters.AddWithValue("@requestId", requestId);
+            command.Parameters.AddWithValue("@reason", reason);
 
-                    if (connection.State == System.Data.ConnectionState.Closed)
-                    {
-                        connection.Open();
-                    }
-                    int rows = command.ExecuteNonQuery();
-                    connection.Close();
-
-                    if (rows > 0)
-                        return 1;
-                    else
-                        return -1;
-                }
-            }
-            catch (SqlException ex)
+            if (connection.State == System.Data.ConnectionState.Closed)
             {
-                exceptionOccur[0] = ex.Message;
-                return -2;
+                connection.Open();
             }
+            int rows = command.ExecuteNonQuery();
+            connection.Close();
+
+            if (rows > 0)
+                return 1;
+            else
+                return -1;
         }
+    }
+    catch (SqlException ex)
+    {
+        exceptionOccur[0] = ex.Message;
+        return -2;
+    }
+}
 
 
         public int DeclineServiceRequest(string requestId, string reason, string[] exceptionOccur)
@@ -878,6 +863,11 @@ namespace MarineCore.Models
                 {
                     command.Parameters.AddWithValue("@requestId", requestId);
                     command.Parameters.AddWithValue("@reason", reason);
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
 
                     if (connection.State == System.Data.ConnectionState.Closed)
                     {
