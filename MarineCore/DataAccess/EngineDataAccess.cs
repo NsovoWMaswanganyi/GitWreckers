@@ -130,43 +130,45 @@ namespace MarineCore.DataAccess
         }
         public static bool AddEngine(Engine engine)
         {
-            const string query = @"
-        INSERT INTO Engine
-        (
-            engineSerialNo,
-            customerID,
-            modelNo,
-            yearOfManufacture,
-            horsepower,
-            fuelType,
-            notes
-        )
-        VALUES
-        (
-            @EngineSerialNo,
-            @CustomerID,
-            @ModelNo,
-            @YearOfManufacture,
-            @Horsepower,
-            @FuelType,
-            @Notes
-        )";
+            SqlConnection conn = DbHelper.GetConnection();
 
-            using (SqlConnection conn = DbHelper.GetConnection())
-            using (SqlCommand cmd = new SqlCommand(query, conn))
-            {
-                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engine.EngineSerialNo;
-                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = engine.CustomerID;
-                cmd.Parameters.Add("@ModelNo", SqlDbType.VarChar, 50).Value = engine.ModelNo;
-                cmd.Parameters.Add("@YearOfManufacture", SqlDbType.Int).Value = engine.YearOfManufacture;
-                cmd.Parameters.Add("@Horsepower", SqlDbType.Int).Value = engine.Horsepower;
-                cmd.Parameters.Add("@FuelType", SqlDbType.VarChar, 50).Value = engine.FuelType;
-                cmd.Parameters.Add("@Notes", SqlDbType.VarChar).Value = engine.Notes;
+            string sql = @"INSERT INTO Engine
+                  (engineSerialNo,
+                   modelNo,
+                   yearOfManufacture,
+                   horsePower,
+                   fuelType,
+                   notes,
+                   customerID,
+                   pictureOfEngine)
+                  VALUES
+                  (@engineSerialNo,
+                   @modelNo,
+                   @yearOfManufacture,
+                   @horsePower,
+                   @fuelType,
+                   @notes,
+                   @customerID,
+                   @pictureOfEngine)";
 
-                conn.Open();
+            SqlCommand cmd = new SqlCommand(sql, conn);
 
-                return cmd.ExecuteNonQuery() > 0;
-            }
+            cmd.Parameters.AddWithValue("@engineSerialNo", engine.EngineSerialNo);
+            cmd.Parameters.AddWithValue("@modelNo", engine.ModelNo);
+            cmd.Parameters.AddWithValue("@yearOfManufacture", engine.YearOfManufacture);
+            cmd.Parameters.AddWithValue("@horsePower", engine.Horsepower);
+            cmd.Parameters.AddWithValue("@fuelType", engine.FuelType);
+            cmd.Parameters.AddWithValue("@notes", engine.Notes);
+            cmd.Parameters.AddWithValue("@customerID", engine.CustomerID);
+            cmd.Parameters.Add("@pictureOfEngine", SqlDbType.VarBinary).Value = (object)engine.PictureOfEngine ?? DBNull.Value;
+
+            conn.Open();
+
+            int rows = cmd.ExecuteNonQuery();
+
+            conn.Close();
+
+            return rows > 0;
         }
     }
 }

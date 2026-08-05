@@ -8,69 +8,78 @@
     *= Required
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <asp:Table ID="Table1" runat="server">
-        <asp:TableRow>
-            <asp:TableCell>
-                <asp:Label ID="lblSerialNo" runat="server" Text="Serial Number:*"></asp:Label>
-            </asp:TableCell>
-            <asp:TableCell>
-                <asp:Label ID="lblModel" runat="server" Text="Engine Model:"></asp:Label>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
+    <table>
+        <tr>
+            <td>
+                Serial Number:*
+            </td>
+            <td>
+                Engine Model:
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <asp:TextBox ID="txtSerialNo" runat="server" CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-            <asp:TableCell>
+            </td>
+            <td>
                 <asp:TextBox ID="txtModel" runat="server" CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
-                <asp:Label ID="lblYear" runat="server" Text="Year manufactured:"></asp:Label>
-            </asp:TableCell>
-            <asp:TableCell>
-                <asp:Label ID="lblFuelType" runat="server" Text="Fuel Type:"></asp:Label>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Year manufactured:
+            </td>
+            <td>
+                Fuel Type:
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <asp:TextBox ID="txtYear" runat="server" CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-            <asp:TableCell>
-                <asp:TextBox ID="txtFuelType" runat="server" CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
-                <asp:Label ID="lblHorsepower" runat="server" Text="Horsepower rating:"></asp:Label>
-            </asp:TableCell>
-            <asp:TableCell>
-                <asp:Label ID="lblImage" runat="server" Text="Add engine image:"></asp:Label>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
+            </td>
+            <td>
+                <asp:DropDownList ID="ddlFuelType" runat="server" CssClass="all_input_textbox">
+                    <asp:ListItem>Petrol</asp:ListItem>
+                    <asp:ListItem>Diesel</asp:ListItem>
+                    <asp:ListItem>Hybrid</asp:ListItem>
+                    <asp:ListItem>Electric</asp:ListItem>
+                </asp:DropDownList>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Horsepower rating:
+            </td>
+            <td>
+                Add engine image:
+            </td>
+        </tr>
+        <tr>
+            <td>
                 <asp:TextBox ID="txtHorsepower" runat="server" CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-            <asp:TableCell>
+            </td>
+            <td>
                <!-- add image here-->
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
-                <asp:Label ID="lblNotes" runat="server" Text="Notes:"></asp:Label>
-            </asp:TableCell>
-        </asp:TableRow>
-        <asp:TableRow>
-            <asp:TableCell>
-                <asp:TextBox ID="txtNotes" runat="server"  CssClass="all_input_textbox"></asp:TextBox>
-            </asp:TableCell>
-        </asp:TableRow>
-    </asp:Table>
-    
-    <asp:Button ID="btnSubmit" runat="server" Text="Submit" />
-    <br />
+                <asp:FileUpload ID="enginePicture" runat="server" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Notes:
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <asp:TextBox ID="txtNotes" runat="server" TextMode="MultiLine" Rows="5" CssClass="all_input_textbox"></asp:TextBox>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <asp:Button ID="btnRegiter" runat="server" Text="Submit" OnClick="btnRegister_Click" />
+            </td>
+        </tr>
+    </table>
 
     <asp:Label ID="lblMessage" runat="server" ForeColor="Green"></asp:Label>
 

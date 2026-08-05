@@ -14,6 +14,13 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
+                string customerID = Request.QueryString["id"];
+
+                Inside_Service_Menu.Items[0].NavigateUrl =
+                    "~/Pages/Admin/Register_Engine.aspx?id=" + customerID;
+
+                Inside_Service_Menu.Items[1].NavigateUrl =
+                    "~/Pages/Admin/Customer_Profile.aspx?id=" + customerID;
                 if (Request.QueryString["id"] != null)
                 {
                     int customerId = Convert.ToInt32(Request.QueryString["id"]);

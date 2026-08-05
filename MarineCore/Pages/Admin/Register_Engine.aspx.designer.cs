@@ -15,33 +15,6 @@ namespace MarineCore.Pages.Admin
     {
 
         /// <summary>
-        /// Table1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Table Table1;
-
-        /// <summary>
-        /// lblSerialNo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSerialNo;
-
-        /// <summary>
-        /// lblModel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblModel;
-
-        /// <summary>
         /// txtSerialNo control.
         /// </summary>
         /// <remarks>
@@ -60,24 +33,6 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtModel;
 
         /// <summary>
-        /// lblYear control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblYear;
-
-        /// <summary>
-        /// lblFuelType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblFuelType;
-
-        /// <summary>
         /// txtYear control.
         /// </summary>
         /// <remarks>
@@ -87,31 +42,13 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtYear;
 
         /// <summary>
-        /// txtFuelType control.
+        /// ddlFuelType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtFuelType;
-
-        /// <summary>
-        /// lblHorsepower control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblHorsepower;
-
-        /// <summary>
-        /// lblImage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblImage;
+        protected global::System.Web.UI.WebControls.DropDownList ddlFuelType;
 
         /// <summary>
         /// txtHorsepower control.
@@ -123,13 +60,13 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtHorsepower;
 
         /// <summary>
-        /// lblNotes control.
+        /// enginePicture control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblNotes;
+        protected global::System.Web.UI.WebControls.FileUpload enginePicture;
 
         /// <summary>
         /// txtNotes control.
@@ -141,13 +78,13 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtNotes;
 
         /// <summary>
-        /// btnSubmit control.
+        /// btnRegiter control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSubmit;
+        protected global::System.Web.UI.WebControls.Button btnRegiter;
 
         /// <summary>
         /// lblMessage control.
