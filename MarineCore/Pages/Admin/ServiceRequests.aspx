@@ -27,7 +27,7 @@
         <p>Click on a specific service request to see possible actions.</p>
     </div>
    <div class="white-background">
-        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No Pending service requests found." DataKeyNames="RequestID"> 
+        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found." DataKeyNames="RequestID"> 
 
             <Columns>
                 <asp:BoundField DataField="RequestID" HeaderText="Request ID" />
