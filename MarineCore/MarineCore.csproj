@@ -4861,7 +4861,6 @@
     <Content Include="Scripts\bootstrap.esm.js.map" />
     <Content Include="Scripts\bootstrap.bundle.min.js.map" />
     <Content Include="Scripts\bootstrap.bundle.js.map" />
-    <Content Include="README.md" />
     <Content Include="packages\bootstrap.5.3.8\.signature.p7s" />
     <Content Include="packages\bootstrap.5.3.8\bootstrap.5.3.8.nupkg" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.css.map" />
