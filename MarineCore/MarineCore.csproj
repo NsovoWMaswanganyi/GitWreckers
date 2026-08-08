@@ -4579,8 +4579,11 @@
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
+    <Content Include="Pages\Admin\InvoiceDetails.aspx" />
+    <Content Include="Pages\Admin\Invoices.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
+    <Content Include="Pages\Admin\OutstandingInvoices.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
     <Content Include="Pages\Admin\Customer_Information.aspx" />
@@ -4668,6 +4671,20 @@
     <Compile Include="Pages\Admin\Capture_Payment.aspx.designer.cs">
       <DependentUpon>Capture_Payment.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Admin\InvoiceDetails.aspx.cs">
+      <DependentUpon>InvoiceDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\InvoiceDetails.aspx.designer.cs">
+      <DependentUpon>InvoiceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Invoices.aspx.cs">
+      <DependentUpon>Invoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Invoices.aspx.designer.cs">
+      <DependentUpon>Invoices.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Admin\Notification_Sample.aspx.cs">
       <DependentUpon>Notification_Sample.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4681,6 +4698,13 @@
     </Compile>
     <Compile Include="Pages\Admin\Open_Service_Docket.aspx.designer.cs">
       <DependentUpon>Open_Service_Docket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\OutstandingInvoices.aspx.cs">
+      <DependentUpon>OutstandingInvoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\OutstandingInvoices.aspx.designer.cs">
+      <DependentUpon>OutstandingInvoices.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Preview_Invoice.aspx.cs">
       <DependentUpon>Preview_Invoice.aspx</DependentUpon>
