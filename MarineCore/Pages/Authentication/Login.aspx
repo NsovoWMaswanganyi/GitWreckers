@@ -10,12 +10,12 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
-                 <div class="logo_login">
+        <div class="auth-page auth-page--login">
+                 <div class="logo_login auth-brand">
                     <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
                     <h1>MarineCore</h1>
                 </div>
-            <div class="login_buttons">
+            <div class="login_buttons auth-switch">
                 <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2" StaticSelectedStyle-CssClass="generic_button-selected" DynamicMenuItemStyle-CssClass="generic_button-dropdown">
                     <Items>
                         <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In" NavigateUrl="~/Pages/Authentication/Login.aspx"></asp:MenuItem>
@@ -25,22 +25,23 @@
                 <!--<asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
                 <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />-->
             </div>
-            <div class="login_container">
-                <section class="login_flex_details">
+            <div class="login_container auth-layout">
+                <section class="login_flex_details auth-card">
+                    <div class="auth-card-heading"><span>Welcome back</span><h2>Sign in to your portal</h2><p>Manage your engines, service requests, and invoices in one place.</p></div>
                     <asp:Label ID="lblUsername" runat="server" Text="Username: "></asp:Label><br />
                     <asp:TextBox ID="txtUsername_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes"></asp:TextBox><br />
                     <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="txtUsername_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
                     <asp:Label ID="lblPassword" runat="server" Text="Password: "></asp:Label><br />
                     <asp:TextBox ID="txtPassword_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
                     <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
-                    <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" OnClick="btnSubmit_Click" /><br />
+                    <asp:Button ID="btnSubmit" runat="server" Text="Sign in" CssClass="logout-btn auth-submit" OnClick="btnSubmit_Click" /><br />
                   
                     <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label><br />
                 </section>
                 <section>
-                    <div class="side_image_text_vroom">
+                    <div class="side_image_text_vroom auth-visual">
                         <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/logn_img.png" /> 
-                        <h3>Restoring the vroom to your glory</h3>
+                        <h3>Keep your vessel ready for every voyage.</h3>
                     </div>
                 </section>
 

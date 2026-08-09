@@ -12,103 +12,38 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-<div class="container-fluid px-0 mt-4">
-        
-    <!-- top part of the dashboard -->
- <div class="card shadow-sm rounded-0 mb-0.5">
+<div class="customer-dashboard">
+    <section class="dashboard-welcome">
+        <div><span class="dashboard-kicker">Customer overview</span><h2>Welcome back, <asp:Literal ID="litCustomerName" runat="server" />.</h2><p>Here is the latest on your engines, service work, and account.</p></div>
+        <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx"><i class="bi bi-plus-lg"></i> Book a service</a>
+    </section>
 
-   <div class="card-header bg-light">
-     <h5 class="mb-0">My Service Portal</h5>
-     <small class="text-muted">Summary of your engine services and service requests</small>
-   </div>
+    <section class="dashboard-stats" aria-label="Account summary">
+        <a class="dashboard-stat" href="ViewEngines.aspx"><i class="bi bi-gear-wide-connected"></i><span><small>My engines</small><strong><asp:Label ID="lblTotalEngines" runat="server" Text="0" /></strong><em>Registered with us</em></span></a>
+        <a class="dashboard-stat" href="ViewServiceStatus.aspx"><i class="bi bi-wrench-adjustable"></i><span><small>Active services</small><strong><asp:Label ID="lblActiveJobs" runat="server" Text="0" /></strong><em>Currently being serviced</em></span></a>
+        <a class="dashboard-stat" href="MakePayment.aspx"><i class="bi bi-receipt"></i><span><small>Outstanding invoices</small><strong><asp:Label ID="lblNumOutstandingInvoices" runat="server" Text="0" /></strong><em><asp:Label ID="lblTotalOutstanding" runat="server" Text="R0.00" /> due</em></span></a>
+    </section>
 
-   <div class="card-body">
-     <div class="row">
-
-      <div class="col-md-4 mb-3 mb-md-0">
-        <div class="card shadow-sm text-center h-100">
-           <div class="card-body">
-              <small class="text-muted">My Engines</small>
-              <h2 class="display-4 fw-bold mb-0">
-                  <asp:Label ID="lblTotalEngines" runat="server" Text="0"></asp:Label>
-              </h2>
-              <small class="text-muted">Engines registered with us</small>
-           </div>
+    <section class="dashboard-grid">
+        <div class="dashboard-card dashboard-card--services">
+            <div class="dashboard-card-heading"><div><span>In the workshop</span><h3>Current service activity</h3></div><a href="ViewServiceStatus.aspx">View all <i class="bi bi-arrow-right"></i></a></div>
+            <asp:Panel ID="pnlNoActiveServices" runat="server" CssClass="dashboard-empty"><i class="bi bi-check2-circle"></i><div><strong>No active services</strong><span>Your engines are not currently in the workshop.</span></div></asp:Panel>
+            <asp:Repeater ID="rptActiveServices" runat="server"><ItemTemplate>
+                <a class="dashboard-service-row" href='<%# "ViewServiceStatus.aspx?serialNo=" + Server.UrlEncode(Eval("EngineSerialNo").ToString()) %>'>
+                    <span class="dashboard-service-icon"><i class="bi bi-gear"></i></span><span class="dashboard-service-copy"><strong><%# Eval("ModelNo") %></strong><small>Serial: <%# Eval("EngineSerialNo") %> · Received <%# Eval("DateReceived", "{0:dd MMM yyyy}") %></small></span><span class='<%# GetDashboardStatusClass(Eval("ServiceStatus").ToString()) %>'><%# Eval("ServiceStatus") %></span><i class="bi bi-chevron-right"></i>
+                </a>
+            </ItemTemplate></asp:Repeater>
         </div>
-      </div>
 
-      <div class="col-md-4 mb-3 mb-md-0">
-        <div class="card shadow-sm text-center h-100">
-          <div class="card-body">
-             <small class="text-muted">Active Jobs</small>
-             <h2 class="display-4 fw-bold mb-0">
-                 <asp:Label ID="lblActiveJobs" runat="server" Text="0"></asp:Label>
-             </h2>
-             <small class="text-muted">Currently being serviced</small>
-          </div>
+        <div class="dashboard-card dashboard-card--last-service">
+            <div class="dashboard-card-heading"><div><span>Service history</span><h3>Last serviced engine</h3></div></div>
+            <asp:Panel ID="pnlLastService" runat="server" CssClass="dashboard-last-service">
+                <asp:Panel ID="pnlLastServiceImage" runat="server" CssClass="dashboard-engine-image"><asp:Image ID="imgLastServiced" runat="server" AlternateText="Last serviced engine" /></asp:Panel>
+                <asp:Panel ID="pnlLastServiceFallback" runat="server" CssClass="dashboard-engine-fallback"><i class="bi bi-gear-wide-connected"></i></asp:Panel>
+                <div><span class="dashboard-complete"><i class="bi bi-check-circle-fill"></i> <asp:Label ID="lblServiceStatus" runat="server" /></span><h4><asp:Label ID="lblEngineName" runat="server" /></h4><p>Serial: <asp:Label ID="lblEngineSerial" runat="server" /></p><p>Last updated <asp:Label ID="lblDateServiced" runat="server" /></p></div>
+            </asp:Panel>
+            <asp:Panel ID="pnlNoLastService" runat="server" CssClass="dashboard-empty"><i class="bi bi-clock-history"></i><div><strong>No completed service yet</strong><span>Your completed engine service will appear here.</span></div></asp:Panel>
         </div>
-      </div>
-
-     <div class="col-md-4">
-       <div class="card shadow-sm text-center h-100">
-         <div class="card-body">
-            <small class="text-muted">Outstanding Finalised Invoices</small>
-            <h2 class="display-4 fw-bold mb-0">
-                <asp:Label ID="lblNumOutstandingInvoices" runat="server" Text="0"></asp:Label>
-            </h2>
-
-            <small class="text-muted">Total Outstanding : 
-                <asp:Label ID="lblTotalOutstanding" runat="server" Text="R0"></asp:Label>
-            </small>
-         </div>
-       </div>
-     </div>
-
-     </div>
-   </div>
-</div>
-
-    <!-- Currently being serviced Card -->
-<div class="card shadow-sm rounded-0 mb-0.5">
-
- <div class="card-header bg-light fw-bold">
-   Currently being serviced
- </div>
-
- <div class="card-body">
-   I will add a view here
- </div>
-</div>
-
-
-    <!-- last serviced engine -->
-  <div class ="card shadow-sm rounded-0">
-
-      <div class="card-header bg-light fw-bold">
-          Last successfully serviced engine
-      </div>
-
-      <div class="card-body">
-          <asp:Image ID="imgLastServiced" runat="server" />
-
-          <h6>
-               Engine Name: 
-              <asp:Label ID="lblEngineName" CssClass="fw-bold" runat="server" Text="EngineName"></asp:Label>
-          </h6>
-
-          <h6>
-               Date Serviced: 
-               <asp:Label ID="lblDateServiced" runat="server" Text="Date"></asp:Label>
-          </h6>
-
-           <h6>
-              Service Type: 
-              <asp:Label ID="lblServiceType" runat="server" Text="type"></asp:Label>
-          </h6>
-
-      </div>
-
-  </div>
-
+    </section>
 </div>
 </asp:Content>

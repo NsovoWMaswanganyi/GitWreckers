@@ -21,86 +21,59 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Record_Parts_Used.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Invoice.css"/>  
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/AdminMaster.css"/>
 </head>
 
 
 <body>
     <form id="form1" runat="server">
-            <div class="page">
-                <header>
-        <!-- The circle thingy on the left -->
-                    <div class="logo">
-                        <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
-                        <h2>MarineCore</h2>
-                    </div>
-                    <div class="profile">
-                        <button>
-                            <i class="bi bi-person-circle"></i>
-                            <asp:Label ID="Label1" runat="server" Text="Guest"></asp:Label>
-                        </button>
-                        
-                    </div>
-                    <nav>
-                        <asp:Menu ID="NavigationBar" runat="server" DataSourceID="SiteMapDataSource1" StaticDisplayLevels="2" 
-                            Orientation="Horizontal" StaticSelectedStyle-CssClass="menu-selected" DynamicMenuItemStyle-CssClass="menu-dropdown">
-                            
-                        </asp:Menu> 
-                        <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" />
+            <div class="admin-shell">
+                <header class="admin-header">
+                    <a class="admin-brand" href="<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>" aria-label="MarineCore administration dashboard">
+                        <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="admin-brand-mark" AlternateText="MarineCore"/>
+                        <span class="admin-brand-copy"><strong>MarineCore</strong><small>Operations console</small></span>
+                    </a>
+                    <nav class="admin-nav" aria-label="Administration navigation">
+                        <a href="<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/ManageCustomer.aspx") %>"><i class="bi bi-people"></i><span>Customers</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/Services.aspx") %>"><i class="bi bi-wrench-adjustable"></i><span>Services</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/Invoices.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/Parts.aspx") %>"><i class="bi bi-box-seam"></i><span>Parts</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/ServiceRequests.aspx") %>"><i class="bi bi-clipboard-check"></i><span>Service requests</span></a>
                     </nav>
+                    <div class="admin-actions">
+                        <button type="button" class="admin-icon-action" aria-label="Search"><i class="bi bi-search"></i></button>
+                        <button type="button" class="admin-icon-action" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+                        <button type="button" class="admin-profile"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="Admin"></asp:Label></span></button>
+                        <a class="admin-logout" href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+                    </div>
+                </header>
 
-            <!--<Items>
-                    <asp:MenuItem Text="Home" ToolTip="Welcome" Value="Home"></asp:MenuItem>
-                    <asp:MenuItem Text="Customers" ToolTip="Manage Customers" Value="Customer"></asp:MenuItem>
-                    <asp:MenuItem Text="Services" ToolTip="Manage Services" Value="Services"></asp:MenuItem>
-                    <asp:MenuItem Text="Invoices" ToolTip="Manage Invoices" Value="Invoices"></asp:MenuItem>
-                    <asp:MenuItem Text="Parts" ToolTip="Manage parts" Value="Parts"></asp:MenuItem>
-                    <asp:MenuItem Text="Service Request" ToolTip="Manage service request" Value="Service Request"></asp:MenuItem>
-                </Items>
-            <a href="Default.aspx">Home</a>
-            <a href="Customers.aspx">Customers</a>
-            <a href="Services.aspx">Services</a>
-            <a href="Invoices.aspx">Invoices</a>
-            <a href="Parts.aspx">Parts</a>
-            <a href="Requets.aspx">Service Requests</a>-->
-
-
-            <!-- Search Box -->
-            <div class="search-container">
-                <asp:TextBox ID="TextBox1" runat="server" placeholder="engineReg"></asp:TextBox>
-                <button onclick="searchEngine()">
-                    <!--<i class="bi bi-search"></i>-->
-                </button>
-            </div>
-            <div class="signOut">
-                <button class="logout-btn" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i>Logout</button>
-            </div>
-    </header>
-
-    <div class="mainContainer">
-        <h1>
-            <img class="back" src="\Assets\Images\Imgs_Used_In_UI_Designs\back-icon.png" alt="Back" style="cursor:pointer;" onclick="history.back();" /> 
-
-            <asp:ContentPlaceHolder ID="PageTitle" runat="server">
-
-            </asp:ContentPlaceHolder>
-        </h1>
+    <main class="admin-main">
+        <div class="admin-page-heading">
+            <button type="button" class="admin-back" aria-label="Go back" onclick="history.back();"><i class="bi bi-arrow-left"></i></button>
+            <div><asp:ContentPlaceHolder ID="PageTitle" runat="server"></asp:ContentPlaceHolder></div>
+        </div>
         <asp:ContentPlaceHolder ID="menuLinks" runat="server">
         </asp:ContentPlaceHolder>
-        <div class="container">
-            <section class="mainContent">
+        <div class="admin-layout">
+            <section class="admin-content">
                 <asp:ContentPlaceHolder ID="mainPlaceHolder" runat="server">
 
                 </asp:ContentPlaceHolder>
             </section>
-            <section class="secondContent">
-                <div class="second_content_image_settings">
-                        <!-- Insert the engine picture displayed on our UIs -->
-                    <asp:Image ID="Image2" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder.png" /> 
-                    <button><i class="bi bi-gear"></i></button>
+            <aside class="admin-aside" aria-label="Operations support">
+                <div class="admin-engine-visual">
+                    <span class="admin-engine-visual__eyebrow"><i class="bi bi-speedometer2"></i> Operations at a glance</span>
+                    <asp:Image ID="Image2" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder.png" CssClass="admin-engine-visual__image" AlternateText="Marine engine" />
+                </div>
+                <div class="admin-help">
+                    <i class="bi bi-clipboard2-check"></i>
+                    <div><strong>Keep work moving</strong><span>Review service requests and update dockets from one place.</span></div>
                 </div>                
-            </section>
+            </aside>
         </div>
-    </div>
+    </main>
 </div>
 
     </form>

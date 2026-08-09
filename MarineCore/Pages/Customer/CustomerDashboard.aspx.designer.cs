@@ -15,6 +15,15 @@ namespace MarineCore.Pages.Customer
     {
 
         /// <summary>
+        /// litCustomerName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litCustomerName;
+
+        /// <summary>
         /// lblTotalEngines control.
         /// </summary>
         /// <remarks>
@@ -51,6 +60,42 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Label lblTotalOutstanding;
 
         /// <summary>
+        /// pnlNoActiveServices control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlNoActiveServices;
+
+        /// <summary>
+        /// rptActiveServices control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptActiveServices;
+
+        /// <summary>
+        /// pnlLastService control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlLastService;
+
+        /// <summary>
+        /// pnlLastServiceImage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlLastServiceImage;
+
+        /// <summary>
         /// imgLastServiced control.
         /// </summary>
         /// <remarks>
@@ -58,6 +103,24 @@ namespace MarineCore.Pages.Customer
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgLastServiced;
+
+        /// <summary>
+        /// pnlLastServiceFallback control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlLastServiceFallback;
+
+        /// <summary>
+        /// lblServiceStatus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblServiceStatus;
 
         /// <summary>
         /// lblEngineName control.
@@ -69,6 +132,15 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Label lblEngineName;
 
         /// <summary>
+        /// lblEngineSerial control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEngineSerial;
+
+        /// <summary>
         /// lblDateServiced control.
         /// </summary>
         /// <remarks>
@@ -78,12 +150,12 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Label lblDateServiced;
 
         /// <summary>
-        /// lblServiceType control.
+        /// pnlNoLastService control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblServiceType;
+        protected global::System.Web.UI.WebControls.Panel pnlNoLastService;
     }
 }

@@ -22,6 +22,19 @@ namespace MarineCore.DataAccess
     }
 
     /// <summary>
+    /// Display-only shape for the most recently completed service on a customer's
+    /// engine. Used by the customer dashboard.
+    /// </summary>
+    public class CompletedServiceListItem
+    {
+        public string EngineSerialNo { get; set; }
+        public string ModelNo { get; set; }
+        public string ServiceStatus { get; set; }
+        public DateTime CompletionDate { get; set; }
+        public bool HasPicture { get; set; }
+    }
+
+    /// <summary>
     /// Handles all database access for the Service entity.
     /// Used by A400 (View service status) and, later, by the Manage Service use cases (C1xx-C10xx).
     /// </summary>
@@ -73,6 +86,49 @@ namespace MarineCore.DataAccess
             }
 
             return results;
+        }
+
+        /// <summary>
+        /// Returns the customer's most recently completed or collected service,
+        /// together with the related engine details for dashboard display.
+        /// </summary>
+        public static CompletedServiceListItem GetLatestCompletedServiceByCustomer(int customerId)
+        {
+            const string query = @"
+                SELECT TOP 1 s.engineSerialNo, s.serviceStatus, s.dateReceived,
+                       s.dateLastUpdated, e.modelNo,
+                       CASE WHEN e.pictureOfEngine IS NULL THEN 0 ELSE 1 END AS hasPicture
+                FROM Service s
+                INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
+                WHERE e.customerID = @CustomerID
+                  AND s.serviceStatus IN ('Completed', 'Collected')
+                ORDER BY COALESCE(s.dateLastUpdated, s.dateReceived) DESC, s.serviceID DESC";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new CompletedServiceListItem
+                        {
+                            EngineSerialNo = reader["engineSerialNo"].ToString(),
+                            ModelNo = reader["modelNo"].ToString(),
+                            ServiceStatus = reader["serviceStatus"].ToString(),
+                            CompletionDate = reader["dateLastUpdated"] == DBNull.Value
+                                ? Convert.ToDateTime(reader["dateReceived"])
+                                : Convert.ToDateTime(reader["dateLastUpdated"]),
+                            HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1
+                        };
+                    }
+                }
+            }
+
+            return null;
         }
 
         /// <summary>

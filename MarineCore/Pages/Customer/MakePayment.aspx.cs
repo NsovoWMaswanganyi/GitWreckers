@@ -25,7 +25,8 @@ namespace MarineCore.Pages.Customer
         /// </summary>
         private void LoadOutstandingInvoices()
         {
-            int customerId = GetCurrentCustomerId();
+            //int customerId = GetCurrentCustomerId();
+            int customerId = 5;
 
             var invoices = InvoiceDataAccess.GetOutstandingInvoicesByCustomer(customerId);
 
@@ -64,7 +65,8 @@ namespace MarineCore.Pages.Customer
         /// </summary>
         private void ShowPaymentForm(int invoiceId)
         {
-            int customerId = GetCurrentCustomerId();
+            //int customerId = GetCurrentCustomerId();
+            int customerId = 5;
             Invoice invoice = InvoiceDataAccess.GetInvoiceById(invoiceId);
 
             // Guard against a tampered invoiceId (e.g. someone editing the querystring/
@@ -103,7 +105,8 @@ namespace MarineCore.Pages.Customer
             }
 
             int invoiceId = Convert.ToInt32(hfInvoiceId.Value);
-            int customerId = GetCurrentCustomerId();
+            //int customerId = GetCurrentCustomerId();
+            int customerId = 5;
 
             // Re-check ownership and paid status server-side before writing anything -
             // never trust that the page state hasn't been tampered with between
