@@ -19,7 +19,7 @@ namespace MarineCore.Models
 
         /// <summary>
         /// Derived flag (not a real column) - true if pictureOfEngine IS NOT NULL in the
-        /// database. Lets the UI decide whether to render an &lt;img&gt; or a placeholder
+        /// database. Lets the UI decide whether to render an image or a placeholder
         /// icon without having to fetch the actual BLOB just to check.
         /// </summary>
         public bool HasPicture { get; set; }

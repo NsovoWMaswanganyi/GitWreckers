@@ -6,10 +6,6 @@ namespace MarineCore.Models
     /// name/contact/email, shown back to them for confirmation; none of this is
     /// actually stored on ServiceRequest itself).
     ///
-    /// IMPORTANT: Boitumelo's Manage Customer use cases (B100-B900) likely need a
-    /// fuller version of this class. If a Models/Customer.cs already exists from that
-    /// work, merge the two into one file rather than keeping both - two classes named
-    /// MarineCore.Models.Customer in the same namespace will fail to compile.
     /// </summary>
     public class Customer
     {

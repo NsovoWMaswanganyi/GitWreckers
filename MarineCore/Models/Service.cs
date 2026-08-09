@@ -22,7 +22,7 @@ namespace MarineCore.Models
     ///   dateLastUpdated
     /// </summary>
     /// 
-    // There is chance that the service class may need to be updated due to changes in the DB schema. 
+    /// There is chance that the service class may need to be updated due to changes in the DB schema. 
     public class Service
     {
         

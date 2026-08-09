@@ -19,10 +19,6 @@ namespace MarineCore.DataAccess
     /// Minimal data access for the Customer entity - only a simple lookup-by-ID, used
     /// by A200 for read-only display.
     ///
-    /// IMPORTANT: if Boitumelo already has a fuller CustomerDataAccess class from the
-    /// Manage Customer use cases (search, update contact details, portal access, etc.),
-    /// merge this GetCustomerById method into that file rather than keeping both files -
-    /// two classes named MarineCore.DataAccess.CustomerDataAccess will fail to compile.
     /// </summary>
     public class CustomerDataAccess
     {
