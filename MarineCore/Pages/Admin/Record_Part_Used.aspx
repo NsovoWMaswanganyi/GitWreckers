@@ -7,9 +7,7 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
-             <div>
-    <asp:LinkButton ID="lBtnBack" runat="server" CausesValidation="false" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
-</div>
+
     <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
         <Items>
             <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket" NavigateUrl="~/Pages/Admin/Open_Service_Docket.aspx"></asp:MenuItem>
@@ -84,4 +82,5 @@
         </div>
         <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
     </div>
+    <!--Still need to do awaiting parts-->
 </asp:Content>

@@ -7,17 +7,12 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
-        <div>
-    <asp:LinkButton ID="lBtnBack" runat="server" ToolTip="Go to Searching Service" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Services.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
-</div>
+
     
 </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div class="similar_background_div">
-        <asp:Label ID="lblMessage" runat="server" Text="Label"></asp:Label>
-        <asp:SiteMapPath ID="SiteMapPath1" runat="server"></asp:SiteMapPath>
-        
+    <div class="similar_background_div">        
         <div class="bg-light">
             <div class="container py-4">
 
@@ -153,10 +148,22 @@
 
 
 <div class="d-flex justify-content-end gap-2 flex-wrap">
+    
+        <div class="similar_background_div_buttons">
+    <asp:Button ID="btnDone_Notification_View" runat="server" ToolTip="[X] Close Invoice Preview" Text="Done" CssClass="functioning_button_purple" OnClick="btnDone_Notification_View_Click" />
+</div>
+</div>
+<!-- THIS IS FOR AZISWA!!!!!!!!!!!!!!!!!!!!
+<hr class="my-4"/>
+
+
+<div class="d-flex justify-content-end gap-2 flex-wrap">
     <asp:Button ID="btnPrint" runat="server" Text="Print" CssClass="btn btn-outline-secondary"/>
     <asp:Button ID="btnDownload" runat="server" Text="Download" CssClass="btn btn-outline-dark"/>
     <asp:Button ID="btnSend" runat="server" Text="Send Invoice" CssClass="btn btn-send"/>
 </div>
+
+        -->
 
 <div class="text-center mt-5 invoice-footer"> Thank you for choosing MarineCore. We appreciate your business.</div>
 

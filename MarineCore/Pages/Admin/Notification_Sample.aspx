@@ -7,9 +7,7 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
-        <div>
-            <asp:LinkButton ID="btnBack" runat="server" ToolTip="Go to Service Request" CssClass="back_to_search_service" PostBackUrl="~/Pages/Admin/Update_Service_Request.aspx"><i class="bi bi-caret-left"></i>Back</asp:LinkButton>
-        </div>
+
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">

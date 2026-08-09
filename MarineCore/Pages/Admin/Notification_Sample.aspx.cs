@@ -20,7 +20,7 @@ namespace MarineCore.Pages.Admin
                 Controller controller = new Controller();
                 string[] output = controller.NotificationDetails(receivedValue);
                 txtJobNumber.Text = output[0];
-                txtAmountDue.Text = output[1];
+                txtAmountDue.Text = "R "+ output[1];
                 txtWorkSummary.Text = output[2];
 
             }

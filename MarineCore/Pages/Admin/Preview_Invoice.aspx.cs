@@ -12,19 +12,12 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Check if the server memory has our saved value
-            if (Session["Service_SpecificID"] != null)
-            {
-                string receivedValue = Session["Service_SpecificID"].ToString();
-                lblMessage.Text = "The value from session is: " + receivedValue;
-            }
             if (!IsPostBack)
             {
                 if (Session["Service_SpecificID"] != null)
                 {
                     string receivedValue = Session["Service_SpecificID"].ToString();
                     LoadInvoice(receivedValue);
-                    LoadServices(receivedValue);
                     LoadServices(receivedValue);
                     LoadPartsUsedInServiceDocket();
                 }
@@ -34,44 +27,50 @@ namespace MarineCore.Pages.Admin
         }
         private void LoadInvoice(string serviceID)
         {
-            // Company
+           
             string[] invoiceDetails = new string[15];
             Controller controller = new Controller();
             controller.Invoice_Info_Query(invoiceDetails,serviceID);
-            lblInvoiceNumber.Text = "INV-2026-"+invoiceDetails[0];
-            if (invoiceDetails[5] == "True")
+            lblInvoiceNumber.Text = "INV-2026-"+invoiceDetails[4];
+            if (invoiceDetails[9] == "True")
                 lblStatus.Text = "Paid";
             else
                 lblStatus.Text = "Pending";
 
             // Customer
-            lblCustomerName.Text = invoiceDetails[6];
-            lblVesselName.Text = invoiceDetails[9];
-            lblVesselModel.Text = invoiceDetails[8];
+            lblCustomerName.Text = invoiceDetails[0];
+            lblVesselName.Text = invoiceDetails[3];
+            lblVesselModel.Text = invoiceDetails[2];
 
             // Dates
-            lblInvoiceDate.Text = invoiceDetails[2];
+            lblInvoiceDate.Text = invoiceDetails[6];
             lblDueDate.Text = DateTime.Now.AddDays(14).ToString("dd MMM yyyy");
 
             // Totals
             double subtotal = 0;
 
-            if (invoiceDetails[3]!=null)
-                subtotal = double.Parse(invoiceDetails[3]);
+            if (invoiceDetails[7]!=null&&invoiceDetails[7]!="")
+                subtotal = double.Parse(invoiceDetails[7]);
             double vat = subtotal * 0.15;
-            if (invoiceDetails[10]!=null)
+            if (invoiceDetails[10]!=null && invoiceDetails[10]!="")
                 vat = double.Parse(invoiceDetails[10]);
             double total = subtotal + vat;
-            if (invoiceDetails[4]!=null)
-                total = double.Parse(invoiceDetails[4]);
+            if (invoiceDetails[8]!=null && invoiceDetails[8]!="")
+                total = double.Parse(invoiceDetails[8]);
              
 
             lblSubtotal.Text = subtotal.ToString("C");
             lblVAT.Text = vat.ToString("C");
             lblTotal.Text = total.ToString("C");
         }
+        protected void btnDone_Notification_View_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/Pages/Admin/Update_Service_Request.aspx");
 
-        protected void btnPrint_Click(object sender, EventArgs e)
+        }
+        /*
+         * THIS IS FOR AZISWA!!!!!!!!!!!!!!!!!!!!
+         * protected void btnPrint_Click(object sender, EventArgs e)
         {
             ClientScript.RegisterStartupScript(
                 this.GetType(),
@@ -90,7 +89,8 @@ namespace MarineCore.Pages.Admin
         {
             // TODO:
             // Send invoice by email
-        }
+        }*/
+
         protected string GetBadge(string category)
         {
             switch (category)
