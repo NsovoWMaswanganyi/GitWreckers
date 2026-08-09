@@ -50,7 +50,7 @@ GO
 -- SERVICE REQUEST
 -- =========================
 CREATE TABLE ServiceRequest (
-    serviceID INT PRIMARY KEY,
+    serviceID INT IDENTITY(1000,1) PRIMARY KEY,
     engineModel VARCHAR(50),
     serviceDescription VARCHAR(255),
     customerID INT,
@@ -63,7 +63,7 @@ GO
 -- SERVICE
 -- =========================
 CREATE TABLE Service (
-    serviceID INT PRIMARY KEY,
+    serviceID INT IDENTITY(1000,1) PRIMARY KEY,
     dateReceived DATE,
     typeOfService VARCHAR(50),
     reasonForService VARCHAR(255),
@@ -78,7 +78,7 @@ GO
 -- SERVICE DOCKET
 -- =========================
 CREATE TABLE ServiceDocket (
-    docketID INT PRIMARY KEY,
+    docketID INT IDENTITY(100,1) PRIMARY KEY,
     problemEncountered VARCHAR(255),
     serviceID INT,
     startedDate DATE,
@@ -94,7 +94,7 @@ GO
 -- SERVICE NOTE
 -- =========================
 CREATE TABLE ServiceNote (
-    noteCode INT PRIMARY KEY,
+    noteCode INT IDENTITY(1,1) PRIMARY KEY,
     guideline VARCHAR(255),
     signatur VARCHAR(100),                          -- DISCUSS ======================= REMOVE
     observations VARCHAR(255),
@@ -109,7 +109,7 @@ GO
 -- PART
 -- =========================
 CREATE TABLE Part (
-    partID INT IDENTITY(1,1) PRIMARY KEY,
+    partID INT IDENTITY(200001,1) PRIMARY KEY,
     partName VARCHAR(100),
     unitCost DECIMAL(10,2),
     markupPercentage DECIMAL(5,2),
@@ -121,7 +121,7 @@ GO
 -- INVOICE
 -- =========================
 CREATE TABLE Invoice (                  -- Remember attr: method, amount from Payment
-    invoiceID INT PRIMARY KEY,
+    invoiceID INT IDENTITY(1001,1) PRIMARY KEY,
     workshopName VARCHAR(100),
     jobNumberReference VARCHAR(50),
     invoiceDate DATE,
@@ -154,7 +154,7 @@ GO
 -- NOTIFICATION
 -- =========================
 CREATE TABLE Notification (
-    notificationID INT PRIMARY KEY,
+    notificationID INT IDENTITY(1,1) PRIMARY KEY,
     jobNumber VARCHAR(50),
     workCompletedSummary VARCHAR(255),
     invoiceAmountDue DECIMAL(10,2),

@@ -6,6 +6,7 @@ using System.Data.SqlClient;
 using System.Globalization;
 using System.Linq;
 using System.Web;
+using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -86,38 +87,113 @@ namespace MarineCore.Pages.Admin
 
                 Session["Invoice_Generating"] = false;
                 btnViewInvoice.Visible = false;
-                LbtnNotification.Visible = false; 
+                LbtnNotification.Visible = false;
 
                 Controller controller = new Controller();
-                int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
-                if (code == 1)
-                {
+                int flag = controller.Check_Completion_Status(serviceID, exception_case);
 
-                    controller.Invoice_Generation(serviceID, serviceID, invoiceDate, exception_case);
-                    btnViewInvoice.Visible = true;
-                    LbtnNotification.Visible = true;
-                    Session["Invoice_Generating"] = true;
-                    // 3. Inject JavaScript to focus the element once it renders in the browser
-                    // string script = "setTimeout(function() { var btn= document.getElementById('"+btnViewInvoice.ClientID+"');" +
-                    //    "if(btn) {btn.classList.add('invoice_focus'); btn.focus();} }, 0);";
-                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "focusBtn", script, true);
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
-
-                    lblMessage.Text = "Service completed. Notification sent and invoice generated";
-                } else if (code == 2) {
-                    
-                    lblMessage.Text = "Service request updated succesfully";
-                
-                }else if (code == -1)
+                // =========================================================================
+                // CURRENT DB STATE: COMPLETED & INVOICE EXISTS (Flag 1)
+                // =========================================================================
+                if (flag == 1)
                 {
-                    
-                    lblMessage.Text = "Something went wrong, service request not updated";
+                    if (service_status == "Completed")
+                    {
+                        lblMessage.Text = "The status of the service is already completed and invoice already exists.";
+                    }
+                    else if (service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status+"d", invoiceDate, exception_case);//sabotage  the service status intentional so that this can only update the status and not generate an invoice
+                        lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged.";
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: Once a service is Completed, it can only be updated to Collected because an invoice already exists.";
+                    }
+                }
+
+                // =========================================================================
+                // CURRENT DB STATE: COLLECTED & INVOICE EXISTS (Flag 2)
+                // =========================================================================
+                else if (flag == 2)
+                {
+                    if (service_status == "Collected")
+                    {
+                        lblMessage.Text = "The service is already collected and the invoice already exists.";
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: This service has already been Collected. It can no longer be changed to any other status.";
+                    }
+                }
+
+                // =========================================================================
+                // CURRENT DB STATE: COLLECTED BUT NO INVOICE EXISTS (Flag 4)
+                // =========================================================================
+                else if (flag == 4)
+                {
+                    if (service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
+
+                        int notification = controller.GenerateNotification(serviceID, exception_case);
+                        if (notification == 1)
+                        {
+                            lblMessage.Text = "Service was already Collected in DB. Invoice has now been generated.";
+                            // lblMessage.Text = $"Service updated to {service_status} and Invoice and Notification successfully generated.";
+                        }
+                        else if (notification == -1)
+                            lblMessage.Text = $"Service not updated to {service_status} and Invoice and Notification not generated.";
+                        else
+                            lblMessage.Text = "Something went wrong: " + exception_case[0];
+                        
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: Service is already Collected in the system.";
+                    }
+                }
+
+                // =========================================================================
+                // CURRENT DB STATE: FRESH / PENDING SERVICE (Flags 3 or 5)
+                // =========================================================================
+                else if (flag == 3 || flag == 5)
+                {
+                    if (service_status == "Completed" || service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
+
+                        int notification = controller.GenerateNotification(serviceID, exception_case);
+                        if (notification == 1)
+                        {
+                            lblMessage.Text = $"Service updated to {service_status} and Invoice and Notification successfully generated.";
+                        }
+                        else if(notification==-1)
+                            lblMessage.Text = $"Service not updated to {service_status} and Invoice and Notification not generated.";
+                        else
+                            lblMessage.Text = "Something went wrong: " + exception_case[0];
+
+                    }
+                    else
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
+
+                        lblMessage.Text = "Service status updated successfully.";
+                    }
+                }
+
+                // =========================================================================
+                // ERRORS AND MISSING RECORDS
+                // =========================================================================
+                else if (flag == -1)
+                {
+                    lblMessage.Text = "The service currently has no status assigned to it.";
                 }
                 else
                 {
-                    
                     lblMessage.Text = "Something went wrong: " + exception_case[0];
                 }
+
 
             }
         }
@@ -125,6 +201,43 @@ namespace MarineCore.Pages.Admin
         protected void btnViewInvoice_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Pages/Admin/Preview_Invoice.aspx");
+        }
+        private void UpdateServiceStatus(string serviceID, string dateUpdated, string time_update, string service_status, string invoiceDate,string[] exception_case )
+        {
+            Controller controller = new Controller();
+            int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
+            if (code == 1)//service request updated to complete
+            {
+
+                controller.Invoice_Generation(serviceID, serviceID, invoiceDate, exception_case);
+                btnViewInvoice.Visible = true;
+                LbtnNotification.Visible = true;
+                Session["Invoice_Generating"] = true;
+                // 3. Inject JavaScript to focus the element once it renders in the browser
+                // string script = "setTimeout(function() { var btn= document.getElementById('"+btnViewInvoice.ClientID+"');" +
+                //    "if(btn) {btn.classList.add('invoice_focus'); btn.focus();} }, 0);";
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "focusBtn", script, true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
+
+                lblMessage.Text = "Service completed. Notification sent and invoice generated";
+
+            }
+            else if (code == 2)//service request updated to anything other than complete
+            {
+
+                lblMessage.Text = "Service request updated succesfully";
+
+            }
+            else if (code == -1)//errors in updating
+            {
+
+                lblMessage.Text = "Something went wrong, service request not updated";
+            }
+            else //crashing errors
+            {
+
+                lblMessage.Text = "Something went wrong: " + exception_case[0];
+            }
         }
     }
 }

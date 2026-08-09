@@ -1,10 +1,14 @@
-﻿using System;
+﻿using MarineCore.Pages.Admin;
+using PdfSharp.Charting;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Web.Http.Results;
+using System.Web.Services.Description;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
@@ -137,7 +141,7 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 command.Parameters.AddWithValue("@updateDate", dateUpdated + " " + time_update);
                 command.Parameters.AddWithValue("@serviceStatus", service_status);
-                if (service_status == "Completed")
+                if (service_status == "Completed" || service_status == "Collected")
                 {
                     try
                     {
@@ -183,39 +187,138 @@ namespace MarineCore.Models
 
             }
         }
-        public int Invoice_Generation(string serviceID, string jobRefNum, string invoiceDate, string[] exceptionOccur)
-        {
-            string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
-            string sqlCommand = "INSERT into [Invoice] (workshopName, jobNumberReference, invoiceDate, subTotal, isPayed, VAT, customerID, serviceID)  VALUES ('MarineCore Auto Workshop', @jobRefNum, @date, @subTotal, 0, @VAT ,@customerID, @serviceID)";
 
+        public int Check_Completion_Status(string serviceID, string[] exception_case)
+        {
+            string sqlCommand = "SELECT serviceStatus FROM Service WHERE serviceID=@serviceID";
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
-                command.Parameters.AddWithValue("@jobRefNum", "MCW-2026-"+jobRefNum);
-                command.Parameters.AddWithValue("@date", invoiceDate);
-                command.Parameters.AddWithValue("@customerID", InvoiceValues[0]);
-                command.Parameters.AddWithValue("@subTotal", InvoiceValues[1] + InvoiceValues[2]);
                 command.Parameters.AddWithValue("@serviceID", serviceID);
-                command.Parameters.AddWithValue("@VAT", (double.Parse(InvoiceValues[1]) + double.Parse(InvoiceValues[2]))*0.15);
+
                 try
                 {
-                    connection.Open();
-                    int code = command.ExecuteNonQuery();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    object result = command.ExecuteScalar();
                     connection.Close();
-                    if (code == 1)
-                        return 1;
-                    else
-                        return -1;
+                    // 1. Guard Clause: Record not found
+                    if (result == null || result == DBNull.Value)
+                    {
+                        return -1; // No record found
+                    }
+
+                    string dbStatus = result.ToString();
+                    int invoiceExist = Check_The_Invoice_Existance(serviceID, exception_case);
+
+                    // 2. Map every exact DB state to a clean, unique flag
+                    if (dbStatus == "Completed" && invoiceExist == 1)
+                    {
+                        return 1; // DB is Completed + Invoice Exists
+                    }
+                    if (dbStatus == "Collected" && invoiceExist == 1)
+                    {
+                        return 2; // DB is Collected + Invoice Exists
+                    }
+                    if (dbStatus == "Completed" && invoiceExist == -1)
+                    {
+                        return 3; // DB is Completed + NO Invoice (Edge case / Fallback)
+                    }
+                    if (dbStatus == "Collected" && invoiceExist == -1)
+                    {
+                        return 4; // DB is Collected + NO Invoice
+                    }
+
+                    // 3. Fallback for any other state (Pending, Not Completed, New Service)
+                    return 5; // DB is Not Completed/Collected + NO Invoice
+
 
                 }
-                catch (SqlException ex)
+                catch (Exception ex)
                 {
-                    exceptionOccur[0] = ex.Message;
-                    return -2;
+                    exception_case[0] = ex.Message;
+                    return -11;//error
+                }
+            }
+           
+        }
+        public int Check_The_Invoice_Existance(string serviceID, string[] exception_case)
+        {
+            string sqlCommand = "SELECT invoiceID FROM Invoice WHERE serviceID=@serviceID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+
+                try
+                {
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    object result = command.ExecuteScalar();
+                    connection.Close();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        return 1;// an invoices exists
+                       
+                    }
+                    return -1;// there is no invoice
 
                 }
-
+                catch (Exception ex)
+                {
+                    exception_case[0] = ex.Message;
+                    return -11;//error
+                }
             }
+        }
+        public int Invoice_Generation(string serviceID, string jobRefNum, string invoiceDate, string[] exceptionOccur)
+        {
+            string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
+            if (InvoiceValues[0] == "-1") //if the customer ID was not found
+                return -1;
+            else if (InvoiceValues[0] == "-11")
+                return -2;
+            else//if customerID was found
+            {
+                string sqlCommand = "INSERT INTO [Invoice] (workshopName, jobNumberReference, invoiceDate, subTotal, isPayed, VAT, totalAmount, customerID, serviceID)  VALUES ('MarineCore Auto Workshop', @jobRefNum, @date, @subTotal, 0, @VAT , @total, @customerID, @serviceID)";
+
+
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    double subTotal = double.Parse(InvoiceValues[1]) + double.Parse(InvoiceValues[2]);
+                    double vat = subTotal * 0.15;
+                    double total = subTotal + vat;
+                    command.Parameters.AddWithValue("@jobRefNum", "MCW-2026-" + jobRefNum);
+                    command.Parameters.AddWithValue("@date", invoiceDate);
+                    command.Parameters.AddWithValue("@customerID", InvoiceValues[0]);
+                    command.Parameters.AddWithValue("@subTotal", subTotal);
+                    command.Parameters.AddWithValue("@serviceID", serviceID);
+                    command.Parameters.AddWithValue("@total", total);
+                    command.Parameters.AddWithValue("@VAT", vat);
+                    try
+                    {
+                        connection.Open();
+                        int code = command.ExecuteNonQuery();
+                        connection.Close();
+                        if (code == 1)
+                            return 1;
+                        else
+                            return -1;
+
+                    }
+                    catch (SqlException ex)
+                    {
+                        exceptionOccur[0] = ex.Message;
+                        return -2;
+
+                    }
+                }
+            }
+                           
         }
         private string[] InvoiceGenerateInfo(string serviceID)
         {
@@ -232,14 +335,18 @@ namespace MarineCore.Models
                     if (result != null && result != DBNull.Value)
                     {
                         values[0]=result.ToString();
-                        CalculatingTotal(values, serviceID);
+                        CalculatingTotal(values, serviceID);//calculate the subtotal
+                    }
+                    else
+                    {
+                        values[0] = "-1";
                     }
                     
                 }
                 catch (Exception ex)
                 {
                     // Handle database exceptions/log errors here
-                    values[0] = "0";
+                    values[0] = "-11";
                 }
                 return values;
             }
@@ -256,19 +363,130 @@ namespace MarineCore.Models
 
                     while (reader.Read())
                     {
-                        
-                        values[1] = reader["ServicePrice"].ToString();
-                        values[2] = reader["PartPrice"].ToString();
+                        if (reader["ServicePrice"].ToString() != null)//if the is no service that has been performed
+                            values[1] = reader["ServicePrice"].ToString();
+                        else
+                            values[1] = "0";
+                        if (reader["PartPrice"].ToString() != null)//if there are no parts that have been used
+                            values[2] = reader["PartPrice"].ToString();
+                        else
+                            values[2] = "0";
                     }
                     connection.Close();
                 }
                 
             }
         }
+        public string[] Invoice_Info_Query(string[] invoiceDetails, string serviceID)
+        {
+            string sqlCommand = "SELECT Customer.customerFname, Customer.customerLname, Customer.physicalAddress, Engine.modelNo, Engine.fuelType, Invoice.invoiceID, Invoice.workshopName, Invoice.invoiceDate, Invoice.subTotal, Invoice.totalAmount, Invoice.isPayed, Invoice.VAT FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Engine.engineSerialNo=@engineNumber AND Invoice.serviceID=@serviceID";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                string engineNumber = EngineSerialNumber(serviceID);
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                if (engineNumber != "0")
+                {
+                    command.Parameters.AddWithValue("@engineNumber", engineNumber);
+                    connection.Open();
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+
+                        while (reader.Read())
+                        {
+                            //customer
+                            invoiceDetails[0] = reader["customerFname"].ToString() + " " + reader["customerLname"].ToString();
+                            invoiceDetails[1] = reader["physicalAddress"].ToString();
+                            //Engine
+                            invoiceDetails[2] = reader["modelNo"].ToString();
+                            invoiceDetails[3] = reader["fuelType"].ToString();
+
+                            //invoice
+                            invoiceDetails[4] = reader["invoiceID"].ToString();
+                            invoiceDetails[5] = reader["workshopName"].ToString();
+                            invoiceDetails[6] = reader["invoiceDate"].ToString();
+                            invoiceDetails[7] = Convert.ToString(reader["subTotal"]);
+                            invoiceDetails[8] = Convert.ToString(reader["totalAmount"]);
+                            invoiceDetails[9] = reader["isPayed"].ToString();
+                            invoiceDetails[10] = Convert.ToString(reader["VAT"]);
+
+
+                        }
+                        connection.Close();
+                    }
+                }
+                else
+                {
+                    //engine serial number not found
+                    invoiceDetails = null;
+                }
+            }
+            return invoiceDetails;
+        }
+        private string EngineSerialNumber(string serviceID)
+        {
+            string sqlCommand = "SELECT engineSerialNo FROM Service WHERE serviceID=@serviceID";
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    connection.Close();
+                    if (result != null && result != DBNull.Value)
+                        return result.ToString();
+                    return "0";
+                }
+                catch (Exception ex)
+                {
+                    // Handle database exceptions/log errors here
+                    return "0";
+                }
+                //return invoiceDetails;
+            }
+        }
+        public int GenerateNotification(string serviceID, string[] exceptionOccur)
+        {
+            string[] notification = NotificationDetails(serviceID);
+            if (notification != null)
+            {
+                string sqlCommand = "INSERT into [Notification] VALUES (@jobNumber, @workCompletedSummary, @invoiceAmountDue, @customerID)";
+                double amount = 0;
+                if(notification[1]!="")
+                    amount = double.Parse(notification[1]);
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@jobNumber", notification[0]);
+                    command.Parameters.AddWithValue("@workCompletedSummary", notification[2]);
+                    command.Parameters.AddWithValue("@invoiceAmountDue", amount);
+                    command.Parameters.AddWithValue("@customerID", notification[3]);
+                    try
+                    {
+                        connection.Open();
+                        int code = command.ExecuteNonQuery();
+                        connection.Close();
+                        if (code == 1)
+                            return 1;
+                        else
+                            return -1;
+
+                    }
+                    catch (SqlException ex)
+                    {
+                        exceptionOccur[0] = ex.Message;
+                        return -2;
+
+                    }
+
+                }
+            }
+            return - 1;
+            
+        }
         public string[] NotificationDetails(string serviceID)
         {
-            string[] values = new string[3];
-            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID WHERE Service.serviceID=@serviceID";
+            string[] values = new string[4];
+            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount, Invoice.customerID FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID WHERE Service.serviceID=@serviceID";
             
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
@@ -282,8 +500,9 @@ namespace MarineCore.Models
                     while (reader.Read())
                     {
                         values[0] = reader["jobNumberReference"].ToString();
-                        values[1]= "R "+reader["totalAmount"].ToString();
+                        values[1]= Convert.ToString(reader["totalAmount"]);
                         values[2]= reader["workPerformed"].ToString();
+                        values[3]= reader["customerID"].ToString();
                         
                     }
                 }
@@ -456,9 +675,7 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@partID", partID);
                 command.Parameters.AddWithValue("@docketID", docketID);
                 command.Parameters.AddWithValue("@quantity", quantity);
-                //connection.Open();
                 command.ExecuteNonQuery();
-                //connection.Close();
             }
         }
 
@@ -504,75 +721,7 @@ namespace MarineCore.Models
 
             }
         }
-        public string[] Invoice_Info_Query(string[] invoiceDetails,string serviceID)
-        {
-            string sqlCommand = "SELECT * FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Engine.engineSerialNo=@engineNumber AND Invoice.serviceID=@serviceID";
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-            {
-                string engineNumber = EngineSerialNumber(serviceID);
-                command.Parameters.AddWithValue("@serviceID", serviceID);
-                if (engineNumber != "0")
-                {
-                    command.Parameters.AddWithValue("@engineNumber", engineNumber);
-                    connection.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-
-                        while (reader.Read())
-                        {
-                            //invoice
-                            invoiceDetails[0] = reader["invoiceID"].ToString();
-                            invoiceDetails[1] = reader["workshopName"].ToString();
-                            invoiceDetails[2] = reader["invoiceDate"].ToString();
-                            invoiceDetails[3] = reader["subTotal"].ToString();
-                            invoiceDetails[4] = reader["TotalAmount"].ToString();
-                            invoiceDetails[5] = reader["isPayed"].ToString();
-
-                            //customer
-                            invoiceDetails[6] = reader["customerFname"].ToString() + " " + reader["customerLname"].ToString();
-                            invoiceDetails[7] = reader["physicalAddress"].ToString();
-                            //Engine
-                            invoiceDetails[8] = reader["modelNo"].ToString();
-                            invoiceDetails[9] = reader["fuelType"].ToString();
-                            invoiceDetails[10] = reader["VAT"].ToString();
-                        }
-                        connection.Close();
-                    }
-                }
-               
-
-
-            }
-            return invoiceDetails;
-        }
-        private string EngineSerialNumber(string serviceID)
-        {
-            string sqlCommand = "SELECT engineSerialNo FROM Service WHERE serviceID=@serviceID";
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-            {
-                command.Parameters.AddWithValue("@serviceID", serviceID);
-                try
-                {
-                    connection.Open();
-                    object result = command.ExecuteScalar();
-                    connection.Close();
-                    if (result != null && result != DBNull.Value)
-                    {
-
-                        return result.ToString();
-
-                    }
-                    return "0";
-                }
-                catch (Exception ex)
-                {
-                    // Handle database exceptions/log errors here
-                    return "0";
-                }
-                //return invoiceDetails;
-            }
-        }
-        
+       
         /*CAPTURE PAYMENT ---Aziswa*/
         public int Capture_Payment(string invoiceId, string method, string amount, string paymentDate, string status, string[] exceptionOccur)
         {

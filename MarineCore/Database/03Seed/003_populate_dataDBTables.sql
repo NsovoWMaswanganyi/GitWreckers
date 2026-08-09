@@ -1,9 +1,3 @@
---  ======================
--- DO THIS BEFORE RUNNING THIS
-
--- 1. There is an image in the assets folder which is called engine_picture.png and a folder called Engine_Parts, move them to the root of your C drive [C:\engine_picture.png] [C:\Engine_Parts\...]
---2. Now you can run it
-
 USE MarineCoreDB;
 GO
 

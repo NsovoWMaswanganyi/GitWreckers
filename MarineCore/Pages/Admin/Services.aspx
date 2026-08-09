@@ -9,7 +9,6 @@
     <div class="search_bar_menu_links">
         <div class="search-container">
             <asp:TextBox ID="txtSearchService" runat="server" placeholder="Engine SerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
-            <!--<button onclick="searchEngine()"><i class="bi bi-search"></i></button>-->
         </div>
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
@@ -72,7 +71,6 @@
                 </section>
                 
             </div>   
-                    <!--<span>Selected!</span>-->
                 </div>
                     
             </SelectedItemTemplate>
