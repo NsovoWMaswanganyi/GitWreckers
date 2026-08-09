@@ -10,7 +10,7 @@
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links active" StaticDisplayLevels="1">
             <Items>
                 <asp:MenuItem Text="Register Engine" Value="Register Engine" NavigateUrl="~/Pages/Admin/Register_Engine.aspx"></asp:MenuItem>
-                <asp:MenuItem Text="View Engines" Value="View Profile" NavigateUrl="~/Pages/Admin/Search_Engine.aspx"></asp:MenuItem>
+                <asp:MenuItem Text="View Engines" Value="View Engines" NavigateUrl="~/Pages/Admin/Search_Engine.aspx"></asp:MenuItem>
                 <asp:MenuItem Text="Portal Access" Value="Portal Access" ></asp:MenuItem>
             </Items>
         </asp:Menu>

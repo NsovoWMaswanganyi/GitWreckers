@@ -171,27 +171,25 @@ namespace MarineCore.DataAccess
             return rows > 0;
         }
 
-        public static Engine GetEngineByRegistration(string registration)
+        public static Engine GetEngineByRegistration(string serialNo)
         {
             Engine engine = null;
-
-            using (SqlConnection conn = new SqlConnection())
+            using (SqlConnection conn = DbHelper.GetConnection())
             {
                 string query = @"
-            SELECT engineRegistration,
-                   engineSerialNo,
+            SELECT engineSerialNo,
                    modelNo,
-                   year,
+                   yearOfManufacture,
                    horsePower,
                    fuelType,
                    customerID,
-                   enginePicture
+                   pictureOfEngine
             FROM Engine
-            WHERE engineRegistration = @registration";
+            WHERE engineSerialNo = @serialNumber";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@registration", registration);
+                    cmd.Parameters.AddWithValue("@serialNumber", serialNo);
 
                     conn.Open();
 
@@ -203,11 +201,14 @@ namespace MarineCore.DataAccess
                             {
                                 EngineSerialNo = reader["engineSerialNo"].ToString(),
                                 ModelNo = reader["modelNo"].ToString(),
-                                YearOfManufacture = Convert.ToInt32(reader["year"]),
+                                YearOfManufacture = Convert.ToInt32(reader["yearOfManufacture"]),
                                 Horsepower = Convert.ToInt32(reader["horsePower"]),
                                 FuelType = reader["fuelType"].ToString(),
                                 CustomerID = Convert.ToInt32(reader["customerID"]),
-                                PictureOfEngine = (byte[])reader["enginePicture"]
+
+                                PictureOfEngine = reader["pictureOfEngine"] != DBNull.Value
+                                ? (byte[])reader["pictureOfEngine"]
+                                : null
                             };
                         }
                     }

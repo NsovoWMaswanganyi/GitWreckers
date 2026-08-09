@@ -46,10 +46,6 @@ namespace MarineCore.Pages.Customer
         {
             CustomerDataAccess customerDA = new CustomerDataAccess();
             string search = txtSearchCustomer.Text.Trim();
-
-            // Get matching customers
-            //var customers = customerDA.searchCustomer(search);
-
             customersList.DataSource = customerDA.searchCustomer(search);
             customersList.DataBind();
         }

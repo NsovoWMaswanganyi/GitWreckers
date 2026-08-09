@@ -15,6 +15,15 @@ namespace MarineCore.Pages.Admin
     {
 
         /// <summary>
+        /// Inside_Service_Menu control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Menu Inside_Service_Menu;
+
+        /// <summary>
         /// lblCustomerID control.
         /// </summary>
         /// <remarks>

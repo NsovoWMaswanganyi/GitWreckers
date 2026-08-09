@@ -2,8 +2,17 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
+    Engine Information
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <div class="search_bar_menu_links">
+        <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links active" StaticDisplayLevels="1">
+            <Items>
+                <asp:MenuItem Text="Service History" Value="Register Engine" NavigateUrl="~/Pages/Admin/Register_Engine.aspx"></asp:MenuItem>
+                <asp:MenuItem Text="Owner Profile" Value="View Profile" NavigateUrl="~/Pages/Admin/Search_Engine.aspx"></asp:MenuItem>
+            </Items>
+        </asp:Menu>
+</div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <table>
