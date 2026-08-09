@@ -11,6 +11,7 @@ body:has(.customer-shell) {
     background: linear-gradient(135deg, #effaf9 0%, #f8fbfc 46%, #eaf4f6 100%);
     color: var(--customer-ink);
     font-family: Inter, "Segoe UI", Verdana, sans-serif;
+    font-size: 16.5px;
 }
 
 .customer-shell { min-height: 100vh; }

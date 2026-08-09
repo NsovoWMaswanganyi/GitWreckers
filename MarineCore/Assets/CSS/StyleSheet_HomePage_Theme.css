@@ -17,6 +17,7 @@ body.home-page {
     margin: 0;
     color: var(--home-ink);
     font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 16.5px;
     background:
         radial-gradient(circle at top left, rgba(121, 217, 214, 0.18), transparent 28%),
         radial-gradient(circle at 82% 12%, rgba(15, 157, 154, 0.16), transparent 24%),
