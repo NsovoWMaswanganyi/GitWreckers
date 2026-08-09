@@ -152,6 +152,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\CSS\Stylesheet.css" />
+    <Content Include="Assets\CSS\CustomerMaster.css" />
     <Content Include="Assets\CSS\StyleSheet_Capture_Notes.css" />
     <Content Include="Assets\CSS\StyleSheet_HomePage.css" />
     <Content Include="Assets\CSS\StyleSheet_Invoice.css" />

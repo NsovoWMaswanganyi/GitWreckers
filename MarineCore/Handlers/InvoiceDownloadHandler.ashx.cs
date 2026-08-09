@@ -44,11 +44,13 @@ namespace MarineCore.Handlers
                 return;
             }
 
-            Models.Customer customer = CustomerDataAccess.GetCustomerById(customerId);
+            
+
+            //MarineCore.Models.Customer customer = CustomerDataAccess.GetCustomerById(customerId);
             Service service = ServiceDataAccess.GetServiceById(invoice.ServiceID);
             Engine engine = service != null ? EngineDataAccess.GetEngineBySerial(service.EngineSerialNo) : null;
 
-            byte[] pdfBytes = InvoicePdfService.GenerateInvoicePdf(invoice, customer, engine, service);
+            //byte[] pdfBytes = InvoicePdfService.GenerateInvoicePdf(invoice, customer, engine, service);
 
             string fileName = "Invoice-" + (string.IsNullOrEmpty(invoice.JobNumberReference)
                 ? invoice.InvoiceID.ToString()
@@ -57,7 +59,7 @@ namespace MarineCore.Handlers
             context.Response.Clear();
             context.Response.ContentType = "application/pdf";
             context.Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
-            context.Response.BinaryWrite(pdfBytes);
+            //context.Response.BinaryWrite(pdfBytes);
             context.Response.End();
         }
 

@@ -14,76 +14,59 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
+    <link href="~/Assets/CSS/CustomerMaster.css" rel="stylesheet" type="text/css" />
     
 </head>
 
 
 <body>
     <form id="form1" runat="server">
-        <div class="page">
-            <header>
-            <!-- The circle thingy on the left -->
-            <div class="logo">
-                <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
-                <h2>MarineCore</h2>
-            </div>
-            <div class="profile">
-                <button>
-                    <i class="bi bi-person-circle"></i>
-                    <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
-                </button>    
-            </div>        
-        <nav>
-            <asp:Menu ID="CustomerNavBar" runat="server"  Orientation="Horizontal"  >
-                <Items>
-                    <asp:MenuItem Text="Home" ToolTip="Home page" Value="Home" NavigateUrl="~/Home.aspx"></asp:MenuItem>
-                    <asp:MenuItem Text="Dashboad" ToolTip="Dashboad" Value="Dashboad" NavigateUrl="~/Pages/Customer/CustomerDashboard.aspx"></asp:MenuItem>
-                    <asp:MenuItem Text="Register engine" ToolTip="Engine registration" Value="Register engine"></asp:MenuItem>
-                    <asp:MenuItem Text="View Engine" ToolTip="View registered engines" Value="View Engine"></asp:MenuItem>
-                    <asp:MenuItem Text="Book Service" ToolTip="Make a service booking" Value="Book Service"></asp:MenuItem>
-                </Items>
-            </asp:Menu>
-        </nav>
-                <!--Download invoice-->
-        <div class="notification-container">
-            <button>
-                <asp:Label ID="Label2" runat="server" Text="Download invoice"></asp:Label>
-                <i class="bi bi-download"></i>
-            </button>
-        </div>
-                     <!--Notification bell-->
-        <div class="container-notification">
-            <!--<i class="bi bi-dot"></i>  dot to show notification in the bell-->
-            <button> <i class="bi bi-bell"></i> </button>
-        </div>
-         
-           
-        <div class="signOut">
-            <button class="logout-btn" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i>
-            Logout</button>
-        </div>
-    </header>
-    <div class="mainContainer">
-        <h1>
+        <div class="customer-shell">
+            <header class="customer-header">
+                <a class="customer-brand" href="<%= ResolveUrl("~/Home.aspx") %>" aria-label="MarineCore home">
+                    <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="customer-brand-mark" AlternateText="MarineCore" />
+                    <span class="customer-brand-copy"><strong>MarineCore</strong><small>Customer portal</small></span>
+                </a>
+
+                <nav class="customer-nav" aria-label="Customer navigation">
+                    <a href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-house-door"></i><span>Home</span></a>
+                    <a href="<%= ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx") %>"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+                    <a href="<%= ResolveUrl("~/Pages/Customer/ViewServiceStatus.aspx") %>"><i class="bi bi-activity"></i><span>Service status</span></a>
+                    <a href="<%= ResolveUrl("~/Pages/Customer/ViewEngines.aspx") %>"><i class="bi bi-gear-wide-connected"></i><span>My engines</span></a>
+                    <a href="<%= ResolveUrl("~/Pages/Customer/SubmitServiceRequest.aspx") %>"><i class="bi bi-wrench-adjustable"></i><span>Book service</span></a>
+                </nav>
+
+                <div class="customer-actions">
+                    <a class="header-action header-action--invoice" href="<%= ResolveUrl("~/Pages/Customer/MakePayment.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
+                    <button type="button" class="icon-action" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+                    <button type="button" class="profile-action"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="My account"></asp:Label></span></button>
+                    <a class="logout-btn" href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+                </div>
+            </header>
+            <main class="customer-main">
+                <div class="customer-page-heading">
             <asp:ContentPlaceHolder ID="PageTitle" runat="server">
             </asp:ContentPlaceHolder>
-        </h1>
+                </div>
         <asp:ContentPlaceHolder ID="menuLinks" runat="server">
         </asp:ContentPlaceHolder>
-        <div class="container">
-        <section class="mainContent">
+        <div class="customer-layout">
+        <section class="customer-content">
             <asp:ContentPlaceHolder ID="mainPlaceHolder" runat="server">
             </asp:ContentPlaceHolder>
         </section>
-        <section class="secondContent">
-            <div class="second_content_image_settings">
-                <!-- Insert the engine picture displayed on our UIs -->
-                <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder.png"/>
-                <button><i class="bi bi-question-circle"></i></button>
+        <aside class="customer-aside" aria-label="MarineCore customer support">
+            <div class="engine-visual">
+                <span class="engine-visual__eyebrow"><i class="bi bi-shield-check"></i> Service you can trust</span>
+                <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder.png" CssClass="engine-visual__image" AlternateText="Marine engine" />
             </div>
-        </section>
+            <div class="customer-help">
+                <i class="bi bi-headset"></i>
+                <div><strong>Need a hand?</strong><span>Our service team is ready to help.</span></div>
+            </div>
+        </aside>
         </div>
-    </div>
+            </main>
 </div>
 
     </form>
