@@ -7,8 +7,25 @@ using MarineCore.Models;
 namespace MarineCore.DataAccess
 {
     /// <summary>
+    /// Lightweight DTO combining an Invoice with the model/serial of the engine it
+    /// relates to (via Invoice.serviceID -> Service.engineSerialNo -> Engine). Used for
+    /// A500's list + engine filter - NOT a database table itself.
+    /// </summary>
+    public class CustomerInvoiceListItem
+    {
+        public int InvoiceID { get; set; }
+        public string JobNumberReference { get; set; }
+        public DateTime InvoiceDate { get; set; }
+        public decimal TotalAmount { get; set; }
+        public bool IsPayed { get; set; }
+        public string EngineModel { get; set; }
+        public string EngineSerialNo { get; set; }
+    }
+
+    /// <summary>
     /// Handles database access for the Invoice entity.
-    /// Used by A100 (Make payment) and, later, by D1xx-D4xx (Manage/Export/Capture invoices).
+    /// Used by A100 (Make payment), A500 (Download finalised invoices), and later by
+    /// D1xx-D4xx (Manage/Export/Capture invoices).
     /// </summary>
     public static class InvoiceDataAccess
     {
@@ -104,6 +121,70 @@ namespace MarineCore.DataAccess
                 int rowsAffected = cmd.ExecuteNonQuery();
                 return rowsAffected > 0;
             }
+        }
+
+        /// <summary>
+        /// Returns the customer's finalised invoices, optionally filtered to a single
+        /// engine (per the lecturer's feedback on the initial mockup asking for a
+        /// per-engine filter). Pass null/empty for engineSerialNoFilter to get all
+        /// invoices regardless of engine.
+        ///
+        /// ASSUMPTION: every row in the Invoice table is already "finalised" - there's
+        /// no isFinalized flag on the table, so this assumes C500 (Preview and finalise
+        /// invoice) is what actually inserts the row, not C400 (Generate invoice). If
+        /// C400 inserts a draft row before finalisation, this will show unfinalised
+        /// invoices to customers - confirm with whoever builds C400/C500.
+        /// </summary>
+        public static List<CustomerInvoiceListItem> GetFinalizedInvoicesByCustomer(
+            int customerId, string engineSerialNoFilter)
+        {
+            var results = new List<CustomerInvoiceListItem>();
+
+            string query = @"
+                SELECT i.invoiceID, i.jobNumberReference, i.invoiceDate, i.totalAmount, i.isPayed,
+                       e.modelNo, e.engineSerialNo
+                FROM Invoice i
+                INNER JOIN Service s ON s.serviceID = i.serviceID
+                INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
+                WHERE i.customerID = @CustomerID";
+
+            if (!string.IsNullOrEmpty(engineSerialNoFilter))
+            {
+                query += " AND e.engineSerialNo = @EngineSerialNo";
+            }
+
+            query += " ORDER BY i.invoiceDate DESC";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+
+                if (!string.IsNullOrEmpty(engineSerialNoFilter))
+                {
+                    cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNoFilter;
+                }
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        results.Add(new CustomerInvoiceListItem
+                        {
+                            InvoiceID = Convert.ToInt32(reader["invoiceID"]),
+                            JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(),
+                            InvoiceDate = Convert.ToDateTime(reader["invoiceDate"]),
+                            TotalAmount = Convert.ToDecimal(reader["totalAmount"]),
+                            IsPayed = reader["isPayed"] != DBNull.Value && Convert.ToBoolean(reader["isPayed"]),
+                            EngineModel = reader["modelNo"].ToString(),
+                            EngineSerialNo = reader["engineSerialNo"].ToString()
+                        });
+                    }
+                }
+            }
+
+            return results;
         }
 
         private static Invoice MapInvoice(SqlDataReader reader)

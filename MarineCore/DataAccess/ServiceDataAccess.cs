@@ -76,6 +76,36 @@ namespace MarineCore.DataAccess
         }
 
         /// <summary>
+        /// Returns a single service record by its ID, or null if it doesn't exist.
+        /// Used by A500 to look up which engine/service an invoice relates to.
+        /// </summary>
+        public static Service GetServiceById(int serviceId)
+        {
+            const string query = @"
+                SELECT serviceID, engineSerialNo, dateReceived,
+                       reasonForService, estimatedCompletionDate, serviceStatus, dateLastUpdated
+                FROM Service
+                WHERE serviceID = @ServiceID";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@ServiceID", SqlDbType.Int).Value = serviceId;
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return MapService(reader);
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// Returns the most recent service record for a specific engine, or null if
         /// that engine has no service history yet. Ties (same dateReceived) are broken
         /// by the highest serviceID, on the assumption that a later-inserted row is the
@@ -100,26 +130,31 @@ namespace MarineCore.DataAccess
                 {
                     if (reader.Read())
                     {
-                        return new Service
-                        {
-                            ServiceID = Convert.ToInt32(reader["serviceID"]),
-                            EngineSerialNo = reader["engineSerialNo"].ToString(),
-                            DateReceived = Convert.ToDateTime(reader["dateReceived"]),
-                            //TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
-                            ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
-                            EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(reader["estimatedCompletionDate"]),
-                            ServiceStatus = reader["serviceStatus"].ToString(),
-                            DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(reader["dateLastUpdated"])
-                        };
+                        return MapService(reader);
                     }
                 }
             }
 
             return null;
+        }
+
+        private static Service MapService(SqlDataReader reader)
+        {
+            return new Service
+            {
+                ServiceID = Convert.ToInt32(reader["serviceID"]),
+                EngineSerialNo = reader["engineSerialNo"].ToString(),
+                DateReceived = Convert.ToDateTime(reader["dateReceived"]),
+                //TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
+                ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
+                EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
+                    ? (DateTime?)null
+                    : Convert.ToDateTime(reader["estimatedCompletionDate"]),
+                ServiceStatus = reader["serviceStatus"].ToString(),
+                DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value
+                    ? (DateTime?)null
+                    : Convert.ToDateTime(reader["dateLastUpdated"])
+            };
         }
     }
 }
