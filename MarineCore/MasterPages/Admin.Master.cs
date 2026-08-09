@@ -43,6 +43,15 @@ namespace MarineCore.MasterPages
             }
         }
 
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string reg = txtEngineReg.Text.Trim();
 
+            if (!string.IsNullOrEmpty(reg))
+            {
+                Response.Redirect("~/Pages/Admin/Search_Engine.aspx?reg=" +
+                                  Server.UrlEncode(reg));
+            }
+        }
     }
 }

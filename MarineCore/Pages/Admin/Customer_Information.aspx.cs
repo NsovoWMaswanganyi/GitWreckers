@@ -32,14 +32,14 @@ namespace MarineCore.Pages.Admin
         private void LoadCustomer(int customerId)
         {
             CustomerDataAccess customerDA = new CustomerDataAccess();
-            MarineCore.DataAccess.Customer customer = customerDA.GetCustomerById(customerId);
+            Models.Customer customer = customerDA.GetCustomerById(customerId);
 
-            lblCustomerID.Text = customer.customerID.ToString();
-            lblName.Text = customer.customerFname;
-            lblSurname.Text = customer.customerLname;
-            lblPhysical.Text = customer.physicalAddress;
-            txtPhone.Text = customer.phoneNumber;
-            txtEmail.Text = customer.email;
+            lblCustomerID.Text = customer.CustomerID.ToString();
+            lblName.Text = customer.CustomerFname;
+            lblSurname.Text = customer.CustomerLname;
+            lblPhysical.Text = customer.PhysicalAddress;
+            txtPhone.Text = customer.CellphoneNo;
+            txtEmail.Text = customer.EmailAddress;
         }
         protected void btnUpdate_Click(object sender, EventArgs e)
         {

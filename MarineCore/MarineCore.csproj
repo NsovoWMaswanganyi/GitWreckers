@@ -4589,6 +4589,7 @@
     <Content Include="Pages\Admin\Customer_Information.aspx" />
     <Content Include="Pages\Admin\Register_Engine.aspx" />
     <Content Include="Pages\Admin\ReviewServiceRequest.aspx" />
+    <Content Include="Pages\Admin\Search_Engine.aspx" />
     <Content Include="Pages\Admin\ServiceDetails.aspx" />
     <Content Include="Pages\Admin\ServiceRequests.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
@@ -4740,6 +4741,13 @@
     </Compile>
     <Compile Include="Pages\Admin\ReviewServiceRequest.aspx.designer.cs">
       <DependentUpon>ReviewServiceRequest.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Search_Engine.aspx.cs">
+      <DependentUpon>Search_Engine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Search_Engine.aspx.designer.cs">
+      <DependentUpon>Search_Engine.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>

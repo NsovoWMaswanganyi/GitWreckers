@@ -66,10 +66,9 @@
 
             <!-- Search Box -->
             <div class="search-container">
-                <asp:TextBox ID="TextBox1" runat="server" placeholder="engineReg"></asp:TextBox>
-                <button onclick="searchEngine()">
-                    <!--<i class="bi bi-search"></i>-->
-                </button>
+                <asp:TextBox ID="txtEngineReg" runat="server" placeholder="engineReg"></asp:TextBox>
+                
+                <asp:Button ID="btnSearch" runat="server" Text="Search" OnClick="btnSearch_Click" Style="display:none;" />
             </div>
             <div class="signOut">
                 <button class="logout-btn" onclick="logoutUser()"><i class="bi bi-box-arrow-right"></i>Logout</button>

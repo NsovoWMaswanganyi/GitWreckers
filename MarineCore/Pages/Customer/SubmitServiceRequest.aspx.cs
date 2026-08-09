@@ -29,12 +29,12 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
             CustomerDataAccess customerDA = new CustomerDataAccess();
-            MarineCore.DataAccess.Customer customer = customerDA.GetCustomerById(customerId);
+            Models.Customer customer = customerDA.GetCustomerById(customerId);
             if (customer != null)
             {
-                litCustomerName.Text = customer.customerFname + " " + customer.customerLname;
-                litContactNo.Text = customer.phoneNumber;
-                litEmail.Text = customer.email;
+                litCustomerName.Text = customer.CustomerFname + " " + customer.CustomerLname;
+                litContactNo.Text = customer.CellphoneNo;
+                litEmail.Text = customer.EmailAddress;
             }
 
             var engines = EngineDataAccess.GetEnginesByCustomer(customerId);

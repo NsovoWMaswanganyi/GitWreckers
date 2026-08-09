@@ -5,7 +5,7 @@ using MarineCore.Models;
 
 namespace MarineCore.DataAccess
 {
-    public class Customer
+    /*public class Customer
     {
         public int customerID { get; set; }
         public string customerFname { get; set; }
@@ -14,7 +14,7 @@ namespace MarineCore.DataAccess
         public string physicalAddress { get; set; }
         public string phoneNumber { get; set; }
         public string email { get; set; }
-    }
+    }*/
     /// <summary>
     /// Minimal data access for the Customer entity - only a simple lookup-by-ID, used
     /// by A200 for read-only display.
@@ -46,12 +46,12 @@ namespace MarineCore.DataAccess
                     {
                         return new Customer
                         {
-                            customerID = Convert.ToInt32(reader["customerID"]),
-                            customerFname = reader["customerFname"].ToString(),
-                            customerLname = reader["customerLname"].ToString(),
-                            physicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
-                            phoneNumber = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
-                            email = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
+                            CustomerID = Convert.ToInt32(reader["customerID"]),
+                            CustomerFname = reader["customerFname"].ToString(),
+                            CustomerLname = reader["customerLname"].ToString(),
+                            PhysicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
+                            CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
+                            EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
                         };
                     }
                 }

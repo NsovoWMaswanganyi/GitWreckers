@@ -170,5 +170,51 @@ namespace MarineCore.DataAccess
 
             return rows > 0;
         }
+
+        public static Engine GetEngineByRegistration(string registration)
+        {
+            Engine engine = null;
+
+            using (SqlConnection conn = new SqlConnection())
+            {
+                string query = @"
+            SELECT engineRegistration,
+                   engineSerialNo,
+                   modelNo,
+                   year,
+                   horsePower,
+                   fuelType,
+                   customerID,
+                   enginePicture
+            FROM Engine
+            WHERE engineRegistration = @registration";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@registration", registration);
+
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            engine = new Engine
+                            {
+                                EngineSerialNo = reader["engineSerialNo"].ToString(),
+                                ModelNo = reader["modelNo"].ToString(),
+                                YearOfManufacture = Convert.ToInt32(reader["year"]),
+                                Horsepower = Convert.ToInt32(reader["horsePower"]),
+                                FuelType = reader["fuelType"].ToString(),
+                                CustomerID = Convert.ToInt32(reader["customerID"]),
+                                PictureOfEngine = (byte[])reader["enginePicture"]
+                            };
+                        }
+                    }
+                }
+            }
+
+            return engine;
+        }
     }
 }
