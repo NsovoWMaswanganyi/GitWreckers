@@ -50,18 +50,7 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
 
     </div>
 
-    <div class="mb-4">
-
-        <label class="paymentLabel">
-            Amount(ZAR):<span class="text-danger">*</span>
-        </label>
-
-        <br />
-
-        <asp:TextBox ID="txtAmount" runat="server" CssClass="paymentTextbox" placeholder="eg. 2450" />
-        <asp:RequiredFieldValidator ID="rfvAmount" runat="server" ControlToValidate="txtAmount" ErrorMessage="Amount is required." CssClass="text-danger" Display="Dynamic" />
-
-    </div>
+    
 
     <div class="mb-4">
 
@@ -71,10 +60,21 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
 
         <br />
 
-        <asp:TextBox ID="txtInvoiceId" runat="server" CssClass="paymentTextbox" placeholder="eg. INV56667" />
+        <asp:TextBox ID="txtInvoiceId" runat="server" CssClass="paymentTextbox" placeholder="eg. 6667" />
         <asp:RequiredFieldValidator ID="rfvInvoiceId" runat="server" ControlToValidate="txtInvoiceId" ErrorMessage="Invoice ID is required." CssClass="text-danger" Display="Dynamic" />
 
     </div>
+
+     <div class="mb-4">
+
+       <label class="paymentLabel"> Amount(ZAR):<span class="text-danger">*</span> </label>
+
+    <br />
+
+    <asp:TextBox ID="txtAmount" runat="server" CssClass="paymentTextbox" placeholder="eg. 2450" />
+    <asp:RequiredFieldValidator ID="rfvAmount" runat="server" ControlToValidate="txtAmount" ErrorMessage="Amount is required." CssClass="text-danger" Display="Dynamic" />
+
+</div>
 
     <div class="mb-4">
 
@@ -87,18 +87,22 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
         <asp:TextBox ID="txtDate" runat="server" CssClass="paymentTextbox" TextMode="Date" />
 
     </div>
+     <asp:Label ID="lblFeedback" runat="server" Visible="true" Text=""/>
 
 </div>
+
 </div>
+
+
 
      <div class="buttonRow">
 
-     <asp:Button ID="btnSave" runat="server" Text="Save Payment" CssClass="saveButton" />
-     <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="cancelButton" />
+     <asp:Button ID="btnSave" runat="server" Text="Save Payment" CssClass="saveButton" OnClick="btnSave_Click" />
+     <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="cancelButton" onClick="btnCancel_Click"/>
+
 
  </div>
 
 
- <asp:Label ID="lblFeedback" runat="server" Visible="false" />
 
 </asp:Content>

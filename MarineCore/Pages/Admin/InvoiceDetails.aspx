@@ -4,22 +4,27 @@
     Invoice Details
 </asp:Content>
 
+<asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="stylesheet" href="/Assets/CSS/PDF_Invoice.css" />
+</asp:Content>
+
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Invoice
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-    <div class="search_bar_menu_links mt-4 ">
-        <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
-          <Items>
+     <div class="search_bar_menu_links">
+    <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
+        <Items>
 
-           <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
-           <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
-          <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" Selectable="False"/>
+            <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
+            <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
+            <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" />
 
-    </Items>
-</asp:Menu>
-    </div>
+        </Items>
+    </asp:Menu>
+
+</div>
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
@@ -27,7 +32,10 @@
     <div class="similar_background_div">
         <asp:Label ID="lblMessage" runat="server" Text="" Visible="false"></asp:Label>
 
-        <div class="bg-light">
+        <div class="d-flex justify-content-center">
+
+        <!-- ===== INVOICE CARD ===== -->
+        <div class="bg-light p-4" >
             <div class="container py-4">
 
                 <div class="card invoice-card">
@@ -58,7 +66,7 @@
                             </div>
                         </div>
 
-                        <hr class="my-4" />
+                        <hr class="my-4" /> 
 
                         <!-- ===== CUSTOMER DETAILS ===== -->
                         <div class="row">
@@ -129,29 +137,6 @@
                             </div>
                         </div>
 
-                        <!-- ===== EMAIL EXPORT BOX  ===== -->
-                        <asp:Panel ID="pnlEmailExport" runat="server" Visible="false">
-                            <div class="row justify-content-center">
-                                <div class="col-md-8">
-                                    <div class="card bg-light p-4">
-                                        <h6 class="section-title mb-3">Export Invoice via Email</h6>
-                                        <div class="row g-3">
-                                            <div class="col-md-8">
-                                                <asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="Enter email address (e.g., customer@email.com)" />
-                                                     <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Email address is required." CssClass="text-danger" Display="Dynamic" />
-                                                     <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail" ErrorMessage="Please enter a valid email address."  ValidationExpression="^[\w\.-]+@[\w\.-]+\.\w{2,}$" CssClass="text-danger" Display="Dynamic" />
-                                            </div>
-                                            <div class="col-md-4">
-                                                <asp:Button ID="btnExportEmail" runat="server" Text="Export & Send" CssClass="btn btn-send w-100" OnClick="btnExportEmail_Click" />
-                                            </div>
-                                        </div>
-                                        <asp:Label ID="lblExportMessage" runat="server" CssClass="mt-2 d-block" Visible="false" />
-                                    </div>
-                                </div>
-                            </div>
-                        </asp:Panel>
-
-                        <!-- ===== ACTION BUTTONS ===== -->
                         <div class="text-center mt-5 invoice-footer">
                             Thank you for choosing MarineCore. We appreciate your business.
                         </div>
@@ -161,6 +146,19 @@
 
             </div>
         </div>
+      </div>
+
+       <!-- DOWNLOAD PDF BUTTON -->
+     <asp:Panel ID="pnlExportActions" runat="server" Visible="false">
+       <div class="d-flex justify-content-center mt-4">
+          <div class="card bg-light p-4" style="max-width: 600px; width: 100%;">
+             <h6 class="section-title mb-3">Download Invoice</h6>
+              <p class="text-muted mb-3">Download a PDF copy of this invoice.</p>
+              <asp:Button ID="btnDownloadPDF" runat="server" Text=" Download PDF" CssClass="btn btn-primary w-100" OnClientClick="window.print(); return false;" />
+        </div>
+    </div>
+</asp:Panel>
+
     </div>
 
 </asp:Content>

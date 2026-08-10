@@ -10,6 +10,8 @@
         <asp:ContentPlaceHolder ID="title" runat="server"></asp:ContentPlaceHolder>
     </title>
 
+    <asp:ContentPlaceHolder ID="CustomCSS" runat="server"> </asp:ContentPlaceHolder>
+
     <%-- Using the Bootstrap Packages instead of the CDN link --%>
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
