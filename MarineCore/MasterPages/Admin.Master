@@ -31,7 +31,7 @@
                 <header class="admin-header">
                     <a class="admin-brand" href="<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>" aria-label="MarineCore administration dashboard">
                         <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="admin-brand-mark" AlternateText="MarineCore"/>
-                        <span class="admin-brand-copy"><strong>MarineCore</strong><small>Operations console</small></span>
+                        <span class="admin-brand-copy"><strong>MarineCore</strong><small>Admin Portal</small></span>
                     </a>
                     <nav class="admin-nav" aria-label="Administration navigation">
                         <a href="<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>

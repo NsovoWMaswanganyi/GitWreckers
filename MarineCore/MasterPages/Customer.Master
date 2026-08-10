@@ -25,7 +25,7 @@
             <header class="customer-header">
                 <a class="customer-brand" href="<%= ResolveUrl("~/Home.aspx") %>" aria-label="MarineCore home">
                     <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="customer-brand-mark" AlternateText="MarineCore" />
-                    <span class="customer-brand-copy"><strong>MarineCore</strong><small>Customer portal</small></span>
+                    <span class="customer-brand-copy"><strong>MarineCore</strong><small>Customer Portal</small></span>
                 </a>
 
                 <nav class="customer-nav" aria-label="Customer navigation">
