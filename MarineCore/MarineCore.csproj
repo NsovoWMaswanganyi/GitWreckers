@@ -4453,6 +4453,7 @@
     <Content Include="Database\02Migrations\004_update_Service_Table.sql" />
     <Content Include="Database\02Migrations\005_update_InvoiceRelated.sql" />
     <Content Include="Database\02Migrations\006_update_ServiceRequest_Table.sql" />
+    <Content Include="Database\02Migrations\009_add_Customer_password.sql" />
     <Content Include="Database\03Seed\003_populate_dataDBTables.sql" />
     <Content Include="Database\03Seed\007_addCustomers_and_ServiceRequests.sql" />
     <Content Include="Home.aspx" />

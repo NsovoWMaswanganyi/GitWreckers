@@ -25,8 +25,7 @@ namespace MarineCore.Pages.Customer
         /// </summary>
         private void LoadOutstandingInvoices()
         {
-            //int customerId = GetCurrentCustomerId();
-            int customerId = 5;
+            int customerId = GetCurrentCustomerId();
 
             var invoices = InvoiceDataAccess.GetOutstandingInvoicesByCustomer(customerId);
 
@@ -65,8 +64,7 @@ namespace MarineCore.Pages.Customer
         /// </summary>
         private void ShowPaymentForm(int invoiceId)
         {
-            //int customerId = GetCurrentCustomerId();
-            int customerId = 5;
+            int customerId = GetCurrentCustomerId();
             Invoice invoice = InvoiceDataAccess.GetInvoiceById(invoiceId);
 
             // Guard against a tampered invoiceId (e.g. someone editing the querystring/
@@ -105,8 +103,7 @@ namespace MarineCore.Pages.Customer
             }
 
             int invoiceId = Convert.ToInt32(hfInvoiceId.Value);
-            //int customerId = GetCurrentCustomerId();
-            int customerId = 5;
+            int customerId = GetCurrentCustomerId();
 
             // Re-check ownership and paid status server-side before writing anything -
             // never trust that the page state hasn't been tampered with between
@@ -156,18 +153,17 @@ namespace MarineCore.Pages.Customer
             LoadOutstandingInvoices();
         }
 
-        /// <summary>
-        /// TODO: same assumption as A200/A300/A400 - Session["CustomerID"] until
-        /// login/session handling (and the Users table) is sorted out with the team.
-        /// </summary>
         private int GetCurrentCustomerId()
         {
-            if (Session["CustomerID"] != null)
+            int customerId;
+            if (Session["CustomerID"] != null &&
+                int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
-                return Convert.ToInt32(Session["CustomerID"]);
+                return customerId;
             }
 
-            return 1;
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
+            return 0;
         }
     }
 }

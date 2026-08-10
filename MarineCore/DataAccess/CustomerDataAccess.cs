@@ -12,6 +12,54 @@ namespace MarineCore.DataAccess
     /// </summary>
     public class CustomerDataAccess
     {
+        public Customer AuthenticateCustomer(string emailAddress, string password)
+        {
+            const string query = @"
+                SELECT customerID, customerFname, customerLname, physicalAddress,
+                       cellphoneNo, emailAddress
+                FROM Customer
+                WHERE emailAddress = @EmailAddress
+                  AND password = @Password";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
+                cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    return reader.Read() ? MapCustomer(reader) : null;
+                }
+            }
+        }
+
+        public int CreateCustomer(string firstName, string lastName, string emailAddress,
+            string cellphoneNo, string physicalAddress, string password)
+        {
+            const string query = @"
+                INSERT INTO Customer
+                    (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress, password)
+                OUTPUT INSERTED.customerID
+                VALUES
+                    (@FirstName, @LastName, @EmailAddress, @CellphoneNo, @PhysicalAddress, @Password)";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 50).Value = firstName;
+                cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 50).Value = lastName;
+                cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
+                cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
+                cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
+                cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
+
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
         public Customer GetCustomerById(int customerId)
         {
             const string query = @"
@@ -28,22 +76,24 @@ namespace MarineCore.DataAccess
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    if (reader.Read())
-                    {
-                        return new Customer
-                        {
-                            CustomerID = Convert.ToInt32(reader["customerID"]),
-                            CustomerFname = reader["customerFname"].ToString(),
-                            CustomerLname = reader["customerLname"].ToString(),
-                            PhysicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
-                            CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
-                            EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
-                        };
-                    }
+                    if (reader.Read()) return MapCustomer(reader);
                 }
             }
 
             return null;
+        }
+
+        private static Customer MapCustomer(SqlDataReader reader)
+        {
+            return new Customer
+            {
+                CustomerID = Convert.ToInt32(reader["customerID"]),
+                CustomerFname = reader["customerFname"].ToString(),
+                CustomerLname = reader["customerLname"].ToString(),
+                PhysicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
+                CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
+                EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
+            };
         }
         public DataTable getAllCustomers()
         {

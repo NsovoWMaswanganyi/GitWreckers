@@ -53,14 +53,12 @@ namespace MarineCore.Pages.Authentication
             {
                 string username = txtUsername_text.Text;
                 string password = txtPassword_text.Text;
-                Controller controller = new Controller();
-                int code = controller.MarineCore_Login(username, password);              
-                if (code==1)
+                MarineCore.Models.Customer customer = new MarineCore.DataAccess.CustomerDataAccess().AuthenticateCustomer(username, password);
+                if (customer != null)
                 {
-                    /*Session["Name"] = txtUsername.Text;*/
+                    Session["CustomerID"] = customer.CustomerID;
+                    Session["CustomerName"] = customer.CustomerFname;
                     Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
-
-                    //FormsAuthentication.RedirectFromLoginPage(txtUsername_text.Text, true);
                 }
                 else lblMessage.Text = "Invalid login credentials";
             }

@@ -21,8 +21,7 @@ namespace MarineCore.Pages.Customer
 
         private void LoadDashboard()
         {
-            //int customerId = GetCurrentCustomerId();
-            int customerId = 5;
+            int customerId = GetCurrentCustomerId();
             CustomerDataAccess customerDataAccess = new CustomerDataAccess();
             MarineCore.Models.Customer customer = customerDataAccess.GetCustomerById(customerId);
             List<Engine> engines = EngineDataAccess.GetEnginesByCustomer(customerId);
@@ -82,17 +81,15 @@ namespace MarineCore.Pages.Customer
 
         private int GetCurrentCustomerId()
         {
-            if (Session["CustomerID"] != null)
+            int customerId;
+            if (Session["CustomerID"] != null &&
+                int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
-                return Convert.ToInt32(Session["CustomerID"]);
+                return customerId;
             }
 
-            if (Request.QueryString["id"] != null)
-            {
-                return Convert.ToInt32(Request.QueryString["id"]);
-            }
-
-            return 1;
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
+            return 0;
         }
     }
 }
