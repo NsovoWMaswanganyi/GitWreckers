@@ -15,19 +15,56 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                string registration = Request.QueryString["reg"];
+                string serialNumber = Request.QueryString["serialNumber"];
 
-                if (!string.IsNullOrEmpty(registration))
+                if (!string.IsNullOrEmpty(serialNumber))
                 {
-                    LoadEngine(registration);
+                    SearchEngine(serialNumber);
                 }
                 else
                 {
-                    lblMessage.Text = "No engine registration was provided.";
+                    lblMessage.Text = "No engine serial number was provided.";
                 }
             }
+            
         }
 
+        private void SearchEngine(string serialNumber)
+        {
+            Engine engine = EngineDataAccess.GetEngineBySerial(serialNumber);
+
+            if (engine != null)
+            {
+                lblCustomerID.Text = engine.CustomerID.ToString();
+                lblSerialNo.Text = engine.EngineSerialNo;
+                lblModelNo.Text = engine.ModelNo;
+                lblYear.Text = engine.YearOfManufacture.ToString();
+                lblHorsePower.Text = engine.Horsepower.ToString();
+                lblFuelType.Text = engine.FuelType;
+
+                lblMessage.Text = "";
+
+                if (engine.HasPicture)
+                {
+                    enginePicture.ImageUrl =
+                        "~/Handlers/ImageHandler.ashx?engineSerialNo="
+                        + Server.UrlEncode(engine.EngineSerialNo);
+                }
+                else
+                {
+                    enginePicture.ImageUrl =
+                        "~/Assets/Images/Engine-placeholder.png";
+                }
+            }
+            else
+            {
+                lblMessage.Text =
+                    "No engine found with serial number: " + serialNumber;
+
+                enginePicture.ImageUrl =
+                    "~/Assets/Images/Engine-placeholder.png";
+            }
+        }
         private void LoadEngine(string registration)
         {
             Engine engine = EngineDataAccess.GetEngineByRegistration(registration);
