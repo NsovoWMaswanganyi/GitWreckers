@@ -726,8 +726,7 @@ namespace MarineCore.Models
 
         public DataTable GetInvoiceForPayment(string invoiceID, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount,i.isPayed AS IsPayed,
-                                  CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+            string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount,i.isPayed AS IsPayed,CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
                           FROM Invoice i
                           WHERE i.invoiceID = @invoiceID";
 
@@ -754,40 +753,35 @@ namespace MarineCore.Models
             }
         }
 
-        public int CapturePayment(string invoiceID, string method, decimal amount, string paymentDate, string[] exceptionOccur)
+        public int UpdateInvoicePaymentStatus(string invoiceId, string isPayed, decimal amount, string[] exceptionOccur)
         {
-            string sqlCommand = @"INSERT INTO Payment (invoiceID, method, amount, date) 
-                           VALUES (@invoiceID, @method, @amount, @date);
+            string sqlCommand = @"UPDATE Invoice 
+                          SET isPayed = @isPayed, 
+                              amount = @amount 
+                          WHERE invoiceID = @invoiceID";
 
-                           UPDATE Invoice
-                           SET isPayed = 1,
-                               amount = @amount
-                           WHERE invoiceID = @invoiceID;";
-
-            try
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
-                    command.Parameters.AddWithValue("@method", method);
-                    command.Parameters.AddWithValue("@amount", amount);
-                    command.Parameters.AddWithValue("@date", paymentDate);
+                command.Parameters.AddWithValue("@isPayed", isPayed);
+                command.Parameters.AddWithValue("@invoiceID", invoiceId);
+                command.Parameters.AddWithValue("@amount", amount);
 
-                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
-                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
-                    int rows = command.ExecuteNonQuery();
+                try
+                {
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
                     connection.Close();
 
-                    if (rows > 0)
+                    if (code == 1)
                         return 1;
                     else
                         return -1;
                 }
-            }
-            catch (SqlException ex)
-            {
-                exceptionOccur[0] = ex.Message;
-                return -2;
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+                }
             }
         }
 

@@ -29,7 +29,6 @@ namespace MarineCore.Pages.Admin
 
             Controller controller = new Controller();
 
-            // Check if invoice exists and get total
             DataTable dtInvoice = controller.GetInvoiceForPayment(invoiceId, exceptionOccur);
 
             if (dtInvoice == null || dtInvoice.Rows.Count == 0)
@@ -60,8 +59,7 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            // Save the payment
-            int code = controller.CapturePayment(invoiceId, method, amount, paymentDate, exceptionOccur);
+            int code = controller.UpdateInvoicePaymentStatus(invoiceId, "1", amount, exceptionOccur);
 
             if (code == 1)
             {
