@@ -10,12 +10,12 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
-         <div class="logo_login">
+        <div class="auth-page auth-page--signup">
+         <div class="logo_login auth-brand">
             <asp:Image ID="Logo" runat="server"  CssClass="imageLogo" ImageUrl="~/Assets/Images/Logo.png" />
             <h1>MarineCore</h1>
         </div>
-    <div class="login_buttons">
+    <div class="login_buttons auth-switch">
     <asp:Menu ID="loginSignUpNavBar" runat="server" CssClass="generic_button" Orientation="Horizontal" StaticDisplayLevels="2" StaticSelectedStyle-CssClass="menu-selected" DynamicMenuItemStyle-CssClass="menu-dropdown">
         <Items>
             <asp:MenuItem Text="Log In" ToolTip="Sign In" Value="Log In" NavigateUrl="~/Pages/Authentication/Login.aspx"></asp:MenuItem>
@@ -25,9 +25,10 @@
     <!--<asp:Button ID="login" class="generic_button" runat="server" Text="Log In" />
     <asp:Button ID="signUp" class="generic_button" runat="server" Text="Sign Up" />-->
 </div>
-    <div class="login_container">
-        <section class="login_flex_details">
-            <table>
+    <div class="login_container auth-layout">
+        <section class="login_flex_details auth-card auth-card--wide">
+            <div class="auth-card-heading"><span>Join MarineCore</span><h2>Create your customer account</h2><p>Set up your account to keep track of your engine care and service history.</p></div>
+            <table class="auth-form-grid">
                 <tr>
                     <td>
                         <asp:Label ID="lblFname" runat="server" Text="First Name: "></asp:Label>
@@ -71,14 +72,14 @@
                     </td>
                 </tr>
             </table>
-            <asp:Button ID="btnSubmit" runat="server" Text="Submit" CssClass="logout-btn" OnClick="btnSubmit_Click" /><br />
+            <asp:Button ID="btnSubmit" runat="server" Text="Create account" CssClass="logout-btn auth-submit" OnClick="btnSubmit_Click" /><br />
           
             <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label><br />
         </section>
         <section>
-            <div class="side_image_text_vroom">
+            <div class="side_image_text_vroom auth-visual">
                 <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/logn_img.png" /> 
-                <h3>Restoring the vroom to your glory</h3>
+                <h3>Built for confident ownership on every voyage.</h3>
             </div>
         </section>
 

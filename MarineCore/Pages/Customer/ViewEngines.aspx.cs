@@ -27,7 +27,8 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
 
-            var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
+            //var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
+            var engines = EngineDataAccess.GetEnginesByCustomer(3);
 
             if (engines == null || engines.Count == 0)
             {
@@ -110,15 +111,31 @@ namespace MarineCore.Pages.Customer
         /// login (Session, Membership provider, custom auth cookie, etc.) and update this
         /// method accordingly. Assuming Session["CustomerID"] for now.
         /// </summary>
+        /// 
+
         private int GetCurrentCustomerId()
         {
+            if (Request.QueryString["id"] != null)
+            {
+                return Convert.ToInt32(Request.QueryString["id"]);
+            }
             if (Session["CustomerID"] != null)
             {
                 return Convert.ToInt32(Session["CustomerID"]);
             }
-
-            // Fallback for local testing before login/session wiring is in place
-            return 1;
+            return 3; // fallback
         }
+
+
+        //private int GetCurrentCustomerId()
+        //{
+        //    if (Session["CustomerID"] != null)
+        //    {
+        //        return Convert.ToInt32(Session["CustomerID"]);
+        //    }
+
+        //    // Fallback for local testing before login/session wiring is in place
+        //    return 1;
+        //}
     }
 }

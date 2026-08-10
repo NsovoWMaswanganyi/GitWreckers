@@ -1,355 +1,225 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDashboard.aspx.cs" Inherits="MarineCore.Pages.Admin.AdminDashboard" %>
-
+<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="AdminDashboard.aspx.cs" Inherits="MarineCore.Pages.Admin.AdminDashboard" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
-    <%-- I'll Add Page Title --%>
     Dashboard
 </asp:Content>
-
 
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
-    <%-- I think this is supposed to be Page Heading --%>
     Dashboard
 </asp:Content>
 
-
+<asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <link rel="Stylesheet" type="text/css" href="<%= ResolveUrl("~/Assets/CSS/AdminDashboard.css") %>" />
+</asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div class="container-fluid mt-4">
+    <div class="admin-dashboard">
+        <section class="dashboard-hero">
+            <div class="dashboard-hero__copy">
+                <span class="dashboard-kicker">Operations overview</span>
+                <h2>Keep the workshop moving.</h2>
+                <p>
+                    Live visibility into customer demand, active workshop jobs, invoices, and stock health
+                    so the admin team can stay one step ahead.
+                </p>
+            </div>
+            <div class="dashboard-hero__metrics">
+                <div class="dashboard-hero__metric">
+                    <span>Outstanding balance</span>
+                    <strong><asp:Label ID="lblOutstandingAmount" runat="server" Text="R0.00" /></strong>
+                    <small>Across unpaid invoices</small>
+                </div>
+                <a class="dashboard-primary-action" href="ServiceRequests.aspx">
+                    <i class="bi bi-clipboard-check"></i>
+                    Review requests
+                </a>
+            </div>
+        </section>
 
-    <!-- Dashboard Title -->
-    <div class="text-center mb-4">
-        <!--<h2 class="fw-bold">Dashboard</h2>-->
+        <section class="dashboard-stats" aria-label="Admin summary">
+            <div class="dashboard-stat">
+                <i class="bi bi-people"></i>
+                <span>
+                    <small>Total customers</small>
+                    <strong><asp:Label ID="lblTotalCustomers" runat="server" Text="0" /></strong>
+                    <em>Registered in MarineCore</em>
+                </span>
+            </div>
+            <div class="dashboard-stat">
+                <i class="bi bi-inbox"></i>
+                <span>
+                    <small>Pending requests</small>
+                    <strong><asp:Label ID="lblPendingRequests" runat="server" Text="0" /></strong>
+                    <em>Waiting for review</em>
+                </span>
+            </div>
+            <div class="dashboard-stat">
+                <i class="bi bi-wrench-adjustable"></i>
+                <span>
+                    <small>Active services</small>
+                    <strong><asp:Label ID="lblActiveServices" runat="server" Text="0" /></strong>
+                    <em>Currently in workshop</em>
+                </span>
+            </div>
+            <div class="dashboard-stat">
+                <i class="bi bi-receipt"></i>
+                <span>
+                    <small>Unpaid invoices</small>
+                    <strong><asp:Label ID="lblOutstandingInvoices" runat="server" Text="0" /></strong>
+                    <em>Open for payment</em>
+                </span>
+            </div>
+            <div class="dashboard-stat">
+                <i class="bi bi-box-seam"></i>
+                <span>
+                    <small>Low stock parts</small>
+                    <strong><asp:Label ID="lblLowStockParts" runat="server" Text="0" /></strong>
+                    <em>Needs replenishment</em>
+                </span>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span>Service desk</span>
+                        <h3>Latest service requests</h3>
+                    </div>
+                    <a href="ServiceRequests.aspx">View queue <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <asp:Panel ID="pnlNoServiceRequests" runat="server" CssClass="dashboard-empty">
+                    <i class="bi bi-check2-circle"></i>
+                    <div>
+                        <strong>No open requests</strong>
+                        <span>New service requests will appear here once customers submit them.</span>
+                    </div>
+                </asp:Panel>
+
+                <asp:Repeater ID="rptServiceRequests" runat="server">
+                    <ItemTemplate>
+                        <div class="dashboard-row">
+                            <div class="dashboard-row__copy">
+                                <span class="dashboard-chip">#REQ <%# Eval("ServiceID") %></span>
+                                <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · <%# Server.HtmlEncode(Eval("ServiceDescription").ToString()) %></small>
+                                <small class="dashboard-row__note"><%# Server.HtmlEncode(Eval("Comment").ToString()) %></small>
+                            </div>
+                            <span class='<%# GetRequestStatusClass(Eval("ServiceRequestStatus").ToString()) %>'>
+                                <%# Server.HtmlEncode(Eval("ServiceRequestStatus").ToString()) %>
+                            </span>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span>Workshop flow</span>
+                        <h3>Active services</h3>
+                    </div>
+                    <a href="Services.aspx">Open services <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <asp:Panel ID="pnlNoActiveServices" runat="server" CssClass="dashboard-empty">
+                    <i class="bi bi-hourglass-split"></i>
+                    <div>
+                        <strong>No active jobs</strong>
+                        <span>The workshop is clear right now.</span>
+                    </div>
+                </asp:Panel>
+
+                <asp:Repeater ID="rptActiveServices" runat="server">
+                    <ItemTemplate>
+                        <div class="dashboard-row">
+                            <div class="dashboard-row__copy">
+                                <span class="dashboard-chip dashboard-chip--muted">#<%# Eval("ServiceID") %></span>
+                                <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · Serial <%# Server.HtmlEncode(Eval("EngineSerialNo").ToString()) %></small>
+                                <small class="dashboard-row__note">Received <%# Eval("DateReceived", "{0:dd MMM yyyy}") %></small>
+                            </div>
+                            <div class="dashboard-row__meta">
+                                <span class='<%# GetServiceStatusClass(Eval("ServiceStatus").ToString()) %>'>
+                                    <%# Server.HtmlEncode(Eval("ServiceStatus").ToString()) %>
+                                </span>
+                                <small>Updated <%# Eval("DateLastUpdated", "{0:dd MMM yyyy}") %></small>
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </article>
+        </section>
+
+        <section class="dashboard-grid dashboard-grid--secondary">
+            <article class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span>Finance</span>
+                        <h3>Outstanding invoices</h3>
+                    </div>
+                    <a href="Invoices.aspx">Open invoices <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <asp:Panel ID="pnlNoOutstandingInvoices" runat="server" CssClass="dashboard-empty">
+                    <i class="bi bi-credit-card"></i>
+                    <div>
+                        <strong>No unpaid invoices</strong>
+                        <span>Everything currently on record has been settled.</span>
+                    </div>
+                </asp:Panel>
+
+                <asp:Repeater ID="rptOutstandingInvoices" runat="server">
+                    <ItemTemplate>
+                        <div class="dashboard-row">
+                            <div class="dashboard-row__copy">
+                                <span class="dashboard-chip dashboard-chip--money">Invoice #<%# Eval("InvoiceID") %></span>
+                                <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · <%# Server.HtmlEncode(Eval("JobNumberReference").ToString()) %></small>
+                                <small class="dashboard-row__note">Due from <%# Eval("InvoiceDate", "{0:dd MMM yyyy}") %></small>
+                            </div>
+                            <div class="dashboard-row__meta">
+                                <span class="dashboard-status dashboard-status--warning">Unpaid</span>
+                                <strong class="dashboard-amount">R<%# Eval("TotalAmount", "{0:N2}") %></strong>
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-card-heading">
+                    <div>
+                        <span>Inventory</span>
+                        <h3>Low stock parts</h3>
+                    </div>
+                    <a href="Parts.aspx">Manage parts <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <asp:Panel ID="pnlNoLowStockParts" runat="server" CssClass="dashboard-empty">
+                    <i class="bi bi-box"></i>
+                    <div>
+                        <strong>No low stock alerts</strong>
+                        <span>Parts inventory is healthy at the moment.</span>
+                    </div>
+                </asp:Panel>
+
+                <asp:Repeater ID="rptLowStockParts" runat="server">
+                    <ItemTemplate>
+                        <div class="dashboard-row">
+                            <div class="dashboard-row__copy">
+                                <span class="dashboard-chip dashboard-chip--muted">Part #<%# Eval("PartID") %></span>
+                                <strong><%# Server.HtmlEncode(Eval("PartName").ToString()) %></strong>
+                                <small>Unit cost R<%# Eval("UnitCost", "{0:N2}") %></small>
+                            </div>
+                            <span class='<%# GetStockStatusClass(Convert.ToInt32(Eval("QuantityInHand"))) %>'>
+                                <%# Eval("QuantityInHand") %> left
+                            </span>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </article>
+        </section>
     </div>
-
-    <!-- Section Header -->
-    <div class="card shadow-sm">
-
-        <div class="card-header bg-light d-flex justify-content-between align-items-center">
-
-            <div>
-                <h5 class="mb-0">Service Management</h5>
-                <small class="text-muted">
-                    Overview of all active engine maintenance and repair requests
-                </small>
-            </div>
-
-            <div>
-
-                <asp:Button
-                    ID="btnFilter"
-                    runat="server"
-                    CssClass="btn btn-outline-secondary btn-sm"
-                    Text="Filter" />
-
-                <asp:Button
-                    ID="btnNewRequest"
-                    runat="server"
-                    CssClass="btn btn-dark btn-sm ms-2"
-                    Text="+ New Request" />
-
-            </div>
-
-        </div>
-
-        <div class="card-body">
-
-            <!-- Summary Cards -->
-
-            <div class="row mb-4">
-
-                <div class="col-md-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <small>Total Requests</small>
-
-                            <h2>24</h2>
-
-                            <small class="text-muted">
-                                +3 since last week
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <small>In Progress</small>
-
-                            <h2>8</h2>
-
-                            <small class="text-muted">
-                                Active
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <small>Awaiting Parts</small>
-
-                            <h2>5</h2>
-
-                            <small class="text-muted">
-                                Delivery pending
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-3">
-
-                    <div class="card shadow-sm">
-
-                        <div class="card-body">
-
-                            <small>Completed</small>
-
-                            <h2>11</h2>
-
-                            <small class="text-muted">
-                                Last 30 days
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Main Dashboard -->
-
-            <div class="row">
-
-                <!-- Left Column -->
-
-                <div class="col-lg-8">
-
-                    <div class="row">
-
-                        <!-- Pending -->
-
-                        <div class="col-md-6 mb-3">
-
-                            <div class="card shadow-sm h-100">
-
-                                <div class="card-header fw-bold">
-                                    Pending (6)
-                                </div>
-
-                                <div class="card-body">
-
-                                    <div class="border rounded p-2 mb-3">
-
-                                        <small>#REQ-4032</small>
-
-                                        <h6 class="mt-2">
-                                            Engine Overheating
-                                        </h6>
-
-                                        <p class="text-muted mb-1">
-                                            Vessel: Sea Whisper
-                                        </p>
-
-                                    </div>
-
-                                    <div class="border rounded p-2">
-
-                                        <small>#REQ-4025</small>
-
-                                        <h6 class="mt-2">
-                                            100-Hour Service
-                                        </h6>
-
-                                        <p class="text-muted mb-1">
-                                            Vessel: Blue Horizon
-                                        </p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <!-- In Progress -->
-
-                        <div class="col-md-6 mb-3">
-
-                            <div class="card shadow-sm">
-
-                                <div class="card-header fw-bold">
-                                    In Progress (8)
-                                </div>
-
-                                <div class="card-body">
-
-                                    <small>#REQ-3998</small>
-
-                                    <h6 class="mt-2">
-                                        Fuel Injector Replacement
-                                    </h6>
-
-                                    <p class="text-muted">
-                                        Vessel: Island Hopper
-                                    </p>
-
-                                    <div class="progress">
-
-                                        <div
-                                            class="progress-bar"
-                                            role="progressbar"
-                                            style="width:70%">
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <%--<div class="card shadow-sm mt-3">
-
-                                <div class="card-header fw-bold">
-                                    Awaiting Parts (5)
-                                </div>
-
-                                <div class="card-body">
-
-                                    <small>#REQ-3881</small>
-
-                                    <h6 class="mt-2">
-                                        Propeller Shaft Repair
-                                    </h6>
-
-                                    <p class="text-muted">
-                                        ETA: Oct 24th
-                                    </p>
-
-                                </div>
-
-                            </div>--%>
-
-                        </div>
-
-
-                        <div class ="col-md-6 mb-3">
-                             <div class="card shadow-sm mt-3">
-
-                                   <div class="card-header fw-bold">
-                                       Awaiting Parts (5)
-                                   </div>
-
-                                   <div class="card-body">
-
-                                       <small>#REQ-3881</small>
-
-                                       <h6 class="mt-2">
-                                           Propeller Shaft Repair
-                                       </h6>
-
-                                       <p class="text-muted">
-                                           ETA: Oct 24th
-                                       </p>
-
-                                   </div>
-
-                               </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- Right Column -->
-
-                 <%--<div class="col-lg-4 text-center">--%>
-
-                     <%--<div class ="col-md-6 mb-3">
-                          <div class="card shadow-sm mt-3">
-
-                                <div class="card-header fw-bold">
-                                    Awaiting Parts (5)
-                                </div>
-
-                                <div class="card-body">
-
-                                    <small>#REQ-3881</small>
-
-                                    <h6 class="mt-2">
-                                        Propeller Shaft Repair
-                                    </h6>
-
-                                    <p class="text-muted">
-                                        ETA: Oct 24th
-                                    </p>
-
-                                </div>
-
-                            </div>
-                     </div>--%>
-
-                     
-
-                    <%--<div
-                        class="border rounded d-flex justify-content-center align-items-center"
-                        style="height:500px;">
-
-                        <!-- Image goes here -->
-
-                        <span class="text-muted">
-                            Engine Image
-                        </span>
-
-                    </div>--%>
-
-                <%--</div>--%>
-
-                <%--<div class="col-lg-4 text-center">
-
-                    <div
-                        class="border rounded d-flex justify-content-center align-items-center"
-                        style="height:500px;">
-
-                        <!-- Image goes here -->
-
-                        <span class="text-muted">
-                            Engine Image
-                        </span>
-
-                    </div>
-
-                </div>--%>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 </asp:Content>

@@ -7,9 +7,10 @@
     <title>Home</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
+    <link href="Assets/CSS/StyleSheet_HomePage_Theme.css" rel="stylesheet" type="text/css" />
 </head>
 
-<body>
+<body class="home-page">
     <form id="form1" runat="server">
 
         <!-- HEADER -->
