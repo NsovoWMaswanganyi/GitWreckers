@@ -5,7 +5,7 @@ using MarineCore.Models;
 
 namespace MarineCore.DataAccess
 {
-    /*public class Customer
+    public class Customer
     {
         public int customerID { get; set; }
         public string customerFname { get; set; }
@@ -14,7 +14,7 @@ namespace MarineCore.DataAccess
         public string physicalAddress { get; set; }
         public string phoneNumber { get; set; }
         public string email { get; set; }
-    }*/
+    }
     /// <summary>
     /// Minimal data access for the Customer entity - only a simple lookup-by-ID, used
     /// by A200 for read-only display.
