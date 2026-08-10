@@ -1,5 +1,6 @@
 ﻿using MarineCore.Models;
 using System;
+using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -20,52 +21,66 @@ namespace MarineCore.Pages.Admin
             if (!Page.IsValid)
                 return;
 
-            string invoiceId = txtInvoiceId.Text;
+            string invoiceId = txtInvoiceId.Text.Trim();
             string method = GetSelectedPaymentMethod();
-            string amount = txtAmount.Text.Trim();
+            string amountText = txtAmount.Text.Trim();
             string paymentDate = txtDate.Text;
-            string status = "Paid"; 
             string[] exceptionOccur = new string[1];
 
             Controller controller = new Controller();
 
-            // Check if invoice exists
-            int invoiceCheck = controller.CheckInvoiceExists(invoiceId, exceptionOccur);
+            // Check if invoice exists and get total
+            DataTable dtInvoice = controller.GetInvoiceForPayment(invoiceId, exceptionOccur);
 
-            if (invoiceCheck == -2)
+            if (dtInvoice == null || dtInvoice.Rows.Count == 0)
             {
-                ShowFeedback("Database error: " + exceptionOccur[0], "danger");
+                ShowFeedback("Invoice not found.", "error");
                 return;
             }
-            else if (invoiceCheck == -1)
+
+            DataRow row = dtInvoice.Rows[0];
+            decimal totalAmount = Convert.ToDecimal(row["TotalAmount"]);
+            string statusCheck = row["Status"].ToString();
+
+            if (statusCheck == "Paid")
             {
-                ShowFeedback($"Invoice {invoiceId} does not exist. Please check the Invoice ID.", "danger");
+                ShowFeedback("Invoice already paid.", "error");
+                return;
+            }
+
+            if (!decimal.TryParse(amountText, out decimal amount))
+            {
+                ShowFeedback("Invalid amount.", "error");
+                return;
+            }
+
+            if (amount != totalAmount)
+            {
+                ShowFeedback($"Amount must be R{totalAmount:F2}", "error");
                 return;
             }
 
             // Save the payment
-            int code = controller.Capture_Payment(invoiceId, method, amount, paymentDate, status, exceptionOccur);
+            int code = controller.CapturePayment(invoiceId, method, amount, paymentDate, exceptionOccur);
 
             if (code == 1)
             {
-                // Update invoice isPaid to true
-                controller.UpdateInvoicePaymentStatus(invoiceId, "1", exceptionOccur);
-                ShowFeedback($"Payment of R{amount} for invoice {invoiceId} saved successfully!", "success");
+                ShowFeedback($"Payment of R{amount:F2} saved!", "success");
                 ClearForm();
             }
             else if (code == -2)
             {
-                ShowFeedback("Something went wrong: " + exceptionOccur[0], "danger");
+                ShowFeedback("Database error: " + exceptionOccur[0], "error");
             }
             else
             {
-                ShowFeedback("Failed to save payment. Please try again.", "danger");
+                ShowFeedback("Payment failed. Try again.", "error");
             }
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/Pages/Admin/Default.aspx");
+            Response.Redirect("~/Pages/Admin/Invoices.aspx");
         }
 
         private string GetSelectedPaymentMethod()
@@ -83,7 +98,16 @@ namespace MarineCore.Pages.Admin
         private void ShowFeedback(string message, string type)
         {
             lblFeedback.Text = message;
-            lblFeedback.CssClass = $"alert alert-{type} mt-3";
+
+            if (type == "success")
+            {
+                lblFeedback.CssClass = "feedback-success";
+            }
+            else
+            {
+                lblFeedback.CssClass = "feedback-error";
+            }
+
             lblFeedback.Visible = true;
         }
 
@@ -95,7 +119,6 @@ namespace MarineCore.Pages.Admin
             txtAmount.Text = string.Empty;
             txtInvoiceId.Text = string.Empty;
             txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
-            lblFeedback.Visible = false;
         }
     }
 }

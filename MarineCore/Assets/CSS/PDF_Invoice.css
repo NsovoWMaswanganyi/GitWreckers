@@ -1,0 +1,189 @@
+﻿@media print {
+
+
+    .panel,
+    .admin-page-heading,
+    .panel *,
+    .panel-body,
+    .panel-heading,
+    .panel-footer,
+    .card-panel,
+    .panel-group,
+    .panel-default,
+    .panel-primary,
+    .panel-success,
+    .panel-info,
+    .panel-warning,
+    .panel-danger,
+    .panel-title,
+    .panel-collapse,
+    .panel-group .panel {
+        display: none !important;
+    }
+
+    /* Hide Master Page elements */
+    header,
+    nav,
+    .navbar,
+    .search_bar_menu_links,
+    .menuLinks,
+    .profile,
+    .logo,
+    .signOut,
+    .search-container,
+    .container-notification,
+    .notification-container,
+    .secondContent,
+    .page-message,
+    .action-buttons,
+    .btn,
+    button,
+    .back-container,
+    .back-link,
+    .admin-aside,
+    .no-print,
+    .invoice-footer,
+    .footer,
+    #pnlExportActions,
+    .sendToEmail,
+    .btn-export-send,
+    .search-btn,
+    .input-group,
+    .content-card > .page-message,
+    .mainContainer h1,
+    .page > header,
+    .page > .mainContainer > h1,
+    .page > .mainContainer > .container > .secondContent {
+        display: none !important;
+    }
+
+    /* Show only the invoice card */
+    .invoice-card,
+    .invoice-card * {
+        visibility: visible !important;
+    }
+
+    .invoice-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        background: white !important;
+    }
+
+        .invoice-card .card-body {
+            padding: 0 !important;
+        }
+
+    /* Ensure black text on white background */
+    body,
+    .similar_background_div,
+    .bg-light,
+    .container,
+    .row,
+    .col-md-6,
+    .col-md-8,
+    .col-md-4 {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* All text black */
+    .company-name,
+    .company-address,
+    .invoice-title,
+    .section-title,
+    .details-label,
+    .details-value,
+    .text-muted,
+    .invoice-footer,
+    .badge,
+    h2, h3, h4, h5, h6, p, span, small, strong, label {
+        color: black !important;
+    }
+
+    /* Keep borders visible */
+    .border-top,
+    .border-bottom,
+    hr {
+        border-color: #ccc !important;
+    }
+
+    /* Remove rounded corners and shadows */
+    .invoice-card {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .card,
+    .shadow-sm {
+        box-shadow: none !important;
+    }
+
+    .bg-light,
+    .bg-white,
+    .card-header {
+        background: white !important;
+    }
+
+    /* Status badge - keep visible but black and white */
+    .badge {
+        border: 1px solid #000 !important;
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Page margins */
+    @page {
+        margin: 1.5cm;
+        size: A4;
+    }
+
+
+    /* Main content full width */
+    .mainContainer,
+    .content-card,
+    .white-background,
+    .similar_background_div {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: white !important;
+    }
+
+    .mainContent {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+
+
+    div[id*="pnl"],
+    div[class*="panel"] {
+        display: none !important;
+    }
+
+    .invoice-card {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        position: relative !important;
+        top: 0 !important;
+    }
+
+        .invoice-card .card-body {
+            padding-top: 0 !important;
+        }
+
+    .mainContainer,
+    .content-card,
+    .white-background,
+    .similar_background_div {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    @page {
+        margin-top: 0.5cm;
+    }
+}

@@ -151,6 +151,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Assets\CSS\PDF_Invoice.css" />
     <Content Include="Assets\CSS\Stylesheet.css" />
     <Content Include="Assets\CSS\CustomerMaster.css" />
     <Content Include="Assets\CSS\AdminMaster.css" />
@@ -4598,6 +4599,7 @@
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
+    <Content Include="Pages\Admin\ExportInvoice.aspx" />
     <Content Include="Pages\Admin\InvoiceDetails.aspx" />
     <Content Include="Pages\Admin\Invoices.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
@@ -4692,6 +4694,13 @@
     </Compile>
     <Compile Include="Pages\Admin\Capture_Payment.aspx.designer.cs">
       <DependentUpon>Capture_Payment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ExportInvoice.aspx.cs">
+      <DependentUpon>ExportInvoice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ExportInvoice.aspx.designer.cs">
+      <DependentUpon>ExportInvoice.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\InvoiceDetails.aspx.cs">
       <DependentUpon>InvoiceDetails.aspx</DependentUpon>

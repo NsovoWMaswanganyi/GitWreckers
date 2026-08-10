@@ -96,9 +96,9 @@
                     </div> 
  
                     <!-- Feedback Message --> 
-                    <asp:Label ID="lblMessage" runat="server" CssClass="mt-3 d-block" Visible="true" Text=""></asp:Label> 
- 
-                </div> 
+                   <div class="review-feedback mt-3">
+                          <asp:Label ID="lblMessage" runat="server" CssClass="d-block" Visible="false" Text=""></asp:Label>
+                  </div> 
  
             </div> 
  

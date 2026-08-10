@@ -721,92 +721,73 @@ namespace MarineCore.Models
 
             }
         }
-       
-        /*CAPTURE PAYMENT ---Aziswa*/
-        public int Capture_Payment(string invoiceId, string method, string amount, string paymentDate, string status, string[] exceptionOccur)
+
+        // CAPTURE PAYMENT
+
+        public DataTable GetInvoiceForPayment(string invoiceID, string[] exceptionOccur)
         {
-            string sqlCommand = @"INSERT INTO [Payment] (invoiceID, method, amount, date, status) 
-                           VALUES (@invoiceID, @method, @amount, @date, @status)";
+            string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount,i.isPayed AS IsPayed,
+                                  CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          WHERE i.invoiceID = @invoiceID";
 
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            DataTable dt = new DataTable();
+
+            try
             {
-                command.Parameters.AddWithValue("@invoiceID", invoiceId);
-                command.Parameters.AddWithValue("@method", method);
-                command.Parameters.AddWithValue("@amount", amount);
-                command.Parameters.AddWithValue("@date", paymentDate);
-                command.Parameters.AddWithValue("@status", status);
-
-                try
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
-                    connection.Open();
-                    int code = command.ExecuteNonQuery();
+                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
                     connection.Close();
-
-                    if (code == 1)
-                        return 1;
-                    else
-                        return -1;
                 }
-                catch (SqlException ex)
-                {
-                    exceptionOccur[0] = ex.Message;
-                    return -2;
-                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
             }
         }
 
-        public int CheckInvoiceExists(string invoiceId, string[] exceptionOccur)
+        public int CapturePayment(string invoiceID, string method, decimal amount, string paymentDate, string[] exceptionOccur)
         {
-            string sqlCommand = "SELECT COUNT(*) FROM [Invoice] WHERE invoiceID = @invoiceID";
+            string sqlCommand = @"INSERT INTO Payment (invoiceID, method, amount, date) 
+                           VALUES (@invoiceID, @method, @amount, @date);
 
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                           UPDATE Invoice
+                           SET isPayed = 1,
+                               amount = @amount
+                           WHERE invoiceID = @invoiceID;";
+
+            try
             {
-                command.Parameters.AddWithValue("@invoiceID", invoiceId);
-
-                try
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
-                    connection.Open();
-                    int count = (int)command.ExecuteScalar();
+                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
+                    command.Parameters.AddWithValue("@method", method);
+                    command.Parameters.AddWithValue("@amount", amount);
+                    command.Parameters.AddWithValue("@date", paymentDate);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    int rows = command.ExecuteNonQuery();
                     connection.Close();
 
-                    if (count > 0)
+                    if (rows > 0)
                         return 1;
                     else
                         return -1;
-                }
-                catch (SqlException ex)
-                {
-                    exceptionOccur[0] = ex.Message;
-                    return -2;
                 }
             }
-        }
-
-        public int UpdateInvoicePaymentStatus(string invoiceId, string status, string[] exceptionOccur)
-        {
-            string sqlCommand = "UPDATE [Invoice] SET isPaid = @status WHERE invoiceID = @invoiceID";
-
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            catch (SqlException ex)
             {
-                command.Parameters.AddWithValue("@status", status);
-                command.Parameters.AddWithValue("@invoiceID", invoiceId);
-
-                try
-                {
-                    connection.Open();
-                    int code = command.ExecuteNonQuery();
-                    connection.Close();
-
-                    if (code == 1)
-                        return 1;
-                    else
-                        return -1;
-                }
-                catch (SqlException ex)
-                {
-                    exceptionOccur[0] = ex.Message;
-                    return -2;
-                }
+                exceptionOccur[0] = ex.Message;
+                return -2;
             }
         }
 
@@ -955,19 +936,19 @@ namespace MarineCore.Models
         /*Review Service Request*/
         public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
 {
-            string sqlCommand = @"DECLARE @customerID INT, @engineSerialNo NVARCHAR(50);
+            string sqlCommand = @"DECLARE @engineSerialNo NVARCHAR(50);
 
-                          -- Get customerID from the request
-                          SELECT @customerID = customerID FROM ServiceRequest WHERE serviceID = @requestId;
+                          SELECT @engineSerialNo = e.engineSerialNo
+                          FROM ServiceRequest sr
+                          INNER JOIN Engine e ON sr.customerID = e.customerID
+                          WHERE sr.serviceID = @requestId;
 
-                          -- Get the first engine for this customer (ordered by engineSerialNo)
-                          SELECT TOP 1 @engineSerialNo = engineSerialNo
-                          FROM Engine
-                          WHERE customerID = @customerID
-                          ORDER BY engineSerialNo;
+                          SET IDENTITY_INSERT Service ON;
 
                           INSERT INTO Service (serviceID, dateReceived, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
                           VALUES (@requestId, GETDATE(), DATEADD(day, 7, GETDATE()), 'Received', @engineSerialNo, GETDATE());
+
+                          SET IDENTITY_INSERT Service OFF;
 
                           UPDATE ServiceRequest
                           SET serviceRequestStatus = 'Accepted',

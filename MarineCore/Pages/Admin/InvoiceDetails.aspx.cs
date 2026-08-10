@@ -22,7 +22,7 @@ namespace MarineCore.Pages.Admin
                 }
 
                 // Show email export section only if mode = export
-                pnlEmailExport.Visible = (mode == "export");
+                pnlExportActions.Visible = (mode == "export");
 
                 LoadInvoiceDetails(invoiceID);
             }
@@ -68,22 +68,6 @@ namespace MarineCore.Pages.Admin
             DataTable dtServices = controller.GetInvoiceServices(invoiceID, exceptionOccur);
             rptServices.DataSource = dtServices;
             rptServices.DataBind();
-        }
-
-        protected void btnExportEmail_Click(object sender, EventArgs e)
-        {
-            // Check if page is valid (validators will run automatically)
-            if (!Page.IsValid)
-            {
-                return;
-            }
-
-            string email = txtEmail.Text;
-
-            // TODO: Send invoice PDF to email
-            lblExportMessage.Text = $"Invoice {lblInvoiceNumber.Text} has been sent to {email}!";
-            lblExportMessage.CssClass = "alert alert-success";
-            lblExportMessage.Visible = true;
         }
     }
 }

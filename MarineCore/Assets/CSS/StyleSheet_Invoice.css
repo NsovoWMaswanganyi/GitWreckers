@@ -203,6 +203,18 @@
     padding: 1em;
 }
 
+.feedback-error {
+    color: red !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+}
+
+.feedback-success {
+    color: green !important;
+    font-size: 1.1rem !important;
+    font-weight: 500 !important;
+}
+
 .capture_menu_links ul li ul li a {
     background-color: #887bb0;
     opacity: 1;
@@ -222,7 +234,7 @@
     background: white;
     border-radius: 8px;
     padding: 22px;
-    box-shadow: 0 1px 5px rgba(0,0,0,.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,.09);
     margin-top: 20px;
     justify-content: center;
 }
@@ -267,7 +279,7 @@
     display: flex;
     gap: 12px;
     margin-top: 1em;
-    padding-left: 6.5em;
+    padding-left: 10em;
 }
 
 .saveButton {
@@ -281,7 +293,7 @@
 .cancelButton {
     background: #f3f3f3;
     color: #444;
-    border: none;
+    border: 3px solid #d1d5db;
     border-radius: 20px;
     padding: 7px 22px;
 }
@@ -327,8 +339,8 @@
 
     .buttonRow {
         flex-direction: column;
-        align-items: center;
         gap: 10px;
+        justify-content: center;
     }
 
     .saveButton,
@@ -337,14 +349,9 @@
     }
 }
 
-.back {
-    width: 70px;
-    height: auto;
-    cursor: pointer;
-    position: absolute;
-    left: 20px;
-    top: 18%;
-    transform: translateY(-50%);
-    cursor: pointer;
+/*Invoice Details*/
+.btn-export-send {
+    background: #8B6F47;
+    color: #fff;
 }
 
