@@ -24,7 +24,7 @@ namespace MarineCore.Pages.Customer
             //int customerId = GetCurrentCustomerId();
             int customerId = 5;
             CustomerDataAccess customerDataAccess = new CustomerDataAccess();
-            MarineCore.DataAccess.Customer customer = customerDataAccess.GetCustomerById(customerId);
+            MarineCore.Models.Customer customer = customerDataAccess.GetCustomerById(customerId);
             List<Engine> engines = EngineDataAccess.GetEnginesByCustomer(customerId);
             List<ActiveServiceListItem> activeServices = ServiceDataAccess.GetActiveServicesByCustomer(customerId)
                 .Where(service => !string.Equals(service.ServiceStatus, "Completed", StringComparison.OrdinalIgnoreCase))
@@ -33,7 +33,7 @@ namespace MarineCore.Pages.Customer
 
             litCustomerName.Text = customer == null
                 ? "there"
-                : Server.HtmlEncode(customer.customerFname);
+                : Server.HtmlEncode(customer.CustomerFname);
             lblTotalEngines.Text = engines.Count.ToString();
             lblActiveJobs.Text = activeServices.Count.ToString();
             lblNumOutstandingInvoices.Text = outstandingInvoices.Count.ToString();

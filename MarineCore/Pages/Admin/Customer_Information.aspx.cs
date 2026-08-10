@@ -32,7 +32,7 @@ namespace MarineCore.Pages.Admin
         private void LoadCustomer(int customerId)
         {
             CustomerDataAccess customerDA = new CustomerDataAccess();
-            Models.Customer customer = customerDA.GetCustomerById(customerId);
+            MarineCore.Models.Customer customer = customerDA.GetCustomerById(customerId);
 
             lblCustomerID.Text = customer.CustomerID.ToString();
             lblName.Text = customer.CustomerFname;
