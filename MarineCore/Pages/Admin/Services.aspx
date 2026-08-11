@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
         <div class="search-container">
-            <asp:TextBox ID="txtSearchService" runat="server" placeholder="ServiceID" TextMode="Search" AutoPostBack="True"></asp:TextBox>
+            <asp:TextBox ID="txtSearchService" runat="server" placeholder="ServiceID or SerialNo" TextMode="Search" AutoPostBack="True"></asp:TextBox>
         </div>
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
@@ -84,7 +84,10 @@
         
         <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
         
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE (Engine.engineSerialNo LIKE '%' + @SearchService + '%');">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ 
+            ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID 
+            FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE (Engine.engineSerialNo LIKE '%' + @SearchService + '%') 
+            OR (Service.serviceID LIKE '%' + @SearchService + '%');">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             </SelectParameters>
