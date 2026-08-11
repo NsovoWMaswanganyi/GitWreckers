@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
 
     
-    <div class="search_bar_menu_links">
+    <div class="search_bar_menu_links mb-3">
 
          <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mt-4">
              <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
@@ -31,13 +31,11 @@
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
- <div class="content-card">
 
     <div class="page-message">
         <p>Click on a specific invoice to view details.</p>
     </div>
 
-   <div class="white-background">
 
        <asp:GridView ID="gvInvoices" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvInvoices_RowDataBound" OnSelectedIndexChanged="gvInvoices_SelectedIndexChanged" EmptyDataText="No invoices found." DataKeyNames="InvoiceID">
 
@@ -49,6 +47,4 @@
              </Columns>
       </asp:GridView>
        
-   </div>
-</div>
 </asp:Content>

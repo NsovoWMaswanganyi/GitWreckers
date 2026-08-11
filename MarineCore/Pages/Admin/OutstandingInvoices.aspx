@@ -7,7 +7,7 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-        <div class="search_bar_menu_links">
+        <div class="search_bar_menu_links mb-3">
 
          <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mt-4">
              <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
@@ -19,7 +19,7 @@
     <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
         <Items>
 
-            <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
+            <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" Selectable ="false"/>
             <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
             <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx"/>
 
@@ -31,13 +31,11 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-    <div class="content-card">
 
         <div class="page-message">
             <p>Click on a specific invoice to view details.</p>
         </div>
 
-        <div class="white-background">
             <asp:GridView ID="gvOutstanding" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false"  OnRowDataBound="gvOutstanding_RowDataBound"  OnSelectedIndexChanged="gvOutstanding_SelectedIndexChanged"  EmptyDataText="No outstanding invoices found."  DataKeyNames="InvoiceID">
 
                 <Columns>
@@ -48,7 +46,5 @@
                 </Columns>
 
             </asp:GridView>
-        </div>
 
-    </div>
 </asp:Content>

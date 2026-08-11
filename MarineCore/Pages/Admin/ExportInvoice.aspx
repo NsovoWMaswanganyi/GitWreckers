@@ -6,7 +6,7 @@
         Export Invoice
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-  <div class="search_bar_menu_links">
+  <div class="search_bar_menu_links mb-3">
 
          <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mt-4">
              <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
@@ -19,8 +19,8 @@
         <Items>
 
             <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
-            <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
-            <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" Selectable="False"/>
+            <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" Selectable="False" />
+            <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" />
 
         </Items>
     </asp:Menu>
@@ -30,13 +30,11 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-    <div class="content-card">
 
         <div class="page-message">
             <p>Click on a specific invoice to export.</p>
         </div>
 
-        <div class="white-background">
             <asp:GridView ID="gvExport" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvExport_RowDataBound" OnSelectedIndexChanged="gvExport_SelectedIndexChanged" EmptyDataText="No invoices found."  DataKeyNames="InvoiceID">
 
                 <Columns>
@@ -47,7 +45,5 @@
                 </Columns>
 
             </asp:GridView>
-        </div>
 
-    </div>
 </asp:Content>

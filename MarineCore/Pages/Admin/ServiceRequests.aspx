@@ -8,20 +8,18 @@
     Service Requests
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <div class="input-group mb-4 shadow-sm rounded-pill overflow-hidden search-bar">
+   <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
+      <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click">
+        <i class="bi bi-search animated-icon"></i>
+      </button>
+   </div>
 </asp:Content>
 
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-    <div class="content-card">
-
-    <div class="input-group mb-4 shadow-sm rounded-pill overflow-hidden search-bar">
-        <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
-        <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click">
-               <i class="bi bi-search animated-icon"></i>
-         </button>
-    </div>
-
+    
 
     <div class="page-message">
         <p>Click on a specific service request to see possible actions.</p>
@@ -38,6 +36,5 @@
 
             </Columns>
         </asp:GridView>
-   </div>
 </div>
 </asp:Content>

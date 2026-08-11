@@ -13,7 +13,7 @@
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-     <div class="search_bar_menu_links">
+     <div class="search_bar_menu_links mb-3">
     <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
         <Items>
 
