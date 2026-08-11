@@ -69,6 +69,7 @@
                 <div class="card-header">Payment details</div>
                 <div class="card-body">
                     <asp:ValidationSummary ID="valPaymentSummary" runat="server" CssClass="customer-validation-summary" HeaderText="Please review the missing details before paying." DisplayMode="BulletList" />
+                    <p class="customer-required-note"><span class="required-asterisk">*</span> Required field</p>
 
                     <div class="customer-summary-strip">
                         <div class="customer-summary-item">
@@ -99,14 +100,81 @@
                         </div>
 
                         <div class="customer-form-field customer-form-field--full">
-                            <label class="customer-form-label">Payment Method <span class="text-danger">*</span></label>
+                            <label class="customer-form-label">Payment Method <span class="required-asterisk">*</span></label>
                             <asp:RadioButtonList ID="rblMethod" runat="server" RepeatDirection="Horizontal" CssClass="mb-1">
                                 <asp:ListItem Text="EFT" Value="EFT" />
+                                <asp:ListItem Text="Card" Value="Card" />
                                 <asp:ListItem Text="Cash" Value="Cash" />
                             </asp:RadioButtonList>
                             <asp:RequiredFieldValidator ID="rfvMethod" runat="server" ControlToValidate="rblMethod"
                                 CssClass="text-danger d-block" ErrorMessage="Please choose a payment method." Display="Dynamic" />
                             <div class="customer-form-help">Choose the payment method that matches how the invoice was settled.</div>
+                        </div>
+                    </div>
+
+                    <div class="payment-method-details">
+                        <div id="eftPaymentDetails" class="payment-detail-panel">
+                            <div class="payment-detail-heading">
+                                <i class="bi bi-bank"></i>
+                                <div>
+                                    <strong>EFT banking details</strong>
+                                    <span>Use your invoice reference when paying.</span>
+                                </div>
+                            </div>
+                            <div class="payment-bank-grid">
+                                <div class="payment-bank-item">
+                                    <small>Bank</small>
+                                    <strong>FNB</strong>
+                                </div>
+                                <div class="payment-bank-item">
+                                    <small>Account name</small>
+                                    <strong>MarineCore Auto Workshop</strong>
+                                </div>
+                                <div class="payment-bank-item">
+                                    <small>Account number</small>
+                                    <strong>62837491025</strong>
+                                </div>
+                                <div class="payment-bank-item">
+                                    <small>Branch code</small>
+                                    <strong>250655</strong>
+                                </div>
+                                <div class="payment-bank-item">
+                                    <small>Account type</small>
+                                    <strong>Cheque</strong>
+                                </div>
+                                <div class="payment-bank-item">
+                                    <small>Reference</small>
+                                    <strong><asp:Literal ID="litEftReference" runat="server" /></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cardPaymentDetails" class="payment-detail-panel">
+                            <div class="payment-detail-heading">
+                                <i class="bi bi-credit-card-2-front"></i>
+                                <div>
+                                    <strong>Card details</strong>
+                                    <span>Demo details are accepted for testing.</span>
+                                </div>
+                            </div>
+                            <div class="card-detail-grid">
+                                <div class="customer-form-field">
+                                    <label class="customer-form-label" for="<%= txtCardName.ClientID %>">Name on card <span class="required-asterisk">*</span></label>
+                                    <asp:TextBox ID="txtCardName" runat="server" CssClass="form-control" MaxLength="80" placeholder="e.g. Nsovo Mokoena" />
+                                </div>
+                                <div class="customer-form-field">
+                                    <label class="customer-form-label" for="<%= txtCardNumber.ClientID %>">Card number <span class="required-asterisk">*</span></label>
+                                    <asp:TextBox ID="txtCardNumber" runat="server" CssClass="form-control" MaxLength="24" placeholder="e.g. 4000 1234 5678 9010" />
+                                </div>
+                                <div class="customer-form-field">
+                                    <label class="customer-form-label" for="<%= txtCardExpiry.ClientID %>">Expiry <span class="required-asterisk">*</span></label>
+                                    <asp:TextBox ID="txtCardExpiry" runat="server" CssClass="form-control" MaxLength="7" placeholder="MM/YY" />
+                                </div>
+                                <div class="customer-form-field">
+                                    <label class="customer-form-label" for="<%= txtCardCvv.ClientID %>">CVV <span class="required-asterisk">*</span></label>
+                                    <asp:TextBox ID="txtCardCvv" runat="server" CssClass="form-control" MaxLength="4" placeholder="e.g. 123" />
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -138,4 +206,34 @@
             </div>
         </asp:Panel>
     </div>
+    <script type="text/javascript">
+        (function () {
+            function getSelectedPaymentMethod() {
+                var checked = document.querySelector('input[name$="$rblMethod"]:checked, input[id*="rblMethod"]:checked');
+                return checked ? checked.value : "";
+            }
+
+            function togglePaymentDetails() {
+                var method = getSelectedPaymentMethod();
+                var eftDetails = document.getElementById("eftPaymentDetails");
+                var cardDetails = document.getElementById("cardPaymentDetails");
+
+                if (eftDetails) {
+                    eftDetails.classList.toggle("is-visible", method === "EFT");
+                }
+
+                if (cardDetails) {
+                    cardDetails.classList.toggle("is-visible", method === "Card");
+                }
+            }
+
+            document.addEventListener("change", function (event) {
+                if (event.target && event.target.matches('input[name$="$rblMethod"], input[id*="rblMethod"]')) {
+                    togglePaymentDetails();
+                }
+            });
+
+            document.addEventListener("DOMContentLoaded", togglePaymentDetails);
+        })();
+    </script>
 </asp:Content>

@@ -172,13 +172,13 @@ namespace MarineCore.DataAccess
                     {
                         results.Add(new CustomerInvoiceListItem
                         {
-                            InvoiceID = Convert.ToInt32(reader["invoiceID"]),
+                            InvoiceID = GetInt32(reader, "invoiceID"),
                             JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(),
-                            InvoiceDate = Convert.ToDateTime(reader["invoiceDate"]),
-                            TotalAmount = Convert.ToDecimal(reader["totalAmount"]),
-                            IsPayed = reader["isPayed"] != DBNull.Value && Convert.ToBoolean(reader["isPayed"]),
-                            EngineModel = reader["modelNo"].ToString(),
-                            EngineSerialNo = reader["engineSerialNo"].ToString()
+                            InvoiceDate = GetDateTime(reader, "invoiceDate"),
+                            TotalAmount = GetDecimal(reader, "totalAmount"),
+                            IsPayed = GetBoolean(reader, "isPayed"),
+                            EngineModel = reader["modelNo"] == DBNull.Value ? "" : reader["modelNo"].ToString(),
+                            EngineSerialNo = reader["engineSerialNo"] == DBNull.Value ? "" : reader["engineSerialNo"].ToString()
                         });
                     }
                 }
@@ -191,19 +191,39 @@ namespace MarineCore.DataAccess
         {
             return new Invoice
             {
-                InvoiceID = Convert.ToInt32(reader["invoiceID"]),
+                InvoiceID = GetInt32(reader, "invoiceID"),
                 WorkshopName = reader["workshopName"] == DBNull.Value ? "" : reader["workshopName"].ToString(),
                 JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(),
-                InvoiceDate = Convert.ToDateTime(reader["invoiceDate"]),
-                SubTotal = Convert.ToDecimal(reader["subTotal"]),
-                VAT = Convert.ToDecimal(reader["VAT"]),
-                TotalAmount = Convert.ToDecimal(reader["totalAmount"]),
-                IsPayed = reader["isPayed"] != DBNull.Value && Convert.ToBoolean(reader["isPayed"]),
-                CustomerID = Convert.ToInt32(reader["customerID"]),
-                ServiceID = reader["serviceID"] == DBNull.Value ? 0 : Convert.ToInt32(reader["serviceID"]),
+                InvoiceDate = GetDateTime(reader, "invoiceDate"),
+                SubTotal = GetDecimal(reader, "subTotal"),
+                VAT = GetDecimal(reader, "VAT"),
+                TotalAmount = GetDecimal(reader, "totalAmount"),
+                IsPayed = GetBoolean(reader, "isPayed"),
+                CustomerID = GetInt32(reader, "customerID"),
+                ServiceID = GetInt32(reader, "serviceID"),
                 Method = reader["method"] == DBNull.Value ? "" : reader["method"].ToString(),
                 Amount = reader["amount"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["amount"])
             };
+        }
+
+        private static int GetInt32(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] == DBNull.Value ? 0 : Convert.ToInt32(reader[columnName]);
+        }
+
+        private static decimal GetDecimal(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] == DBNull.Value ? 0m : Convert.ToDecimal(reader[columnName]);
+        }
+
+        private static DateTime GetDateTime(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader[columnName]);
+        }
+
+        private static bool GetBoolean(SqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value && Convert.ToBoolean(reader[columnName]);
         }
     }
 }

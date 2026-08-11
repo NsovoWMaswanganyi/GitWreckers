@@ -31,11 +31,12 @@
             <div class="login_container auth-layout">
                 <section class="login_flex_details auth-card">
                     <div class="auth-card-heading"><span>Welcome back</span><h2>Sign in</h2><p>Use your email and password to continue.</p></div>
-                    <asp:Label ID="lblUsername" runat="server" Text="Username: "></asp:Label><br />
-                    <asp:TextBox ID="txtUsername_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes"></asp:TextBox><br />
+                    <p class="auth-required-note"><span class="required-asterisk">*</span> Required field</p>
+                    <asp:Label ID="lblUsername" runat="server" Text="Username"></asp:Label> <span class="required-asterisk">*</span><br />
+                    <asp:TextBox ID="txtUsername_text" runat="server" ToolTip="example2@gmail.com" CssClass="all_textboxes" placeholder="e.g. customer@email.com"></asp:TextBox><br />
                     <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ErrorMessage="Enter a username" ControlToValidate="txtUsername_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
-                    <asp:Label ID="lblPassword" runat="server" Text="Password: "></asp:Label><br />
-                    <asp:TextBox ID="txtPassword_text" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox><br />
+                    <asp:Label ID="lblPassword" runat="server" Text="Password"></asp:Label> <span class="required-asterisk">*</span><br />
+                    <asp:TextBox ID="txtPassword_text" runat="server" TextMode="Password" CssClass="all_textboxes" placeholder="Enter your password"></asp:TextBox><br />
                     <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword_text" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator><br />
                     <asp:Button ID="btnSubmit" runat="server" Text="Sign in" CssClass="logout-btn auth-submit" OnClick="btnSubmit_Click" /><br />
 

@@ -78,12 +78,17 @@ namespace MarineCore.Pages.Customer
 
             hfInvoiceId.Value = invoice.InvoiceID.ToString();
             litInvoiceRef.Text = invoice.JobNumberReference;
+            litEftReference.Text = invoice.JobNumberReference;
             litInvoiceDate.Text = invoice.InvoiceDate.ToString("dd MMM yyyy");
             litSubTotal.Text = invoice.SubTotal.ToString("0.00");
             litVat.Text = invoice.VAT.ToString("0.00");
             litTotalAmount.Text = invoice.TotalAmount.ToString("0.00");
 
             rblMethod.ClearSelection();
+            txtCardName.Text = string.Empty;
+            txtCardNumber.Text = string.Empty;
+            txtCardExpiry.Text = string.Empty;
+            txtCardCvv.Text = string.Empty;
             lblFormError.Visible = false;
 
             pnlList.Visible = false;
@@ -123,6 +128,14 @@ namespace MarineCore.Pages.Customer
             }
 
             string method = rblMethod.SelectedValue;
+
+            if (method == "Card" && MissingCardDetails())
+            {
+                lblFormError.Text = "Please enter the card details before paying.";
+                lblFormError.Visible = true;
+                return;
+            }
+
             bool success = InvoiceDataAccess.RecordFullPayment(invoiceId, method);
 
             if (!success)
@@ -141,6 +154,14 @@ namespace MarineCore.Pages.Customer
 
             pnlPaymentForm.Visible = false;
             pnlConfirmation.Visible = true;
+        }
+
+        private bool MissingCardDetails()
+        {
+            return string.IsNullOrWhiteSpace(txtCardName.Text)
+                || string.IsNullOrWhiteSpace(txtCardNumber.Text)
+                || string.IsNullOrWhiteSpace(txtCardExpiry.Text)
+                || string.IsNullOrWhiteSpace(txtCardCvv.Text);
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)

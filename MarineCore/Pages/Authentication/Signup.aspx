@@ -37,42 +37,43 @@
                     </div>
 
                     <asp:ValidationSummary ID="valSignupSummary" runat="server" CssClass="auth-validation-summary" HeaderText="Please fix the highlighted issues before continuing." DisplayMode="BulletList" />
+                    <p class="auth-required-note"><span class="required-asterisk">*</span> Required field</p>
 
                     <div class="auth-form-stack">
                         <div class="auth-form-grid auth-form-grid--signup">
                             <div class="auth-field">
-                                <asp:Label ID="lblFname" runat="server" Text="First Name: "></asp:Label>
-                                <asp:TextBox ID="txtFname" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                                <div><asp:Label ID="lblFname" runat="server" Text="First Name"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtFname" runat="server" CssClass="all_textboxes" placeholder="e.g. Nsovo"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator3" runat="server" ErrorMessage="Enter your First Name" ControlToValidate="txtFname" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
 
                             <div class="auth-field">
-                                <asp:Label ID="lblLname" runat="server" Text="Last Name: "></asp:Label>
-                                <asp:TextBox ID="txtLname" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                                <div><asp:Label ID="lblLname" runat="server" Text="Last Name"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtLname" runat="server" CssClass="all_textboxes" placeholder="e.g. Mokoena"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator4" runat="server" ErrorMessage="Enter your Last Name" ControlToValidate="txtLname" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
 
                             <div class="auth-field">
-                                <asp:Label ID="lblEmail" runat="server" Text="Email: "></asp:Label>
-                                <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="all_textboxes"></asp:TextBox>
+                                <div><asp:Label ID="lblEmail" runat="server" Text="Email"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="all_textboxes" placeholder="e.g. customer@email.com"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator5" runat="server" ErrorMessage="Enter a valid email address" ControlToValidate="txtEmail" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
 
                             <div class="auth-field">
-                                <asp:Label ID="lblCellPhone" runat="server" Text="Cellphone Number: "></asp:Label>
-                                <asp:TextBox ID="txtCell_Phone" runat="server" TextMode="Phone" CssClass="all_textboxes"></asp:TextBox>
+                                <asp:Label ID="lblCellPhone" runat="server" Text="Cellphone Number"></asp:Label>
+                                <asp:TextBox ID="txtCell_Phone" runat="server" TextMode="Phone" CssClass="all_textboxes" placeholder="e.g. +27 82 123 4567"></asp:TextBox>
                                 <div class="auth-field-help">We use this for contact and account recovery.</div>
                             </div>
 
                             <div class="auth-field">
-                                <asp:Label ID="lblPhysical_Address" runat="server" Text="Physical Address"></asp:Label>
-                                <asp:TextBox ID="txtPhysical_Address" runat="server" CssClass="all_textboxes"></asp:TextBox>
+                                <div><asp:Label ID="lblPhysical_Address" runat="server" Text="Physical Address"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtPhysical_Address" runat="server" CssClass="all_textboxes" placeholder="e.g. 12 Ocean View Drive, Durban"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidator7" runat="server" ErrorMessage="Enter an address" ControlToValidate="txtPhysical_Address" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
 
                             <div class="auth-field">
-                                <asp:Label ID="lblPassword" runat="server" Text="Password:"></asp:Label>
-                                <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="all_textboxes"></asp:TextBox>
+                                <div><asp:Label ID="lblPassword" runat="server" Text="Password"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="all_textboxes" placeholder="Create a password"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidato8" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
                         </div>
