@@ -36,7 +36,7 @@
         <p>Click on a specific invoice to view details.</p>
     </div>
 
-
+    <div class="white-background">
        <asp:GridView ID="gvInvoices" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvInvoices_RowDataBound" OnSelectedIndexChanged="gvInvoices_SelectedIndexChanged" EmptyDataText="No invoices found." DataKeyNames="InvoiceID">
 
               <Columns>
@@ -46,5 +46,6 @@
                  <asp:BoundField DataField="Status" HeaderText="Status" />
              </Columns>
       </asp:GridView>
+        </div>
        
 </asp:Content>

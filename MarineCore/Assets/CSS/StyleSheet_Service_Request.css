@@ -69,6 +69,7 @@
     width: 100%;
     border-collapse: collapse;
     border-radius: 0 !important;
+    background: white !important;
 }
 
 .white-background {

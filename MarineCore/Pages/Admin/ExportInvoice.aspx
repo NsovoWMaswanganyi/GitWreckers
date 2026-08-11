@@ -35,6 +35,7 @@
             <p>Click on a specific invoice to export.</p>
         </div>
 
+     <div class="white-background">
             <asp:GridView ID="gvExport" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvExport_RowDataBound" OnSelectedIndexChanged="gvExport_SelectedIndexChanged" EmptyDataText="No invoices found."  DataKeyNames="InvoiceID">
 
                 <Columns>
@@ -45,5 +46,6 @@
                 </Columns>
 
             </asp:GridView>
+         </div>
 
 </asp:Content>
