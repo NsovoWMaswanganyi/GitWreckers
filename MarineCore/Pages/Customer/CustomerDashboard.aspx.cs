@@ -30,6 +30,7 @@ namespace MarineCore.Pages.Customer
                 .ToList();
             List<Invoice> outstandingInvoices = InvoiceDataAccess.GetOutstandingInvoicesByCustomer(customerId);
 
+            lnkRegisterEngine.NavigateUrl = ResolveUrl("~/Pages/Admin/Register_Engine.aspx?id=" + customerId);
             litCustomerName.Text = customer == null
                 ? "there"
                 : Server.HtmlEncode(customer.CustomerFname);

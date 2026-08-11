@@ -15,7 +15,10 @@
 <div class="customer-dashboard">
     <section class="dashboard-welcome">
         <div><span class="dashboard-kicker">Customer overview</span><h2>Welcome back, <asp:Literal ID="litCustomerName" runat="server" />.</h2><p>Here is the latest on your engines, service work, and account.</p></div>
-        <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx"><i class="bi bi-plus-lg"></i> Book a service</a>
+        <div class="dashboard-welcome__actions">
+            <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx"><i class="bi bi-plus-lg"></i> Book a service</a>
+            <asp:HyperLink ID="lnkRegisterEngine" runat="server" CssClass="dashboard-primary-action dashboard-secondary-action"><i class="bi bi-gear-wide-connected"></i> Register an engine</asp:HyperLink>
+        </div>
     </section>
 
     <section class="dashboard-stats" aria-label="Account summary">
