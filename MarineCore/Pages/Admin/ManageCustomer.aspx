@@ -18,7 +18,7 @@
         </div>
         <!-- Add that circle thingy for adding more customers-->
         <!-- Calls A600 !Redirects you to the Register Customer page-->
-        <asp:HyperLink ID="hlAddCustomer" runat="server" NavigateUrl="~/Pages/Admin/Register_Engine.aspx" CssClass="add_customer_circle" Text="+">
+        <asp:HyperLink ID="hlAddCustomer" runat="server" NavigateUrl="~/Pages/Authentication/Signup.aspx" CssClass="add_customer_circle" Text="+">
         </asp:HyperLink>
     </div>
 </asp:Content>
