@@ -30,7 +30,7 @@
                         <asp:Repeater ID="rptFields_Parts" runat="server">
                             <ItemTemplate>
                                 <div class="used_part_entry">
-                                    <asp:LinkButton ID="LbtnDelete_Parts" runat="server" CausesValidation="false" OnClick="LbtnDelete_Parts_Click" CssClass="notification_sample"><i class="bi bi-dash-circle"></i></asp:LinkButton>
+                                    <asp:LinkButton ID="LbtnDelete_Parts" runat="server" CausesValidation="false" OnClick="LbtnDelete_Parts_Click" CssClass="notification_sample" ><i class="bi bi-dash-circle"></i></asp:LinkButton>
                                     <asp:Label ID="lblserviceID" runat="server" Text="Service ID: "></asp:Label><br />
                                     <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" Text='<%# Eval("serviceID") %>'></asp:TextBox><br />
                                     <asp:Label ID="lblDocketID" runat="server" Text="Docket ID: "></asp:Label><br />        
@@ -77,10 +77,27 @@
         </div> 
         <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
         <div class="similar_background_div_buttons">
-             <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click"/>
+             <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click" OnClientClick="showSpinner();"/>
 
         </div>
-        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+                <!--The code for the pop-up button-->
+        <div>
+           
+<!-- The Popup Overlay (Hidden by default) -->
+<div id="popupOverlay" class="overlay">
+  <div class="popup-box">
+    <h2>Notice</h2>
+      <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+
+      <!-- The Spinner Container (Hidden by default via inline CSS) -->
+<div id="loadingContainer" style="display: none; margin-top: 15px;">
+    <div class="loader-circle"></div>
+    <span>Loading data...</span>
+</div><br />
+   <asp:Button ID="BtnClose" runat="server" Text="Close" CssClass="functioning_button_purple" OnClick="BtnClose_Click"/>
+  </div>
+</div>
+        </div>
     </div>
     <!--Still need to do awaiting parts-->
 </asp:Content>

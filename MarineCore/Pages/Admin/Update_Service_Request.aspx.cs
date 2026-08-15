@@ -92,6 +92,10 @@ namespace MarineCore.Pages.Admin
                 Controller controller = new Controller();
                 int flag = controller.Check_Completion_Status(serviceID, exception_case);
 
+                // 2. Inject JavaScript to show the popup after the postback completes
+                string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
                 // =========================================================================
                 // CURRENT DB STATE: COMPLETED & INVOICE EXISTS (Flag 1)
                 // =========================================================================
@@ -206,6 +210,11 @@ namespace MarineCore.Pages.Admin
         {
             Controller controller = new Controller();
             int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
+
+            // 2. Inject JavaScript to show the popup after the postback completes
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
             if (code == 1)//service request updated to complete
             {
 
@@ -213,10 +222,7 @@ namespace MarineCore.Pages.Admin
                 btnViewInvoice.Visible = true;
                 LbtnNotification.Visible = true;
                 Session["Invoice_Generating"] = true;
-                // 3. Inject JavaScript to focus the element once it renders in the browser
-                // string script = "setTimeout(function() { var btn= document.getElementById('"+btnViewInvoice.ClientID+"');" +
-                //    "if(btn) {btn.classList.add('invoice_focus'); btn.focus();} }, 0);";
-                //ScriptManager.RegisterStartupScript(this, this.GetType(), "focusBtn", script, true);
+
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
 
                 lblMessage.Text = "Service completed. Notification sent and invoice generated";
@@ -238,6 +244,10 @@ namespace MarineCore.Pages.Admin
 
                 lblMessage.Text = "Something went wrong: " + exception_case[0];
             }
+        }
+        protected void BtnClose_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "";
         }
     }
 }

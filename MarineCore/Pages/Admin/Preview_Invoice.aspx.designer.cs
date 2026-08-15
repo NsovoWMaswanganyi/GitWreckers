@@ -114,13 +114,31 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Label lblTotal;
 
         /// <summary>
-        /// btnDone_Notification_View control.
+        /// btnDone_PreviewInvoice control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDone_Notification_View;
+        protected global::System.Web.UI.WebControls.Button btnDone_PreviewInvoice;
+
+        /// <summary>
+        /// lblMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMessage;
+
+        /// <summary>
+        /// BtnClose control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button BtnClose;
 
         /// <summary>
         /// btnPrint control.

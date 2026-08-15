@@ -4632,6 +4632,7 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include=".gitignore" />
+    <Content Include="Scripts\JavaScript_Services.js" />
     <Content Include="SharpZipLib\ReadMe.txt" />
     <Content Include="Web.config" />
   </ItemGroup>

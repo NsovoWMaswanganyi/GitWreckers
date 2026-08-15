@@ -55,7 +55,10 @@ namespace MarineCore.Models
                     command.Parameters.AddWithValue("@address", address);
                     try
                     {
-                        connection.Open();
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
+                            connection.Open();
+                        }
                         int code = command.ExecuteNonQuery();
                         connection.Close();
                         if (code == 1)
@@ -90,7 +93,10 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@password", password);
                 try
                 {
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     int code = command.ExecuteNonQuery();
                     connection.Close();
                     if (code == 1)
@@ -122,7 +128,10 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@serviceType", serviceType);
                 command.Parameters.Add("@servicePrice", SqlDbType.Decimal).Value = servicePrice;
                 command.Parameters.AddWithValue("@totalTime", total_hours);
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
                 int code = command.ExecuteNonQuery();
                 connection.Close();
                 if (code == 1)
@@ -145,7 +154,10 @@ namespace MarineCore.Models
                 {
                     try
                     {
-                        connection.Open();
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
+                            connection.Open();
+                        }
                         int code = command.ExecuteNonQuery();
                         connection.Close();
                         if (code == 1)
@@ -166,7 +178,10 @@ namespace MarineCore.Models
                 {
                     try
                     {
-                        connection.Open();
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
+                            connection.Open();
+                        }
                         int code = command.ExecuteNonQuery();
                         connection.Close();
                         if (code == 1)
@@ -204,7 +219,7 @@ namespace MarineCore.Models
                     }
                     object result = command.ExecuteScalar();
                     connection.Close();
-                    // 1. Guard Clause: Record not found
+                    //  Record not found
                     if (result == null || result == DBNull.Value)
                     {
                         return -1; // No record found
@@ -213,7 +228,6 @@ namespace MarineCore.Models
                     string dbStatus = result.ToString();
                     int invoiceExist = Check_The_Invoice_Existance(serviceID, exception_case);
 
-                    // 2. Map every exact DB state to a clean, unique flag
                     if (dbStatus == "Completed" && invoiceExist == 1)
                     {
                         return 1; // DB is Completed + Invoice Exists
@@ -231,7 +245,7 @@ namespace MarineCore.Models
                         return 4; // DB is Collected + NO Invoice
                     }
 
-                    // 3. Fallback for any other state (Pending, Not Completed, New Service)
+                    // 3. Fallback for any other state (in progress, received, awaiting parts)
                     return 5; // DB is Not Completed/Collected + NO Invoice
 
 
@@ -280,7 +294,7 @@ namespace MarineCore.Models
             string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
             if (InvoiceValues[0] == "-1") //if the customer ID was not found
                 return -1;
-            else if (InvoiceValues[0] == "-11")
+            else if (InvoiceValues[0] == "-11")//this is an exception
                 return -2;
             else//if customerID was found
             {
@@ -289,6 +303,7 @@ namespace MarineCore.Models
 
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
+
                     double subTotal = double.Parse(InvoiceValues[1]) + double.Parse(InvoiceValues[2]);
                     double vat = subTotal * 0.15;
                     double total = subTotal + vat;
@@ -301,7 +316,10 @@ namespace MarineCore.Models
                     command.Parameters.AddWithValue("@VAT", vat);
                     try
                     {
-                        connection.Open();
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
+                            connection.Open();
+                        }
                         int code = command.ExecuteNonQuery();
                         connection.Close();
                         if (code == 1)
@@ -329,17 +347,20 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 try
                 {
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     object result = command.ExecuteScalar();
                     connection.Close();
                     if (result != null && result != DBNull.Value)
-                    {
-                        values[0]=result.ToString();
+                    {  
+                        values[0]=result.ToString();//store the customer ID
                         CalculatingTotal(values, serviceID);//calculate the subtotal
                     }
                     else
                     {
-                        values[0] = "-1";
+                        values[0] = "-1";//no customerID
                     }
                     
                 }
@@ -357,7 +378,10 @@ namespace MarineCore.Models
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
 
@@ -387,7 +411,10 @@ namespace MarineCore.Models
                 if (engineNumber != "0")
                 {
                     command.Parameters.AddWithValue("@engineNumber", engineNumber);
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
 
@@ -430,7 +457,10 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 try
                 {
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     object result = command.ExecuteScalar();
                     connection.Close();
                     if (result != null && result != DBNull.Value)
@@ -452,7 +482,7 @@ namespace MarineCore.Models
             {
                 string sqlCommand = "INSERT into [Notification] VALUES (@jobNumber, @workCompletedSummary, @invoiceAmountDue, @customerID)";
                 double amount = 0;
-                if(notification[1]!="")
+                if (notification[1] != "" && notification[1]!=null)
                     amount = double.Parse(notification[1]);
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
@@ -462,7 +492,10 @@ namespace MarineCore.Models
                     command.Parameters.AddWithValue("@customerID", notification[3]);
                     try
                     {
-                        connection.Open();
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
+                            connection.Open();
+                        }
                         int code = command.ExecuteNonQuery();
                         connection.Close();
                         if (code == 1)
@@ -526,7 +559,10 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@workPerformed", workPerformed);
                 try
                 {
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     int code = command.ExecuteNonQuery();
                     connection.Close();
                     if (code == 1)
@@ -556,8 +592,11 @@ namespace MarineCore.Models
 
                         try
                         {
+                        if (connection.State == System.Data.ConnectionState.Closed)
+                        {
                             connection.Open();
-                            dataAdapter.Fill(dataTable);
+                        }
+                        dataAdapter.Fill(dataTable);
                             DataList_engine_parts.DataSource = dataTable;
                             DataList_engine_parts.DataBind();
                             connection.Close();
@@ -576,7 +615,10 @@ namespace MarineCore.Models
             string[] outcome_of_Quantity = Quantity_CheckDB(partID, quantity).Split(',');
             if (outcome_of_Quantity[0] != "false")
             {
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
                 SqlTransaction transaction = connection.BeginTransaction();
                 try
                 {
@@ -634,7 +676,10 @@ namespace MarineCore.Models
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
                 object result = command.ExecuteScalar();
                 connection.Close();
                 if (result != null && result != DBNull.Value)
@@ -652,7 +697,7 @@ namespace MarineCore.Models
                 return "false,0";
             }
         }
-        private void Decrease_Part_QuantityAtHand(string partID, string newQuantity, SqlTransaction transaction)
+        private void Decrease_Part_QuantityAtHand(string partID, string newQuantity, SqlTransaction transaction)//part of transaction
         {
             string sqlCommand = "UPDATE Part SET quantityInHand = @NewQuantity WHERE partID = @partID";
 
@@ -660,14 +705,12 @@ namespace MarineCore.Models
             {
                 command.Parameters.AddWithValue("@NewQuantity", newQuantity);
                 command.Parameters.AddWithValue("@partID",partID);
-                //connection.Open();
                 command.ExecuteNonQuery();
-                //connection.Close();
 
             }
 
         }
-        private void PartsUsedInsert(string partID,string docketID, string quantity, SqlTransaction transaction)
+        private void PartsUsedInsert(string partID,string docketID, string quantity, SqlTransaction transaction)//part of transaction
         {
             string sqlCommand = "INSERT into [PartUsed] VALUES (@docketID, @partID, @quantity)";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection, transaction))

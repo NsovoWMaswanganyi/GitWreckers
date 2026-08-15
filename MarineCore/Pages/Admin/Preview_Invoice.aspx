@@ -150,8 +150,25 @@
 <div class="d-flex justify-content-end gap-2 flex-wrap">
     
         <div class="similar_background_div_buttons">
-    <asp:Button ID="btnDone_Notification_View" runat="server" ToolTip="[X] Close Invoice Preview" Text="Done" CssClass="functioning_button_purple" OnClick="btnDone_Notification_View_Click" />
+    <asp:Button ID="btnDone_PreviewInvoice" runat="server" ToolTip="Finilise Invoice" Text="Finalise" CssClass="functioning_button_purple" OnClick="btnDone_PreviewInvoice_Click" OnClientClick="showSpinner();" />
 </div>
+            <!--The code for the pop-up button-->
+        <div>
+           
+<!-- The Popup Overlay (Hidden by default) -->
+<div id="popupOverlay" class="overlay">
+  <div class="popup-box">
+    <h2>Notice</h2>
+      <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+      <!-- The Spinner Container (Hidden by default via inline CSS) -->
+<div id="loadingContainer" style="display: none; margin-top: 15px;">
+    <div class="loader-circle"></div>
+    <span>Loading data...</span>
+</div><br />
+   <asp:Button ID="BtnClose" runat="server" Text="Close" CssClass="functioning_button_purple" OnClick="BtnClose_Click"/>
+  </div>
+</div>
+        </div>
 </div>
 <!-- THIS IS FOR AZISWA!!!!!!!!!!!!!!!!!!!!
 <hr class="my-4"/>
