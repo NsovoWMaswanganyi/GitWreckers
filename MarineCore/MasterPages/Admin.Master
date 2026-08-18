@@ -79,5 +79,7 @@
 </div>
 
     </form>
+<script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
+
 </body>
 </html>

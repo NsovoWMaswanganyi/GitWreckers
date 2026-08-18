@@ -71,13 +71,38 @@ namespace MarineCore.Pages.Admin
 
             Controller controller = new Controller();
             int code=controller.Capture_Service_Note(serviceID,serviceNoteDate,observations,guidelines,workPerformed,exceptionOccur);
-
+            // 2. Inject JavaScript to show the popup after the postback completes
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
             if (code == 1)
+            {
                 lblMessage.Text = "Service Note captured succesfully";
+               
+            }
+                
             else if (code == -1)
+            {
                 lblMessage.Text = "Something went wrong, service note not captured";
+                
+               
+            }
+
             else
+            {
                 lblMessage.Text = "Something went wrong: " + exceptionOccur[0];
+
+            }
+                
         }
+        protected void BtnClose_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "";
+        }
+        
+
+        
+
+
+
     }
 }

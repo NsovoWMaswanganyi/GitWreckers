@@ -55,7 +55,7 @@
                 <div class="selction_of_service">
                      <div class="small_div_engine_picture">
                 <p>
-                    <%# Container.DataItemIndex +1+":  "+Eval("serviceID") +"--> "+Eval("engineSerialNo")%>
+                    #<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %>
                 </p>
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
@@ -84,22 +84,12 @@
         
         <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
         
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE (Engine.engineSerialNo LIKE '%' + @SearchService + '%');">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Engine.engineSerialNo LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected');">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             </SelectParameters>
         </asp:SqlDataSource>
     </div>
-    <script type="text/javascript">
-        function viewDetailsForSpecificService(itemId) {
-        alert("Front-end caught the ID: " + itemId);
-        
-        // Return false if you want to stop the page from reloading
-            return false; 
-
-        }
-        
-    </script>
     
 
 

@@ -150,6 +150,15 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtAddProblems;
 
         /// <summary>
+        /// btnOpenDocket control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnOpenDocket;
+
+        /// <summary>
         /// lblMessage control.
         /// </summary>
         /// <remarks>
@@ -159,12 +168,12 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// btnOpenDocket control.
+        /// BtnClose control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnOpenDocket;
+        protected global::System.Web.UI.WebControls.Button BtnClose;
     }
 }

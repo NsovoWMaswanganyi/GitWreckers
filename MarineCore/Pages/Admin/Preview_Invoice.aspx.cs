@@ -63,9 +63,13 @@ namespace MarineCore.Pages.Admin
             lblVAT.Text = vat.ToString("C");
             lblTotal.Text = total.ToString("C");
         }
-        protected void btnDone_Notification_View_Click(object sender, EventArgs e)
+        protected void btnDone_PreviewInvoice_Click(object sender, EventArgs e)
         {
-            Response.Redirect("~/Pages/Admin/Update_Service_Request.aspx");
+            // 2. Inject JavaScript to show the popup after the postback completes
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
+            lblMessage.Text = "Invoice has been finalised.";
 
         }
         /*
@@ -132,6 +136,11 @@ namespace MarineCore.Pages.Admin
                     controller.LoadPartsUSed(docketID.Text, rptPartsUsed);
                 }
             }
+        }
+        protected void BtnClose_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "";
+            Response.Redirect("~/Pages/Admin/Update_Service_Request.aspx");
         }
     }
 }

@@ -41,8 +41,27 @@
             <asp:Label ID="lblWorkPerformed" runat="server" Text="Worked Performed: "></asp:Label><br />
                 <asp:TextBox ID="txtWorkPerformed" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
             <div class="similar_background_div_buttons">
-                <asp:Button ID="btnCapture_Service_Note" runat="server" ToolTip="Capture Service Note" Text="Capture" CssClass="functioning_button_purple" OnClick="btnCapture_Service_Note_Click"/>
+                <asp:Button ID="btnCapture_Service_Note" runat="server" ToolTip="Capture Service Note" Text="Capture" CssClass="functioning_button_purple" OnClick="btnCapture_Service_Note_Click" OnClientClick="showSpinner();"/>
             </div>
-        <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
-    </div>
+
+
+        <!--The code for the pop-up button-->
+        <div>
+           
+<!-- The Popup Overlay (Hidden by default) -->
+<div id="popupOverlay" class="overlay">
+  <div class="popup-box">
+    <h2>Notice</h2>
+      <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+      <!-- The Spinner Container (Hidden by default via inline CSS) -->
+<div id="loadingContainer" style="display: none; margin-top: 15px;">
+    <div class="loader-circle"></div>
+    <span>Loading data...</span>
+</div><br />
+   <asp:Button ID="BtnClose" runat="server" Text="Close" CssClass="functioning_button_purple" OnClick="BtnClose_Click"/>
+  </div>
+</div>
+        </div>
+   </div>
+
 </asp:Content>

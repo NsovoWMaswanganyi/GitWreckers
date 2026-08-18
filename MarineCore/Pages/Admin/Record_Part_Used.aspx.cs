@@ -142,6 +142,10 @@ namespace MarineCore.Pages.Admin
             }
             else
             {
+                // 2. Inject JavaScript to show the popup after the postback completes
+                string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
                 DataTable dtCurrentTable =  new DataTable();
                 DataRow drCurrentRow = null;
 
@@ -202,6 +206,10 @@ namespace MarineCore.Pages.Admin
                 }
                 else
                 {
+                    // 2. Inject JavaScript to show the popup after the postback completes
+                    string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                    ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
                     lblMessage.Text = "No active entry rows found inside the layout container to populate.";
                 }
 
@@ -227,13 +235,23 @@ namespace MarineCore.Pages.Admin
                     rptFields_Parts.DataSource = data_table;
                     rptFields_Parts.DataBind();
                 }
-                else lblMessage.Text = "This is the last record and you need it to record parts used.";
+                else
+                {
+                    // 2. Inject JavaScript to show the popup after the postback completes
+                    string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                    ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
+                    lblMessage.Text = "This is the last record and you need it to record parts used.";
+                }
                
             }
 
         }
         protected void btnRecord_Service_Click(object sender, EventArgs e)
         {
+            // 2. Inject JavaScript to show the popup after the postback completes
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
 
             // Loop through the fields to grab final values for your database
             foreach (RepeaterItem item in rptFields_Parts.Items)
@@ -248,6 +266,7 @@ namespace MarineCore.Pages.Admin
                     Controller controller = new Controller();
                     string[] exceptionOccur = new string[1];
                     int code = controller.Record_Used_Parts(partID.Text, docketID.SelectedValue,partQuantity.Text, exceptionOccur);
+
                     if (code == 1)
                         lblMessage.Text = "Used Parts recorded succesfully";
                     else if (code == 2)
@@ -279,36 +298,9 @@ namespace MarineCore.Pages.Admin
             
         }
 
-        /*protected void rptFields_Parts_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        protected void BtnClose_Click(object sender, EventArgs e)
         {
-            // 1. Ensure we are dealing with standard Data rows, ignoring Header/Footer layouts
-            if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
-            {
-                DataRowView data_row_view = (DataRowView)e.Item.DataItem;
-                string filterCriteria = data_row_view["serviceID"].ToString().Trim();
-                // 2. Find the controls inside the current repeating row container
-                //TextBox txtServiceID = (TextBox)e.Item.FindControl("txtServiceID");
-
-                DropDownList ddlDocketID = (DropDownList)e.Item.FindControl("DropDownList_docketID");
-
-                if (ddlDocketID != null)
-                {
-                    // 3. Extract the filter value currently sitting inside the textbox
-                    //string filterCriteria = txtServiceID.Text.Trim();
-
-                    // 4. Fallback: If the textbox is currently blank, skip the query or load all items
-                    if (string.IsNullOrEmpty(filterCriteria))
-                    {
-                        ddlDocketID.Items.Clear();
-                        ddlDocketID.Items.Insert(0, new ListItem("-- Enter text to unlock items --", ""));
-                        return;
-                    }
-
-                    // 5. Build your filtered query using a WHERE clause parameter
-                    Controller controller = new Controller();
-                    controller.DocketID_Link(ddlDocketID, filterCriteria);
-                }
-            }
-        }*/
+            lblMessage.Text = "";
+        }
     }
 }

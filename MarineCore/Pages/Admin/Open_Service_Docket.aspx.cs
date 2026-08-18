@@ -68,6 +68,10 @@ namespace MarineCore.Pages.Admin
         {
             if (Page.IsValid)
             {
+                // 2. Inject JavaScript to show the popup after the postback completes
+                string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
                 string serviceID = txtServiceID.Text;
                 string dFinished = txtDateFinished.Text;
                 string serviceType = DropDownListService.SelectedValue;
@@ -115,6 +119,10 @@ namespace MarineCore.Pages.Admin
                 lblOtherService.Visible = false;
                 txtOtherService.Text = "";
             }
+        }
+        protected void BtnClose_Click(object sender, EventArgs e)
+        {
+            lblMessage.Text = "";
         }
     }
 }
