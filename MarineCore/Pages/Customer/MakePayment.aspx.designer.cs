@@ -51,13 +51,13 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Panel pnlPaymentForm;
 
         /// <summary>
-        /// hfInvoiceId control.
+        /// valPaymentSummary control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hfInvoiceId;
+        protected global::System.Web.UI.WebControls.ValidationSummary valPaymentSummary;
 
         /// <summary>
         /// litInvoiceRef control.
@@ -78,6 +78,24 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Literal litInvoiceDate;
 
         /// <summary>
+        /// litTotalAmount control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litTotalAmount;
+
+        /// <summary>
+        /// hfInvoiceId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hfInvoiceId;
+
+        /// <summary>
         /// litSubTotal control.
         /// </summary>
         /// <remarks>
@@ -96,15 +114,6 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Literal litVat;
 
         /// <summary>
-        /// litTotalAmount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litTotalAmount;
-
-        /// <summary>
         /// rblMethod control.
         /// </summary>
         /// <remarks>
@@ -121,6 +130,51 @@ namespace MarineCore.Pages.Customer
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvMethod;
+
+        /// <summary>
+        /// litEftReference control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litEftReference;
+
+        /// <summary>
+        /// txtCardName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCardName;
+
+        /// <summary>
+        /// txtCardNumber control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCardNumber;
+
+        /// <summary>
+        /// txtCardExpiry control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCardExpiry;
+
+        /// <summary>
+        /// txtCardCvv control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtCardCvv;
 
         /// <summary>
         /// lblFormError control.

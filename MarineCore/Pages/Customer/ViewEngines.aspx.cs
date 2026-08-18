@@ -27,8 +27,7 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
 
-            //var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
-            var engines = EngineDataAccess.GetEnginesByCustomer(3);
+            var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
 
             if (engines == null || engines.Count == 0)
             {
@@ -66,7 +65,7 @@ namespace MarineCore.Pages.Customer
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
 
-            if (engine == null)
+            if (engine == null || engine.CustomerID != GetCurrentCustomerId())
             {
                 // Shouldn't normally happen, but guard against a stale/invalid serial number
                 LoadEngineList();
@@ -106,36 +105,17 @@ namespace MarineCore.Pages.Customer
             LoadEngineList();
         }
 
-        /// <summary>
-        /// TODO: confirm with the team how the logged-in customer's ID is stored after
-        /// login (Session, Membership provider, custom auth cookie, etc.) and update this
-        /// method accordingly. Assuming Session["CustomerID"] for now.
-        /// </summary>
-        /// 
-
         private int GetCurrentCustomerId()
         {
-            if (Request.QueryString["id"] != null)
+            int customerId;
+            if (Session["CustomerID"] != null &&
+                int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
-                return Convert.ToInt32(Request.QueryString["id"]);
+                return customerId;
             }
-            if (Session["CustomerID"] != null)
-            {
-                return Convert.ToInt32(Session["CustomerID"]);
-            }
-            return 3; // fallback
+
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
+            return 0;
         }
-
-
-        //private int GetCurrentCustomerId()
-        //{
-        //    if (Session["CustomerID"] != null)
-        //    {
-        //        return Convert.ToInt32(Session["CustomerID"]);
-        //    }
-
-        //    // Fallback for local testing before login/session wiring is in place
-        //    return 1;
-        //}
     }
 }

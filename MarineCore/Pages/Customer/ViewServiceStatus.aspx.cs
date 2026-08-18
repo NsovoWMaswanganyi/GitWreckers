@@ -79,7 +79,7 @@ namespace MarineCore.Pages.Customer
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
 
-            if (engine == null)
+            if (engine == null || engine.CustomerID != GetCurrentCustomerId())
             {
                 // Unknown/invalid serial number - fall back to the list rather than
                 // showing a broken page.
@@ -155,18 +155,17 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-        /// <summary>
-        /// TODO: same assumption as A300 - Session["CustomerID"] until login/session
-        /// handling is confirmed with the team.
-        /// </summary>
         private int GetCurrentCustomerId()
         {
-            if (Session["CustomerID"] != null)
+            int customerId;
+            if (Session["CustomerID"] != null &&
+                int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
-                return Convert.ToInt32(Session["CustomerID"]);
+                return customerId;
             }
 
-            return 1;
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
+            return 0;
         }
     }
 }

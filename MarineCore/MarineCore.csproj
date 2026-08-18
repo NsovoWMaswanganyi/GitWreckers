@@ -4454,8 +4454,11 @@
     <Content Include="Database\02Migrations\004_update_Service_Table.sql" />
     <Content Include="Database\02Migrations\005_update_InvoiceRelated.sql" />
     <Content Include="Database\02Migrations\006_update_ServiceRequest_Table.sql" />
+    <Content Include="Database\02Migrations\009_add_Customer_password.sql" />
     <Content Include="Database\03Seed\003_populate_dataDBTables.sql" />
     <Content Include="Database\03Seed\007_addCustomers_and_ServiceRequests.sql" />
+    <Content Include="Database\03Seed\008_addEngines for the new customers.sql" />
+    <Content Include="Database\03Seed\010_make_invoice_test_data.sql" />
     <Content Include="Home.aspx" />
     <Content Include="packages\bootstrap.5.3.8\bootstrap.png" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.css" />

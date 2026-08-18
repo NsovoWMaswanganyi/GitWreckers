@@ -11,8 +11,8 @@
 <body>
     <form id="form1" runat="server">
         <div class="auth-page auth-page--logout">
-            <div class="auth-logout-header">
-                <i class="bi bi-arrow-left"></i>
+            <div class="auth-topline auth-logout-header">
+                <a class="auth-back-link" href="<%= ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx") %>" aria-label="Back to dashboard"><i class="bi bi-arrow-left"></i></a>
             <div class="logo_login auth-brand">
                 <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
                 <h2>MarineCore</h2>
@@ -20,10 +20,13 @@
             </div>
             <div class="white_door_slate auth-logout-card">
                 <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/out_door.png" CssClass="logout_image_door" />
-                <h3>Oh no! You’re about to leave...<br />Are you sure?</h3>
-                <br />
-                <asp:Button ID="cancel_logout" runat="server" Text="Cancel" CssClass="logout-buttons auth-cancel"/><br />
-                <asp:Button ID="logging_out" runat="server" Text="Yes, log me out" CssClass="logout-buttons auth-confirm"/>
+                <div class="auth-card-heading">
+                    <span>Sign out</span>
+                    <h2>Leave MarineCore?</h2>
+                    <p>You can come back anytime.</p>
+                </div>
+                <asp:Button ID="cancel_logout" runat="server" Text="Cancel" CssClass="logout-buttons auth-cancel" OnClick="cancel_logout_Click"/><br />
+                <asp:Button ID="logging_out" runat="server" Text="Yes, log me out" CssClass="logout-buttons auth-confirm" OnClick="logging_out_Click"/>
             </div>
             <div>
                 <i class="bi bi-question-circle"></i>

@@ -11,7 +11,18 @@ namespace MarineCore.Pages.Authentication
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+        }
 
+        protected void cancel_logout_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
+        }
+
+        protected void logging_out_Click(object sender, EventArgs e)
+        {
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
         }
     }
 }

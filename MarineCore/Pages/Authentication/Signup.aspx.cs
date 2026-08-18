@@ -51,17 +51,16 @@ namespace MarineCore.Pages.Authentication
             string cellPhone = txtCell_Phone.Text;
             string physicalAddress = txtPhysical_Address.Text;
             string password = txtPassword.Text;
-            Controller controller = new Controller();
-            string[] exception = new string[1];
-            int code = controller.MariceCore_SignUp(firstName, lastName, email, cellPhone, physicalAddress, password,exception);
-            if(code == 1)
-                {
-                /*Session["Name"] = txtUsername.Text;*/
+            try
+            {
+                new MarineCore.DataAccess.CustomerDataAccess().CreateCustomer(
+                    firstName, lastName, email, cellPhone, physicalAddress, password);
                 Response.Redirect("~/Pages/Authentication/Login.aspx");
-
-                //FormsAuthentication.RedirectFromLoginPage(txtUsername_text.Text, true);
             }
-            else lblMessage.Text = "Invalid login credentials: " + exception[0];
+            catch (System.Data.SqlClient.SqlException)
+            {
+                lblMessage.Text = "We could not create your account. Please use a different email address or try again.";
+            }
         }
     }
 }

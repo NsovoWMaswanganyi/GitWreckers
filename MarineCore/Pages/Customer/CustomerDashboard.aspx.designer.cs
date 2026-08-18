@@ -24,6 +24,15 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Literal litCustomerName;
 
         /// <summary>
+        /// lnkRegisterEngine control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkRegisterEngine;
+
+        /// <summary>
         /// lblTotalEngines control.
         /// </summary>
         /// <remarks>

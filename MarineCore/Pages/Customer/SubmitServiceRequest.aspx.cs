@@ -77,7 +77,7 @@ namespace MarineCore.Pages.Customer
             // The dropdown only stores the serial number as its value; look the engine
             // back up to get its model name, since that's what ServiceRequest stores.
             Engine engine = EngineDataAccess.GetEngineBySerial(selectedSerialNo);
-            if (engine == null)
+            if (engine == null || engine.CustomerID != customerId)
             {
                 // Shouldn't normally happen, but guard against a tampered/stale selection
                 LoadForm();
@@ -106,18 +106,17 @@ namespace MarineCore.Pages.Customer
             pnlConfirmation.Visible = true;
         }
 
-        /// <summary>
-        /// TODO: same assumption as A300/A400 - Session["CustomerID"] until login/session
-        /// handling is confirmed with the team.
-        /// </summary>
         private int GetCurrentCustomerId()
         {
-            if (Session["CustomerID"] != null)
+            int customerId;
+            if (Session["CustomerID"] != null &&
+                int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
-                return Convert.ToInt32(Session["CustomerID"]);
+                return customerId;
             }
 
-            return 1;
+            Response.Redirect("~/Pages/Authentication/Login.aspx");
+            return 0;
         }
     }
 }

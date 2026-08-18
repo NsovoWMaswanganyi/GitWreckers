@@ -5,12 +5,13 @@
     --admin-aqua: #79d9d6;
     --admin-mist: #f4f8fa;
     --admin-line: #dbe7ed;
+    --admin-font: "Segoe UI", Verdana, sans-serif;
 }
 
 body:has(.admin-shell) {
     background: linear-gradient(135deg, #effaf9 0%, #f8fbfc 46%, #eaf4f6 100%);
     color: var(--admin-ink);
-    font-family: Inter, "Segoe UI", Verdana, sans-serif;
+    font-family: var(--admin-font);
     font-size: 16.5px;
 }
 
@@ -20,7 +21,7 @@ body:has(.admin-shell) {
 .admin-brand { gap: 10px; color: #fff; text-decoration: none; flex-shrink: 0; }
 .admin-brand-mark { width: 43px; height: 43px; margin: 0; object-fit: contain; }
 .admin-brand-copy { display: grid; line-height: 1.1; }
-.admin-brand-copy strong { color: #fff; font-family: Georgia, serif; font-size: 1.3rem; letter-spacing: .01em; }
+.admin-brand-copy strong { color: #fff; font-family: var(--admin-font); font-size: 1.3rem; letter-spacing: .01em; }
 .admin-brand-copy small { margin-top: 4px; color: var(--admin-aqua); font-size: .67rem; letter-spacing: .12em; text-transform: uppercase; }
 
 .admin-nav { display: flex; align-items: center; gap: 4px; margin: 0 auto; min-width: 0; overflow: visible; }
@@ -45,7 +46,7 @@ body:has(.admin-shell) {
 .admin-main { max-width: 1440px; margin: 0 auto; padding: 34px clamp(20px, 4vw, 58px) 48px; }
 .admin-page-heading { display: flex; gap: 12px; align-items: center; min-height: 42px; margin-bottom: 18px; }
 .admin-page-heading > div:empty { display: none; }
-.admin-page-heading > div > * { margin: 0; color: var(--admin-navy); font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -.02em; }
+.admin-page-heading > div > * { margin: 0; color: var(--admin-navy); font-family: var(--admin-font); font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: 0; }
 .admin-back { display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; border: 1px solid var(--admin-line); border-radius: 10px; background: rgba(255,255,255,.85); color: var(--admin-teal); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
 .admin-back:hover { background: var(--admin-teal); color: #fff; transform: translateX(-2px); }
 .admin-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; align-items: start; }
