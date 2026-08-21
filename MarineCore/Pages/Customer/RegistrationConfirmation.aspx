@@ -46,7 +46,7 @@
             </div>
 
             <div class="d-flex justify-content-center mt-4">
-                <a href="Login.aspx" class="btn btn-primary">Go to Login</a>
+                <a href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>" class="btn btn-primary">Go to Login</a>
             </div>
         </div>
     </div>

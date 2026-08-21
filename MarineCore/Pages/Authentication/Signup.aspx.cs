@@ -1,8 +1,7 @@
-﻿using MarineCore.Models;
+using MarineCore.DataAccess;
+using MarineCore.Models;
+using MarineCore.Services;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -14,6 +13,7 @@ namespace MarineCore.Pages.Authentication
         {
             SetSelectedMenuItem();
         }
+
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
@@ -35,7 +35,6 @@ namespace MarineCore.Pages.Authentication
             {
                 SetSelectedRecursively(child, currentPage);
 
-                // Keep parent selected when child is active
                 if (child.Selected)
                 {
                     item.Selected = true;
@@ -45,17 +44,34 @@ namespace MarineCore.Pages.Authentication
 
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            string firstName = txtFname.Text;
-            string lastName = txtLname.Text;
-            string email = txtEmail.Text;
-            string cellPhone = txtCell_Phone.Text;
-            string physicalAddress = txtPhysical_Address.Text;
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            string firstName = txtFname.Text.Trim();
+            string lastName = txtLname.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string cellPhone = txtCell_Phone.Text.Trim();
+            string physicalAddress = txtPhysical_Address.Text.Trim();
             string password = txtPassword.Text;
+
             try
             {
-                new MarineCore.DataAccess.CustomerDataAccess().CreateCustomer(
+                int customerId = new CustomerDataAccess().CreateCustomer(
                     firstName, lastName, email, cellPhone, physicalAddress, password);
-                Response.Redirect("~/Pages/Authentication/Login.aspx");
+
+                EmailNotificationService.SendWelcomeEmail(
+                    Server.MapPath("~/App_Data"), customerId, email, password, email);
+
+                NotificationDataAccess.AddNotification(
+                    "WELCOME-" + customerId,
+                    "Registration confirmation sent to " + email,
+                    0m,
+                    customerId);
+
+                Session["RegistrationConfirmationEmail"] = email;
+                Response.Redirect("~/Pages/Customer/RegistrationConfirmation.aspx");
             }
             catch (System.Data.SqlClient.SqlException)
             {

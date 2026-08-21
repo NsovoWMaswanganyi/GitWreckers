@@ -18,6 +18,7 @@
         <div class="dashboard-welcome__actions">
             <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx"><i class="bi bi-plus-lg"></i> Book a service</a>
             <asp:HyperLink ID="lnkRegisterEngine" runat="server" CssClass="dashboard-primary-action dashboard-secondary-action"><i class="bi bi-gear-wide-connected"></i> Register an engine</asp:HyperLink>
+            <a class="dashboard-primary-action dashboard-secondary-action" href="DownloadFinalizedInvoices.aspx"><i class="bi bi-cloud-download"></i> Download invoices</a>
         </div>
     </section>
 
