@@ -28,6 +28,45 @@
 
 
 <body>
+    <script>
+        function toggleEngineSearch() {
+            var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+
+            if (searchBox.style.display === "none") {
+                searchBox.style.display = "block";
+                searchBox.focus();
+            }
+            else {
+                searchEngine();
+            }
+        }
+
+        function searchEngine() {
+            var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+        var serialNumber = searchBox.value.trim();
+
+        if (serialNumber === "") {
+            searchBox.focus();
+            return;
+        }
+
+        var url = '<%= ResolveUrl("~/Pages/Admin/Search_Engine.aspx") %>';
+
+        window.location.href =
+            url + "?serialNumber=" + encodeURIComponent(serialNumber);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+
+        searchBox.addEventListener("keypress", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchEngine();
+            }
+        });
+    });
+    </script>
     <form id="form1" runat="server">
             <div class="admin-shell">
                 <header class="admin-header">
@@ -44,7 +83,12 @@
                         <a href="<%= ResolveUrl("~/Pages/Admin/ServiceRequests.aspx") %>"><i class="bi bi-clipboard-check"></i><span>Service requests</span></a>
                     </nav>
                     <div class="admin-actions">
-                        <button type="button" class="admin-icon-action" aria-label="Search"><i class="bi bi-search"></i></button>
+                        <div class="admin-search">
+                            <asp:TextBox ID="txtEngineSearch" runat="server" CssClass="admin-search-input" placeholder="Serial number" Style="display: none;"></asp:TextBox>
+
+                            <button type="button" class="admin-icon-action" aria-label="Search" onclick="toggleEngineSearch()"><i class="bi bi-search"></i></button>
+                        </div>
+                        
                         <button type="button" class="admin-icon-action" aria-label="Notifications"><i class="bi bi-bell"></i></button>
                         <button type="button" class="admin-profile"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="Admin"></asp:Label></span></button>
                         <a class="admin-logout" href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
