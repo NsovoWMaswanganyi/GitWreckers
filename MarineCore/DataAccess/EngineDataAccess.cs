@@ -132,6 +132,13 @@ namespace MarineCore.DataAccess
         {
             SqlConnection conn = DbHelper.GetConnection();
 
+            // Check if the engine serial number already exists
+            string checkSql = @"
+                SELECT COUNT(*)
+                FROM Engine
+                WHERE engineSerialNo = @engineSerialNo";
+
+
             string sql = @"INSERT INTO Engine
                   (engineSerialNo,
                    modelNo,
@@ -151,6 +158,23 @@ namespace MarineCore.DataAccess
                    @customerID,
                    @pictureOfEngine)";
 
+            conn.Open();
+
+            SqlCommand checkCmd = new SqlCommand(checkSql, conn);
+
+            checkCmd.Parameters.AddWithValue(
+                "@engineSerialNo",
+                engine.EngineSerialNo);
+
+            int count = (int)checkCmd.ExecuteScalar();
+
+            //  If it exists, stop the insert
+            if (count > 0)
+            {
+                conn.Close();
+                return false;
+            }
+
             SqlCommand cmd = new SqlCommand(sql, conn);
 
             cmd.Parameters.AddWithValue("@engineSerialNo", engine.EngineSerialNo);
@@ -161,8 +185,6 @@ namespace MarineCore.DataAccess
             cmd.Parameters.AddWithValue("@notes", engine.Notes);
             cmd.Parameters.AddWithValue("@customerID", engine.CustomerID);
             cmd.Parameters.Add("@pictureOfEngine", SqlDbType.VarBinary).Value = (object)engine.PictureOfEngine ?? DBNull.Value;
-
-            conn.Open();
 
             int rows = cmd.ExecuteNonQuery();
 

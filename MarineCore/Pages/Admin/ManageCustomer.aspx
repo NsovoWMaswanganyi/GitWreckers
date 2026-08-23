@@ -24,8 +24,8 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <p>List of customers</p>
-    <div class="similar_background_div" style="height:400px; overflow-y:auto; border:1px solid #ccc;">
-        <asp:ListView ID="customersList" runat="server" OnItemCommand="customersList_ItemCommand">
+    <div class="white-background" >
+        <asp:ListView ID="customersList" runat="server" OnItemCommand="customersList_ItemCommand" >
             <LayoutTemplate>
                 <table class="customerTable">
                     <thead>

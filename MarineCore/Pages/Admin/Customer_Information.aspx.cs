@@ -65,5 +65,23 @@ namespace MarineCore.Pages.Admin
         {
             Response.Redirect("~/Pages/Admin/RegisterEngine.aspx?id=" + Request.QueryString["id"]);
         }
+
+        protected void btnAccessAbling_Click(object sender, MenuEventArgs e)
+        {
+            int customerID = Convert.ToInt32(Request.QueryString["id"]);
+
+            CustomerDataAccess customerDA = new CustomerDataAccess();
+
+            if (e.Item.Value == "Enable")
+            {
+                customerDA.UpdatePortalAccess(customerID, true);
+                lblMessage.Text = "Portal access has been enabled.";
+            }
+            else if (e.Item.Value == "Disable")
+            {
+                customerDA.UpdatePortalAccess(customerID, false);
+                lblMessage.Text = "Portal access has been disabled.";
+            }
+        }
     }
 }

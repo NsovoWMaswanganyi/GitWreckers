@@ -1,7 +1,8 @@
+using MarineCore.Models;
 using System;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using MarineCore.Models;
 
 namespace MarineCore.DataAccess
 {
@@ -16,7 +17,7 @@ namespace MarineCore.DataAccess
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
-                       cellphoneNo, emailAddress
+                       cellphoneNo, emailAddress, portalAccess
                 FROM Customer
                 WHERE emailAddress = @EmailAddress
                   AND password = @Password";
@@ -30,7 +31,19 @@ namespace MarineCore.DataAccess
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    return reader.Read() ? MapCustomer(reader) : null;
+                    if (reader.Read())
+                    {
+                        bool portalAccess = Convert.ToBoolean(reader["portalAccess"]);
+
+                        if (!portalAccess)
+                        {
+                            return null;
+                        }
+
+                        return MapCustomer(reader);
+                    }
+
+                    return null;
                 }
             }
         }
@@ -153,6 +166,27 @@ namespace MarineCore.DataAccess
                 conn.Open();
 
                 return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+        public bool UpdatePortalAccess(int customerID, bool enabled)
+        {
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                string query = @"
+                    UPDATE Customer
+                    SET portalAccess = @portalAccess
+                    WHERE customerID = @customerID";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@portalAccess", enabled);
+                    cmd.Parameters.AddWithValue("@customerID", customerID);
+
+                    conn.Open();
+
+                    return cmd.ExecuteNonQuery() > 0;
+                }
             }
         }
     }

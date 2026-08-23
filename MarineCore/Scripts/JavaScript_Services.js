@@ -1,6 +1,6 @@
 ﻿function viewDetailsForSpecificService(itemId) {
-    alert("Front-end caught the ID: " + itemId);
-
+    //alert("Front-end caught the ID: " + itemId);
+    window.location.assign( "~/Pages/Admin/ServiceDetails.aspx?serviceID=" + itemId);
     // Return false if you want to stop the page from reloading
     return false;
 
