@@ -42,6 +42,33 @@ namespace MarineCore.MasterPages
         protected global::System.Web.UI.WebControls.Image Logo;
 
         /// <summary>
+        /// lnkNotifications control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkNotifications;
+
+        /// <summary>
+        /// notificationDot control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl notificationDot;
+
+        /// <summary>
+        /// lnkProfile control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor lnkProfile;
+
+        /// <summary>
         /// Label1 control.
         /// </summary>
         /// <remarks>

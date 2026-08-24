@@ -1,9 +1,21 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 
 namespace MarineCore.DataAccess
 {
+    public class CustomerNotificationListItem
+    {
+        public int NotificationID { get; set; }
+        public string JobNumber { get; set; }
+        public string Summary { get; set; }
+        public decimal AmountDue { get; set; }
+        public string NotificationType { get; set; }
+        public DateTime NotificationDate { get; set; }
+        public bool IsRead { get; set; }
+    }
+
     public static class NotificationDataAccess
     {
         public static bool NotificationExists(string jobNumber, int customerId)
@@ -27,26 +39,260 @@ namespace MarineCore.DataAccess
 
         public static int AddNotification(string jobNumber, string summary, decimal amountDue, int customerId)
         {
+            return AddNotification(jobNumber, summary, amountDue, customerId, "General");
+        }
+
+        public static int AddNotification(string jobNumber, string summary, decimal amountDue, int customerId, string notificationType)
+        {
             const string query = @"
                 INSERT INTO Notification
                     (jobNumber, workCompletedSummary, invoiceAmountDue, customerID)
+                OUTPUT INSERTED.notificationID
                 VALUES
-                    (@JobNumber, @Summary, @AmountDue, @CustomerID);
-                SELECT CAST(SCOPE_IDENTITY() AS INT);";
+                    (@JobNumber, @Summary, @AmountDue, @CustomerID);";
+
+            const string queryWithManualId = @"
+                INSERT INTO Notification
+                    (notificationID, jobNumber, workCompletedSummary, invoiceAmountDue, customerID)
+                OUTPUT INSERTED.notificationID
+                SELECT ISNULL(MAX(notificationID), 0) + 1, @JobNumber, @Summary, @AmountDue, @CustomerID
+                FROM Notification WITH (UPDLOCK, HOLDLOCK);";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                conn.Open();
+                string insertQuery = NotificationIdIsIdentity(conn) ? query : queryWithManualId;
+
+                using (SqlCommand cmd = new SqlCommand(insertQuery, conn))
+                {
+                    AddNotificationParameters(cmd, jobNumber, summary, amountDue, customerId);
+                    int notificationId = Convert.ToInt32(cmd.ExecuteScalar());
+                    TryApplyNotificationMetadata(conn, notificationId, notificationType);
+                    return notificationId;
+                }
+            }
+        }
+
+        public static List<CustomerNotificationListItem> GetNotificationsByCustomer(int customerId)
+        {
+            var notifications = new List<CustomerNotificationListItem>();
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                conn.Open();
+                bool hasType = ColumnExists(conn, "Notification", "notificationType");
+                bool hasDate = ColumnExists(conn, "Notification", "notificationDate");
+                bool hasRead = ColumnExists(conn, "Notification", "isRead");
+
+                string query = @"
+                    SELECT notificationID, jobNumber, workCompletedSummary, invoiceAmountDue" +
+                    (hasType ? ", notificationType" : ", CAST('General' AS VARCHAR(50)) AS notificationType") +
+                    (hasDate ? ", notificationDate" : ", GETDATE() AS notificationDate") +
+                    (hasRead ? ", isRead" : ", CAST(0 AS BIT) AS isRead") + @"
+                    FROM Notification
+                    WHERE customerID = @CustomerID
+                    ORDER BY " + (hasDate ? "notificationDate" : "notificationID") + " DESC, notificationID DESC";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            notifications.Add(new CustomerNotificationListItem
+                            {
+                                NotificationID = Convert.ToInt32(reader["notificationID"]),
+                                JobNumber = reader["jobNumber"] == DBNull.Value ? "" : reader["jobNumber"].ToString(),
+                                Summary = reader["workCompletedSummary"] == DBNull.Value ? "" : reader["workCompletedSummary"].ToString(),
+                                AmountDue = reader["invoiceAmountDue"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["invoiceAmountDue"]),
+                                NotificationType = reader["notificationType"] == DBNull.Value ? "General" : reader["notificationType"].ToString(),
+                                NotificationDate = reader["notificationDate"] == DBNull.Value ? DateTime.Now : Convert.ToDateTime(reader["notificationDate"]),
+                                IsRead = reader["isRead"] != DBNull.Value && Convert.ToBoolean(reader["isRead"])
+                            });
+                        }
+                    }
+                }
+            }
+
+            return notifications;
+        }
+
+        public static int GetUnreadNotificationCount(int customerId)
+        {
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                conn.Open();
+                if (!ColumnExists(conn, "Notification", "isRead"))
+                {
+                    return 0;
+                }
+
+                const string query = @"
+                    SELECT COUNT(1)
+                    FROM Notification
+                    WHERE customerID = @CustomerID
+                      AND ISNULL(isRead, 0) = 0";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+        }
+
+        public static void MarkAllAsRead(int customerId)
+        {
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                conn.Open();
+                if (!ColumnExists(conn, "Notification", "isRead"))
+                {
+                    return;
+                }
+
+                const string query = @"
+                    UPDATE Notification
+                    SET isRead = 1
+                    WHERE customerID = @CustomerID";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public static int EnsureFinalizedInvoiceNotificationsForCustomer(int customerId)
+        {
+            var created = 0;
+
+            const string query = @"
+                SELECT invoiceID, jobNumberReference, totalAmount
+                FROM Invoice
+                WHERE customerID = @CustomerID";
 
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        int invoiceId = Convert.ToInt32(reader["invoiceID"]);
+                        string notificationKey = "INVFIN-" + invoiceId;
+                        string jobReference = reader["jobNumberReference"] == DBNull.Value
+                            ? "invoice #" + invoiceId
+                            : reader["jobNumberReference"].ToString();
+                        decimal amount = reader["totalAmount"] == DBNull.Value
+                            ? 0m
+                            : Convert.ToDecimal(reader["totalAmount"]);
+
+                        if (!NotificationExists(notificationKey, customerId))
+                        {
+                            AddNotification(
+                                notificationKey,
+                                "Invoice " + jobReference + " is ready to download.",
+                                amount,
+                                customerId,
+                                "Invoice Finalized");
+                            created++;
+                        }
+                    }
+                }
+            }
+
+            return created;
+        }
+
+        private static void AddNotificationParameters(SqlCommand cmd, string jobNumber, string summary, decimal amountDue, int customerId)
+        {
                 cmd.Parameters.Add("@JobNumber", SqlDbType.VarChar, 50).Value = jobNumber;
-                cmd.Parameters.Add("@Summary", SqlDbType.VarChar, 255).Value = summary;
+                cmd.Parameters.Add("@Summary", SqlDbType.VarChar, 255).Value = Truncate(summary, 255);
                 cmd.Parameters.Add("@AmountDue", SqlDbType.Decimal).Value = amountDue;
                 cmd.Parameters["@AmountDue"].Precision = 10;
                 cmd.Parameters["@AmountDue"].Scale = 2;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+        }
 
-                conn.Open();
-                return Convert.ToInt32(cmd.ExecuteScalar());
+        private static bool NotificationIdIsIdentity(SqlConnection conn)
+        {
+            const string query = @"
+                SELECT COLUMNPROPERTY(OBJECT_ID('dbo.Notification'), 'notificationID', 'IsIdentity')";
+
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                object result = cmd.ExecuteScalar();
+                return result != null && result != DBNull.Value && Convert.ToInt32(result) == 1;
             }
+        }
+
+        private static void TryApplyNotificationMetadata(SqlConnection conn, int notificationId, string notificationType)
+        {
+            var assignments = new List<string>();
+            if (ColumnExists(conn, "Notification", "notificationType"))
+            {
+                assignments.Add("notificationType = @NotificationType");
+            }
+
+            if (ColumnExists(conn, "Notification", "isRead"))
+            {
+                assignments.Add("isRead = 0");
+            }
+
+            if (ColumnExists(conn, "Notification", "notificationDate"))
+            {
+                assignments.Add("notificationDate = ISNULL(notificationDate, GETDATE())");
+            }
+
+            if (assignments.Count == 0)
+            {
+                return;
+            }
+
+            string query = "UPDATE Notification SET " + string.Join(", ", assignments) + " WHERE notificationID = @NotificationID";
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@NotificationID", SqlDbType.Int).Value = notificationId;
+                if (query.Contains("@NotificationType"))
+                {
+                    cmd.Parameters.Add("@NotificationType", SqlDbType.VarChar, 50).Value = Truncate(notificationType, 50);
+                }
+
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        private static bool ColumnExists(SqlConnection conn, string tableName, string columnName)
+        {
+            const string query = @"
+                SELECT COUNT(1)
+                FROM sys.columns
+                WHERE object_id = OBJECT_ID(@TableName)
+                  AND name = @ColumnName";
+
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@TableName", SqlDbType.NVarChar, 128).Value = "dbo." + tableName;
+                cmd.Parameters.Add("@ColumnName", SqlDbType.NVarChar, 128).Value = columnName;
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
+        private static string Truncate(string value, int maxLength)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return "";
+            }
+
+            return value.Length <= maxLength ? value : value.Substring(0, maxLength);
         }
     }
 }

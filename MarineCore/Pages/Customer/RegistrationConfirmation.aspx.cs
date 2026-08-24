@@ -9,15 +9,15 @@ using System.Web.UI.WebControls;
 namespace MarineCore.Pages.Customer
 {
     /// <summary>
-    /// A900 (Generate registration confirmation).
+    /// Generates the registration confirmation page.
     ///
     /// This page is a landing/confirmation screen only - it does NOT display the
     /// customer's actual credentials on screen (matching the initial UI mockup, which
     /// just says "check your email"). The real credential-sending happens via
     /// EmailNotificationService.SendWelcomeEmail(), called by whichever registration
-    /// flow (A600) creates the account, BEFORE redirecting here.
+    /// flow creates the account, BEFORE redirecting here.
     ///
-    /// Expected handoff from A600 (once it's built):
+    /// Expected handoff from the registration flow:
     ///     EmailNotificationService.SendWelcomeEmail(
     ///         Server.MapPath("~/App_Data"), newCustomerId, username, tempPassword, customer.EmailAddress);
     ///     Session["RegistrationConfirmationEmail"] = customer.EmailAddress;

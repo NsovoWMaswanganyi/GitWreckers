@@ -16,7 +16,7 @@
     <div class="admin-dashboard">
         <section class="dashboard-hero">
             <div class="dashboard-hero__copy">
-                <span class="dashboard-kicker">A800</span>
+                <span class="dashboard-kicker">Billing reminders</span>
                 <h2>Send payment reminders.</h2>
                 <p>Find unpaid invoices older than 30 days and log reminder messages.</p>
             </div>

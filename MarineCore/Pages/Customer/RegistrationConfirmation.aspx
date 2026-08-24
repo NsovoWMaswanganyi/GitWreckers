@@ -6,6 +6,12 @@
     <h2>Registration Completed</h2>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <style>
+        .customer-nav,
+        .customer-actions {
+            display: none !important;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">

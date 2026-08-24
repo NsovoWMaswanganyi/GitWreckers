@@ -61,14 +61,23 @@ namespace MarineCore.Pages.Authentication
                 int customerId = new CustomerDataAccess().CreateCustomer(
                     firstName, lastName, email, cellPhone, physicalAddress, password);
 
-                EmailNotificationService.SendWelcomeEmail(
-                    Server.MapPath("~/App_Data"), customerId, email, password, email);
+                try
+                {
+                    EmailNotificationService.SendWelcomeEmail(
+                        Server.MapPath("~/App_Data"), customerId, email, password, email);
 
-                NotificationDataAccess.AddNotification(
-                    "WELCOME-" + customerId,
-                    "Registration confirmation sent to " + email,
-                    0m,
-                    customerId);
+                    NotificationDataAccess.AddNotification(
+                        "WELCOME-" + customerId,
+                        "Registration confirmation sent to " + email,
+                        0m,
+                        customerId,
+                        "Registration");
+                }
+                catch
+                {
+                    // The account was created successfully. Do not show a false
+                    // registration failure just because the confirmation log failed.
+                }
 
                 Session["RegistrationConfirmationEmail"] = email;
                 Response.Redirect("~/Pages/Customer/RegistrationConfirmation.aspx");

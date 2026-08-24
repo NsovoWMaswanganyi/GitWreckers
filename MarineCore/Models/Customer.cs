@@ -15,5 +15,8 @@ namespace MarineCore.Models
         public string PhysicalAddress { get; set; }
         public string CellphoneNo { get; set; }
         public string EmailAddress { get; set; }
+        public bool IsInactive { get; set; }
+        public System.DateTime? DateFlaggedInactive { get; set; }
+        public bool PortalAccess { get; set; } = true;
     }
 }

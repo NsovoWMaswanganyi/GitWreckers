@@ -22,6 +22,15 @@
         </div>
     </section>
 
+    <asp:Panel ID="pnlInactiveNotice" runat="server" CssClass="customer-reactivation-panel" Visible="false">
+        <i class="bi bi-exclamation-triangle"></i>
+        <div>
+            <strong>Your account is flagged inactive.</strong>
+            <span>Book a service to remove the inactive flag.</span>
+        </div>
+        <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx"><i class="bi bi-calendar-check"></i> Book a service</a>
+    </asp:Panel>
+
     <section class="dashboard-stats" aria-label="Account summary">
         <a class="dashboard-stat" href="ViewEngines.aspx"><i class="bi bi-gear-wide-connected"></i><span><small>My engines</small><strong><asp:Label ID="lblTotalEngines" runat="server" Text="0" /></strong><em>Registered with us</em></span></a>
         <a class="dashboard-stat" href="ViewServiceStatus.aspx"><i class="bi bi-wrench-adjustable"></i><span><small>Active services</small><strong><asp:Label ID="lblActiveJobs" runat="server" Text="0" /></strong><em>Currently being serviced</em></span></a>

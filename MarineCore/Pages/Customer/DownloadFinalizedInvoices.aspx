@@ -34,7 +34,7 @@
         <asp:Panel ID="pnlInvoices" runat="server" CssClass="customer-section-card customer-list-group">
             <div class="customer-filter-bar">
                 <div>
-                    <span class="dashboard-kicker">A500</span>
+                    <span class="dashboard-kicker">Invoice archive</span>
                     <h3>Finalized invoices</h3>
                     <p><asp:Label ID="lblInvoiceSummary" runat="server" Text="No invoices loaded yet." /></p>
                 </div>

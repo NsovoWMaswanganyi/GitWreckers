@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using MarineCore.DataAccess;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace MarineCore.MasterPages
 {
@@ -11,7 +8,37 @@ namespace MarineCore.MasterPages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            lnkNotifications.HRef = ResolveUrl("~/Pages/Customer/CustomerNotifications.aspx");
+            lnkProfile.HRef = ResolveUrl("~/Pages/Customer/CustomerProfile.aspx");
 
+            int customerId;
+            if (!int.TryParse(Convert.ToString(Session["CustomerID"]), out customerId))
+            {
+                notificationDot.Visible = false;
+                return;
+            }
+
+            string currentPath = Request.Url.AbsolutePath.ToLowerInvariant();
+            bool isAccessRevokedPage = currentPath.EndsWith("/pages/customer/portalaccessrevoked.aspx");
+
+            CustomerDataAccess customerDataAccess = new CustomerDataAccess();
+            MarineCore.Models.Customer customer = customerDataAccess.GetCustomerById(customerId);
+            if (customer != null)
+            {
+                Label1.Text = Server.HtmlEncode(customer.CustomerFname);
+
+                if (!customer.PortalAccess && !isAccessRevokedPage)
+                {
+                    string emailAddress = customer.EmailAddress;
+                    Session.Clear();
+                    Session["RevokedCustomerEmail"] = emailAddress;
+                    Response.Redirect("~/Pages/Customer/PortalAccessRevoked.aspx");
+                    return;
+                }
+            }
+
+            NotificationDataAccess.EnsureFinalizedInvoiceNotificationsForCustomer(customerId);
+            notificationDot.Visible = NotificationDataAccess.GetUnreadNotificationCount(customerId) > 0;
         }
     }
 }

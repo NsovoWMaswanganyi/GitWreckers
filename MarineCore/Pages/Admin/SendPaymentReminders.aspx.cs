@@ -37,7 +37,8 @@ namespace MarineCore.Pages.Admin
                     reminder.ReminderKey,
                     "Payment reminder sent for invoice " + reminder.JobNumberReference,
                     reminder.TotalAmount,
-                    reminder.CustomerID);
+                    reminder.CustomerID,
+                    "Payment Reminder");
 
                 sent++;
             }

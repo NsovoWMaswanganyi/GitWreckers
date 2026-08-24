@@ -56,6 +56,13 @@ namespace MarineCore.Pages.Authentication
                 MarineCore.Models.Customer customer = new MarineCore.DataAccess.CustomerDataAccess().AuthenticateCustomer(username, password);
                 if (customer != null)
                 {
+                    if (!customer.PortalAccess)
+                    {
+                        Session["RevokedCustomerEmail"] = customer.EmailAddress;
+                        Response.Redirect("~/Pages/Customer/PortalAccessRevoked.aspx");
+                        return;
+                    }
+
                     Session["CustomerID"] = customer.CustomerID;
                     Session["CustomerName"] = customer.CustomerFname;
                     Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");

@@ -16,7 +16,7 @@
     <div class="admin-dashboard">
         <section class="dashboard-hero">
             <div class="dashboard-hero__copy">
-                <span class="dashboard-kicker">A700</span>
+                <span class="dashboard-kicker">Inactive review</span>
                 <h2>Flag inactive customers.</h2>
                 <p>Find customers with no recorded service activity for two years.</p>
             </div>

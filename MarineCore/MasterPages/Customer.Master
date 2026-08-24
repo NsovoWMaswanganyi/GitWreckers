@@ -37,8 +37,8 @@
 
                 <div class="customer-actions">
                     <a class="header-action header-action--invoice" href="<%= ResolveUrl("~/Pages/Customer/MakePayment.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
-                    <button type="button" class="icon-action" aria-label="Notifications"><i class="bi bi-bell"></i></button>
-                    <button type="button" class="profile-action"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="My account"></asp:Label></span></button>
+                    <a id="lnkNotifications" runat="server" class="icon-action notification-action" aria-label="Notifications"><i class="bi bi-bell"></i><span id="notificationDot" runat="server" class="notification-dot" visible="false"></span></a>
+                    <a id="lnkProfile" runat="server" class="profile-action"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="My account"></asp:Label></span></a>
                     <a class="logout-btn" href="<%= ResolveUrl("~/Pages/Authentication/Logout.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
                 </div>
             </header>
