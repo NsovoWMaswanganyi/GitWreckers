@@ -69,6 +69,15 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.TextBox txtWorkSummary;
 
         /// <summary>
+        /// btnDone_Notification_View control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnDone_Notification_View;
+
+        /// <summary>
         /// lblMessage control.
         /// </summary>
         /// <remarks>
@@ -78,12 +87,12 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// btnDone_Notification_View control.
+        /// BtnClose control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnDone_Notification_View;
+        protected global::System.Web.UI.WebControls.Button BtnClose;
     }
 }

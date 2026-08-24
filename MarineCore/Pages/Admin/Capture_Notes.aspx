@@ -35,11 +35,11 @@
             </section>
         </div>
             <asp:Label ID="lblObservation" runat="server" Text="Observations: "></asp:Label><br />
-                <asp:TextBox ID="txtObservations" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
-                <asp:Label ID="lblGuidelines" runat="server" Text="Guidelines (Tips for customer): "></asp:Label><br />
-                <asp:TextBox ID="txtGuidelines" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
+                <asp:TextBox ID="txtObservations" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox" placeholder="The engine was rusty a little bit and it'll need maintanance soon."></asp:TextBox><br />
+                <asp:Label ID="lblGuidelines" runat="server" Text="Guidelines (Tips for customer): " ></asp:Label><br />
+                <asp:TextBox ID="txtGuidelines" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox" placeholder="Oil the Reed Valve and after every 6 months and make sure to let the engine start for 5 minutes before using it in the sea."></asp:TextBox><br />
             <asp:Label ID="lblWorkPerformed" runat="server" Text="Worked Performed: "></asp:Label><br />
-                <asp:TextBox ID="txtWorkPerformed" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox"></asp:TextBox><br />
+                <asp:TextBox ID="txtWorkPerformed" runat="server" TextMode="MultiLine" Rows="10" Columns="40" CssClass="all_input_textbox" placeholder="Upgraded the engine Skeg..."></asp:TextBox><br />
             <div class="similar_background_div_buttons">
                 <asp:Button ID="btnCapture_Service_Note" runat="server" ToolTip="Capture Service Note" Text="Capture" CssClass="functioning_button_purple" OnClick="btnCapture_Service_Note_Click" OnClientClick="showSpinner();"/>
             </div>

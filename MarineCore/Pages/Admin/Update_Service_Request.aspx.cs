@@ -107,8 +107,10 @@ namespace MarineCore.Pages.Admin
                     }
                     else if (service_status == "Collected")
                     {
-                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status+"d", invoiceDate, exception_case);//sabotage  the service status intentional so that this can only update the status and not generate an invoice
-                        lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged.";
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status+"d", invoiceDate, exception_case);//sabotage the service status intentional so that this can only update the status and not generate an invoice
+                        lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.";
+                       
+
                     }
                     else
                     {
@@ -171,6 +173,8 @@ namespace MarineCore.Pages.Admin
                         if (notification == 1)
                         {
                             lblMessage.Text = $"Service updated to {service_status} and Invoice and Notification successfully generated.";
+                            if(service_status == "Collected") lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.";
+
                         }
                         else if(notification==-1)
                             lblMessage.Text = $"Service not updated to {service_status} and Invoice and Notification not generated.";
@@ -247,6 +251,10 @@ namespace MarineCore.Pages.Admin
         }
         protected void BtnClose_Click(object sender, EventArgs e)
         {
+            if (lblMessage.Text == "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.")
+            {
+                Response.Redirect("~/Pages/Admin/Services.aspx");
+            }
             lblMessage.Text = "";
         }
     }
