@@ -14,8 +14,8 @@ using System.Web.UI.WebControls;
 namespace MarineCore.Models
 {
     public class Controller
-    {            
-        private readonly static string  cs = ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
+    {
+        private readonly static string cs = ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
         private readonly static SqlConnection connection = new SqlConnection(cs);
 
         public int MarineCore_Login(string username, string password)
@@ -36,14 +36,14 @@ namespace MarineCore.Models
                 {
                     return 1;
                 }
-                else return -1;    
-            }         
-            
+                else return -1;
+            }
+
         }
-        public int MariceCore_SignUp(string fName, string lName, string email, string contact, string address, string password,string[] exceptionOccur)
+        public int MariceCore_SignUp(string fName, string lName, string email, string contact, string address, string password, string[] exceptionOccur)
         {
             string sqlCommand = "INSERT into [Customer] VALUES (@firstName, @lastName, @email, @cellNumber, @address)";
-            int execute_Result = MarineCore_Register(email, password,exceptionOccur);
+            int execute_Result = MarineCore_Register(email, password, exceptionOccur);
             if (execute_Result == 1)
             {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -80,7 +80,7 @@ namespace MarineCore.Models
                 return -2;
             }
 
-                
+
         }
         private int MarineCore_Register(string email, string password, string[] exceptionOccur)
         {
@@ -113,11 +113,11 @@ namespace MarineCore.Models
                 }
             }
         }
-        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,decimal servicePrice, string probSolved, string dFinished, int total_hours)
+        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType, decimal servicePrice, string probSolved, string dFinished, int total_hours)
         {
             string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolved, @endDate, @totalTime, @servicePrice,@serviceType )";
 
-            
+
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
@@ -135,14 +135,14 @@ namespace MarineCore.Models
                 int code = command.ExecuteNonQuery();
                 connection.Close();
                 if (code == 1)
-                    return 1;  
+                    return 1;
                 else
-                    return -1;  
-                
+                    return -1;
+
 
             }
         }
-        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string[] exception)
+        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status, string[] exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -192,7 +192,7 @@ namespace MarineCore.Models
                     }
                     catch (SqlException ex)
                     {
-                        
+
                         exception[0] = ex.Message;
                         return -2;
 
@@ -256,7 +256,7 @@ namespace MarineCore.Models
                     return -11;//error
                 }
             }
-           
+
         }
         public int Check_The_Invoice_Existance(string serviceID, string[] exception_case)
         {
@@ -277,7 +277,7 @@ namespace MarineCore.Models
                     if (result != null && result != DBNull.Value)
                     {
                         return 1;// an invoices exists
-                       
+
                     }
                     return -1;// there is no invoice
 
@@ -336,7 +336,7 @@ namespace MarineCore.Models
                     }
                 }
             }
-                           
+
         }
         private string[] InvoiceGenerateInfo(string serviceID)
         {
@@ -354,15 +354,15 @@ namespace MarineCore.Models
                     object result = command.ExecuteScalar();
                     connection.Close();
                     if (result != null && result != DBNull.Value)
-                    {  
-                        values[0]=result.ToString();//store the customer ID
+                    {
+                        values[0] = result.ToString();//store the customer ID
                         CalculatingTotal(values, serviceID);//calculate the subtotal
                     }
                     else
                     {
                         values[0] = "-1";//no customerID
                     }
-                    
+
                 }
                 catch (Exception ex)
                 {
@@ -398,7 +398,7 @@ namespace MarineCore.Models
                     }
                     connection.Close();
                 }
-                
+
             }
         }
         public string[] Invoice_Info_Query(string[] invoiceDetails, string serviceID)
@@ -482,7 +482,7 @@ namespace MarineCore.Models
             {
                 string sqlCommand = "INSERT into [Notification] VALUES (@jobNumber, @workCompletedSummary, @invoiceAmountDue, @customerID)";
                 double amount = 0;
-                if (notification[1] != "" && notification[1]!=null)
+                if (notification[1] != "" && notification[1] != null)
                     amount = double.Parse(notification[1]);
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
@@ -513,14 +513,14 @@ namespace MarineCore.Models
 
                 }
             }
-            return - 1;
-            
+            return -1;
+
         }
         public string[] NotificationDetails(string serviceID)
         {
             string[] values = new string[4];
             string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount, Invoice.customerID FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID WHERE Service.serviceID=@serviceID";
-            
+
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
@@ -533,19 +533,19 @@ namespace MarineCore.Models
                     while (reader.Read())
                     {
                         values[0] = reader["jobNumberReference"].ToString();
-                        values[1]= Convert.ToString(reader["totalAmount"]);
-                        values[2]= reader["workPerformed"].ToString();
-                        values[3]= reader["customerID"].ToString();
-                        
+                        values[1] = Convert.ToString(reader["totalAmount"]);
+                        values[2] = reader["workPerformed"].ToString();
+                        values[3] = reader["customerID"].ToString();
+
                     }
                 }
                 connection.Close();
 
             }
             return values;
-            
+
         }
-        public int Capture_Service_Note(string serviceID, string serviceNoteDate, string observations,string guidelines, string workPerformed, string[] exceptionOccur)
+        public int Capture_Service_Note(string serviceID, string serviceNoteDate, string observations, string guidelines, string workPerformed, string[] exceptionOccur)
         {
             string sqlCommand = "INSERT into [ServiceNote] VALUES (@guidelines, @observations, @serviceNoteDate, @workPerformed, @serviceID)";
 
@@ -585,31 +585,31 @@ namespace MarineCore.Models
             string sqlCommand = "SELECT * FROM Part";
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                using (SqlDataAdapter dataAdapter = new SqlDataAdapter(command))
                 {
-                    using (SqlDataAdapter dataAdapter = new SqlDataAdapter(command))
-                    {
-                        DataTable dataTable = new DataTable();
+                    DataTable dataTable = new DataTable();
 
-                        try
-                        {
+                    try
+                    {
                         if (connection.State == System.Data.ConnectionState.Closed)
                         {
                             connection.Open();
                         }
                         dataAdapter.Fill(dataTable);
-                            DataList_engine_parts.DataSource = dataTable;
-                            DataList_engine_parts.DataBind();
-                            connection.Close();
+                        DataList_engine_parts.DataSource = dataTable;
+                        DataList_engine_parts.DataBind();
+                        connection.Close();
                     }
-                        catch (Exception ex)
-                        {
-                            exception_occur[0] =ex.Message;
-                        }
+                    catch (Exception ex)
+                    {
+                        exception_occur[0] = ex.Message;
                     }
                 }
-            
+            }
+
         }
-        public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
+        public int Record_Used_Parts(string partID, string docketID, string quantity, string[] exceptionOccur)
         {
 
             string[] outcome_of_Quantity = Quantity_CheckDB(partID, quantity).Split(',');
@@ -632,7 +632,7 @@ namespace MarineCore.Models
                     try
                     {
                         transaction.Rollback();
-                        exceptionOccur[0] =  ex.Message;
+                        exceptionOccur[0] = ex.Message;
                         return -11;
                     }
                     catch (Exception rollbackEx)
@@ -648,7 +648,7 @@ namespace MarineCore.Models
                         connection.Close();
                     }
                 }
-                
+
             }
             else
             {
@@ -663,12 +663,12 @@ namespace MarineCore.Models
                 }
             }
 
-            
-                
 
-            
+
+
+
         }
-        private string Quantity_CheckDB(string partID,string quantity)
+        private string Quantity_CheckDB(string partID, string quantity)
         {
             int databaseValue = 0;
             int newQuantity = 0;
@@ -704,13 +704,13 @@ namespace MarineCore.Models
             using (SqlCommand command = new SqlCommand(sqlCommand, connection, transaction))
             {
                 command.Parameters.AddWithValue("@NewQuantity", newQuantity);
-                command.Parameters.AddWithValue("@partID",partID);
+                command.Parameters.AddWithValue("@partID", partID);
                 command.ExecuteNonQuery();
 
             }
 
         }
-        private void PartsUsedInsert(string partID,string docketID, string quantity, SqlTransaction transaction)//part of transaction
+        private void PartsUsedInsert(string partID, string docketID, string quantity, SqlTransaction transaction)//part of transaction
         {
             string sqlCommand = "INSERT into [PartUsed] VALUES (@docketID, @partID, @quantity)";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection, transaction))
@@ -832,7 +832,7 @@ namespace MarineCore.Models
 
         public DataTable GetAllServiceRequests(string[] exceptionOccur)
         {
-                          string sqlCommand = @"WITH RankedEngines AS (
+            string sqlCommand = @"WITH RankedEngines AS (
                               SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
                               FROM Engine),
                               RankedRequests AS (
@@ -895,8 +895,8 @@ namespace MarineCore.Models
 
             DataTable dt = new DataTable();
 
-             try
-             {
+            try
+            {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
                     command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
@@ -972,7 +972,7 @@ namespace MarineCore.Models
 
         /*Review Service Request*/
         public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
-{
+        {
             string sqlCommand = @"DECLARE @engineSerialNo NVARCHAR(50);
 
                           SELECT @engineSerialNo = e.engineSerialNo
@@ -993,31 +993,31 @@ namespace MarineCore.Models
                           WHERE serviceID = @requestId;";
 
             try
-         {
-        using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-        {
-            command.Parameters.AddWithValue("@requestId", requestId);
-            command.Parameters.AddWithValue("@reason", reason);
-
-            if (connection.State == System.Data.ConnectionState.Closed)
             {
-                connection.Open();
-            }
-            int rows = command.ExecuteNonQuery();
-            connection.Close();
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+                    command.Parameters.AddWithValue("@reason", reason);
 
-            if (rows > 0)
-                return 1;
-            else
-                return -1;
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    int rows = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    if (rows > 0)
+                        return 1;
+                    else
+                        return -1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return -2;
+            }
         }
-    }
-         catch (SqlException ex)
-    {
-        exceptionOccur[0] = ex.Message;
-        return -2;
-    }
-}
 
 
         public int DeclineServiceRequest(string requestId, string reason, string[] exceptionOccur)
@@ -1241,5 +1241,194 @@ namespace MarineCore.Models
             }
         }
 
+        // ==========================================================
+        // PARTS
+        // ==========================================================
+
+        public DataTable GetAllPartsWithImages(string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, pictureOfPart AS Picture
+                          FROM Part
+                          ORDER BY partName";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetPartDetails(string partID, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand
+                          FROM Part
+                          WHERE partID = @partID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@partID", partID);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public int AddPart(string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        {
+            string sqlCommand = @"INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, pictureOfPart)
+                          VALUES (@partName, @unitCost, @markup, @quantity, @image)";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@partName", partName);
+                command.Parameters.AddWithValue("@unitCost", unitCost);
+                command.Parameters.AddWithValue("@markup", markup);
+                command.Parameters.AddWithValue("@quantity", quantity);
+
+                SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
+
+                if (imageBytes != null && imageBytes.Length > 0)
+                {
+                    imageParam.Value = imageBytes;
+                }
+                else
+                {
+                    imageParam.Value = DBNull.Value;
+                }
+
+                command.Parameters.Add(imageParam);
+
+                try
+                {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    return code == 1 ? 1 : -1;
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+                }
+            }
+        }
+
+        public int UpdatePart(string partID, string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        {
+            string sqlCommand = @"UPDATE Part
+                          SET partName = @partName,
+                              unitCost = @unitCost,
+                              markupPercentage = @markup,
+                              quantityInHand = @quantity";
+
+            bool hasImage = imageBytes != null && imageBytes.Length > 0;
+
+            if (hasImage)
+            {
+                sqlCommand += ", pictureOfPart = @image";
+            }
+
+            sqlCommand += " WHERE partID = @partID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@partID", partID);
+                command.Parameters.AddWithValue("@partName", partName);
+                command.Parameters.AddWithValue("@unitCost", unitCost);
+                command.Parameters.AddWithValue("@markup", markup);
+                command.Parameters.AddWithValue("@quantity", quantity);
+
+                if (hasImage)
+                {
+                    SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
+                    imageParam.Value = imageBytes;
+                    command.Parameters.Add(imageParam);
+                }
+
+                try
+                {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    return code == 1 ? 1 : -1;
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+                }
+            }
+        }
+
+        public DataTable SearchParts(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, pictureOfPart AS Picture
+                          FROM Part
+                          WHERE partName LIKE @searchTerm
+                             OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+                          ORDER BY partName";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
     }
 }

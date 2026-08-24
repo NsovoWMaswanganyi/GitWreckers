@@ -151,6 +151,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Assets\CSS\ManageParts.css" />
     <Content Include="Assets\CSS\PDF_Invoice.css" />
     <Content Include="Assets\CSS\Stylesheet.css" />
     <Content Include="Assets\CSS\CustomerMaster.css" />
@@ -184,6 +185,7 @@
     <Content Include="Assets\Images\Engine_Parts\Impeller.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Inner_Cover_Exhaust.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Needle_Bearing.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\no-image.png" />
     <Content Include="Assets\Images\Engine_Parts\Nozzle.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Oil_seal.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Piston_Pin_Clips.jpg" />
@@ -4608,6 +4610,7 @@
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
     <Content Include="Pages\Admin\Open_Service_Docket.aspx" />
     <Content Include="Pages\Admin\OutstandingInvoices.aspx" />
+    <Content Include="Pages\Admin\Parts.aspx" />
     <Content Include="Pages\Admin\Preview_Invoice.aspx" />
     <Content Include="Pages\Admin\Record_Part_Used.aspx" />
     <Content Include="Pages\Admin\Customer_Information.aspx" />
@@ -4740,6 +4743,13 @@
     </Compile>
     <Compile Include="Pages\Admin\OutstandingInvoices.aspx.designer.cs">
       <DependentUpon>OutstandingInvoices.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\Parts.aspx.cs">
+      <DependentUpon>Parts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\Parts.aspx.designer.cs">
+      <DependentUpon>Parts.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Preview_Invoice.aspx.cs">
       <DependentUpon>Preview_Invoice.aspx</DependentUpon>
