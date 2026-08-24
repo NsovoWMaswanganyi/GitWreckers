@@ -4615,6 +4615,7 @@
     <Content Include="Pages\Admin\ReviewServiceRequest.aspx" />
     <Content Include="Pages\Admin\Search_Engine.aspx" />
     <Content Include="Pages\Admin\ServiceDetails.aspx" />
+    <Content Include="Pages\Admin\ServiceHistory.aspx" />
     <Content Include="Pages\Admin\ServiceRequests.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
     <Content Include="Pages\Admin\Update_Service_Request.aspx" />
@@ -4789,6 +4790,13 @@
     </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.designer.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceHistory.aspx.cs">
+      <DependentUpon>ServiceHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\ServiceHistory.aspx.designer.cs">
+      <DependentUpon>ServiceHistory.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\ServiceRequests.aspx.cs">
       <DependentUpon>ServiceRequests.aspx</DependentUpon>

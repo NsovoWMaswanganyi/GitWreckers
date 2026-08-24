@@ -64,8 +64,11 @@
                     <!--     <%# Eval("pictureOfEngine") %> -->
                      </article>
                     <div class="each_other_purple_buttons">
-                    <asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
+                    <asp:Button ID="Button3" runat="server" Text="View Details" OnClientClick="window.location.href='~/Pages/Admin/ServiceHistory.aspx'; return false;" CssClass="functioning_button_purple" />
+                    <!--<asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
                     <!--<asp:Button ID="Button2" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />-->
+
+
                     </div>
                      </asp:LinkButton>
                 </section>
