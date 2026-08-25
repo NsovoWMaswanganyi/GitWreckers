@@ -57,7 +57,7 @@ namespace MarineCore.Pages.Admin
             // Status
             string status = row["Status"].ToString();
             lblStatus.Text = status;
-            lblStatus.CssClass = "badge " + (status == "Paid" ? "badge-success" : "badge-warning");
+            lblStatus.CssClass = "status-badge " + (status == "Paid" ? "status-paid" : "status-unpaid");
 
             // Totals
             lblSubtotal.Text = "R " + String.Format("{0:N2}", row["Subtotal"]);
