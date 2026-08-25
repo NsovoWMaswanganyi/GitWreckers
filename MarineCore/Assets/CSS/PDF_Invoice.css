@@ -185,3 +185,21 @@
     color: #fff;
 }
 
+.status-paid {
+    background: #10B981 !important; 
+    color: #fff !important;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.status-unpaid {
+    background: #DC2626 !important;
+    color: #fff !important;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
