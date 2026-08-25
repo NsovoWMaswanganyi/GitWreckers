@@ -113,7 +113,10 @@ namespace MarineCore.Models
                 }
             }
         }
-        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType, decimal servicePrice, string probSolved, string dFinished, int total_hours)
+        // =====================================
+        // SERVICE DOCKET
+        // =====================================
+        public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,decimal servicePrice, string probSolved, string dFinished, int total_hours)
         {
             string sqlCommand = "INSERT into [ServiceDocket] VALUES (@problemEncountered, @serviceID, @startDate, @probSolved, @endDate, @totalTime, @servicePrice,@serviceType )";
 
@@ -142,14 +145,21 @@ namespace MarineCore.Models
 
             }
         }
-        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status, string[] exception)
+
+        // =====================================
+        // UPDATE SERVICE REQUEST (STATUS)
+        // =====================================
+        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string[] exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 command.Parameters.AddWithValue("@updateDate", dateUpdated + " " + time_update);
-                command.Parameters.AddWithValue("@serviceStatus", service_status);
+                if(service_status=="Collectedd")
+                    command.Parameters.AddWithValue("@serviceStatus", "Collected");
+                else command.Parameters.AddWithValue("@serviceStatus", service_status);
+
                 if (service_status == "Completed" || service_status == "Collected")
                 {
                     try
@@ -289,6 +299,10 @@ namespace MarineCore.Models
                 }
             }
         }
+
+        // =====================================
+        // INVOICE GENERATION
+        // =====================================
         public int Invoice_Generation(string serviceID, string jobRefNum, string invoiceDate, string[] exceptionOccur)
         {
             string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
@@ -475,6 +489,10 @@ namespace MarineCore.Models
                 //return invoiceDetails;
             }
         }
+
+        // =====================================
+        // NOTIFICATIONS. 1. INSERT INVOICE  2. GENERATE A NOTIFICATION SAMPLE
+        // =====================================
         public int GenerateNotification(string serviceID, string[] exceptionOccur)
         {
             string[] notification = NotificationDetails(serviceID);
@@ -545,7 +563,10 @@ namespace MarineCore.Models
             return values;
 
         }
-        public int Capture_Service_Note(string serviceID, string serviceNoteDate, string observations, string guidelines, string workPerformed, string[] exceptionOccur)
+        // =====================================
+        // CAPTURE SERVICE NOTE
+        // =====================================
+        public int Capture_Service_Note(string serviceID, string serviceNoteDate, string observations,string guidelines, string workPerformed, string[] exceptionOccur)
         {
             string sqlCommand = "INSERT into [ServiceNote] VALUES (@guidelines, @observations, @serviceNoteDate, @workPerformed, @serviceID)";
 
@@ -580,6 +601,10 @@ namespace MarineCore.Models
 
             }
         }
+
+        // =====================================
+        // RECORD PARTS USED
+        // =====================================
         public void LinkDataList(DataList DataList_engine_parts, string[] exception_occur)
         {
             string sqlCommand = "SELECT * FROM Part";
@@ -609,7 +634,9 @@ namespace MarineCore.Models
             }
 
         }
-        public int Record_Used_Parts(string partID, string docketID, string quantity, string[] exceptionOccur)
+
+        
+        public int Record_Used_Parts(string partID,string docketID,string quantity, string[] exceptionOccur)
         {
 
             string[] outcome_of_Quantity = Quantity_CheckDB(partID, quantity).Split(',');
@@ -680,20 +707,24 @@ namespace MarineCore.Models
                 {
                     connection.Open();
                 }
-                object result = command.ExecuteScalar();
-                connection.Close();
-                if (result != null && result != DBNull.Value)
+                if (partID != "")
                 {
-                    databaseValue = Convert.ToInt32(result);
-                    newQuantity = Convert.ToInt32(quantity);
-                    if (newQuantity < databaseValue && newQuantity > 0)
+                    object result = command.ExecuteScalar();
+                    connection.Close();
+                    if (result != null && result != DBNull.Value)
                     {
-                        int value = databaseValue - newQuantity;
-                        return "true," + value;
-                    }
-                    else if (newQuantity > databaseValue || newQuantity < 0) return "false,1";
+                        databaseValue = Convert.ToInt32(result);
+                        newQuantity = Convert.ToInt32(quantity);
+                        if (newQuantity < databaseValue && newQuantity > 0)
+                        {
+                            int value = databaseValue - newQuantity;
+                            return "true," + value;
+                        }
+                        else if (newQuantity > databaseValue || newQuantity < 0) return "false,1";
 
+                    }
                 }
+                
                 return "false,0";
             }
         }
@@ -722,6 +753,10 @@ namespace MarineCore.Models
             }
         }
 
+
+        // =====================================
+        // INVOICE
+        // =====================================
         public void LoadServices(string serviceID, Repeater rptCategories)
         {
 
@@ -744,7 +779,7 @@ namespace MarineCore.Models
 
             }
         }
-        public void LoadPartsUSed(string docketID, Repeater rptPartsUSed)
+        public void LoadPartsUsed(string docketID, Repeater rptPartsUSed)
         {
             string sql = "SELECT PartUsed.quantityUsed, Part.partName, Part.unitCost FROM Part INNER JOIN PartUsed ON PartUsed.partID=Part.partID WHERE PartUsed.docketID=@docketID";
 

@@ -259,9 +259,9 @@ namespace MarineCore.Pages.Admin
                 if (item.ItemType == ListItemType.Item || item.ItemType == ListItemType.AlternatingItem)
                 {
                      TextBox partID = (TextBox)item.FindControl("txtPartID");
+                     TextBox partName = (TextBox)item.FindControl("txtPartName");
                      DropDownList docketID = (DropDownList)item.FindControl("DropDownList_docketID");
                      TextBox partQuantity = (TextBox)item.FindControl("txtPartQuantity");
-                    //lblMessage.Text += partID.Text +", "+ docketID.SelectedValue+", "+partQuantity.Text+ " |  " ;
 
                     Controller controller = new Controller();
                     string[] exceptionOccur = new string[1];
@@ -271,7 +271,7 @@ namespace MarineCore.Pages.Admin
                         lblMessage.Text = "Used Parts recorded succesfully";
                     else if (code == 2)
                     {
-                        lblMessage.Text = "Insufficient quantity.";
+                        lblMessage.Text = "Insufficient quantity for "+ partName;
                          break;
                     }
                        

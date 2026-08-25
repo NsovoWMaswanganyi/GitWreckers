@@ -133,7 +133,7 @@ namespace MarineCore.Pages.Admin
                     Label docketID = (Label)item.FindControl("lblDocketID");
                     Repeater rptPartsUsed = (Repeater)item.FindControl("rptPartsUsed");
 
-                    controller.LoadPartsUSed(docketID.Text, rptPartsUsed);
+                    controller.LoadPartsUsed(docketID.Text, rptPartsUsed);
                 }
             }
         }

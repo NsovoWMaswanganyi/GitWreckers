@@ -7,11 +7,13 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
-        <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links active" StaticDisplayLevels="1">
+        <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links active" StaticDisplayLevels="1" OnMenuItemClick="btnAccessAbling_Click">
             <Items>
                 <asp:MenuItem Text="Register Engine" Value="Register Engine" NavigateUrl="~/Pages/Admin/Register_Engine.aspx"></asp:MenuItem>
-                <asp:MenuItem Text="View Engines" Value="View Engines" NavigateUrl="~/Pages/Admin/Search_Engine.aspx"></asp:MenuItem>
-                <asp:MenuItem Text="Portal Access" Value="Portal Access" ></asp:MenuItem>
+                <asp:MenuItem Text="Portal Access" Value="Portal Access" Selectable="false" >
+                    <asp:MenuItem Text="Enable" Value="Enable" ></asp:MenuItem>
+                    <asp:MenuItem Text="Disable" Value="Disable" ></asp:MenuItem>
+                </asp:MenuItem>
             </Items>
         </asp:Menu>
     </div>

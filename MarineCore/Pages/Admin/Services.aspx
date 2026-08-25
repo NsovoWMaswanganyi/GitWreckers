@@ -8,7 +8,7 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
         <div class="search-container">
-            <asp:TextBox ID="txtSearchService" runat="server" placeholder="serviceID or engineSerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
+            <asp:TextBox ID="txtSearchService" runat="server" placeholder="ServiceID or EngineSerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
         </div>
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
@@ -64,8 +64,11 @@
                     <!--     <%# Eval("pictureOfEngine") %> -->
                      </article>
                     <div class="each_other_purple_buttons">
-                    <asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
+                    <asp:Button ID="Button3" runat="server" Text="View Details" OnClientClick="window.location.href='~/Pages/Admin/ServiceHistory.aspx'; return false;" CssClass="functioning_button_purple" />
+                    <!--<asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
                     <!--<asp:Button ID="Button2" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />-->
+
+
                     </div>
                      </asp:LinkButton>
                 </section>
@@ -84,9 +87,7 @@
         
         <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
         
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ 
-            ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand=
-            "SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected');">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected');">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             </SelectParameters>

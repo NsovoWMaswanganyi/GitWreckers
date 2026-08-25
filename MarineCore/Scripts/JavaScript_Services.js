@@ -1,6 +1,14 @@
-﻿function viewDetailsForSpecificService(itemId) {
+﻿function viewDetailsForService(itemId) {
     alert("Front-end caught the ID: " + itemId);
+    window.location.href ("ServiceHistory.aspx?serviceID=" + itemId);
+    // Return false if you want to stop the page from reloading
+    return false;
 
+}
+
+function viewDetailsForSpecificService(itemId) {
+    alert("Front-end caught the ID: " + itemId);
+    window.location.href "/Pages/Admin/ServiceHistory.aspx?serviceID=" + itemId;
     // Return false if you want to stop the page from reloading
     return false;
 

@@ -48,7 +48,7 @@
         <asp:TextBox ID="txtProbSolved" runat="server" CssClass="all_input_textbox"></asp:TextBox><br />
 
         <asp:Label ID="lblAddiditional" runat="server" Text="Additional problems (If any): "></asp:Label><br />
-        <asp:TextBox ID="txtAddProblems" runat="server" TextMode="MultiLine" Rows="10" Columns="50" CssClass="all_input_textbox"></asp:TextBox><br />
+        <asp:TextBox ID="txtAddProblems" runat="server" TextMode="MultiLine" Rows="10" Columns="50" CssClass="all_input_textbox" placeholder="The engine has some stones inside it causing it to make wierd noises." ></asp:TextBox><br />
 
         <div class="similar_background_div_buttons">
         <asp:Button ID="btnOpenDocket" runat="server" Text="Submit" OnClick="Open_Docket_Service_Click" CssClass="functioning_button_purple" OnClientClick="showSpinner();"/>
