@@ -57,7 +57,6 @@
         display: none !important;
     }
 
-    /* Show only the invoice card */
     .invoice-card,
     .invoice-card * {
         visibility: visible !important;
@@ -75,7 +74,6 @@
             padding: 0 !important;
         }
 
-    /* Ensure black text on white background */
     body,
     .similar_background_div,
     .bg-light,
@@ -88,7 +86,6 @@
         color: black !important;
     }
 
-    /* All text black */
     .company-name,
     .company-address,
     .invoice-title,
@@ -102,14 +99,12 @@
         color: black !important;
     }
 
-    /* Keep borders visible */
     .border-top,
     .border-bottom,
     hr {
         border-color: #ccc !important;
     }
 
-    /* Remove rounded corners and shadows */
     .invoice-card {
         border-radius: 0 !important;
         box-shadow: none !important;
@@ -126,21 +121,18 @@
         background: white !important;
     }
 
-    /* Status badge - keep visible but black and white */
     .badge {
         border: 1px solid #000 !important;
         background: white !important;
         color: black !important;
     }
 
-    /* Page margins */
     @page {
         margin: 1.5cm;
         size: A4;
     }
 
 
-    /* Main content full width */
     .mainContainer,
     .content-card,
     .white-background,
@@ -187,3 +179,9 @@
         margin-top: 0.5cm;
     }
 }
+
+.badge {
+    background: #5881A6 !important;
+    color: #fff;
+}
+
