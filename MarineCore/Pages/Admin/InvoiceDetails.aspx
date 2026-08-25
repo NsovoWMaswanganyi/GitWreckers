@@ -103,7 +103,7 @@
                         <asp:Repeater ID="rptServices" runat="server">
                             <ItemTemplate>
                                 <div class="service-group mb-4">
-                                    <span class="badge badge-secondary">
+                                    <span class="badge">
                                         <%# Eval("ServiceType") %>
                                     </span>
                                     <div class="service-item d-flex justify-content-between mt-2">
