@@ -21,6 +21,7 @@
 </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
+
     <div class="similar_background_div">
         <div class="service_parts_used">
             <section>
@@ -100,4 +101,79 @@
         </div>
     </div>
     <!--Still need to do awaiting parts-->
+
+    <div class="card shadow-sm rounded-4 border-0 mt-4">
+<div class="card-header bg-white border-0 d-flex justify-content-between align-items-center pt-3">
+<div>
+<h5 class="fw-bold mb-1">Parts Used</h5>
+<small class="text-muted">Parts used for each docket linked to this service</small>
+</div>
+<span class="text-secondary fs-5">−</span>
+</div>
+
+<div class="card-body pt-3">
+
+<asp:Repeater ID="rptDocketsWithParts" runat="server" OnItemDataBound="rptDocketsWithParts_ItemDataBound">
+<HeaderTemplate>
+<div class="d-flex flex-column gap-3">
+</HeaderTemplate>
+
+<ItemTemplate>
+<div class="card border-0 shadow-sm rounded-4">
+<div class="card-body p-3">
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+<div>
+<h6 class="fw-bold mb-1">Docket: <%# Eval("docketID") %></h6>
+<small class="text-muted">Service ID: <%# Eval("serviceID") %></small>
+</div>
+<small class="text-muted">Finished: <%# Eval("endDate", "{0:dd-MM-yyyy}") %></small>
+</div>
+
+<div class="border-top pt-3">
+<small class="fw-semibold text-secondary d-block mb-2">Parts used for this docket</small>
+
+<asp:HiddenField ID="hfDocketID" runat="server" Value='<%# Eval("docketID") %>'></asp:HiddenField>
+
+<asp:Repeater ID="rptDocketParts" runat="server">
+<HeaderTemplate>
+<div class="row fw-semibold text-secondary border-bottom pb-2 mb-2">
+<div class="col-md-5">Part</div>
+<div class="col-md-3">Part ID</div>
+<div class="col-md-2">Quantity</div>
+<div class="col-md-2 text-md-end">Unit Cost</div>
+</div>
+</HeaderTemplate>
+
+<ItemTemplate>
+<div class="row align-items-center py-2 border-bottom">
+<div class="col-md-5"><span class="fw-semibold text-dark"><%# Eval("partName") %></span></div>
+<div class="col-md-3"><span class="text-secondary"><%# Eval("partID") %></span></div>
+<div class="col-md-2"><span class="text-dark"><%# Eval("quantityUsed") %></span></div>
+<div class="col-md-2 text-md-end"><span class="text-secondary">R <%# Eval("unitCost", "{0:N2}") %></span></div>
+</div>
+</ItemTemplate>
+</asp:Repeater>
+
+<asp:Panel ID="pnlNoPartsForDocket" runat="server" Visible="false" CssClass="text-muted small py-2">
+No parts were recorded for this docket.
+</asp:Panel>
+
+</div>
+
+</div>
+</div>
+</ItemTemplate>
+
+<FooterTemplate>
+</div>
+</FooterTemplate>
+</asp:Repeater>
+
+<asp:Panel ID="pnlNoPartsUsed" runat="server" Visible="false" CssClass="text-center text-muted py-4">
+<p class="mb-0">No parts have been recorded for this service.</p>
+</asp:Panel>
+
+</div>
+</div>
 </asp:Content>

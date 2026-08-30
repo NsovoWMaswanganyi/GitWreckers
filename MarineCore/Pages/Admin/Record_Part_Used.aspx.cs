@@ -35,6 +35,7 @@ namespace MarineCore.Pages.Admin
                 SetInitialRow();
                 Controller controller=new Controller();
                 controller.LinkDataList(DataList_engine_parts, new string[1]);
+                LoadDocketsWithParts();
             }
  
                 
@@ -297,10 +298,66 @@ namespace MarineCore.Pages.Admin
 
             
         }
+        private void LoadDocketsWithParts()
+        {
+            string serviceID = "";
+            if (Session["Service_SpecificID"] != null)
+                serviceID = Session["Service_SpecificID"].ToString();
 
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                rptDocketsWithParts.Visible = false;
+                pnlNoPartsUsed.Visible = true;
+                return;
+            }
+            Controller serviceDocketController = new Controller();
+            DataTable docketsTable = serviceDocketController.GetDocketsWithPartsByServiceID(serviceID);
+
+            bool hasDockets = docketsTable != null && docketsTable.Rows.Count > 0;
+
+            rptDocketsWithParts.Visible = hasDockets;
+            pnlNoPartsUsed.Visible = !hasDockets;
+
+            if (hasDockets)
+            {
+                rptDocketsWithParts.DataSource = docketsTable;
+                rptDocketsWithParts.DataBind();
+            }
+        }
+        protected void rptDocketsWithParts_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            HiddenField hfDocketID = (HiddenField)e.Item.FindControl("hfDocketID");
+            Repeater rptDocketParts = (Repeater)e.Item.FindControl("rptDocketParts");
+            Panel pnlNoPartsForDocket = (Panel)e.Item.FindControl("pnlNoPartsForDocket");
+
+            if (hfDocketID == null || rptDocketParts == null || pnlNoPartsForDocket == null || string.IsNullOrWhiteSpace(hfDocketID.Value))
+            {
+                return;
+            }
+            Controller serviceDocketController = new Controller();
+
+            DataTable partsTable = serviceDocketController.GetPartsByDocketID(hfDocketID.Value.Trim());
+
+            bool hasParts = partsTable != null && partsTable.Rows.Count > 0;
+
+            rptDocketParts.Visible = hasParts;
+            pnlNoPartsForDocket.Visible = !hasParts;
+
+            if (hasParts)
+            {
+                rptDocketParts.DataSource = partsTable;
+                rptDocketParts.DataBind();
+            }
+        }
         protected void BtnClose_Click(object sender, EventArgs e)
         {
             lblMessage.Text = "";
+            LoadDocketsWithParts();
         }
     }
 }

@@ -21,7 +21,11 @@
 </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div class="similar_background_div">
+    <div class="similar_background_div position-relative">
+        <div class="position-absolute top-0 end-0 m-3">
+            <asp:Label ID="lblServiceStatus" runat="server" CssClass="badge rounded-pill px-3 py-2"></asp:Label>
+
+        </div>
 
         <asp:Label ID="lblService" runat="server" Text="Service ID: "></asp:Label>
             <asp:LinkButton ID="LbtnNotification" runat="server" ToolTip="View Sent Notification" CssClass="notification_sample" Visible="false" PostBackUrl="~/Pages/Admin/Notification_Sample.aspx">

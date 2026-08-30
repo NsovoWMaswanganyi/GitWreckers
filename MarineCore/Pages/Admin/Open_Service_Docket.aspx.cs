@@ -1,6 +1,7 @@
 ﻿using MarineCore.Models;
 using System;
 using System.Configuration;
+using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Web.UI;
@@ -33,7 +34,22 @@ namespace MarineCore.Pages.Admin
                 txtServiceID.Text = receivedValue;
             }
             SetSelectedMenuItem();
+            if (!IsPostBack)
+            {
+                string serviceID = Request.QueryString["serviceID"];
 
+                if (!string.IsNullOrWhiteSpace(serviceID))
+                {
+                    CurrentServiceID = serviceID.Trim();
+                    txtServiceID.Text = CurrentServiceID;
+                }
+                else if (!string.IsNullOrWhiteSpace(txtServiceID.Text))
+                {
+                    CurrentServiceID = txtServiceID.Text.Trim();
+                }
+
+                LoadPreviousDockets();
+            }
 
         }
         private void SetSelectedMenuItem()
@@ -100,11 +116,6 @@ namespace MarineCore.Pages.Admin
                 else
                     lblMessage.Text = "Something went wrong, service docket not created";
             }
-
-
-
-            //lblMessage.Text=serviceID+" | "+dFinished+" | "+solveProblem+" | "+addProblem+" | "+start_date+" | "+total_hours;
-
         }
         protected void DropDownListService_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -123,6 +134,86 @@ namespace MarineCore.Pages.Admin
         protected void BtnClose_Click(object sender, EventArgs e)
         {
             lblMessage.Text = "";
+            LoadPreviousDockets();
+            ClearDocketFields();
+        }
+        private string CurrentServiceID
+        {
+            get
+            {
+                if (ViewState["CurrentServiceID"] != null)
+                {
+                    return ViewState["CurrentServiceID"].ToString();
+                }
+
+                return "";
+            }
+            set
+            {
+                ViewState["CurrentServiceID"] = value;
+            }
+        }
+        private void LoadPreviousDockets()
+        {
+            Controller serviceDocketController = new Controller();
+            string serviceID = CurrentServiceID;
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                serviceID = txtServiceID.Text.Trim();
+                CurrentServiceID = serviceID;
+            }
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                rptPreviousDockets.Visible = false;
+                pnlNoPreviousDockets.Visible = true;
+                return;
+            }
+
+            DataTable docketTable = serviceDocketController.GetDocketsByServiceID(serviceID);
+
+            bool hasDockets = docketTable != null && docketTable.Rows.Count > 0;
+
+            rptPreviousDockets.Visible = hasDockets;
+            pnlNoPreviousDockets.Visible = !hasDockets;
+
+            if (hasDockets)
+            {
+                rptPreviousDockets.DataSource = docketTable;
+                rptPreviousDockets.DataBind();
+            }
+        }
+
+
+        protected void rptPreviousDockets_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "ViewDocket")
+            {
+                return;
+            }
+
+            string docketCode = e.CommandArgument == null ? "" : e.CommandArgument.ToString().Trim();
+            string serviceID = txtServiceID.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(docketCode) || string.IsNullOrWhiteSpace(serviceID))
+            {
+                lblMessage.Text = "Could not open the docket. Docket ID: [" + docketCode + "] | Service ID: [" + serviceID + "]";
+                return;
+            }
+
+            Response.Redirect("View_Service_Docket.aspx?docketID=" + Server.UrlEncode(docketCode) + "&serviceID=" + Server.UrlEncode(serviceID));
+        }
+        private void ClearDocketFields()
+        {
+            txtDateFinished.Text = "";
+            DropDownListService.SelectedIndex = 0;
+            txtOtherService.Text = "";
+            txtOtherService.Visible = false;
+            lblOtherService.Visible = false;
+            txtServicePrice.Text = "";
+            txtProbSolved.Text = "";
+            txtAddProblems.Text = "";
         }
     }
 }

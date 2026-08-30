@@ -1,5 +1,7 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
@@ -16,6 +18,7 @@ namespace MarineCore.Pages.Admin
             {
                 Session["Invoice_Generating"] = false;
             }
+            
         }
         protected void ListViewService_ItemCommand(object sender, ListViewCommandEventArgs e)
         {
@@ -58,5 +61,41 @@ namespace MarineCore.Pages.Admin
             Response.Redirect("Open_Service_Docket.aspx");
 
         }
+        protected void ddlFilterStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ViewState["SelectedServiceStatus"] = ddlFilterStatus.SelectedValue;
+            ListViewService.DataBind();
+        }
+        protected void service_div_engine_Selecting(object sender, SqlDataSourceSelectingEventArgs e)
+        {
+            string filterStatus = ViewState["SelectedServiceStatus"] == null ? "" : ViewState["SelectedServiceStatus"].ToString();
+
+            e.Command.Parameters["@FilterStatus"].Value = filterStatus;
+        }
+
+        protected string GetStatusCssClass(string status)
+        {
+            switch (status.Trim().ToLower())
+            {
+                case "received":
+                    return "badge rounded-pill px-3 py-2 bg-primary";
+
+                case "in progress":
+                    return "badge rounded-pill px-3 py-2 bg-warning text-dark";
+
+                case "awaiting parts":
+                    return "badge rounded-pill px-3 py-2 bg-info text-dark";
+
+                case "completed":
+                    return "badge rounded-pill px-3 py-2 bg-success";
+
+                case "collected":
+                    return "badge rounded-pill px-3 py-2 bg-dark";
+
+                default:
+                    return "badge rounded-pill px-3 py-2 bg-secondary";
+            }
+        }
+
     }
 }

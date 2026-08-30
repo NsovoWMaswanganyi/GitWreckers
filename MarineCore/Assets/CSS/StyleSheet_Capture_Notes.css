@@ -1,9 +1,16 @@
-﻿
+﻿.all_textareas {
+    width: 100%;
+    min-height: 150px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: lightblue thin solid;
+    font-family: Roboto;
+    font-size: medium;
+    padding: 1em;
+    resize: vertical;
+}
 .service_notes_capturing{
     display: flex;
-}
-.service_notes_capturing section img{
-    width: 500px;
 }
 .service_notes_capturing section input {
     border-radius: 4em;

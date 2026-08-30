@@ -15,6 +15,15 @@ namespace MarineCore.Pages.Admin
     {
 
         /// <summary>
+        /// ddlFilterStatus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlFilterStatus;
+
+        /// <summary>
         /// txtSearchService control.
         /// </summary>
         /// <remarks>
@@ -31,15 +40,6 @@ namespace MarineCore.Pages.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Menu Inside_Service_Menu;
-
-        /// <summary>
-        /// btnNew_Service control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnNew_Service;
 
         /// <summary>
         /// ListViewService control.

@@ -24,6 +24,15 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Menu Inside_Service_Menu;
 
         /// <summary>
+        /// lblServiceStatus control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblServiceStatus;
+
+        /// <summary>
         /// lblService control.
         /// </summary>
         /// <remarks>

@@ -214,12 +214,24 @@ nav a.selected {
 }
 .all_textboxes {
     height: 40px;
-    width: 392px;
+    width: 100%;
+    box-sizing: border-box;
     border-radius: 20px;
-    border: lightblue thin solid ;
+    border: lightblue thin solid;
     font-family: Roboto;
     font-size: medium;
     padding-left: 1em;
+}
+.all_textareas {
+    width: 100%;
+    min-height: 150px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: lightblue thin solid;
+    font-family: Roboto;
+    font-size: medium;
+    padding: 1em;
+    resize: vertical;
 }
 /*Log out*/
 .white_door_slate {

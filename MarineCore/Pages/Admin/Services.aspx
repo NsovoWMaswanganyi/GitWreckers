@@ -6,6 +6,22 @@
     Services
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <div class="row mb-3">
+<div class="col-md-6 col-lg-5">
+<div class="input-group">
+<span class="input-group-text fw-semibold"><i class="bi bi-filter"></i></span>
+<asp:DropDownList ID="ddlFilterStatus" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterStatus_SelectedIndexChanged">
+<asp:ListItem Text="All Statuses" Value=""></asp:ListItem>
+<asp:ListItem Text="Received" Value="Received"></asp:ListItem>
+<asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
+<asp:ListItem Text="Awaiting parts" Value="Awaiting parts"></asp:ListItem>
+<asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
+<asp:ListItem Text="Collected" Value="Collected"></asp:ListItem>
+</asp:DropDownList>
+</div>
+</div>
+</div>
+
     <div class="search_bar_menu_links">
         <div class="search-container">
             <asp:TextBox ID="txtSearchService" runat="server" placeholder="ServiceID or EngineSerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
@@ -24,7 +40,6 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div>
-        <!--<asp:Button ID="btnNew_Service" runat="server" Text="+New Service" OnClick="btnNew_Service_Click" />-->
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
             <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
@@ -32,20 +47,19 @@
         <ItemTemplate>
             <div class="small_div_engine_picture">
                 <p>
-                    #<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %>
+                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;                                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
+
                 </p>
+
                 <section>
                     
                     <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                         <article class="service_article">
                         <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
-                      <!--     <%# Eval("pictureOfEngine") %> -->
                     </article>
                     <div class="each_other_purple_buttons">
                         <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                        <!--<asp:Button ID="btnService_Select" runat="server" Text="Select Service" OnClientClick='<%# "return saveAndGo(\"" +Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                     <!--<asp:Button ID="btnSelect" runat="server" Text="Select" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>'  CssClass="functioning_button_purple" />-->
-                    </div>
+                        </div>
                     </asp:LinkButton>
                 </section>
             </div>
@@ -55,20 +69,15 @@
                 <div class="selction_of_service">
                      <div class="small_div_engine_picture">
                 <p>
-                    #<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %>
+                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;                                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
                 </p>
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                      <article class="service_article">
                      <asp:Image ID="Image1" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
-                    <!--     <%# Eval("pictureOfEngine") %> -->
-                     </article>
+\                     </article>
                     <div class="each_other_purple_buttons">
                     <asp:Button ID="Button3" runat="server" Text="View Details" OnClientClick="window.location.href='~/Pages/Admin/ServiceHistory.aspx'; return false;" CssClass="functioning_button_purple" />
-                    <!--<asp:Button ID="Button1" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                    <!--<asp:Button ID="Button2" runat="server" Text="[X] Cancel" CommandName="Deselect" CssClass="functioning_button_purple" />-->
-
-
                     </div>
                      </asp:LinkButton>
                 </section>
@@ -78,18 +87,21 @@
                     
             </SelectedItemTemplate>
             <EmptyDataTemplate>
-                <div class="empty_Service">
-                    <p><i>No Services</i></p>
-                </div>
+                <div class="col-12">
+<div class="alert alert-info mb-0">No services were found for the selected search text and status.</div>
+</div>
             </EmptyDataTemplate>
+
             
         </asp:ListView>
         
+        
         <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
         
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected');">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected') AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
+            <asp:SessionParameter Name="FilterStatus" SessionField="SelectedServiceStatus" Type="String" DefaultValue="" />
             </SelectParameters>
         </asp:SqlDataSource>
     </div>

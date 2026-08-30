@@ -11,7 +11,7 @@
 }
 .second_action_purple_menu_links {
     pointer-events: none; /* prevent clicks while blurred */
-    opacity: 0.6; /* visually indicate disabled */
+    opacity: 0.2; /* visually indicate disabled */
 }
 
 .second_action_purple_menu_links.active {
@@ -40,7 +40,7 @@
     color: var(--headers-text) !important;
     
 }
-.small_div_engine_picture p{
+.small_div_engine_picture p span{
     font-weight: bold;
 }
 .small_div_engine_picture section:hover {
@@ -88,16 +88,7 @@
     font-size: small;
     border: none;
 }
-.empty_Service{
-    
-    border-bottom: var(--headers-text) double thick;
-    text-align: center;
-    
-}
-.empty_Service p{
-    margin-top: 4em;
-    font-size: 3em;
-}
+
 .search-container{
     display: flex;
 }
@@ -121,13 +112,11 @@
 }
 .selction_of_service span{
     color: black;
-    font-weight: bold;
-    font-size: large;
 }
 .selction_of_service {
     display: flex;
     opacity: 0.8;
-    background-color: #B3D9FF;
+    background-color: #d9edf7;
     border-radius: 2em;
     margin-top: 2em;
     padding: 1em;

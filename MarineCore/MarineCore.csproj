@@ -4622,6 +4622,8 @@
     <Content Include="Pages\Admin\ServiceRequests.aspx" />
     <Content Include="Pages\Admin\Services.aspx" />
     <Content Include="Pages\Admin\Update_Service_Request.aspx" />
+    <Content Include="Pages\Admin\View_Service_Docket.aspx" />
+    <Content Include="Pages\Admin\View_Service_Note.aspx" />
     <Content Include="Pages\Authentication\Login.aspx" />
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Pages\Authentication\Signup.aspx" />
@@ -4680,6 +4682,8 @@
     <Compile Include="Models\Engine.cs" />
     <Compile Include="Models\Invoice.cs" />
     <Compile Include="Models\Service.cs" />
+    <Compile Include="Models\ServiceDocket.cs" />
+    <Compile Include="Models\ServiceNote.cs" />
     <Compile Include="Models\ServiceRequest.cs" />
     <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
     <Compile Include="Pages\Admin\AdminDashboard.aspx.cs">
@@ -4828,6 +4832,20 @@
     </Compile>
     <Compile Include="Pages\Admin\Update_Service_Request.aspx.designer.cs">
       <DependentUpon>Update_Service_Request.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\View_Service_Docket.aspx.cs">
+      <DependentUpon>View_Service_Docket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\View_Service_Docket.aspx.designer.cs">
+      <DependentUpon>View_Service_Docket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\View_Service_Note.aspx.cs">
+      <DependentUpon>View_Service_Note.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\View_Service_Note.aspx.designer.cs">
+      <DependentUpon>View_Service_Note.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Authentication\Login.aspx.cs">
       <DependentUpon>Login.aspx</DependentUpon>

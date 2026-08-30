@@ -43,6 +43,17 @@ namespace MarineCore.Pages.Admin
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
             }
             SetSelectedMenuItem();
+            if (!IsPostBack)
+            {
+                string serviceID = Request.QueryString["serviceID"];
+
+                if (!string.IsNullOrWhiteSpace(serviceID))
+                {
+                    txtServiceID.Text = serviceID.Trim();
+                }
+
+                LoadServiceStatus();
+            }
         }
         private void SetSelectedMenuItem()
         {
@@ -251,11 +262,68 @@ namespace MarineCore.Pages.Admin
         }
         protected void BtnClose_Click(object sender, EventArgs e)
         {
+            string serviceID = Request.QueryString["serviceID"];
+
+            if (!string.IsNullOrWhiteSpace(serviceID))
+            {
+                txtServiceID.Text = serviceID.Trim();
+            }
+
+            LoadServiceStatus();
             if (lblMessage.Text == "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.")
             {
                 Response.Redirect("~/Pages/Admin/Services.aspx");
             }
             lblMessage.Text = "";
+        }
+        private void LoadServiceStatus()
+        {
+            string serviceID = txtServiceID.Text.Trim();
+            Controller serviceController = new Controller();
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                lblServiceStatus.Text = "Service Status: Unknown";
+                lblServiceStatus.CssClass = "badge rounded-pill px-3 py-2 bg-secondary";
+                return;
+            }
+
+            string status = serviceController.GetServiceStatusByServiceID(serviceID);
+
+            if (string.IsNullOrWhiteSpace(status))
+            {
+                lblServiceStatus.Text = "Service Status: Unknown";
+                lblServiceStatus.CssClass = "badge rounded-pill px-3 py-2 bg-secondary";
+                return;
+            }
+
+            status = status.Trim();
+
+            lblServiceStatus.Text = "Service Status: "+ Server.HtmlEncode(status);
+            lblServiceStatus.CssClass = GetServiceStatusClass(status);
+        }
+        private string GetServiceStatusClass(string status)
+        {
+            switch (status.Trim().ToLower())
+            {
+                case "received":
+                    return "badge rounded-pill px-3 py-2 bg-primary";
+
+                case "in progress":
+                    return "badge rounded-pill px-3 py-2 bg-warning text-dark";
+
+                case "awaiting parts":
+                    return "badge rounded-pill px-3 py-2 bg-info text-dark";
+
+                case "completed":
+                    return "badge rounded-pill px-3 py-2 bg-success";
+
+                case "collected":
+                    return "badge rounded-pill px-3 py-2 bg-dark";
+
+                default:
+                    return "badge rounded-pill px-3 py-2 bg-secondary";
+            }
         }
     }
 }

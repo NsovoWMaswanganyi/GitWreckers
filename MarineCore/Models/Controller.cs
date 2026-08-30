@@ -1,4 +1,5 @@
 ﻿using MarineCore.Pages.Admin;
+using MigraDoc.DocumentObjectModel.Shapes.Charts;
 using PdfSharp.Charting;
 using System;
 using System.Collections;
@@ -114,6 +115,43 @@ namespace MarineCore.Models
             }
         }
         // =====================================
+        // SERVICE
+        // =====================================
+
+
+        public DataTable GetServicesByStatus(string serviceStatus)
+        {
+            DataTable servicesTable = new DataTable();
+
+            string query = "SELECT * FROM Service";
+
+            if (!string.IsNullOrWhiteSpace(serviceStatus))
+            {
+                query += @" WHERE LTRIM(RTRIM(serviceStatus)) = @serviceStatus";
+            }
+
+            query += @" ORDER BY dateReceived DESC;";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                if (!string.IsNullOrWhiteSpace(serviceStatus))
+                {
+                    command.Parameters.Add("@serviceStatus", SqlDbType.VarChar, 50).Value = serviceStatus.Trim();
+                }
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(servicesTable);
+                }
+            }
+
+            return servicesTable;
+        }
+
+
+
+
+        // =====================================
         // SERVICE DOCKET
         // =====================================
         public int Open_service_docket(string serviceID, string addProblem, string start_date, string serviceType,decimal servicePrice, string probSolved, string dFinished, int total_hours)
@@ -144,6 +182,57 @@ namespace MarineCore.Models
 
 
             }
+        }
+        public DataTable GetDocketsByServiceID(string serviceID)
+        {
+            DataTable docketTable = new DataTable();
+
+            string query = "SELECT docketID,problemEncountered,serviceID,startedDate, problemSolved, endDate,totalTime, servicePrice, serviceTypePerformed FROM ServiceDocket WHERE LTRIM(RTRIM(serviceID)) = @serviceID ORDER BY endDate DESC";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(docketTable);
+                }
+            }
+
+            return docketTable;
+        }
+        public ServiceDocket GetDocketByCodeAndServiceID( string docketCode,string serviceID)
+        {
+            ServiceDocket docket = null;
+            string query = "SELECT docketID,problemEncountered,serviceID,startedDate, problemSolved, endDate,totalTime, servicePrice, serviceTypePerformed FROM ServiceDocket WHERE LOWER(LTRIM(RTRIM(docketID))) = LOWER(@docketID) AND LOWER(LTRIM(RTRIM(serviceID))) = LOWER(@serviceID)";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@docketID", SqlDbType.VarChar, 50).Value = docketCode.Trim();
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        docket = new ServiceDocket
+                        {
+                            docketID = reader["docketID"] == DBNull.Value ? "" : reader["docketID"].ToString().Trim(),
+                            serviceID = reader["serviceID"] == DBNull.Value ? "" : reader["serviceID"].ToString().Trim(),
+                            dateFinished = reader["endDate"] == DBNull.Value ? (DateTime?)null : Convert.ToDateTime(reader["endDate"]),
+                            serviceTypePerformed = reader["serviceTypePerformed"] == DBNull.Value ? "" : reader["serviceTypePerformed"].ToString(),
+                            servicePrice = reader["servicePrice"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["servicePrice"]),
+                            problemSolved = reader["problemSolved"] == DBNull.Value ? "" : reader["problemSolved"].ToString(),
+                            problemEncountered = reader["problemEncountered"] == DBNull.Value ? "" : reader["problemEncountered"].ToString()
+                        };
+                    }
+                }
+                connection.Close();
+            }
+
+            return docket;
         }
 
         // =====================================
@@ -299,6 +388,32 @@ namespace MarineCore.Models
                 }
             }
         }
+        public string GetServiceStatusByServiceID(string serviceID)
+        {
+            string status = "";
+
+            string query = "SELECT serviceStatus FROM Service WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
+
+                object result = command.ExecuteScalar();
+                connection.Close();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    status = result.ToString().Trim();
+                }
+            }
+
+            return status;
+        }
 
         // =====================================
         // INVOICE GENERATION
@@ -401,12 +516,12 @@ namespace MarineCore.Models
 
                     while (reader.Read())
                     {
-                        if (reader["ServicePrice"].ToString() != null)//if the is no service that has been performed
-                            values[1] = reader["ServicePrice"].ToString();
+                        if (Convert.ToString(reader["ServicePrice"]) != "")//if the is no service that has been performed
+                            values[1] = Convert.ToString(reader["ServicePrice"]);
                         else
                             values[1] = "0";
-                        if (reader["PartPrice"].ToString() != null)//if there are no parts that have been used
-                            values[2] = reader["PartPrice"].ToString();
+                        if (Convert.ToString(reader["PartPrice"])!= "")//if there are no parts that have been used
+                            values[2] = Convert.ToString(reader["PartPrice"]);
                         else
                             values[2] = "0";
                     }
@@ -601,6 +716,87 @@ namespace MarineCore.Models
 
             }
         }
+        public void LoadPreviousServiceNotes(string serviceID,Repeater rptPreviousNotes,Panel pnlNoPreviousNotes)
+        {
+            string query = "SELECT noteCode,guideline,observations,serviceDate,workPerformed,serviceID FROM ServiceNote WHERE serviceID = @serviceID ORDER BY serviceDate DESC";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@serviceID", serviceID);
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    DataTable notesTable = new DataTable();
+                    adapter.Fill(notesTable);
+
+                    pnlNoPreviousNotes.Visible = notesTable.Rows.Count == 0;
+                    rptPreviousNotes.Visible = notesTable.Rows.Count > 0;
+
+                    rptPreviousNotes.DataSource = notesTable;
+                    rptPreviousNotes.DataBind();
+                }
+            }
+        }
+        public ServiceNote GetServiceNoteByCodeAndServiceID(string noteCode,string serviceID)
+        {
+            ServiceNote serviceNote = null;
+
+            string query = "SELECT noteCode,guideline, observations,serviceDate,workPerformed, serviceID FROM ServiceNote WHERE LTRIM(RTRIM(noteCode)) = @noteCode AND LTRIM(RTRIM(serviceID)) = @serviceID";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add(
+                    "@noteCode",
+                    SqlDbType.VarChar,
+                    50).Value = noteCode.Trim();
+
+                command.Parameters.Add(
+                    "@serviceID",
+                    SqlDbType.VarChar,
+                    50).Value = serviceID.Trim();
+
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        serviceNote = new ServiceNote
+                        {
+                            noteCode = reader["noteCode"] == DBNull.Value
+                                ? ""
+                                : reader["noteCode"].ToString().Trim(),
+
+                            guideline = reader["guideline"] == DBNull.Value
+                                ? ""
+                                : reader["guideline"].ToString(),
+
+                            observations = reader["observations"] == DBNull.Value
+                                ? ""
+                                : reader["observations"].ToString(),
+
+                            workPerformed = reader["workPerformed"] == DBNull.Value
+                                ? ""
+                                : reader["workPerformed"].ToString(),
+
+                            serviceID = reader["serviceID"] == DBNull.Value
+                                ? ""
+                                : reader["serviceID"].ToString().Trim(),
+
+                            serviceDate = reader["serviceDate"] == DBNull.Value
+                                ? DateTime.MinValue
+                                : Convert.ToDateTime(reader["serviceDate"])
+                        };
+                    }
+                }
+            }
+
+            return serviceNote;
+        }
+
 
         // =====================================
         // RECORD PARTS USED
@@ -752,7 +948,42 @@ namespace MarineCore.Models
                 command.ExecuteNonQuery();
             }
         }
+        public DataTable GetDocketsWithPartsByServiceID(string serviceID)
+        {
+            DataTable docketsTable = new DataTable();
 
+            string query = "SELECT ServiceDocket.docketID, ServiceDocket.serviceID, ServiceDocket.endDate FROM ServiceDocket WHERE LTRIM(RTRIM(ServiceDocket.serviceID)) = @serviceID AND EXISTS (SELECT 1 FROM PartUsed WHERE PartUsed.docketID = ServiceDocket.docketID) ORDER BY ServiceDocket.endDate DESC, ServiceDocket.docketID DESC;";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(docketsTable);
+                }
+            }
+
+            return docketsTable;
+        }
+        public DataTable GetPartsByDocketID(string docketID)
+        {
+            DataTable partsTable = new DataTable();
+
+            string query = "SELECT PartUsed.partID, PartUsed.quantityUsed, Part.partName, Part.unitCost FROM PartUsed INNER JOIN Part ON PartUsed.partID = Part.partID WHERE PartUsed.docketID = @docketID ORDER BY Part.partName;";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@docketID", SqlDbType.Int).Value = Convert.ToInt32(docketID);
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                {
+                    adapter.Fill(partsTable);
+                }
+            }
+
+            return partsTable;
+        }
 
         // =====================================
         // INVOICE

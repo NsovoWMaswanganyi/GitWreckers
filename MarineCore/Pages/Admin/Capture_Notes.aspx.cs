@@ -25,15 +25,19 @@ namespace MarineCore.Pages.Admin
                 // Keep it normal
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
-
+            string receivedValue = "0";
             // Check if the server memory has our saved value
             if (Session["Service_SpecificID"] != null)
             {
-                string receivedValue = Session["Service_SpecificID"].ToString();
+                receivedValue = Session["Service_SpecificID"].ToString();
                 txtServiceID.Text = receivedValue;
                 //lblMessage.Text = "The value from session is: " + receivedValue;
             }
             SetSelectedMenuItem();
+
+            Controller controller = new Controller();
+            controller.LoadPreviousServiceNotes(receivedValue, rptPreviousNotes, pnlNoPreviousNotes);
+
         }
         private void SetSelectedMenuItem()
         {
@@ -98,9 +102,31 @@ namespace MarineCore.Pages.Admin
         {
             lblMessage.Text = "";
         }
-        
 
-        
+        protected void rptPreviousNotes_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "ViewNote")
+            {
+                string[] values = e.CommandArgument.ToString().Split('|');
+
+                if (values.Length != 2)
+                {
+                    return;
+                }
+
+                string noteCode = values[0].Trim();
+                string serviceID = values[1].Trim();
+
+                Response.Redirect(
+                    "View_Service_Note.aspx?noteCode=" +
+                    Server.UrlEncode(noteCode) +
+                    "&serviceID=" +
+                    Server.UrlEncode(serviceID)
+                );
+            }
+        }
+
+
 
 
 
