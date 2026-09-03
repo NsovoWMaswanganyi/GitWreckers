@@ -46,7 +46,7 @@
             <div class="customer-card-grid" style="grid-template-columns: 1fr;">
                 <div class="customer-hero-card">
                     <small>Next step</small>
-                    <strong>Sign in when you’re ready</strong>
+                    <strong>Sign in when you are ready</strong>
                     <span class="d-block mt-2 text-muted">Use the email address you registered with.</span>
                 </div>
             </div>
