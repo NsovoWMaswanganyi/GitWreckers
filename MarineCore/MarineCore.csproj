@@ -4605,6 +4605,7 @@
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\ExportInvoice.aspx" />
+    <Content Include="Pages\Admin\FlagInactiveCustomers.aspx" />
     <Content Include="Pages\Admin\InvoiceDetails.aspx" />
     <Content Include="Pages\Admin\Invoices.aspx" />
     <Content Include="Pages\Admin\Notification_Sample.aspx" />
@@ -4617,6 +4618,7 @@
     <Content Include="Pages\Admin\Register_Engine.aspx" />
     <Content Include="Pages\Admin\ReviewServiceRequest.aspx" />
     <Content Include="Pages\Admin\Search_Engine.aspx" />
+    <Content Include="Pages\Admin\SendPaymentReminders.aspx" />
     <Content Include="Pages\Admin\ServiceDetails.aspx" />
     <Content Include="Pages\Admin\ServiceHistory.aspx" />
     <Content Include="Pages\Admin\ServiceRequests.aspx" />
@@ -4628,7 +4630,12 @@
     <Content Include="Pages\Authentication\Logout.aspx" />
     <Content Include="Pages\Authentication\Signup.aspx" />
     <Content Include="Pages\Customer\CustomerDashboard.aspx" />
+    <Content Include="Pages\Customer\CustomerNotifications.aspx" />
+    <Content Include="Pages\Customer\CustomerProfile.aspx" />
+    <Content Include="Pages\Customer\DownloadFinalizedInvoices.aspx" />
     <Content Include="Pages\Customer\MakePayment.aspx" />
+    <Content Include="Pages\Customer\PortalAccessRevoked.aspx" />
+    <Content Include="Pages\Customer\RegisterEngine.aspx" />
     <Content Include="Pages\Customer\RegistrationConfirmation.aspx" />
     <Content Include="Pages\Customer\SubmitServiceRequest.aspx" />
     <Content Include="Pages\Customer\ViewEngines.aspx" />
@@ -4642,6 +4649,9 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include=".gitignore" />
     <Content Include="Scripts\JavaScript_Services.js" />
+    <Content Include="Database\02Migrations\011_add_customer_inactive_tracking.sql" />
+    <Content Include="Database\02Migrations\012_add_notifications_and_portal_access_support.sql" />
+    <Content Include="Handlers\InvoiceDownloadHandler.ashx" />
     <Content Include="SharpZipLib\ReadMe.txt" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -4649,7 +4659,12 @@
     <Compile Include="DataAccess\CustomerDataAccess.cs" />
     <Compile Include="DataAccess\AdminDashboardDataAccess.cs" />
     <Compile Include="DataAccess\InvoiceDataAccess.cs" />
+    <Compile Include="DataAccess\MaintenanceDataAccess.cs" />
+    <Compile Include="DataAccess\NotificationDataAccess.cs" />
     <Compile Include="DataAccess\ServiceRequestDataAccess.cs" />
+    <Compile Include="Handlers\InvoiceDownloadHandler.ashx.cs">
+      <DependentUpon>InvoiceDownloadHandler.ashx</DependentUpon>
+    </Compile>
     <Compile Include="Handlers\ImageHandler.ashx.cs">
       <DependentUpon>ImageHandler.ashx</DependentUpon>
     </Compile>
@@ -4713,6 +4728,13 @@
     </Compile>
     <Compile Include="Pages\Admin\ExportInvoice.aspx.designer.cs">
       <DependentUpon>ExportInvoice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\FlagInactiveCustomers.aspx.cs">
+      <DependentUpon>FlagInactiveCustomers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\FlagInactiveCustomers.aspx.designer.cs">
+      <DependentUpon>FlagInactiveCustomers.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\InvoiceDetails.aspx.cs">
       <DependentUpon>InvoiceDetails.aspx</DependentUpon>
@@ -4798,6 +4820,13 @@
     <Compile Include="Pages\Admin\Search_Engine.aspx.designer.cs">
       <DependentUpon>Search_Engine.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Admin\SendPaymentReminders.aspx.cs">
+      <DependentUpon>SendPaymentReminders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\SendPaymentReminders.aspx.designer.cs">
+      <DependentUpon>SendPaymentReminders.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Admin\ServiceDetails.aspx.cs">
       <DependentUpon>ServiceDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -4875,12 +4904,47 @@
     <Compile Include="Pages\Customer\CustomerDashboard.aspx.designer.cs">
       <DependentUpon>CustomerDashboard.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\Customer\CustomerNotifications.aspx.cs">
+      <DependentUpon>CustomerNotifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\CustomerNotifications.aspx.designer.cs">
+      <DependentUpon>CustomerNotifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\CustomerProfile.aspx.cs">
+      <DependentUpon>CustomerProfile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\CustomerProfile.aspx.designer.cs">
+      <DependentUpon>CustomerProfile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\DownloadFinalizedInvoices.aspx.cs">
+      <DependentUpon>DownloadFinalizedInvoices.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\DownloadFinalizedInvoices.aspx.designer.cs">
+      <DependentUpon>DownloadFinalizedInvoices.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Customer\MakePayment.aspx.cs">
       <DependentUpon>MakePayment.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Pages\Customer\MakePayment.aspx.designer.cs">
       <DependentUpon>MakePayment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\PortalAccessRevoked.aspx.cs">
+      <DependentUpon>PortalAccessRevoked.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\PortalAccessRevoked.aspx.designer.cs">
+      <DependentUpon>PortalAccessRevoked.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\RegisterEngine.aspx.cs">
+      <DependentUpon>RegisterEngine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\RegisterEngine.aspx.designer.cs">
+      <DependentUpon>RegisterEngine.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Customer\RegistrationConfirmation.aspx.cs">
       <DependentUpon>RegistrationConfirmation.aspx</DependentUpon>
@@ -4919,6 +4983,7 @@
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\EmailNotificationService.cs" />
+    <Compile Include="Services\InvoicePdfService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MasterPages\Customer.Master" />

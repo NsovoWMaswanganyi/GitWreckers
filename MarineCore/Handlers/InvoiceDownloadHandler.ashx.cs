@@ -46,11 +46,11 @@ namespace MarineCore.Handlers
 
             
 
-            //MarineCore.Models.Customer customer = CustomerDataAccess.GetCustomerById(customerId);
+            MarineCore.Models.Customer customer = new CustomerDataAccess().GetCustomerById(customerId);
             Service service = ServiceDataAccess.GetServiceById(invoice.ServiceID);
             Engine engine = service != null ? EngineDataAccess.GetEngineBySerial(service.EngineSerialNo) : null;
 
-            //byte[] pdfBytes = InvoicePdfService.GenerateInvoicePdf(invoice, customer, engine, service);
+            byte[] pdfBytes = InvoicePdfService.GenerateInvoicePdf(invoice, customer, engine, service);
 
             string fileName = "Invoice-" + (string.IsNullOrEmpty(invoice.JobNumberReference)
                 ? invoice.InvoiceID.ToString()
@@ -59,14 +59,10 @@ namespace MarineCore.Handlers
             context.Response.Clear();
             context.Response.ContentType = "application/pdf";
             context.Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
-            //context.Response.BinaryWrite(pdfBytes);
+            context.Response.BinaryWrite(pdfBytes);
             context.Response.End();
         }
 
-        /// <summary>
-        /// TODO: same placeholder as every other page until the Users table + login
-        /// flow is finalised with the team.
-        /// </summary>
         private int GetCurrentCustomerId(HttpContext context)
         {
             if (context.Session["CustomerID"] != null)
@@ -74,7 +70,9 @@ namespace MarineCore.Handlers
                 return Convert.ToInt32(context.Session["CustomerID"]);
             }
 
-            return 1;
+            context.Response.StatusCode = 401;
+            context.Response.End();
+            return 0;
         }
 
         public bool IsReusable => false;

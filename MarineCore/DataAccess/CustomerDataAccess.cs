@@ -17,7 +17,8 @@ namespace MarineCore.DataAccess
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
-                       cellphoneNo, emailAddress, portalAccess
+                       cellphoneNo, emailAddress, isInactive, dateFlaggedInactive,
+                       ISNULL(portalAccess, 1) AS portalAccess
                 FROM Customer
                 WHERE emailAddress = @EmailAddress
                   AND password = @Password";
@@ -77,7 +78,8 @@ namespace MarineCore.DataAccess
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
-                       cellphoneNo, emailAddress
+                       cellphoneNo, emailAddress, isInactive, dateFlaggedInactive,
+                       ISNULL(portalAccess, 1) AS portalAccess
                 FROM Customer
                 WHERE customerID = @CustomerID";
 
@@ -105,7 +107,12 @@ namespace MarineCore.DataAccess
                 CustomerLname = reader["customerLname"].ToString(),
                 PhysicalAddress = reader["physicalAddress"] == DBNull.Value ? "" : reader["physicalAddress"].ToString(),
                 CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
-                EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
+                EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString(),
+                IsInactive = reader["isInactive"] != DBNull.Value && Convert.ToBoolean(reader["isInactive"]),
+                DateFlaggedInactive = reader["dateFlaggedInactive"] == DBNull.Value
+                    ? (DateTime?)null
+                    : Convert.ToDateTime(reader["dateFlaggedInactive"]),
+                PortalAccess = reader["portalAccess"] == DBNull.Value || Convert.ToBoolean(reader["portalAccess"])
             };
         }
         public DataTable getAllCustomers()
@@ -168,25 +175,43 @@ namespace MarineCore.DataAccess
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
-        public bool UpdatePortalAccess(int customerID, bool enabled)
-        {
 
+        public bool UpdateCustomerProfile(int customerID, string cellphoneNo, string physicalAddress)
+        {
             using (SqlConnection conn = DbHelper.GetConnection())
             {
-                string query = @"
+                const string query = @"
                     UPDATE Customer
-                    SET portalAccess = @portalAccess
-                    WHERE customerID = @customerID";
+                    SET cellphoneNo = @CellphoneNo,
+                        physicalAddress = @PhysicalAddress
+                    WHERE customerID = @CustomerID";
 
-                using (SqlCommand cmd = new SqlCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@portalAccess", enabled);
-                    cmd.Parameters.AddWithValue("@customerID", customerID);
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
+                cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
 
-                    conn.Open();
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
 
-                    return cmd.ExecuteNonQuery() > 0;
-                }
+        public bool ClearInactiveFlag(int customerID)
+        {
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                const string query = @"
+                    UPDATE Customer
+                    SET isInactive = 0,
+                        dateFlaggedInactive = NULL
+                    WHERE customerID = @CustomerID
+                      AND ISNULL(isInactive, 0) = 1";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
     }

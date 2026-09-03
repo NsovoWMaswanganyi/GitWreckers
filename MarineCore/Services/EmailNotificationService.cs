@@ -53,6 +53,23 @@ namespace MarineCore.Services
             WriteToLog(logFolderPath, message);
         }
 
+        /// <summary>
+        /// A800 (Send payment reminder): simulates a reminder email for an unpaid
+        /// invoice that is older than the allowed payment window.
+        /// </summary>
+        public static void SendPaymentReminder(
+            string logFolderPath, string emailAddress, string customerName,
+            string invoiceReference, decimal amountDue, int daysOutstanding)
+        {
+            string message = string.Format(
+                "[{0}] SIMULATED EMAIL to {1} - Hello {2}, invoice {3} has an outstanding balance of R{4}. " +
+                "It has been open for {5} days. Please settle it through the MarineCore portal.",
+                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), emailAddress, customerName,
+                invoiceReference, amountDue.ToString("0.00"), daysOutstanding);
+
+            WriteToLog(logFolderPath, message);
+        }
+
         private static void WriteToLog(string logFolderPath, string message)
         {
             try
