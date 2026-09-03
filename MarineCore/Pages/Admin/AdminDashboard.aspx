@@ -221,5 +221,24 @@
                 </asp:Repeater>
             </article>
         </section>
+
+        <section class="dashboard-maintenance-grid" aria-label="Scheduled maintenance tasks">
+            <a class="dashboard-maintenance-card" href="FlagInactiveCustomers.aspx">
+                <i class="bi bi-person-dash"></i>
+                <span>
+                    <small>Maintenance</small>
+                    <strong>Flag inactive customers</strong>
+                    <em>Review accounts with no recent service activity.</em>
+                </span>
+            </a>
+            <a class="dashboard-maintenance-card" href="SendPaymentReminders.aspx">
+                <i class="bi bi-envelope-exclamation"></i>
+                <span>
+                    <small>Billing</small>
+                    <strong>Send payment reminders</strong>
+                    <em>Log reminders for unpaid invoices over 30 days.</em>
+                </span>
+            </a>
+        </section>
     </div>
 </asp:Content>

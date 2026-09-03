@@ -6,6 +6,12 @@
     <h2>Registration Completed</h2>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
+    <style>
+        .customer-nav,
+        .customer-actions {
+            display: none !important;
+        }
+    </style>
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
@@ -40,13 +46,13 @@
             <div class="customer-card-grid" style="grid-template-columns: 1fr;">
                 <div class="customer-hero-card">
                     <small>Next step</small>
-                    <strong>Sign in when you’re ready</strong>
+                    <strong>Sign in when you are ready</strong>
                     <span class="d-block mt-2 text-muted">Use the email address you registered with.</span>
                 </div>
             </div>
 
             <div class="d-flex justify-content-center mt-4">
-                <a href="Login.aspx" class="btn btn-primary">Go to Login</a>
+                <a href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>" class="btn btn-primary">Go to Login</a>
             </div>
         </div>
     </div>

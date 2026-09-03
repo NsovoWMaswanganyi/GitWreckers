@@ -92,6 +92,7 @@ namespace MarineCore.Pages.Customer
             };
 
             int newServiceId = ServiceRequestDataAccess.InsertServiceRequest(request);
+            new CustomerDataAccess().ClearInactiveFlag(customerId);
 
             // Post-condition: an automated acknowledgement is sent to the customer.
             // Currently simulated - see EmailNotificationService for the TODO on real SMTP.

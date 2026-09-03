@@ -2,3 +2,15 @@
 [2026-07-31 01:48:58] SIMULATED EMAIL to CustomerID 1 - Your service request #1011 for your MDL-A1 has been received and is pending review by Mr. Marais.
 [2026-08-11 08:37:24] SIMULATED EMAIL to CustomerID 2 - Your service request #1012 for your MDL-B2 has been received and is pending review by Mr. Marais.
 [2026-08-11 11:47:50] SIMULATED EMAIL to CustomerID 2 - Your service request #1013 for your MDL-B2 has been received and is pending review by Mr. Marais.
+[2026-08-18 21:35:16] SIMULATED EMAIL to ethan1williams@gmail.com - Hello Ethan Williams, invoice MCW-2026-005 has an outstanding balance of R3105.00. It has been open for 39 days. Please settle it through the MarineCore portal.
+[2026-08-18 21:37:43] SIMULATED EMAIL to nsovowmaswanganyi@gmail.com (CustomerID 23) - Welcome to MarineCore! Your login details: Username: nsovowmaswanganyi@gmail.com | Temporary Password: 012345. Please log in and change your password.
+[2026-08-18 21:38:20] SIMULATED EMAIL to nsovowmaswanganyi@gmail.com (CustomerID 24) - Welcome to MarineCore! Your login details: Username: nsovowmaswanganyi@gmail.com | Temporary Password: 96903322Gi@. Please log in and change your password.
+[2026-08-24 06:09:57] SIMULATED EMAIL to ethan1williams@gmail.com - Hello Ethan Williams, invoice MCW-2026-005 has an outstanding balance of R3105.00. It has been open for 45 days. Please settle it through the MarineCore portal.
+[2026-08-24 06:26:43] SIMULATED EMAIL to nsovo@gmail.com (CustomerID 25) - Welcome to MarineCore! Your login details: Username: nsovo@gmail.com | Temporary Password: 012345. Please log in and change your password.
+[2026-08-24 07:22:40] SIMULATED EMAIL to holeni@gmail.com (CustomerID 26) - Welcome to MarineCore! Your login details: Username: holeni@gmail.com | Temporary Password: 012345. Please log in and change your password.
+[2026-08-24 07:28:24] SIMULATED EMAIL to ethan1williams@gmail.com - Hello Ethan Williams, invoice MCW-2026-005 has an outstanding balance of R3105.00. It has been open for 45 days. Please settle it through the MarineCore portal.
+[2026-08-24 07:28:24] SIMULATED EMAIL to noah2smith@gmail.com - Hello Noah Smith, invoice MCW-2026-006 has an outstanding balance of R5750.00. It has been open for 43 days. Please settle it through the MarineCore portal.
+[2026-08-25 08:02:01] SIMULATED EMAIL to CustomerID 25 - Your service request #1014 for your BMW3 has been received and is pending review by Mr. Marais.
+[2026-08-25 10:41:01] SIMULATED EMAIL to one@gmail.com (CustomerID 27) - Welcome to MarineCore! Your login details: Username: one@gmail.com | Temporary Password: 012345. Please log in and change your password.
+[2026-08-25 10:44:10] SIMULATED EMAIL to two@gmail.com (CustomerID 28) - Welcome to MarineCore! Your login details: Username: two@gmail.com | Temporary Password: 012345. Please log in and change your password.
+[2026-08-25 10:50:55] SIMULATED EMAIL to snow@gmail.com (CustomerID 29) - Welcome to MarineCore! Your login details: Username: snow@gmail.com | Temporary Password: snow@123. Please log in and change your password.
