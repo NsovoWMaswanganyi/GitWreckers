@@ -32,19 +32,7 @@ namespace MarineCore.DataAccess
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    if (reader.Read())
-                    {
-                        bool portalAccess = Convert.ToBoolean(reader["portalAccess"]);
-
-                        if (!portalAccess)
-                        {
-                            return null;
-                        }
-
-                        return MapCustomer(reader);
-                    }
-
-                    return null;
+                    return reader.Read() ? MapCustomer(reader) : null;
                 }
             }
         }
@@ -189,6 +177,24 @@ namespace MarineCore.DataAccess
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
                 cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
+                cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+        public bool UpdatePortalAccess(int customerID, bool portalAccess)
+        {
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                const string query = @"
+                    UPDATE Customer
+                    SET portalAccess = @PortalAccess
+                    WHERE customerID = @CustomerID";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.Add("@PortalAccess", SqlDbType.Bit).Value = portalAccess;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
 
                 conn.Open();
