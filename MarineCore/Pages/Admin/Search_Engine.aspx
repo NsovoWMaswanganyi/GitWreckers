@@ -9,10 +9,7 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <!-- SEARCH RESULTS -->
-    <asp:Panel ID="pnlSearchResults"
-        runat="server"
-        Visible="false">
-
+    <asp:Panel ID="pnlSearchResults" runat="server" Visible="false">
         <div class="white-background">
 
             <div class="customer-form-card card">

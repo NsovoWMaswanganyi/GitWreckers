@@ -15,27 +15,24 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                if (!IsPostBack)
+                string search = Request.QueryString["search"];
+                string serialNumber = Request.QueryString["serialNumber"];
+
+                // User performed a search
+                if (!string.IsNullOrEmpty(search))
                 {
-                    string search = Request.QueryString["search"];
-                    string serialNumber = Request.QueryString["serialNumber"];
+                    LoadSearchResults(search);
+                }
 
-                    // User performed a search
-                    if (!string.IsNullOrEmpty(search))
-                    {
-                        LoadSearchResults(search);
-                    }
+                // User selected a specific engine
+                else if (!string.IsNullOrEmpty(serialNumber))
+                {
+                    LoadEngine(serialNumber);
+                }
 
-                    // User selected a specific engine
-                    else if (!string.IsNullOrEmpty(serialNumber))
-                    {
-                        LoadEngine(serialNumber);
-                    }
-
-                    else
-                    {
-                        lblMessage.Text = "Please enter an engine serial number.";
-                    }
+                else
+                {
+                    lblMessage.Text = "Please enter an engine serial number.";
                 }
             }
             

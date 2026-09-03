@@ -75,10 +75,14 @@
 marineTable th {
     border: 3px solid black;
     padding: 13px;
+    min-width: 600px;
+    width: auto;
 }
 marineTable td {
     padding: 12px;
     border-bottom: 1px solid #ddd;
+    min-width: 600px;
+    width: auto;
 }
 .customer-row {
     cursor: pointer;
