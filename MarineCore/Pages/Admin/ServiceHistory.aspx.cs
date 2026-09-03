@@ -1,4 +1,5 @@
 ﻿using MarineCore.DataAccess;
+using MarineCore.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -16,58 +17,68 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                string serviceId = Request.QueryString["serviceID"];
-                if (!string.IsNullOrEmpty(serviceId))
+                
+                string serialNo = Request.QueryString["serialNo"];
+
+                if (!string.IsNullOrEmpty(serialNo))
                 {
-                    //LoadServiceNotes(serviceId);
-                    //LoadPartsUsed(serviceId);
+                    // Reached via the "View Service Status" button on A300 - go
+                    // straight to that engine's status, skipping the list.
+                    ShowServiceStatus(serialNo);
                 }
+                
             }
         }
 
-        /*private void LoadServiceNotes(string serviceId)
+        private void ShowServiceStatus(string engineSerialNo)
         {
-            string connectionString =
-                ConfigurationManager.ConnectionStrings["MarineDB"].ConnectionString;
+            Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            Service service = ServiceDataAccess.GetLatestServiceForEngine(engineSerialNo);
+
+            litModel.Text = engine.ModelNo;
+            litSerialNo.Text = engine.EngineSerialNo;
+
+            if (service == null)
             {
-                SqlCommand cmd = new SqlCommand(
-                    @"SELECT guideline, observations, workPerformed
-              FROM ServiceNote
-              WHERE serviceID = @serviceID", conn);
-
-                cmd.Parameters.AddWithValue("@serviceID", serviceId);
-
-                conn.Open();
-
-                gvServiceNotes.DataSource = cmd.ExecuteReader();
-                gvServiceNotes.DataBind();
+                litServiceType.Text = "-";
+                litReason.Text = "-";
+                litDateReceived.Text = "-";
+                litEstCompletion.Text = "-";
+                litLastUpdated.Text = "-";
+                lblStatusBadge.Text = "No service on record";
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 bg-secondary";
             }
+            else
+            {
+                litServiceType.Text = service.TypeOfService;
+                litReason.Text = service.ReasonForService;
+                litDateReceived.Text = service.DateReceived.ToString("dd MMM yyyy");
+                litEstCompletion.Text = service.EstimatedCompletionDate.HasValue
+                    ? service.EstimatedCompletionDate.Value.ToString("dd MMM yyyy")
+                    : "To be confirmed";
+                litLastUpdated.Text = service.DateLastUpdated.HasValue
+                    ? service.DateLastUpdated.Value.ToString("dd MMM yyyy, HH:mm")
+                    : "-";
+                lblStatusBadge.Text = service.ServiceStatus;
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 " + GetStatusBadgeClass(service.ServiceStatus);
+            }
+
+            //pnlList.Visible = false;
+            pnlDetails.Visible = true;
         }
 
-        private void LoadPartsUsed(string serviceId)
+        protected string GetStatusBadgeClass(string status)
         {
-            string connectionString =
-                ConfigurationManager.ConnectionStrings["MarineDB"].ConnectionString;
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            switch (status)
             {
-                SqlCommand cmd = new SqlCommand(
-                    @"SELECT pu.partID, pu.quantityUsed
-              FROM PartUsed pu
-              INNER JOIN ServiceDocket sd 
-                  ON pu.docketID = sd.docketID
-              WHERE sd.serviceID = @serviceID", conn);
-
-                cmd.Parameters.AddWithValue("@serviceID", serviceId);
-
-                conn.Open();
-
-                gvPartsUsed.DataSource = cmd.ExecuteReader();
-                gvPartsUsed.DataBind();
+                case "Received": return "bg-secondary";
+                case "In Progress": return "bg-primary";
+                case "Awaiting parts": return "bg-warning text-dark";
+                case "Completed": return "bg-success";
+                case "Collected": return "bg-dark";
+                default: return "bg-secondary";
             }
-        }*/
-
+        }
     }
 }

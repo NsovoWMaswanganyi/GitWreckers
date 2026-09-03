@@ -28,45 +28,33 @@
 
 
 <body>
-    <script>
-        function toggleEngineSearch() {
-            var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+        <script>
+            function toggleEngineSearch() {
+                var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
 
-            if (searchBox.style.display === "none") {
-                searchBox.style.display = "block";
-                searchBox.focus();
-            }
-            else {
-                searchEngine();
-            }
-        }
-
-        function searchEngine() {
-            var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
-        var serialNumber = searchBox.value.trim();
-
-        if (serialNumber === "") {
+        if (searchBox.style.display === "none" || searchBox.style.display === "") {
+            searchBox.style.display = "block";
             searchBox.focus();
-            return;
+        } else {
+            searchBox.style.display = "none";
         }
-
-        var url = '<%= ResolveUrl("~/Pages/Admin/Search_Engine.aspx") %>';
-
-        window.location.href =
-            url + "?serialNumber=" + encodeURIComponent(serialNumber);
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-        var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+    function handleEngineSearch(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
 
-        searchBox.addEventListener("keypress", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                searchEngine();
+            var searchBox = document.getElementById('<%= txtEngineSearch.ClientID %>');
+                    var searchValue = searchBox.value.trim();
+
+                    if (searchValue !== "") {
+                        window.location.href =
+                            "Search_Engine.aspx?search=" +
+                            encodeURIComponent(searchValue);
+                    }
+                }
             }
-        });
-    });
-    </script>
+</script>
     <form id="form1" runat="server">
             <div class="admin-shell">
                 <header class="admin-header">
@@ -84,7 +72,7 @@
                     </nav>
                     <div class="admin-actions">
                         <div class="admin-search">
-                            <asp:TextBox ID="txtEngineSearch" runat="server" CssClass="admin-search-input" placeholder="Serial number" Style="display: none;"></asp:TextBox>
+                            <asp:TextBox ID="txtEngineSearch" runat="server" CssClass="admin-search-input" placeholder="Serial number" Style="display: none;" onkeypress="handleEngineSearch(event)"></asp:TextBox>
 
                             <button type="button" class="admin-icon-action" aria-label="Search" onclick="toggleEngineSearch()"><i class="bi bi-search"></i></button>
                         </div>

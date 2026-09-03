@@ -207,7 +207,7 @@ namespace MarineCore.DataAccess
                    customerID,
                    pictureOfEngine
                 FROM Engine
-                WHERE engineSerialNo LIKE @serialNumber";
+                WHERE engineSerialNo = @serialNumber";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
@@ -238,6 +238,43 @@ namespace MarineCore.DataAccess
             }
 
             return engine;
+        }
+
+        public static List<Engine> GetEnginesBySearch(string search)
+        {
+            List<Engine> engines = new List<Engine>(); 
+            using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                string query = @" 
+                    SELECT engineSerialNo, modelNo, yearOfManufacture, horsePower, fuelType, customerID,
+                           pictureOfEngine FROM Engine 
+                           WHERE engineSerialNo LIKE @search ORDER BY engineSerialNo";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@search", "%" + search + "%");
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            Engine engine = new Engine
+                            {
+                                EngineSerialNo = reader["engineSerialNo"].ToString(),
+                                ModelNo = reader["modelNo"].ToString(),
+                                YearOfManufacture = Convert.ToInt32(reader["yearOfManufacture"]),
+                                Horsepower = Convert.ToInt32(reader["horsePower"]),
+                                FuelType = reader["fuelType"].ToString(),
+                                CustomerID = Convert.ToInt32(reader["customerID"]),
+
+                                PictureOfEngine = reader["pictureOfEngine"] != DBNull.Value ? (byte[])reader["pictureOfEngine"] : null
+                            };
+                            engines.Add(engine);
+                        }
+                    }
+                }
+            }
+            return engines;
         }
     }
 }

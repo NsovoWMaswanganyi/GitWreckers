@@ -5,18 +5,84 @@
     Engine Information
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-    <div class="search_bar_menu_links">
-        <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links active" StaticDisplayLevels="1">
-            <Items>
-                <asp:MenuItem Text="Service History" Value="Register Engine" NavigateUrl="~/Pages/Admin/Register_Engine.aspx"></asp:MenuItem>
-                <asp:MenuItem Text="Owner Profile" Value="View Profile" NavigateUrl="~/Pages/Admin/Search_Engine.aspx"></asp:MenuItem>
-            </Items>
-        </asp:Menu>
-</div>
+    
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <%-- ==================== DETAILS VIEW (read-only) ==================== --%>
+    <!-- SEARCH RESULTS -->
+    <asp:Panel ID="pnlSearchResults"
+        runat="server"
+        Visible="false">
 
+        <div class="white-background">
+
+            <div class="customer-form-card card">
+
+                <div class="card-header">
+                    Engine Search Results
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Select an engine to view its details:
+                    </p>
+
+                    <asp:GridView ID="gvEngineResults"
+                        runat="server"
+                        AutoGenerateColumns="false"
+                        CssClass="marine-table w-100"
+                        OnRowCommand="gvEngineResults_RowCommand">
+
+                        <Columns>
+
+                            <asp:BoundField
+                                DataField="EngineSerialNo"
+                                HeaderText="Serial Number" />
+
+                            <asp:BoundField
+                                DataField="ModelNo"
+                                HeaderText="Model" />
+
+                            <asp:BoundField
+                                DataField="YearOfManufacture"
+                                HeaderText="Year" />
+
+                            <asp:TemplateField HeaderText="Action">
+                                <ItemTemplate>
+
+                                    <asp:LinkButton
+                                        ID="btnSelectEngine"
+                                        runat="server"
+                                        Text="View"
+                                        CommandName="SelectEngine"
+                                        CommandArgument='<%# Eval("EngineSerialNo") %>'
+                                        CssClass="btn btn-primary">
+                                    </asp:LinkButton>
+
+                                </ItemTemplate>
+                            </asp:TemplateField>
+
+                        </Columns>
+
+                    </asp:GridView>
+
+                    <asp:Label
+                        ID="lblSearchMessage"
+                        runat="server">
+                    </asp:Label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </asp:Panel>
+
+    <%-- ==================== DETAILS VIEW (read-only) ==================== --%>
+    <asp:Panel ID="pnlEngineDetails"
+        runat="server"
+        Visible="false">
     <div class="white-background">
     <div class="customer-form-card card">
     <div class="card-header">Engine details</div>
@@ -60,7 +126,15 @@
     </table>
     </div>
     <asp:Label ID="lblMessage" runat="server" ></asp:Label>
+    <div class="card-footer d-flex flex-wrap gap-2 justify-content-between customer-detail-actions">
+        
+        <%-- Hands off to A400 (View service status) for this engine --%>
+        <asp:HyperLink ID="lnkServiceHistory" runat="server" CssClass="btn btn-outline-primary">
+            Service History
+        </asp:HyperLink>
     </div>
     </div>
+    </div>
+    </asp:Panel>
 </asp:Content>
 
