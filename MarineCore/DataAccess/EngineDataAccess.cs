@@ -199,15 +199,15 @@ namespace MarineCore.DataAccess
             using (SqlConnection conn = DbHelper.GetConnection())
             {
                 string query = @"
-            SELECT engineSerialNo,
+                SELECT engineSerialNo,
                    modelNo,
                    yearOfManufacture,
                    horsePower,
                    fuelType,
                    customerID,
                    pictureOfEngine
-            FROM Engine
-            WHERE engineSerialNo = @serialNumber";
+                FROM Engine
+                WHERE engineSerialNo LIKE @serialNumber";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {

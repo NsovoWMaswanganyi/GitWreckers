@@ -20,7 +20,8 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <!-- table to display customer details -->
-    <table class="customerTable">
+    <div class="white-background">
+    <table class="marine-table no-th-border w-100">
         <tr>
             <th>Customer ID</th>
             <td><asp:Label ID="lblCustomerID" runat="server" /></td>
@@ -47,7 +48,8 @@
         </tr>
     </table>
     <!-- Update button at the bottom -->
-    <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" />
+    <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" CssClass="functioning_button_purple"/>
     <br />
     <asp:Label ID="lblMessage" runat="server" />
+    </div>
 </asp:Content>

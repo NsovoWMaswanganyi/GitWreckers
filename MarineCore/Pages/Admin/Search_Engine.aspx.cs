@@ -19,7 +19,7 @@ namespace MarineCore.Pages.Admin
 
                 if (!string.IsNullOrEmpty(serialNumber))
                 {
-                    SearchEngine(serialNumber);
+                    LoadEngine(serialNumber);
                 }
                 else
                 {
@@ -29,42 +29,7 @@ namespace MarineCore.Pages.Admin
             
         }
 
-        private void SearchEngine(string serialNumber)
-        {
-            Engine engine = EngineDataAccess.GetEngineBySerial(serialNumber);
-
-            if (engine != null)
-            {
-                lblCustomerID.Text = engine.CustomerID.ToString();
-                lblSerialNo.Text = engine.EngineSerialNo;
-                lblModelNo.Text = engine.ModelNo;
-                lblYear.Text = engine.YearOfManufacture.ToString();
-                lblHorsePower.Text = engine.Horsepower.ToString();
-                lblFuelType.Text = engine.FuelType;
-
-                lblMessage.Text = "";
-
-                if (engine.HasPicture)
-                {
-                    enginePicture.ImageUrl =
-                        "~/Handlers/ImageHandler.ashx?engineSerialNo="
-                        + Server.UrlEncode(engine.EngineSerialNo);
-                }
-                else
-                {
-                    enginePicture.ImageUrl =
-                        "~/Assets/Images/Engine-placeholder.png";
-                }
-            }
-            else
-            {
-                lblMessage.Text =
-                    "No engine found with serial number: " + serialNumber;
-
-                enginePicture.ImageUrl =
-                    "~/Assets/Images/Engine-placeholder.png";
-            }
-        }
+        
         private void LoadEngine(string registration)
         {
             Engine engine = EngineDataAccess.GetEngineByRegistration(registration);
@@ -76,15 +41,21 @@ namespace MarineCore.Pages.Admin
                 lblYear.Text = engine.YearOfManufacture.ToString();
                 lblHorsePower.Text = engine.Horsepower.ToString();
                 lblFuelType.Text = engine.FuelType;
-                lblCustomerID.Text = engine.CustomerID.ToString();
 
                 if (engine.PictureOfEngine != null && engine.PictureOfEngine.Length > 0)
                 {
                     string base64String =
                         Convert.ToBase64String(engine.PictureOfEngine);
 
-                    enginePicture.ImageUrl =
+                    pictureEngine.ImageUrl =
                         "data:image/jpeg;base64," + base64String;
+                    pictureEngine.Visible = true;
+                    iconEngine.Visible = false;
+                }
+                else
+                {
+                    pictureEngine.Visible = false;
+                    iconEngine.Visible = true;
                 }
             }
             else
@@ -92,5 +63,6 @@ namespace MarineCore.Pages.Admin
                 lblMessage.Text = "No engine was found.";
             }
         }
+
     }
 }

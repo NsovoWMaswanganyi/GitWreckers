@@ -24,13 +24,22 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Menu Inside_Service_Menu;
 
         /// <summary>
-        /// lblCustomerID control.
+        /// pictureEngine control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCustomerID;
+        protected global::System.Web.UI.WebControls.Image pictureEngine;
+
+        /// <summary>
+        /// iconEngine control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl iconEngine;
 
         /// <summary>
         /// lblSerialNo control.
@@ -76,15 +85,6 @@ namespace MarineCore.Pages.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblFuelType;
-
-        /// <summary>
-        /// enginePicture control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Image enginePicture;
 
         /// <summary>
         /// lblMessage control.

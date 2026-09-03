@@ -27,7 +27,7 @@
     <div class="white-background" >
         <asp:ListView ID="customersList" runat="server" OnItemCommand="customersList_ItemCommand" >
             <LayoutTemplate>
-                <table class="customerTable">
+                <table class="marine-table w-100">
                     <thead>
                         <tr>
                             <th>Customer ID</th>
@@ -43,7 +43,7 @@
             </LayoutTemplate>
 
             <ItemTemplate>
-                <tr>
+                <tr class="customer-row" onclick="document.getElementById('<%# ((LinkButton)Container.FindControl("linkCustomer")).ClientID %>').click();">
                     <td>
                         <asp:LinkButton ID="linkCustomer" runat="server" 
                             Text='<%# Eval("customerID") %>' CommandName="SelectCustomer" CommandArgument='<%# Eval("customerID") %>'/>

@@ -72,6 +72,27 @@
     background: white !important;
 }
 
+marineTable th {
+    border: 3px solid black;
+    padding: 13px;
+}
+marineTable td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+.customer-row {
+    cursor: pointer;
+}
+
+.customer-row:hover {
+    background-color: #887bb0;
+    //background-color: #f5f5f5;
+}
+.customer-row a {
+    text-decoration: none;
+    color: inherit;
+}
+
 .white-background {
     padding: 0;
     width: 100%;
@@ -94,6 +115,13 @@
 .marine-table td {
     padding: 12px;
     border-bottom: 1px solid #ddd;
+}
+marine-table.no-th-border th {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+marine-table.no-td-border td {
+    border-bottom: none !important;
 }
 
 .page-search-box {
@@ -185,6 +213,10 @@ search_bar_menu_links{
     }
 
     .marine-table {
+        min-width: 600px;
+        width: auto;
+    }
+    .marineTable {
         min-width: 600px;
         width: auto;
     }

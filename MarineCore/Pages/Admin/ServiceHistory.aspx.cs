@@ -19,13 +19,13 @@ namespace MarineCore.Pages.Admin
                 string serviceId = Request.QueryString["serviceID"];
                 if (!string.IsNullOrEmpty(serviceId))
                 {
-                    LoadServiceNotes(serviceId);
-                    LoadPartsUsed(serviceId);
+                    //LoadServiceNotes(serviceId);
+                    //LoadPartsUsed(serviceId);
                 }
             }
         }
 
-        private void LoadServiceNotes(string serviceId)
+        /*private void LoadServiceNotes(string serviceId)
         {
             string connectionString =
                 ConfigurationManager.ConnectionStrings["MarineDB"].ConnectionString;
@@ -67,7 +67,7 @@ namespace MarineCore.Pages.Admin
                 gvPartsUsed.DataSource = cmd.ExecuteReader();
                 gvPartsUsed.DataBind();
             }
-        }
+        }*/
 
     }
 }

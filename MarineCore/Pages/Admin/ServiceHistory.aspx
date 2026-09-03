@@ -8,20 +8,9 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="menuLinks" runat="server">
 </asp:Content>
 <asp:Content ID="Content5" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <h2>Service Notes</h2>
-    <asp:GridView ID="gvServiceNotes" runat="server" AutoGenerateColumns="false">
-        <Columns>
-            <asp:BoundField DataField="Guideline" HeaderText="Guideline" />
-            <asp:BoundField DataField="Observations" HeaderText="Observations" />
-            <asp:BoundField DataField="WorkPerformed" HeaderText="Work Performed" />
-        </Columns>
-    </asp:GridView>
-
-    <h2>Parts Used</h2>
-    <asp:GridView ID="gvPartsUsed" runat="server" AutoGenerateColumns="false">
-        <Columns>
-            <asp:BoundField DataField="PartID" HeaderText="Part ID" />
-            <asp:BoundField DataField="QuantityUsed" HeaderText="Quantity Used" />
-        </Columns>
-    </asp:GridView>
+    <div>
+        <div class="small_div_engine_picture">
+            
+        </div>
+    </div>
 </asp:Content>

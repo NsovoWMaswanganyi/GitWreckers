@@ -15,13 +15,17 @@
 </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <table>
-        <tr>
-            <td>Customer ID</td>
-            <td>
-                <asp:Label ID="lblCustomerID" runat="server" Text="Label"></asp:Label>
-            </td>
-        </tr>
+    <%-- ==================== DETAILS VIEW (read-only) ==================== --%>
+
+    <div class="white-background">
+    <div class="customer-form-card card">
+    <div class="card-header">Engine details</div>
+    <div class="card-body">
+        <div class="text-center mb-4">
+            <asp:Image ID="pictureEngine" runat="server" CssClass="img-fluid rounded" style="max-height: 220px; object-fit: cover;" />
+            <i id="iconEngine" runat="server" class="bi bi-gear-wide-connected" style="font-size: 5rem; color: #5881A6;"></i>
+       </div>
+    <table class="marine-table no-th-border no-td-border w-100">
         <tr>
             <td>Serial Number</td>
             <td>
@@ -29,13 +33,13 @@
             </td>
         </tr>
         <tr>
-            <td>Model Number</td>
+            <td>Model</td>
             <td>
                 <asp:Label ID="lblModelNo" runat="server" Text="Label"></asp:Label>
             </td>
         </tr>
         <tr>
-            <td>Year of Manufacture</td>
+            <td>Year Manufactured</td>
             <td>
                 <asp:Label ID="lblYear" runat="server" Text="Label"></asp:Label>
             </td>
@@ -52,11 +56,11 @@
                 <asp:Label ID="lblFuelType" runat="server" Text="Label"></asp:Label>
             </td>
         </tr>
-        <tr>
-            <td colspan="2">
-                <asp:Image ID="enginePicture" runat="server" Width="250px" Height="200px" />
-            </td>
-        </tr>
+        
     </table>
+    </div>
     <asp:Label ID="lblMessage" runat="server" ></asp:Label>
+    </div>
+    </div>
 </asp:Content>
+
