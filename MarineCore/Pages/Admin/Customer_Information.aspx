@@ -21,35 +21,40 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <!-- table to display customer details -->
     <div class="white-background">
-    <table class="marine-table no-th-border w-100">
+    <div class="customer-form-card card">
+    <div class="card-header">Customer details</div>
+    <div class="card-body">
+    <table class="marine-table no-th-border no-td-border w-100">
         <tr>
-            <th>Customer ID</th>
+            <td>Customer ID</td>
             <td><asp:Label ID="lblCustomerID" runat="server" /></td>
         </tr>
         <tr>
-            <th>First Name</th>
+            <td>First Name</td>
             <td><asp:Label ID="lblName" runat="server" /></td>
         </tr>
         <tr>
-            <th>Last Name</th>
+            <td>Last Name</td>
             <td><asp:Label ID="lblSurname" runat="server" /></td>
         </tr>
         <tr>
-            <th>Physical Address</th>
+            <td>Physical Address</td>
             <td><asp:Label ID="lblPhysical" runat="server" /></td>
         </tr>
         <tr>
-            <th>Contact No</th>
+            <td>Contact No</td>
             <td><asp:TextBox ID="txtPhone" runat="server" /></td>
         </tr>
         <tr>
-            <th>Email Address</th>
+            <td>Email Address</td>
             <td><asp:TextBox ID="txtEmail" runat="server" /></td>
         </tr>
     </table>
     <!-- Update button at the bottom -->
-    <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" CssClass="functioning_button_purple"/>
+    <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" CssClass="btn btn-outline-primary"/>
     <br />
     <asp:Label ID="lblMessage" runat="server" />
+    </div>
+    </div>
     </div>
 </asp:Content>
