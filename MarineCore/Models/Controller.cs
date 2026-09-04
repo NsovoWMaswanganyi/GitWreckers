@@ -1031,11 +1031,12 @@ namespace MarineCore.Models
             }
         }
 
-        // CAPTURE PAYMENT
-
+        // ==========================================================
+        // GET INVOICE FOR PAYMENT
+        // ==========================================================
         public DataTable GetInvoiceForPayment(string invoiceID, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount,i.isPayed AS IsPayed,CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+            string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount, i.isPayed AS IsPayed, i.method AS PaymentMethod, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
                           FROM Invoice i
                           WHERE i.invoiceID = @invoiceID";
 
@@ -1062,11 +1063,13 @@ namespace MarineCore.Models
             }
         }
 
-        public int UpdateInvoicePaymentStatus(string invoiceId, string isPayed, decimal amount, string[] exceptionOccur)
+        // UPDATE INVOICE PAYMENT STATUS
+        public int UpdateInvoicePaymentStatus(string invoiceId, string isPayed, decimal amount, string method, string[] exceptionOccur)
         {
             string sqlCommand = @"UPDATE Invoice 
                           SET isPayed = @isPayed, 
-                              amount = @amount 
+                              amount = @amount,
+                              method = @method
                           WHERE invoiceID = @invoiceID";
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
@@ -1074,6 +1077,7 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@isPayed", isPayed);
                 command.Parameters.AddWithValue("@invoiceID", invoiceId);
                 command.Parameters.AddWithValue("@amount", amount);
+                command.Parameters.AddWithValue("@method", method);
 
                 try
                 {
