@@ -32,77 +32,52 @@ Inherits="MarineCore.Pages.Admin.Capture_Payment" %>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-<div class="paymentContainer">
-<div class="payment-box" >
+    <div class="paymentContainer">
+        <div class="payment-box">
 
-    <div class="mb-4">
+            <div class="mb-4">
+                <label class="paymentLabel">Payment Method</label>
+                <div class="paymentRadios">
+                    <asp:RadioButton ID="rbCard" runat="server" GroupName="PaymentMethod" Text="Credit/Debit Card" Checked="true" />
+                    <asp:RadioButton ID="rbEFT" runat="server" GroupName="PaymentMethod" Text="Bank EFT" />
+                    <asp:RadioButton ID="rbCash" runat="server" GroupName="PaymentMethod" Text="Cash" />
+                </div>
+            </div>
 
-        <label class="paymentLabel">Payment Method</label>
+            <div class="mb-4">
+                <label class="paymentLabel">
+                    Invoice ID:<span class="text-danger">*</span>
+                </label>
+                <br />
+                <asp:TextBox ID="txtInvoiceId" runat="server" CssClass="paymentTextbox" placeholder="eg. 6667" />
+                <asp:RequiredFieldValidator ID="rfvInvoiceId" runat="server" ControlToValidate="txtInvoiceId" ErrorMessage="Invoice ID is required." CssClass="text-danger" Display="Dynamic" />
+            </div>
 
-        <div class="paymentRadios">
+            <div class="mb-4">
+                <label class="paymentLabel">
+                    Amount (ZAR):<span class="text-danger">*</span>
+                </label>
+                <br />
+                <asp:TextBox ID="txtAmount" runat="server" CssClass="paymentTextbox" placeholder="eg. 2450" />
+                <asp:RequiredFieldValidator ID="rfvAmount" runat="server" ControlToValidate="txtAmount" ErrorMessage="Amount is required." CssClass="text-danger" Display="Dynamic" />
+            </div>
 
-            <asp:RadioButton ID="rbCard" runat="server" GroupName="PaymentMethod" Text="Credit/Debit Card" Checked="true"/>
-            <asp:RadioButton ID="rbEFT" runat="server" GroupName="PaymentMethod" Text="Bank EFT" />
-            <asp:RadioButton ID="rbCash" runat="server" GroupName="PaymentMethod" Text="Cash" />
+            <div class="mb-4">
+                <label class="paymentLabel">
+                    Date:<span class="text-danger">*</span>
+                </label>
+                <br />
+                <asp:TextBox ID="txtDate" runat="server" CssClass="paymentTextbox" TextMode="Date" />
+            </div>
+
+            <asp:Label ID="lblFeedback" runat="server" Visible="true" Text="" />
 
         </div>
-
-
     </div>
 
-    
-
-    <div class="mb-4">
-
-        <label class="paymentLabel">
-            Invoice ID:<span class="text-danger">*</span>
-        </label>
-
-        <br />
-
-        <asp:TextBox ID="txtInvoiceId" runat="server" CssClass="paymentTextbox" placeholder="eg. 6667" />
-        <asp:RequiredFieldValidator ID="rfvInvoiceId" runat="server" ControlToValidate="txtInvoiceId" ErrorMessage="Invoice ID is required." CssClass="text-danger" Display="Dynamic" />
-
+    <div class="buttonRow">
+        <asp:Button ID="btnSave" runat="server" Text="Save Payment" CssClass="saveButton" OnClick="btnSave_Click" />
+        <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="cancelButton" OnClick="btnCancel_Click" />
     </div>
-
-     <div class="mb-4">
-
-       <label class="paymentLabel"> Amount(ZAR):<span class="text-danger">*</span> </label>
-
-    <br />
-
-    <asp:TextBox ID="txtAmount" runat="server" CssClass="paymentTextbox" placeholder="eg. 2450" />
-    <asp:RequiredFieldValidator ID="rfvAmount" runat="server" ControlToValidate="txtAmount" ErrorMessage="Amount is required." CssClass="text-danger" Display="Dynamic" />
-
-</div>
-
-    <div class="mb-4">
-
-        <label class="paymentLabel">
-            Date:<span class="text-danger">*</span>
-        </label>
-
-        <br />
-
-        <asp:TextBox ID="txtDate" runat="server" CssClass="paymentTextbox" TextMode="Date" />
-
-    </div>
-     <asp:Label ID="lblFeedback" runat="server" Visible="true" Text=""/>
-
-</div>
-
-</div>
-
-
-
-     <div class="buttonRow">
-
-     <asp:Button ID="btnSave" runat="server" Text="Save Payment" CssClass="saveButton" OnClick="btnSave_Click" />
-     <asp:Button ID="btnCancel" runat="server" Text="Cancel" CssClass="cancelButton" onClick="btnCancel_Click"/>
-
-
- </div>
-
-
 
 </asp:Content>

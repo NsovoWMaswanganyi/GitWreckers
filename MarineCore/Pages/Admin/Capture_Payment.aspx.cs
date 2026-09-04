@@ -21,9 +21,9 @@ namespace MarineCore.Pages.Admin
             if (!Page.IsValid)
                 return;
 
-            string invoiceId = txtInvoiceId.Text.Trim();
+            string invoiceId = txtInvoiceId.Text;
             string method = GetSelectedPaymentMethod();
-            string amountText = txtAmount.Text.Trim();
+            string amountText = txtAmount.Text;
             string paymentDate = txtDate.Text;
             string[] exceptionOccur = new string[1];
 
@@ -59,12 +59,12 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            int code = controller.UpdateInvoicePaymentStatus(invoiceId, "1", amount, exceptionOccur);
+            int code = controller.UpdateInvoicePaymentStatus(invoiceId, "1", amount, method, exceptionOccur);
 
             if (code == 1)
             {
-                ShowFeedback($"Payment of R{amount:F2} saved!", "success");
                 ClearForm();
+                ShowFeedback($"Payment of R{amount:F2} saved!", "success");
             }
             else if (code == -2)
             {
