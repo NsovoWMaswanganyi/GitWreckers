@@ -272,7 +272,7 @@ namespace MarineCore.Pages.Admin
                         lblMessage.Text = "Used Parts recorded succesfully";
                     else if (code == 2)
                     {
-                        lblMessage.Text = "Insufficient quantity for "+ partName.Text;
+                        lblMessage.Text = "Insufficient quantity for "+ partName;
                          break;
                     }
                        

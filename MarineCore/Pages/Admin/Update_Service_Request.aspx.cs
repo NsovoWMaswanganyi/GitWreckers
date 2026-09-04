@@ -36,7 +36,7 @@ namespace MarineCore.Pages.Admin
                 //lblMessage.Text = "The value from session is: " + receivedValue;
                 txtServiceID.Text = receivedValue;
             }
-            if (Session["Invoice_Generating"] != null && (bool)Session["Invoice_Generating"] == true)
+            if (Session["Invoice_Generating"] !=null && (bool)Session["Invoice_Generating"] == true)
             {
                 btnViewInvoice.Visible = true;  //When an invoice has been generated that means that the notification has also been sent
                 LbtnNotification.Visible = true;
@@ -86,126 +86,179 @@ namespace MarineCore.Pages.Admin
 
         protected void btnUpdate_Service_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid)
-                return;
-
-
-
-            Controller controller = new Controller();
-
-            string serviceID = txtServiceID.Text.Trim();
-
-            // ============================================================
-            // EXTRA SERVER-SIDE PROTECTION
-            // ============================================================
-
-            string requestedStatus = DropDownList_Status.SelectedValue;
-
-            if (controller.GetServiceStatusByServiceID(serviceID).Trim()
-                .Equals("Collected", StringComparison.OrdinalIgnoreCase))
+            if (Page.IsValid)
             {
-                if (!requestedStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
+                string serviceID = txtServiceID.Text;
+                string dateUpdated = txtDate.Text;
+                string service_status = DropDownList_Status.SelectedValue;
+                string invoiceDate = DateTime.Today.ToString("yyyy-MM-dd");
+
+                string time_update = DateTime.Now.ToString("HH:mm:ss");
+                string[] exception_case = new string[1];
+
+                Session["Invoice_Generating"] = false;
+                btnViewInvoice.Visible = false;
+                LbtnNotification.Visible = false;
+
+                Controller controller = new Controller();
+                int flag = controller.Check_Completion_Status(serviceID, exception_case);
+
+                // 2. Inject JavaScript to show the popup after the postback completes
+                string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+                ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
+                // =========================================================================
+                // CURRENT DB STATE: COMPLETED & INVOICE EXISTS (Flag 1)
+                // =========================================================================
+                if (flag == 1)
                 {
-                    lblMessage.Text = "Action blocked: This service has already been Collected. Only the details on this Update Service Request page can be accessed.";
+                    if (service_status == "Completed")
+                    {
+                        lblMessage.Text = "The status of the service is already completed and invoice already exists.";
+                    }
+                    else if (service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status+"d", invoiceDate, exception_case);//sabotage the service status intentional so that this can only update the status and not generate an invoice
+                        lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.";
+                       
 
-                    string blockedScript = "document.getElementById('popupOverlay').classList.add('show-popup');";
-
-                    ClientScript.RegisterStartupScript(
-                        this.GetType(),
-                        "CollectedServicePopup",
-                        blockedScript,
-                        true
-                    );
-
-                    return;
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: Once a service is Completed, it can only be updated to Collected because an invoice already exists.";
+                    }
                 }
-            }
 
+                // =========================================================================
+                // CURRENT DB STATE: COLLECTED & INVOICE EXISTS (Flag 2)
+                // =========================================================================
+                else if (flag == 2)
+                {
+                    if (service_status == "Collected")
+                    {
+                        lblMessage.Text = "The service is already collected and the invoice already exists.";
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: This service has already been Collected. It can no longer be changed to any other status.";
+                    }
+                }
 
-            //string serviceID = txtServiceID.Text.Trim();
-            string dateUpdated = txtDate.Text;
-            string serviceStatus = DropDownList_Status.SelectedValue;
-            string invoiceDate = DateTime.Today.ToString("yyyy-MM-dd");
-            string timeUpdate = DateTime.Now.ToString("HH:mm:ss");
-            string[] message = new string[1];
+                // =========================================================================
+                // CURRENT DB STATE: COLLECTED BUT NO INVOICE EXISTS (Flag 4)
+                // =========================================================================
+                else if (flag == 4)
+                {
+                    if (service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
 
-            Session["Invoice_Generating"] = false;
-            btnViewInvoice.Visible = false;
-            LbtnNotification.Visible = false;
+                        int notification = controller.GenerateNotification(serviceID, exception_case);
+                        if (notification == 1)
+                        {
+                            lblMessage.Text = "Service was already Collected in DB. Invoice has now been generated.";
+                            // lblMessage.Text = $"Service updated to {service_status} and Invoice and Notification successfully generated.";
+                        }
+                        else if (notification == -1)
+                            lblMessage.Text = $"Service not updated to {service_status} and Invoice and Notification not generated.";
+                        else
+                            lblMessage.Text = "Something went wrong: " + exception_case[0];
+                        
+                    }
+                    else
+                    {
+                        lblMessage.Text = "Action Blocked: Service is already Collected in the system.";
+                    }
+                }
 
-            //Controller controller = new Controller();
+                // =========================================================================
+                // CURRENT DB STATE: FRESH / PENDING SERVICE (Flags 3 or 5)
+                // =========================================================================
+                else if (flag == 3 || flag == 5)
+                {
+                    if (service_status == "Completed" || service_status == "Collected")
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
 
-            // Completed and Collected are processed by one database transaction.
-            // The transaction includes the status update, invoice generation and
-            // notification generation. Any failure rolls everything back.
-            int code = controller.ProcessServiceStatusUpdate(
-                serviceID,
-                dateUpdated,
-                timeUpdate,
-                serviceStatus,
-                invoiceDate,
-                message);
+                        int notification = controller.GenerateNotification(serviceID, exception_case);
+                        if (notification == 1)
+                        {
+                            lblMessage.Text = $"Service updated to {service_status} and Invoice and Notification successfully generated.";
+                            if(service_status == "Collected") lblMessage.Text = "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.";
 
-            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
-            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+                        }
+                        else if(notification==-1)
+                            lblMessage.Text = $"Service not updated to {service_status} and Invoice and Notification not generated.";
+                        else
+                            lblMessage.Text = "Something went wrong: " + exception_case[0];
 
-            if (code == 1)
-            {
-                btnViewInvoice.Visible = true;
-                LbtnNotification.Visible = true;
-                Session["Invoice_Generating"] = true;
+                    }
+                    else
+                    {
+                        UpdateServiceStatus(serviceID, dateUpdated, time_update, service_status, invoiceDate, exception_case);
 
-                ScriptManager.RegisterStartupScript(
-                    this,
-                    this.GetType(),
-                    "FocusScript",
-                    "document.getElementById('" + btnViewInvoice.ClientID + "').focus();",
-                    true);
+                        lblMessage.Text = "Service status updated successfully.";
+                    }
+                }
 
-                if (serviceStatus == "Collected")
-                    lblMessage.Text = "Service successfully updated to Collected. Invoice and notification successfully generated.";
+                // =========================================================================
+                // ERRORS AND MISSING RECORDS
+                // =========================================================================
+                else if (flag == -1)
+                {
+                    lblMessage.Text = "The service currently has no status assigned to it.";
+                }
                 else
-                    lblMessage.Text = "Service successfully updated to Completed. Invoice and notification successfully generated.";
-            }
-            else if (code == 3)
-            {
-                // The invoice already existed, so only the Completed -> Collected
-                // status change was needed. The existing invoice is left unchanged.
-                btnViewInvoice.Visible = true;
-                LbtnNotification.Visible = true;
-                Session["Invoice_Generating"] = true;
-
-                lblMessage.Text = "Status successfully updated to Collected. The existing invoice remains unchanged.";
-            }
-            // This is what makes Collected completely locked.
-            else if (code == 2)
-            {
-                if (serviceStatus == "Collected")
                 {
-                    lblMessage.Text = "The service is already Collected and the invoice already exists.";
+                    lblMessage.Text = "Something went wrong: " + exception_case[0];
                 }
-                else
-                {
-                    lblMessage.Text = "Action Blocked: This service has already been Collected. It can no longer be changed to any other status.";
-                }
-            }
-            else if (code == 0)
-            {
-                // Prerequisite error: no database changes were made.
-                lblMessage.Text = message[0];
-            }
-            else
-            {
-                // Transaction failed and was rolled back.
-                lblMessage.Text = message[0];
-            }
 
-            LoadServiceStatus();
+
+            }
         }
 
         protected void btnViewInvoice_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Pages/Admin/Preview_Invoice.aspx");
+        }
+        private void UpdateServiceStatus(string serviceID, string dateUpdated, string time_update, string service_status, string invoiceDate,string[] exception_case )
+        {
+            Controller controller = new Controller();
+            int code = controller.Update_service_request(serviceID, dateUpdated, time_update, service_status, exception_case);
+
+            // 2. Inject JavaScript to show the popup after the postback completes
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
+            if (code == 1)//service request updated to complete
+            {
+
+                controller.Invoice_Generation(serviceID, serviceID, invoiceDate, exception_case);
+                btnViewInvoice.Visible = true;
+                LbtnNotification.Visible = true;
+                Session["Invoice_Generating"] = true;
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
+
+                lblMessage.Text = "Service completed. Notification sent and invoice generated";
+
+            }
+            else if (code == 2)//service request updated to anything other than complete
+            {
+
+                lblMessage.Text = "Service request updated succesfully";
+
+            }
+            else if (code == -1)//errors in updating
+            {
+
+                lblMessage.Text = "Something went wrong, service request not updated";
+            }
+            else //crashing errors
+            {
+
+                lblMessage.Text = "Something went wrong: " + exception_case[0];
+            }
         }
         protected void BtnClose_Click(object sender, EventArgs e)
         {
@@ -217,7 +270,7 @@ namespace MarineCore.Pages.Admin
             }
 
             LoadServiceStatus();
-            if (lblMessage.Text == "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished." || lblMessage.Text== "Status successfully updated to Collected. The existing invoice remains unchanged.")
+            if (lblMessage.Text == "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished.")
             {
                 Response.Redirect("~/Pages/Admin/Services.aspx");
             }
@@ -246,7 +299,7 @@ namespace MarineCore.Pages.Admin
 
             status = status.Trim();
 
-            lblServiceStatus.Text = "Service Status: " + Server.HtmlEncode(status);
+            lblServiceStatus.Text = "Service Status: "+ Server.HtmlEncode(status);
             lblServiceStatus.CssClass = GetServiceStatusClass(status);
         }
         private string GetServiceStatusClass(string status)
