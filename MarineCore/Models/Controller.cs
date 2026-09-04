@@ -238,14 +238,436 @@ namespace MarineCore.Models
         // =====================================
         // UPDATE SERVICE REQUEST (STATUS)
         // =====================================
-        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status,string[] exception)
+
+        // This method handles the complete "Completed/Collected" operation in one
+        // database transaction. If any part fails, the status, invoice and
+        // notification changes are all rolled back.
+        public int ProcessServiceStatusUpdate(string serviceID, string dateUpdated, string timeUpdate,
+            string serviceStatus, string invoiceDate, string[] message)
+        {
+            serviceID = serviceID == null ? "" : serviceID.Trim();
+            serviceStatus = serviceStatus == null ? "" : serviceStatus.Trim();
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                message[0] = "A service ID is required.";
+                return -1;
+            }
+
+            if (serviceStatus != "Completed" && serviceStatus != "Collected")
+            {
+                return UpdateServiceStatusOnly(serviceID, dateUpdated, timeUpdate, serviceStatus, message);
+            }
+
+            using (SqlConnection transactionConnection = new SqlConnection(cs))
+            {
+                transactionConnection.Open();
+
+                using (SqlTransaction transaction = transactionConnection.BeginTransaction())
+                {
+                    try
+                    {
+                        // Check the current service status and whether an invoice already exists.
+                        string currentStatus = "";
+                        bool invoiceExists = false;
+
+                        using (SqlCommand command = new SqlCommand(
+                            "SELECT serviceStatus FROM Service WHERE LTRIM(RTRIM(serviceID)) = @serviceID;",
+                            transactionConnection, transaction))
+                        {
+                            command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                            object result = command.ExecuteScalar();
+
+                            if (result == null || result == DBNull.Value)
+                            {
+                                message[0] = "The service could not be found.";
+                                transaction.Rollback();
+                                return -1;
+                            }
+
+                            currentStatus = result.ToString().Trim();
+                        }
+
+                        using (SqlCommand command = new SqlCommand(
+                            "SELECT COUNT(1) FROM Invoice WHERE serviceID = @serviceID;",
+                            transactionConnection, transaction))
+                        {
+                            command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                            invoiceExists = Convert.ToInt32(command.ExecuteScalar()) > 0;
+                        }
+
+                        // A service that is already collected cannot be changed again.
+                        if (currentStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
+                        {
+                            transaction.Rollback();
+                            message[0] = "Action Blocked: This service has already been Collected. It can no longer be changed.";
+                            return -1;
+                        }
+
+                        // If it is already completed and the invoice exists, only allow
+                        // the final transition to Collected. No new invoice is generated.
+                        if (currentStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) && invoiceExists)
+                        {
+                            if (!serviceStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
+                            {
+                                transaction.Rollback();
+                                message[0] = "The status of the service is already Completed and the invoice already exists.";
+                                return -1;
+                            }
+
+                            UpdateServiceStatusInTransaction(
+                                transactionConnection, transaction,
+                                serviceID, dateUpdated, timeUpdate, "Collected");
+
+                            transaction.Commit();
+                            return 3; // Collected successfully, existing invoice kept unchanged.
+                        }
+
+                        // Before a service can become Completed or Collected, ALL
+                        // required service work must have been recorded.
+                        string prerequisiteError = CheckServiceCompletionPrerequisites(
+                            transactionConnection, transaction, serviceID);
+
+                        if (!string.IsNullOrWhiteSpace(prerequisiteError))
+                        {
+                            transaction.Rollback();
+                            message[0] = "Action Blocked: " + prerequisiteError;
+                            return 0;
+                        }
+
+                        // Update the status and generate the invoice + notification
+                        // using the SAME transaction.
+                        UpdateServiceStatusInTransaction(
+                            transactionConnection, transaction,
+                            serviceID, dateUpdated, timeUpdate, serviceStatus);
+
+                        if (!invoiceExists)
+                        {
+                            string invoiceError = GenerateInvoiceInTransaction(
+                                transactionConnection, transaction,
+                                serviceID, serviceID, invoiceDate);
+
+                            if (!string.IsNullOrWhiteSpace(invoiceError))
+                            {
+                                transaction.Rollback();
+                                message[0] = invoiceError;
+                                return -1;
+                            }
+                        }
+
+                        string notificationError = GenerateNotificationInTransaction(
+                            transactionConnection, transaction, serviceID);
+
+                        if (!string.IsNullOrWhiteSpace(notificationError))
+                        {
+                            transaction.Rollback();
+                            message[0] = notificationError;
+                            return -1;
+                        }
+
+                        transaction.Commit();
+                        return 1; // Status + invoice + notification successfully committed.
+                    }
+                    catch (Exception ex)
+                    {
+                        try
+                        {
+                            transaction.Rollback();
+                        }
+                        catch
+                        {
+                            // The original error is more useful to the caller.
+                        }
+
+                        message[0] = "Something went wrong. All changes were rolled back. " + ex.Message;
+                        return -1;
+                    }
+                }
+            }
+        }
+
+        private int UpdateServiceStatusOnly(string serviceID, string dateUpdated,
+            string timeUpdate, string serviceStatus, string[] message)
+        {
+            using (SqlConnection transactionConnection = new SqlConnection(cs))
+            {
+                transactionConnection.Open();
+
+                using (SqlTransaction transaction = transactionConnection.BeginTransaction())
+                {
+                    try
+                    {
+                        UpdateServiceStatusInTransaction(
+                            transactionConnection, transaction,
+                            serviceID, dateUpdated, timeUpdate, serviceStatus);
+
+                        transaction.Commit();
+                        return 2;
+                    }
+                    catch (Exception ex)
+                    {
+                        try
+                        {
+                            transaction.Rollback();
+                        }
+                        catch
+                        {
+                        }
+
+                        message[0] = "Something went wrong. The status was not updated. " + ex.Message;
+                        return -1;
+                    }
+                }
+            }
+        }
+
+        private void UpdateServiceStatusInTransaction(SqlConnection transactionConnection,
+            SqlTransaction transaction, string serviceID, string dateUpdated,
+            string timeUpdate, string serviceStatus)
+        {
+            const string sql = @"UPDATE Service
+                                 SET dateLastUpdated = @updateDate,
+                                     serviceStatus = @serviceStatus
+                                 WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
+
+            using (SqlCommand command = new SqlCommand(sql, transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                command.Parameters.Add("@updateDate", SqlDbType.DateTime).Value =
+                    DateTime.Parse(dateUpdated + " " + timeUpdate);
+                command.Parameters.Add("@serviceStatus", SqlDbType.VarChar, 50).Value = serviceStatus;
+
+                if (command.ExecuteNonQuery() != 1)
+                {
+                    throw new Exception("The service status could not be updated.");
+                }
+            }
+        }
+
+        private string CheckServiceCompletionPrerequisites(SqlConnection transactionConnection,
+            SqlTransaction transaction, string serviceID)
+        {
+            bool docketExists = false;
+            bool partExists = false;
+            bool noteExists = false;
+
+            using (SqlCommand command = new SqlCommand(
+                "SELECT CASE WHEN EXISTS (SELECT 1 FROM ServiceDocket WHERE serviceID = @serviceID) THEN 1 ELSE 0 END;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                docketExists = Convert.ToInt32(command.ExecuteScalar()) == 1;
+            }
+
+            using (SqlCommand command = new SqlCommand(
+                @"SELECT CASE WHEN EXISTS (
+                      SELECT 1
+                      FROM PartUsed pu
+                      INNER JOIN ServiceDocket sd ON pu.docketID = sd.docketID
+                      WHERE sd.serviceID = @serviceID
+                  ) THEN 1 ELSE 0 END;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                partExists = Convert.ToInt32(command.ExecuteScalar()) == 1;
+            }
+
+            using (SqlCommand command = new SqlCommand(
+                "SELECT CASE WHEN EXISTS (SELECT 1 FROM ServiceNote WHERE serviceID = @serviceID) THEN 1 ELSE 0 END;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                noteExists = Convert.ToInt32(command.ExecuteScalar()) == 1;
+            }
+
+            if (!docketExists)
+                return "Open a service docket before changing the service status to Completed or Collected.";
+
+            if (!partExists)
+                return "Record the parts used before changing the service status to Completed or Collected.";
+
+            if (!noteExists)
+                return "Capture the service notes before changing the service status to Completed or Collected.";
+
+            return "";
+        }
+
+        private string GenerateInvoiceInTransaction(SqlConnection transactionConnection,
+            SqlTransaction transaction, string serviceID, string jobRefNum, string invoiceDate)
+        {
+            string customerID = "";
+            decimal servicePrice = 0m;
+            decimal partPrice = 0m;
+
+            using (SqlCommand command = new SqlCommand(
+                "SELECT customerID FROM ServiceRequest WHERE serviceID = @serviceID;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+                object result = command.ExecuteScalar();
+
+                if (result == null || result == DBNull.Value)
+                    return "Invoice could not be generated because the customer for this service was not found.";
+
+                customerID = result.ToString();
+            }
+
+            using (SqlCommand command = new SqlCommand(
+                @"SELECT
+                    ISNULL((SELECT SUM(servicePrice)
+                            FROM ServiceDocket
+                            WHERE serviceID = @serviceID), 0) AS ServicePrice,
+                    ISNULL((SELECT SUM(p.unitCost * pu.quantityUsed)
+                            FROM PartUsed pu
+                            INNER JOIN Part p ON pu.partID = p.partID
+                            INNER JOIN ServiceDocket sd ON pu.docketID = sd.docketID
+                            WHERE sd.serviceID = @serviceID), 0) AS PartPrice;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        servicePrice = Convert.ToDecimal(reader["ServicePrice"]);
+                        partPrice = Convert.ToDecimal(reader["PartPrice"]);
+                    }
+                }
+            }
+
+            decimal subTotal = servicePrice + partPrice;
+            decimal vat = subTotal * 0.15m;
+            decimal total = subTotal + vat;
+
+            using (SqlCommand command = new SqlCommand(
+                @"INSERT INTO Invoice
+                    (workshopName, jobNumberReference, invoiceDate, subTotal,
+                     isPayed, VAT, totalAmount, customerID, serviceID)
+                  VALUES
+                    (@workshopName, @jobRefNum, @invoiceDate, @subTotal,
+                     0, @VAT, @total, @customerID, @serviceID);",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@workshopName", SqlDbType.VarChar, 100).Value = "MarineCore Auto Workshop";
+                command.Parameters.Add("@jobRefNum", SqlDbType.VarChar, 100).Value = "MCW-2026-" + jobRefNum;
+                command.Parameters.Add("@invoiceDate", SqlDbType.Date).Value = DateTime.Parse(invoiceDate);
+                command.Parameters.Add("@subTotal", SqlDbType.Decimal).Value = subTotal;
+                command.Parameters.Add("@VAT", SqlDbType.Decimal).Value = vat;
+                command.Parameters.Add("@total", SqlDbType.Decimal).Value = total;
+                command.Parameters.Add("@customerID", SqlDbType.VarChar, 50).Value = customerID;
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+
+                if (command.ExecuteNonQuery() != 1)
+                    return "Invoice could not be generated.";
+            }
+
+            return "";
+        }
+
+        private string GenerateNotificationInTransaction(SqlConnection transactionConnection,
+            SqlTransaction transaction, string serviceID)
+        {
+            string jobNumber = "";
+            string workCompletedSummary = "";
+            decimal amountDue = 0m;
+            string customerID = "";
+
+            using (SqlCommand command = new SqlCommand(
+                @"SELECT TOP 1
+                    sn.workPerformed,
+                    i.jobNumberReference,
+                    i.totalAmount,
+                    i.customerID
+                  FROM ServiceNote sn
+                  INNER JOIN Invoice i ON sn.serviceID = i.serviceID
+                  WHERE sn.serviceID = @serviceID
+                  ORDER BY sn.serviceDate DESC;",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID;
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return "Notification could not be generated because the invoice or service note was not found.";
+
+                    workCompletedSummary = reader["workPerformed"].ToString();
+                    jobNumber = reader["jobNumberReference"].ToString();
+                    amountDue = Convert.ToDecimal(reader["totalAmount"]);
+                    customerID = reader["customerID"].ToString();
+                }
+            }
+
+            using (SqlCommand command = new SqlCommand(
+                @"INSERT INTO Notification
+                    (jobNumber, workCompletedSummary, invoiceAmountDue, customerID)
+                  VALUES
+                    (@jobNumber, @workCompletedSummary, @invoiceAmountDue, @customerID);",
+                transactionConnection, transaction))
+            {
+                command.Parameters.Add("@jobNumber", SqlDbType.VarChar, 100).Value = jobNumber;
+                command.Parameters.Add("@workCompletedSummary", SqlDbType.VarChar, -1).Value = workCompletedSummary;
+                command.Parameters.Add("@invoiceAmountDue", SqlDbType.Decimal).Value = amountDue;
+                command.Parameters.Add("@customerID", SqlDbType.VarChar, 50).Value = customerID;
+
+                if (command.ExecuteNonQuery() != 1)
+                    return "Notification could not be generated.";
+            }
+
+            return "";
+        }
+
+        public bool IsServiceCollected(string serviceID, string[] exceptionOccur)
+        {
+            string sql = "SELECT serviceStatus FROM Service WHERE LTRIM(RTRIM(serviceID)) = @serviceID";
+
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                try
+                {
+                    if (connection.State == ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+
+                    object result = command.ExecuteScalar();
+
+                    connection.Close();
+
+                    if (result == null || result == DBNull.Value)
+                    {
+                        return false;
+                    }
+
+                    return result.ToString().Trim().Equals(
+                        "Collected",
+                        StringComparison.OrdinalIgnoreCase
+                    );
+                }
+                catch (Exception ex)
+                {
+                    if (connection.State != ConnectionState.Closed)
+                    {
+                        connection.Close();
+                    }
+
+                    exceptionOccur[0] = ex.Message;
+                    return false;
+                }
+            }
+        }
+
+        public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status, string[] exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
                 command.Parameters.AddWithValue("@updateDate", dateUpdated + " " + time_update);
-                if(service_status=="Collectedd")
+                if (service_status == "Collectedd")
                     command.Parameters.AddWithValue("@serviceStatus", "Collected");
                 else command.Parameters.AddWithValue("@serviceStatus", service_status);
 
@@ -414,6 +836,7 @@ namespace MarineCore.Models
 
             return status;
         }
+
 
         // =====================================
         // INVOICE GENERATION
