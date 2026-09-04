@@ -55,7 +55,7 @@
     </table>
     <!-- Update button at the bottom -->
     <div class="similar_background_div_buttons">
-        <asp:Button ID="btnUpdate" runat="server" Text="Update customer" OnClick="btnUpdate_Click" CssClass="btn btn-outline-primary"/>
+        <asp:Button ID="btnUpdate" runat="server" Text="Update customer" OnClick="btnUpdate_Click" CssClass="functioning_button_purple"/>
     </div>
     <br />
     <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" />

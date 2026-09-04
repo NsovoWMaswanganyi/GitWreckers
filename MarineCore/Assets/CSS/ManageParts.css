@@ -98,13 +98,14 @@
 
 /* ===== SEARCH BAR ===== */
 .search-bar-wrapper {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .search-bar {
-    max-width: 400px;
-    border: 2px solid #0f9d9a !important;
-    box-shadow: 0 4px 15px rgba(15, 157, 154, 0.25) !important;
+    max-width: 320px;
+    min-height: 38px;
+    border: 1px solid #0f9d9a !important;
+    box-shadow: 0 4px 12px rgba(15, 157, 154, 0.16) !important;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
@@ -114,8 +115,9 @@
 }
 
 .search-bar .form-control {
-    padding: 10px 16px;
-    font-size: 0.95rem;
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.86rem;
     background: #f8fafc;
     border: none;
     outline: none;
@@ -128,7 +130,8 @@
 }
 
 .search-bar .search-btn {
-   padding: 10px 18px;
+   width: 44px;
+   padding: 8px 0;
    background: #0f9d9a;
    border: none;
    border-radius: 0 999px 999px 0;
@@ -142,5 +145,5 @@
 
 .search-bar .search-btn i {
    color: white;
-   font-size: 1.1rem;
+   font-size: 1rem;
 }

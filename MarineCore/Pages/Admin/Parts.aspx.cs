@@ -72,27 +72,14 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-        protected string GetImageUrl(object imageData)
+        protected string GetPartImageUrl(object partId)
         {
-            if (imageData == DBNull.Value || imageData == null)
+            if (partId == DBNull.Value || partId == null)
             {
                 return "/Assets/Images/Engine_Parts/no-image.png";
             }
 
-            try
-            {
-                byte[] imageBytes = (byte[])imageData;
-                if (imageBytes == null || imageBytes.Length == 0)
-                {
-                    return "/Assets/Images/Engine_Parts/no-image.png";
-                }
-                string base64String = Convert.ToBase64String(imageBytes);
-                return "data:image/jpeg;base64," + base64String;
-            }
-            catch
-            {
-                return "/Assets/Images/Engine_Pictures/no-image.png";
-            }
+            return ResolveUrl("~/Handlers/ImageHandler.ashx?entity=part&id=" + Server.UrlEncode(partId.ToString()));
         }
 
 

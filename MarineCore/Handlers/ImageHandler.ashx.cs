@@ -15,8 +15,7 @@ namespace MarineCore.Handlers
     ///
     /// Supported entity values:
     ///   engine - looks up Engine.pictureOfEngine via EngineDataAccess
-    ///   part   - TODO: wire up once PartDataAccess exists (D900 - Manage Parts).
-    ///            Currently returns 404 for this entity type.
+    ///   part   - looks up Part.pictureOfPart via PartDataAccess
     /// </summary>
     public class ImageHandler : IHttpHandler
     {
@@ -40,9 +39,14 @@ namespace MarineCore.Handlers
                     break;
 
                 case "part":
-                    // TODO: implement once PartDataAccess.GetPartPictureBytes(partId) exists.
-                    context.Response.StatusCode = 404;
-                    return;
+                    if (!int.TryParse(id, out int partId))
+                    {
+                        context.Response.StatusCode = 400;
+                        return;
+                    }
+
+                    imageBytes = PartDataAccess.GetPartPictureBytes(partId);
+                    break;
 
                 default:
                     context.Response.StatusCode = 400;

@@ -803,7 +803,7 @@ namespace MarineCore.Models
         // =====================================
         public void LinkDataList(DataList DataList_engine_parts, string[] exception_occur)
         {
-            string sqlCommand = "SELECT * FROM Part";
+            string sqlCommand = "SELECT partID, partName, unitCost, markupPercentage, quantityInHand FROM Part";
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
@@ -1514,7 +1514,7 @@ namespace MarineCore.Models
 
         public DataTable GetAllPartsWithImages(string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, pictureOfPart AS Picture
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
                           FROM Part
                           ORDER BY partName";
 
@@ -1669,7 +1669,7 @@ namespace MarineCore.Models
 
         public DataTable SearchParts(string searchTerm, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, pictureOfPart AS Picture
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
                           FROM Part
                           WHERE partName LIKE @searchTerm
                              OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm

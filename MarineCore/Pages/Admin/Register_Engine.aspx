@@ -8,7 +8,7 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="admin-form-page">
-        <section class="admin-form-hero">
+        <section class="admin-form-hero admin-form-hero--compact">
             <div>
                 <span class="admin-form-kicker"><i class="bi bi-gear-wide-connected"></i> Engine setup</span>
                 <h2>Register a customer engine.</h2>
