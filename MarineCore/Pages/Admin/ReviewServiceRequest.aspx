@@ -85,8 +85,8 @@
                     <asp:Label ID="lblStatusMessage" runat="server" CssClass="mb-2 d-block fw-bold"></asp:Label>
  
                     <div class="reason-section pt-5"> 
-                       <asp:TextBox ID="txtReason" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control reason-textbox" placeholder="Please provide a reason for your final decision:"></asp:TextBox> 
-                        <asp:RequiredFieldValidator ID="rfvReason" runat="server" ControlToValidate="txtReason" ErrorMessage="Please provide a reason to proceed with submitting your decision." CssClass="text-danger" Display="Dynamic" /> 
+                       <asp:TextBox ID="txtReason" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control reason-textbox" placeholder="Please provide a comment to the customer:"></asp:TextBox> 
+                        <asp:RequiredFieldValidator ID="rfvReason" runat="server" ControlToValidate="txtReason" ErrorMessage="Please provide a comment to proceed with submitting your decision." CssClass="text-danger" Display="Dynamic" /> 
                     </div> 
  
                     <!-- Action Buttons --> 
