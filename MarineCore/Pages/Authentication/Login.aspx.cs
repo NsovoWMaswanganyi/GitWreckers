@@ -58,6 +58,7 @@ namespace MarineCore.Pages.Authentication
                 {
                     if (!customer.PortalAccess)
                     {
+                        
                         Session["RevokedCustomerEmail"] = customer.EmailAddress;
                         Response.Redirect("~/Pages/Customer/PortalAccessRevoked.aspx");
                         return;
@@ -65,7 +66,23 @@ namespace MarineCore.Pages.Authentication
 
                     Session["CustomerID"] = customer.CustomerID;
                     Session["CustomerName"] = customer.CustomerFname;
-                    Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
+                    // Normalize and check role
+                    string role = (customer.UserRole ?? "").Trim();
+
+                    if (role == "Admin")
+                    {
+                        Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
+                    }
+                    else if (role == "Customer")
+                    {
+                        Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
+                    }
+                    else
+                    {
+                        if(customer.CustomerFname=="Admin")
+                            Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
+                        else Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
+                    }
                 }
                 else lblMessage.Text = "Invalid login credentials";
             }
