@@ -1245,16 +1245,19 @@ namespace MarineCore.Models
         {
             string sqlCommand = @"DECLARE @engineSerialNo NVARCHAR(50);
                           DECLARE @customerID INT;
+                          DECLARE @serviceDescription NVARCHAR(MAX);
 
-                          SELECT @engineSerialNo = e.engineSerialNo, @customerID = sr.customerID
+                          SELECT @engineSerialNo = e.engineSerialNo,
+                                 @customerID = sr.customerID,
+                                 @serviceDescription = sr.serviceDescription
                           FROM ServiceRequest sr
                           INNER JOIN Engine e ON sr.customerID = e.customerID
                           WHERE sr.serviceID = @requestId;
 
                           SET IDENTITY_INSERT Service ON;
 
-                          INSERT INTO Service (serviceID, dateReceived, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
-                          VALUES (@requestId, GETDATE(), DATEADD(day, 7, GETDATE()), 'Received', @engineSerialNo, GETDATE());
+                          INSERT INTO Service (serviceID, dateReceived, reasonForService, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
+                          VALUES (@requestId, GETDATE(), @serviceDescription, DATEADD(day, 7, GETDATE()), 'Received', @engineSerialNo, GETDATE());
 
                           SET IDENTITY_INSERT Service OFF;
 
@@ -1263,8 +1266,7 @@ namespace MarineCore.Models
                               comment = @reason
                           WHERE serviceID = @requestId;
 
-                          INSERT INTO Notification (customerID, jobNumber, workCompletedSummary, invoiceAmountDue, notificationType, isRead, notificationDate)
-                          VALUES (@customerID, @requestId, 'Your service request ' + @requestId + ' has been ACCEPTED. Comment: ' + @reason, 0, 'Service Request - Accepted', 0, GETDATE());";
+                          SELECT @customerID;";
 
             try
             {
@@ -1277,13 +1279,22 @@ namespace MarineCore.Models
                     {
                         connection.Open();
                     }
-                    int rows = command.ExecuteNonQuery();
+                    object customerIdResult = command.ExecuteScalar();
                     connection.Close();
 
-                    if (rows > 0)
-                        return 1;
-                    else
+                    if (customerIdResult == null || customerIdResult == DBNull.Value)
+                    {
                         return -1;
+                    }
+
+                    MarineCore.DataAccess.NotificationDataAccess.AddNotification(
+                        requestId,
+                        "Your service request " + requestId + " has been ACCEPTED. Comment: " + reason,
+                        0m,
+                        Convert.ToInt32(customerIdResult),
+                        "Service Request - Accepted");
+
+                    return 1;
                 }
             }
             catch (SqlException ex)
@@ -1309,9 +1320,7 @@ namespace MarineCore.Models
                                   comment = @reason
                               WHERE serviceID = @requestId;
 
-                              -- Insert notification for customer
-                              INSERT INTO Notification (customerID, jobNumber, workCompletedSummary, invoiceAmountDue, notificationType, isRead, notificationDate)
-                              VALUES (@customerID, @requestId, 'Your service request ' + @requestId + ' has been DECLINED. Comment: ' + @reason, 0, 'Service Request - Declined', 0, GETDATE());";
+                              SELECT @customerID;";
 
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
@@ -1327,10 +1336,22 @@ namespace MarineCore.Models
                     {
                         connection.Open();
                     }
-                    int rows = command.ExecuteNonQuery();
+                    object customerIdResult = command.ExecuteScalar();
                     connection.Close();
 
-                    return rows > 0 ? 1 : -1;
+                    if (customerIdResult == null || customerIdResult == DBNull.Value)
+                    {
+                        return -1;
+                    }
+
+                    MarineCore.DataAccess.NotificationDataAccess.AddNotification(
+                        requestId,
+                        "Your service request " + requestId + " has been DECLINED. Comment: " + reason,
+                        0m,
+                        Convert.ToInt32(customerIdResult),
+                        "Service Request - Declined");
+
+                    return 1;
                 }
             }
             catch (SqlException ex)

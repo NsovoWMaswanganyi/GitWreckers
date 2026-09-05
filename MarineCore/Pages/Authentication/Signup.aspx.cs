@@ -55,6 +55,13 @@ namespace MarineCore.Pages.Authentication
             string cellPhone = txtCell_Phone.Text.Trim();
             string physicalAddress = txtPhysical_Address.Text.Trim();
             string password = txtPassword.Text;
+            string confirmPassword = txtConfirmPassword.Text;
+
+            if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
+            {
+                lblMessage.Text = "Passwords do not match.";
+                return;
+            }
 
             try
             {

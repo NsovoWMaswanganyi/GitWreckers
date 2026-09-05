@@ -76,6 +76,13 @@
                                 <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="all_textboxes" placeholder="Create a password"></asp:TextBox>
                                 <asp:RequiredFieldValidator ID="RequiredFieldValidato8" runat="server" ErrorMessage="Enter a password" ControlToValidate="txtPassword" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
                             </div>
+
+                            <div class="auth-field">
+                                <div><asp:Label ID="lblConfirmPassword" runat="server" Text="Confirm Password"></asp:Label> <span class="required-asterisk">*</span></div>
+                                <asp:TextBox ID="txtConfirmPassword" runat="server" TextMode="Password" CssClass="all_textboxes" placeholder="Re-enter your password"></asp:TextBox>
+                                <asp:RequiredFieldValidator ID="RequiredFieldValidatorConfirmPassword" runat="server" ErrorMessage="Confirm your password" ControlToValidate="txtConfirmPassword" Display="Dynamic" ForeColor="#FF5050"></asp:RequiredFieldValidator>
+                                <asp:CompareValidator ID="CompareValidatorPassword" runat="server" ErrorMessage="Passwords do not match" ControlToValidate="txtConfirmPassword" ControlToCompare="txtPassword" Operator="Equal" Type="String" Display="Dynamic" ForeColor="#FF5050"></asp:CompareValidator>
+                            </div>
                         </div>
 
                         <div class="auth-note">
