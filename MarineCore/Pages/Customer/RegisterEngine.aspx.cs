@@ -23,6 +23,18 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
+            if (year < 1980 || year > 9999)
+            {
+                ShowMessage("Please enter a 4-digit year from 1980 onwards.", false);
+                return;
+            }
+
+            if (horsepower < 0)
+            {
+                ShowMessage("Horsepower cannot be negative.", false);
+                return;
+            }
+
             string serialNo = txtSerialNo.Text.Trim();
             if (EngineDataAccess.GetEngineBySerial(serialNo) != null)
             {

@@ -50,7 +50,7 @@
 
                     <div class="customer-form-field">
                         <label for="<%= txtYear.ClientID %>">Year manufactured <span class="required-asterisk">*</span></label>
-                        <asp:TextBox ID="txtYear" runat="server" CssClass="form-control" placeholder="e.g. 2020" TextMode="Number" />
+                        <asp:TextBox ID="txtYear" runat="server" CssClass="form-control" placeholder="e.g. 2020" TextMode="Number" min="1980" max="9999" step="1" MaxLength="4" oninput="if (this.value.length > 4) this.value = this.value.slice(0, 4);" />
                         <asp:RequiredFieldValidator ID="rfvYear" runat="server" ControlToValidate="txtYear" ErrorMessage="Year is required." Display="Dynamic" CssClass="text-danger" />
                     </div>
 
@@ -68,7 +68,7 @@
 
                     <div class="customer-form-field">
                         <label for="<%= txtHorsepower.ClientID %>">Horsepower <span class="required-asterisk">*</span></label>
-                        <asp:TextBox ID="txtHorsepower" runat="server" CssClass="form-control" placeholder="e.g. 150" TextMode="Number" />
+                        <asp:TextBox ID="txtHorsepower" runat="server" CssClass="form-control" placeholder="e.g. 150" TextMode="Number" min="0" step="1" oninput="if (this.value && Number(this.value) < 0) this.value = 0;" />
                         <asp:RequiredFieldValidator ID="rfvHorsepower" runat="server" ControlToValidate="txtHorsepower" ErrorMessage="Horsepower is required." Display="Dynamic" CssClass="text-danger" />
                     </div>
 
