@@ -57,9 +57,6 @@
                         <article class="service_article">
                         <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
                     </article>
-                    <div class="each_other_purple_buttons">
-                        <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                        </div>
                     </asp:LinkButton>
                 </section>
             </div>
@@ -76,9 +73,6 @@
                      <article class="service_article">
                      <asp:Image ID="Image1" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
                      </article>
-                    <div class="each_other_purple_buttons">
-                    <asp:Button ID="Button3" runat="server" Text="View Details" OnClientClick="window.location.href='~/Pages/Admin/ServiceHistory.aspx'; return false;" CssClass="functioning_button_purple" />
-                    </div>
                      </asp:LinkButton>
                 </section>
                 
