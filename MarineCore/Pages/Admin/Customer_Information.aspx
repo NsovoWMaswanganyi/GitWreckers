@@ -24,6 +24,9 @@
     <div class="customer-form-card card">
     <div class="card-header">Customer details</div>
     <div class="card-body">
+    <div class="page-message">
+        <p>Review customer information and update safe contact details.</p>
+    </div>
     <table class="marine-table no-th-border no-td-border w-100">
         <tr>
             <td>Customer ID</td>
@@ -43,17 +46,19 @@
         </tr>
         <tr>
             <td>Contact No</td>
-            <td><asp:TextBox ID="txtPhone" runat="server" /></td>
+            <td><asp:TextBox ID="txtPhone" runat="server" CssClass="form-control" placeholder="e.g. +27 82 123 4567" /></td>
         </tr>
         <tr>
             <td>Email Address</td>
-            <td><asp:TextBox ID="txtEmail" runat="server" /></td>
+            <td><asp:TextBox ID="txtEmail" runat="server" CssClass="form-control" placeholder="e.g. customer@email.com" /></td>
         </tr>
     </table>
     <!-- Update button at the bottom -->
-    <asp:Button ID="btnUpdate" runat="server" Text="Update" OnClick="btnUpdate_Click" CssClass="btn btn-outline-primary"/>
+    <div class="similar_background_div_buttons">
+        <asp:Button ID="btnUpdate" runat="server" Text="Update customer" OnClick="btnUpdate_Click" CssClass="functioning_button_purple"/>
+    </div>
     <br />
-    <asp:Label ID="lblMessage" runat="server" />
+    <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" />
     </div>
     </div>
     </div>

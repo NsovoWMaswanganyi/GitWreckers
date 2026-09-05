@@ -6,26 +6,26 @@
     Services
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
-    <div class="row mb-3">
-<div class="col-md-6 col-lg-5">
-<div class="input-group">
-<span class="input-group-text fw-semibold"><i class="bi bi-filter"></i></span>
-<asp:DropDownList ID="ddlFilterStatus" runat="server" CssClass="form-select" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterStatus_SelectedIndexChanged">
-<asp:ListItem Text="All Statuses" Value=""></asp:ListItem>
-<asp:ListItem Text="Received" Value="Received"></asp:ListItem>
-<asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
-<asp:ListItem Text="Awaiting parts" Value="Awaiting parts"></asp:ListItem>
-<asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
-<asp:ListItem Text="Collected" Value="Collected"></asp:ListItem>
-</asp:DropDownList>
-</div>
-</div>
-</div>
-
-    <div class="search_bar_menu_links">
-        <div class="search-container">
-            <asp:TextBox ID="txtSearchService" runat="server" placeholder="ServiceID or EngineSerialNo." TextMode="Search" AutoPostBack="True"></asp:TextBox>
+    <div class="admin-toolbar admin-toolbar--services">
+        <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
+            <asp:TextBox ID="txtSearchService" runat="server" CssClass="form-control border-0" placeholder="Search by service ID or engine serial" TextMode="Search" AutoPostBack="True"></asp:TextBox>
+            <button class="btn btn-light py-0 search-btn" type="button" onclick="document.getElementById('<%= txtSearchService.ClientID %>').focus();">
+                <i class="bi bi-search animated-icon"></i>
+            </button>
         </div>
+
+        <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar admin-filter-bar">
+            <span class="input-group-text border-0 bg-white fw-semibold"><i class="bi bi-filter"></i></span>
+            <asp:DropDownList ID="ddlFilterStatus" runat="server" CssClass="form-select border-0" AutoPostBack="true" OnSelectedIndexChanged="ddlFilterStatus_SelectedIndexChanged">
+                <asp:ListItem Text="All Statuses" Value=""></asp:ListItem>
+                <asp:ListItem Text="Received" Value="Received"></asp:ListItem>
+                <asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
+                <asp:ListItem Text="Awaiting parts" Value="Awaiting parts"></asp:ListItem>
+                <asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
+                <asp:ListItem Text="Collected" Value="Collected"></asp:ListItem>
+            </asp:DropDownList>
+        </div>
+
         <asp:Menu ID="Inside_Service_Menu" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
                 <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket" NavigateUrl="~/Pages/Admin/Open_Service_Docket.aspx"></asp:MenuItem>
@@ -39,7 +39,7 @@
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div>
+    <div class="services-engine-list">
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
             <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
@@ -55,11 +55,8 @@
                     
                     <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                         <article class="service_article">
-                        <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
+                        <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
                     </article>
-                    <div class="each_other_purple_buttons">
-                        <asp:Button ID="btnService_Details" runat="server" Text="View Details" OnClientClick='<%# "return viewDetailsForSpecificService(\"" + Eval("serviceID") + "\");" %>' CssClass="functioning_button_purple" /><!--CommandName="view_details_service" CommandArgurment=' <%# Eval("serviceID") %>' -->
-                        </div>
                     </asp:LinkButton>
                 </section>
             </div>
@@ -74,11 +71,8 @@
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                      <article class="service_article">
-                     <asp:Image ID="Image1" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfEngine")) %>' Width="100px" AlternateText="Engine Image"/>
-\                     </article>
-                    <div class="each_other_purple_buttons">
-                    <asp:Button ID="Button3" runat="server" Text="View Details" OnClientClick="window.location.href='~/Pages/Admin/ServiceHistory.aspx'; return false;" CssClass="functioning_button_purple" />
-                    </div>
+                     <asp:Image ID="Image1" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
+                     </article>
                      </asp:LinkButton>
                 </section>
                 

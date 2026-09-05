@@ -4661,6 +4661,7 @@
     <Compile Include="DataAccess\InvoiceDataAccess.cs" />
     <Compile Include="DataAccess\MaintenanceDataAccess.cs" />
     <Compile Include="DataAccess\NotificationDataAccess.cs" />
+    <Compile Include="DataAccess\PartDataAccess.cs" />
     <Compile Include="DataAccess\ServiceRequestDataAccess.cs" />
     <Compile Include="Handlers\InvoiceDownloadHandler.ashx.cs">
       <DependentUpon>InvoiceDownloadHandler.ashx</DependentUpon>

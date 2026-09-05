@@ -10,7 +10,7 @@
     
     <div class="search_bar_menu_links mb-3">
 
-         <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mt-4">
+         <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
              <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
                 <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" >
                   <i class="bi bi-search animated-icon"></i>

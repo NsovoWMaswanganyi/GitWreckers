@@ -94,7 +94,7 @@
                                         style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
 
                                         <asp:Image ID="imgPart" runat="server"
-                                            ImageUrl='<%# GetImageUrl(Eval("Picture")) %>'
+                                            ImageUrl='<%# GetPartImageUrl(Eval("PartID")) %>'
                                             CssClass="part-image"
                                             AlternateText='<%# Eval("PartName") %>' />
 

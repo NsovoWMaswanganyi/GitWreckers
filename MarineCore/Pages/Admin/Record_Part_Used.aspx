@@ -63,7 +63,7 @@
                 <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
                     <ItemTemplate>
                         <asp:LinkButton ID="lbtnCell" runat="server" CausesValidation="false" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
-                             <asp:Image ID="imgEnginePart" runat="server" ImageUrl='<%# "data:image/png;base64," + Convert.ToBase64String((byte[])Eval("pictureOfPart")) %>' Width="80px" AlternateText="Engine Part Image"/>
+                             <asp:Image ID="imgEnginePart" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=part&id=" + Eval("partID")) %>' Width="80px" AlternateText="Engine Part Image"/>
                              <p><%# Eval("partName") %></p>
                              <div class="tooltip_text_dataList">
                                  Part ID: <%# Eval("partID") %><br />

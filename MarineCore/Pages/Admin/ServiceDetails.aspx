@@ -24,10 +24,17 @@
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <div>
-        <asp:GridView ID="GridView1" runat="server"></asp:GridView>
-        <asp:SqlDataSource ID="SqlDataSource1" runat="server"></asp:SqlDataSource>
+    <div class="white-background">
+        <div class="dashboard-card-heading mb-3">
+            <div>
+                <span>Service lookup</span>
+                <h3>Service details</h3>
+            </div>
+            <i class="bi bi-wrench-adjustable fs-4 text-secondary"></i>
         </div>
+        <asp:GridView ID="GridView1" runat="server" CssClass="marine-table w-100"></asp:GridView>
+        <asp:SqlDataSource ID="SqlDataSource1" runat="server"></asp:SqlDataSource>
+    </div>
     
     
 
