@@ -48,6 +48,8 @@ namespace MarineCore.Pages.Customer
             if (type.Contains("invoice")) return "bi bi-receipt";
             if (type.Contains("inactive")) return "bi bi-exclamation-triangle";
             if (type.Contains("registration")) return "bi bi-person-check";
+            if (type.Contains("accepted")) return "bi bi-check-circle";
+            if (type.Contains("declined")) return "bi bi-x-circle";
             return "bi bi-bell";
         }
 
