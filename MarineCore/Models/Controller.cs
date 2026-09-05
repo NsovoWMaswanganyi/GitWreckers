@@ -1244,8 +1244,9 @@ namespace MarineCore.Models
         public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
         {
             string sqlCommand = @"DECLARE @engineSerialNo NVARCHAR(50);
+                          DECLARE @customerID INT;
 
-                          SELECT @engineSerialNo = e.engineSerialNo
+                          SELECT @engineSerialNo = e.engineSerialNo, @customerID = sr.customerID
                           FROM ServiceRequest sr
                           INNER JOIN Engine e ON sr.customerID = e.customerID
                           WHERE sr.serviceID = @requestId;
@@ -1260,7 +1261,10 @@ namespace MarineCore.Models
                           UPDATE ServiceRequest
                           SET serviceRequestStatus = 'Accepted',
                               comment = @reason
-                          WHERE serviceID = @requestId;";
+                          WHERE serviceID = @requestId;
+
+                          INSERT INTO Notification (customerID, jobNumber, workCompletedSummary, invoiceAmountDue, notificationType, isRead, notificationDate)
+                          VALUES (@customerID, @requestId, 'Your service request ' + @requestId + ' has been ACCEPTED. Comment: ' + @reason, 0, 'Service Request - Accepted', 0, GETDATE());";
 
             try
             {
@@ -1294,7 +1298,20 @@ namespace MarineCore.Models
         {
             try
             {
-                string sqlCommand = "UPDATE ServiceRequest SET serviceRequestStatus = 'Declined', comment = @reason WHERE serviceID = @requestId";
+                string sqlCommand = @"DECLARE @customerID INT;
+
+                              SELECT @customerID = customerID
+                              FROM ServiceRequest
+                              WHERE serviceID = @requestId;
+
+                              UPDATE ServiceRequest
+                              SET serviceRequestStatus = 'Declined',
+                                  comment = @reason
+                              WHERE serviceID = @requestId;
+
+                              -- Insert notification for customer
+                              INSERT INTO Notification (customerID, jobNumber, workCompletedSummary, invoiceAmountDue, notificationType, isRead, notificationDate)
+                              VALUES (@customerID, @requestId, 'Your service request ' + @requestId + ' has been DECLINED. Comment: ' + @reason, 0, 'Service Request - Declined', 0, GETDATE());";
 
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
@@ -1512,9 +1529,7 @@ namespace MarineCore.Models
         }
 
 
-        // ==========================================================
         // PARTS
-        // ==========================================================
 
         public DataTable GetAllPartsWithImages(string[] exceptionOccur)
         {
