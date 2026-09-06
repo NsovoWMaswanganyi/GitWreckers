@@ -193,6 +193,7 @@
     <Content Include="Assets\Images\Engine_Parts\Reed_valve.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Skeg.jpeg" />
     <Content Include="Assets\Images\Engine_Parts\Solenoid.jpg" />
+    <Content Include="Assets\Images\engine_picture.png" />
     <Content Include="Assets\Images\file.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\back-icon.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\customers.png" />

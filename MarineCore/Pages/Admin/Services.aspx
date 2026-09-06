@@ -22,7 +22,6 @@
                 <asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
                 <asp:ListItem Text="Awaiting parts" Value="Awaiting parts"></asp:ListItem>
                 <asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
-                <asp:ListItem Text="Collected" Value="Collected"></asp:ListItem>
             </asp:DropDownList>
         </div>
 
@@ -55,7 +54,7 @@
                     
                     <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                         <article class="service_article">
-                        <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
+                    <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image" OnError="this.src='/Assets/Images/engine_picture.png'; this.onerror=null;" />
                     </article>
                     </asp:LinkButton>
                 </section>
@@ -71,7 +70,8 @@
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                      <article class="service_article">
-                     <asp:Image ID="Image1" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image"/>
+                    <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image" OnError="this.src='/Assets/Images/engine_picture.png'; this.onerror=null;" />
+
                      </article>
                      </asp:LinkButton>
                 </section>

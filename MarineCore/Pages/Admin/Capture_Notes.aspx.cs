@@ -34,9 +34,19 @@ namespace MarineCore.Pages.Admin
                 //lblMessage.Text = "The value from session is: " + receivedValue;
             }
             SetSelectedMenuItem();
-
-            Controller controller = new Controller();
-            controller.LoadPreviousServiceNotes(receivedValue, rptPreviousNotes, pnlNoPreviousNotes);
+            if (!IsPostBack)
+            {
+                Controller controller = new Controller();
+                controller.LoadPreviousServiceNotes(receivedValue, rptPreviousNotes, pnlNoPreviousNotes);
+                if (!string.IsNullOrWhiteSpace(receivedValue) && receivedValue != "0")
+                {
+                    if (controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase) || controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
+                    {
+                        BlockCollectedAndCompletedService();
+                    }
+                }
+            }
+            
 
         }
         private void SetSelectedMenuItem()
@@ -125,7 +135,26 @@ namespace MarineCore.Pages.Admin
                 );
             }
         }
+        
+        private void BlockCollectedAndCompletedService()
+        {
+            txtServiceID.Enabled = false;
+            txtServiceDate.Enabled = false;
+            txtObservations.Enabled = false;
+            txtGuidelines.Enabled = false;
+            txtWorkPerformed.Enabled = false;
+            btnCapture_Service_Note.Enabled = false;
 
+            lblMessage.Text = "Action blocked: This service has already been Collected or Completed. Service Notes can no longer be captured.";
+
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "CollectedServicePopup",
+                script,
+                true
+            );
+        }
 
 
 

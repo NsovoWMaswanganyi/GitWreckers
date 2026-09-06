@@ -10,5 +10,4 @@ ADD UserRole NVARCHAR(50) NOT NULL CONSTRAINT DF_Customer_Role DEFAULT 'Customer
 
 UPDATE dbo.Customer
 SET UserRole = 'Admin'
-WHERE EmailAddress = 'adminGitWreckers@gmail.com';   -- change to your admin's email
-
+WHERE EmailAddress = 'adminGitWreckers@gmail.com'; 

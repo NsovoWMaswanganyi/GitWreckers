@@ -36,7 +36,25 @@ namespace MarineCore.Pages.Admin
                 Controller controller=new Controller();
                 controller.LinkDataList(DataList_engine_parts, new string[1]);
                 LoadDocketsWithParts();
+
+
+                string serviceID = "";
+                if (Session["Service_SpecificID"] != null)
+                {
+                    serviceID = Session["Service_SpecificID"].ToString().Trim();
+                }
+
+                if (!string.IsNullOrWhiteSpace(serviceID))
+                {
+                    if (controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase)||controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
+                    {
+                        BlockCollectedAndCompletedService();
+                        
+                    }
+                }
+                
             }
+
  
                 
         }
@@ -272,7 +290,7 @@ namespace MarineCore.Pages.Admin
                         lblMessage.Text = "Used Parts recorded succesfully";
                     else if (code == 2)
                     {
-                        lblMessage.Text = "Insufficient quantity for "+ partName;
+                        lblMessage.Text = "Insufficient quantity for "+ partName.Text;
                          break;
                     }
                        
@@ -358,6 +376,47 @@ namespace MarineCore.Pages.Admin
         {
             lblMessage.Text = "";
             LoadDocketsWithParts();
+            // Hide the popup
+            string hideScript = "document.getElementById('popupOverlay').classList.remove('show-popup');";
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "HidePopupScript",
+                hideScript,
+                true
+            );
+        }
+        private void BlockCollectedAndCompletedService()
+        {
+            LbtnAdd_Parts.Enabled = false;
+            btnRecord_Service.Enabled = false;
+
+            // Disable all rows in the repeater
+            // Disable controls inside each repeater row
+            foreach (RepeaterItem item in rptFields_Parts.Items)
+            {
+                if (item.ItemType == ListItemType.Item ||
+                    item.ItemType == ListItemType.AlternatingItem)
+                {
+                    var txtPartID = item.FindControl("txtPartID") as TextBox;
+                    var txtPartName = item.FindControl("txtPartName") as TextBox;
+                    var ddlDocketID = item.FindControl("DropDownList_docketID") as DropDownList;
+                    var txtPartQuantity = item.FindControl("txtPartQuantity") as TextBox;
+
+                    if (txtPartID != null) txtPartID.Enabled = false;
+                    if (txtPartName != null) txtPartName.Enabled = false;
+                    if (ddlDocketID != null) ddlDocketID.Enabled = false;
+                    if (txtPartQuantity != null) txtPartQuantity.Enabled = false;
+                }
+            }
+            lblMessage.Text = "Action blocked: This service has already been Collected or Completed. Parts Used can no longer be recorded.";
+
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "CollectedServicePopup",
+                script,
+                true
+            );
         }
     }
 }

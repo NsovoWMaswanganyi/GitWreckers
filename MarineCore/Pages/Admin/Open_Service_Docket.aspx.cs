@@ -25,13 +25,11 @@ namespace MarineCore.Pages.Admin
                 // Keep it normal
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
-
+            string receivedValue = "";
             // Check if the server memory has our saved value
             if (Session["Service_SpecificID"] != null)
             {
-                string receivedValue = Session["Service_SpecificID"].ToString();
-                //lblMessage.Text = "The value from session is: " + receivedValue;
-                txtServiceID.Text = receivedValue;
+                receivedValue= Session["Service_SpecificID"].ToString();
             }
             SetSelectedMenuItem();
             if (!IsPostBack)
@@ -49,6 +47,23 @@ namespace MarineCore.Pages.Admin
                 }
 
                 LoadPreviousDockets();
+
+                if (Session["Service_SpecificID"] != null)
+                {
+                    receivedValue = Session["Service_SpecificID"].ToString();
+                    //txtServiceID.Text = receivedValue;
+                    Controller controller = new Controller();
+                    if (!string.IsNullOrWhiteSpace(receivedValue))
+                    {
+                        if (controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase) || controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
+                        {
+                            BlockCollectedAndCompletedService();
+
+                        }
+                    }
+
+                }
+
             }
 
         }
@@ -136,6 +151,14 @@ namespace MarineCore.Pages.Admin
             lblMessage.Text = "";
             LoadPreviousDockets();
             ClearDocketFields();
+            // Hide the popup
+            string hideScript = "document.getElementById('popupOverlay').classList.remove('show-popup');";
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "HidePopupScript",
+                hideScript,
+                true
+            );
         }
         private string CurrentServiceID
         {
@@ -214,6 +237,27 @@ namespace MarineCore.Pages.Admin
             txtServicePrice.Text = "";
             txtProbSolved.Text = "";
             txtAddProblems.Text = "";
+        }
+        private void BlockCollectedAndCompletedService()
+        {
+            txtServiceID.Enabled = false;
+            txtDateFinished.Enabled = false;
+            DropDownListService.Enabled = false;
+            txtOtherService.Enabled = false;
+            txtServicePrice.Enabled = false;
+            txtProbSolved.Enabled = false;
+            txtAddProblems.Enabled = false;
+            btnOpenDocket.Enabled = false;
+
+            lblMessage.Text = "Action blocked: This service has already been Collected or Completed. A Service Docket can no longer be opened.";
+
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "CollectedServicePopup",
+                script,
+                true
+            );
         }
     }
 }

@@ -1,6 +1,0 @@
-[2026-09-05 06:29:28] SIMULATED EMAIL to CustomerID 29 - Your service request #1015 for your BMW3 has been received and is pending review by Mr. Marais.
-[2026-09-05 06:40:57] SIMULATED EMAIL to CustomerID 29 - Your service request #1016 for your BMW3 has been received and is pending review by Mr. Marais.
-[2026-09-05 06:43:52] SIMULATED EMAIL to CustomerID 29 - Your service request #1017 for your BMW3 has been received and is pending review by Mr. Marais.
-[2026-09-05 06:47:23] SIMULATED EMAIL to CustomerID 26 - Your service request #1018 for your BMW7 has been received and is pending review by Mr. Marais.
-[2026-09-05 09:53:10] SIMULATED EMAIL to one1@gmail.com (CustomerID 30) - Welcome to MarineCore! Your login details: Username: one1@gmail.com | Temporary Password: Pass. Please log in and change your password.
-[2026-09-05 09:57:15] SIMULATED EMAIL to CustomerID 30 - Your service request #1019 for your BMW1 has been received and is pending review by Mr. Marais.
