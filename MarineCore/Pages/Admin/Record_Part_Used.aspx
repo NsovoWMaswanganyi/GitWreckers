@@ -23,6 +23,7 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
     <div class="similar_background_div">
+
         <div class="service_parts_used">
             <section>
                 <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
@@ -48,7 +49,7 @@
                                     <asp:Label ID="lblPartName" runat="server" Text="Part Name: "></asp:Label><br />
                                     <asp:TextBox ID="txtPartName" runat="server" Text='<%# Eval("partName") %> ' ></asp:TextBox><br />
                                     <asp:Label ID="lblPartQuantity" runat="server" Text="Quantity: "></asp:Label><br />
-                                    <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true"></asp:TextBox><br />
+                                    <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true" min="0"></asp:TextBox><br />
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>

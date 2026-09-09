@@ -13,6 +13,7 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+
             // Every single time the page loads, check our server memory
             if (Session["IsMenuActive"] != null && (bool)Session["IsMenuActive"] == true)
             {
@@ -25,34 +26,41 @@ namespace MarineCore.Pages.Admin
                 // Keep it normal
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
-            string receivedValue = "";
+            string receivedValue;
             // Check if the server memory has our saved value
             if (Session["Service_SpecificID"] != null)
             {
                 receivedValue= Session["Service_SpecificID"].ToString();
+                txtServiceID.Text = receivedValue;
             }
             SetSelectedMenuItem();
             if (!IsPostBack)
             {
-                string serviceID = Request.QueryString["serviceID"];
+                Controller controller = new Controller();
+                /*string serviceID = Request.QueryString["serviceID"];
 
                 if (!string.IsNullOrWhiteSpace(serviceID))
                 {
-                    CurrentServiceID = serviceID.Trim();
+                    CurrentServiceID = receivedValue;//serviceID.Trim();
                     txtServiceID.Text = CurrentServiceID;
                 }
                 else if (!string.IsNullOrWhiteSpace(txtServiceID.Text))
                 {
                     CurrentServiceID = txtServiceID.Text.Trim();
+                }*/
+                string serviceID = Request.QueryString["serviceID"];
+                if (!string.IsNullOrWhiteSpace(serviceID))
+                {
+                    txtServiceID.Text = serviceID.Trim();
                 }
-
                 LoadPreviousDockets();
+
 
                 if (Session["Service_SpecificID"] != null)
                 {
                     receivedValue = Session["Service_SpecificID"].ToString();
                     //txtServiceID.Text = receivedValue;
-                    Controller controller = new Controller();
+                    
                     if (!string.IsNullOrWhiteSpace(receivedValue))
                     {
                         if (controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase) || controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
@@ -63,7 +71,12 @@ namespace MarineCore.Pages.Admin
                     }
 
                 }
-
+                SetDateFinishedConstraints(); 
+            }
+            else
+            {
+                // On postback, re-apply constraints in case needed
+                SetDateFinishedConstraints();
             }
 
         }
@@ -258,6 +271,39 @@ namespace MarineCore.Pages.Admin
                 script,
                 true
             );
+        }
+        private void SetDateFinishedConstraints()
+        {
+            string serviceID = txtServiceID.Text.Trim();
+            if (string.IsNullOrWhiteSpace(serviceID))
+                return;
+
+            Controller controller = new Controller();
+            DateTime? minDate = controller.GetMinDateForServiceUpdate(serviceID);
+
+            if (!minDate.HasValue)
+                return; // no constraint if we can't determine a date
+
+            // Format as yyyy-MM-dd for HTML5 date input
+            string minDateStr = minDate.Value.ToString("yyyy-MM-dd");
+
+            // Set the min attribute on txtDateFinished
+            txtDateFinished.Attributes["min"] = minDateStr;
+
+            // Optionally, also set a max (e.g., today) if you want:
+            // txtDateFinished.Attributes["max"] = DateTime.Today.ToString("yyyy-MM-dd");
+
+            // Optionally, if the current text is before the min, adjust it:
+            if (!string.IsNullOrEmpty(txtDateFinished.Text))
+            {
+                if (DateTime.TryParse(txtDateFinished.Text, out DateTime currentValue))
+                {
+                    if (currentValue < minDate.Value)
+                    {
+                        txtDateFinished.Text = minDateStr;
+                    }
+                }
+            }
         }
     }
 }

@@ -1,3 +1,5 @@
+USE MarineCoreDB;
+GO
 /*
     MarineCore migration
     Adds customer portal access tracking and notification metadata for the

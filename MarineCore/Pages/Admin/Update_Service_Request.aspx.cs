@@ -29,6 +29,10 @@ namespace MarineCore.Pages.Admin
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
 
+            txtDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
+            txtDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");            // Disable all previous dates by setting the minimum allowed date attribute
+
+
             // Check if the server memory has our saved value
             if (Session["Service_SpecificID"] != null)
             {

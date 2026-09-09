@@ -64,7 +64,7 @@
 
                     </section>
 
-                    <!-- Optional right-side visual space, matching Service Note layout 
+                     <!--Optional right-side visual space, matching Service Note layout -->
                     <section class="col-md-7 d-flex align-items-center justify-content-center">
 
                         <div class="text-center text-muted p-4">
@@ -79,7 +79,7 @@
 
                         </div>
 
-                    </section>-->
+                    </section>
 
                 </div>
 
@@ -131,7 +131,7 @@
                     runat="server"
                     TextMode="Number"
                     CssClass="all_input_textbox w-100"
-                    placeholder="0.00">
+                    placeholder="R0.00" min="0">
                 </asp:TextBox>
                 <br />
 
