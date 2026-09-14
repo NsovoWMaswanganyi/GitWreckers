@@ -382,7 +382,7 @@
                                             CommandName="DeletePost"
                                             CommandArgument='<%# Eval("PostID") %>'
                                             CssClass="btn btn-sm btn-light text-danger"
-                                            OnClientClick="return confirm('Delete this post?');">
+                                            >
 
                                             <i class="bi bi-trash"></i>
 
@@ -457,7 +457,7 @@
                                                     CommandName="DeleteReply"
                                                     CommandArgument='<%# Eval("ReplyID") %>'
                                                     CssClass="btn btn-link btn-sm text-danger p-0"
-                                                    OnClientClick="return confirm('Delete this reply?');">
+                                                    >
 
                                                     Delete
 

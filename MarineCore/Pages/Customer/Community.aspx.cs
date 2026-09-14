@@ -400,65 +400,65 @@ namespace MarineCore.Pages.Customer
         // =========================================================
 
         protected void rptPosts_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+    object source,
+    RepeaterCommandEventArgs e)
         {
-            int postID =
-                Convert.ToInt32(
-                    e.CommandArgument);
+            int postID = Convert.ToInt32(e.CommandArgument);
 
+            // ----- Delete Post -----
             if (e.CommandName == "DeletePost")
             {
+                if (IsForumPaused())
+                {
+                    ShowPopup("This forum has been paused. You can't delete posts right now.");
+                    return;
+                }
+
                 controller.DeletePost(
                     postID,
                     CurrentCustomerID,
                     IsOwner);
 
                 LoadPosts();
-
                 LoadForums();
+                return;
             }
 
-
-            else if (e.CommandName == "Pin")
+            // ----- Pin -----
+            if (e.CommandName == "Pin")
             {
-                if (IsOwner)
+                if (!IsOwner) return;
+
+                if (IsForumPaused())
                 {
-                    controller.TogglePin(
-                        postID);
-
-                    LoadPosts();
-                }
-            }
-
-
-            else if (e.CommandName == "Reply")
-            {
-                TextBox txtReply =
-                    e.Item.FindControl("txtReply") as TextBox;
-
-                if (txtReply == null)
-                {
+                    ShowPopup("This forum has been paused. You can't pin posts right now.");
                     return;
                 }
+
+                controller.TogglePin(postID);
+                LoadPosts();
+                return;
+            }
+
+            // ----- Reply -----
+            if (e.CommandName == "Reply")
+            {
+                TextBox txtReply = e.Item.FindControl("txtReply") as TextBox;
+                if (txtReply == null) return;
 
                 string content = txtReply.Text.Trim();
+                if (string.IsNullOrWhiteSpace(content)) return;
 
-                if (string.IsNullOrWhiteSpace(content))
+                if (IsForumPaused())
                 {
-                    ShowPopup("Please enter a reply before submitting.");
+                    ShowPopup("This forum has been paused. You can't reply right now.");
                     return;
                 }
 
-                int replyID =
-                    controller.AddReply(
-                        postID,
-                        CurrentCustomerID,
-                        content);
+                int replyID = controller.AddReply(postID, CurrentCustomerID, content);
 
                 if (replyID == 0)
                 {
-                    // Not a member (or forum is not active) — show the popup.
                     ShowPopup("You must be a member of this forum to reply.");
                     return;
                 }
@@ -601,7 +601,9 @@ namespace MarineCore.Pages.Customer
         {
             return DataAccess.CommunityViewHelper.GetInitials(name);
         }
-        protected void rptReplies_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        protected void rptReplies_ItemDataBound(
+    object sender,
+    RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType != ListItemType.Item &&
                 e.Item.ItemType != ListItemType.AlternatingItem)
@@ -610,18 +612,24 @@ namespace MarineCore.Pages.Customer
             }
 
             ForumReply reply = e.Item.DataItem as ForumReply;
+            if (reply == null) return;
 
-            if (reply == null)
+            // Set the initials literal (if you moved to Literal earlier)
+            Literal litReplyInitials = e.Item.FindControl("litReplyInitials") as Literal;
+            if (litReplyInitials != null)
             {
-                return;
+                litReplyInitials.Text = Server.HtmlEncode(
+                    DataAccess.CommunityViewHelper.GetInitials(reply.AuthorName));
             }
 
-            Literal lit = e.Item.FindControl("litReplyInitials") as Literal;
-
-            if (lit != null)
+            // Hide delete button when forum is paused
+            if (IsForumPaused())
             {
-                lit.Text = Server.HtmlEncode(
-                    DataAccess.CommunityViewHelper.GetInitials(reply.AuthorName));
+                LinkButton btnDeleteReply = e.Item.FindControl("btnDeleteReply") as LinkButton;
+                if (btnDeleteReply != null)
+                {
+                    btnDeleteReply.Visible = false;
+                }
             }
         }
         private void ShowPopup(string message)

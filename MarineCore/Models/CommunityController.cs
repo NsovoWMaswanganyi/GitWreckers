@@ -99,6 +99,10 @@ namespace MarineCore.Models
         {
             return repository.AddReply(postID, customerID, content);
         }
+        public bool IsForumActiveForPost(int postID)
+        {
+            return repository.IsForumActiveForPost(postID);
+        }
 
         public void DeletePost(
             int postID,

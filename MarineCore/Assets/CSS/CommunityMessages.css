@@ -228,40 +228,59 @@
 }
 
 .post-content {
-    margin: 18px 0;
+    
     color: #354052;
     line-height: 1.65;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+.post-content,
+.reply-content,
+.post-header,
+.reply-header,
+.post-user,
+.reply-body {
+    text-align: left;
+}
+.post-content,
+.reply-content {
+    white-space: pre-wrap;
+    margin: 10px 0; /* was 18px */
+    padding: 0;
+}
 
 .reply {
     display: flex;
     gap: 10px;
-    padding: 13px 0;
+    padding: 8px 0;
     border-top: 1px solid #edf0f2;
+}
+
+.reply-header {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 2px;
+}
+
+.reply-content {
+    margin: 2px 0 4px 0;
+    color: #4c5967;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    text-align: left;
 }
 
 .reply-body {
     flex: 1;
 }
 
-.reply-header {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
 
 .reply-header span {
     color: #8a969f;
     font-size: 0.72rem;
 }
 
-.reply-content {
-    margin: 5px 0;
-    color: #4c5967;
-    white-space: pre-wrap;
-}
 
 .reply-composer {
     display: flex;
@@ -511,9 +530,16 @@
     background: #fff;
     padding: 24px;
     border-radius: 12px;
-    max-width: 400px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    max-width: 420px;
     text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.popup-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
 }
 .paused-banner-inner {
     display: flex;
@@ -540,3 +566,11 @@
         color: #78350f;
         font-size: 14px;
     }
+.forum-card {
+    transition: transform 0.2s ease;
+}
+
+    .forum-card:hover {
+        transform: translateY(-2px);
+    }
+

@@ -991,45 +991,36 @@ namespace MarineCore.DataAccess
         // =========================================================
 
         public void DeletePost(
-            int postID,
-            int customerID,
-            bool isOwner)
+    int postID,
+    int customerID,
+    bool isOwner)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
-
             {
                 string sql = @"
-                    DELETE FROM CommunityPost
+            DELETE FROM CommunityPost
+            WHERE PostID = @PostID
+              AND
+              (
+                  CustomerID = @CustomerID
+                  OR @IsOwner = 1
+              )
+              AND EXISTS
+              (
+                  SELECT 1
+                  FROM CommunityForum f
+                  WHERE f.ForumID = CommunityPost.ForumID
+                    AND f.Status = 'active'
+              );
+        ";
 
-                    WHERE PostID = @PostID
-
-                    AND
-                    (
-                        CustomerID = @CustomerID
-                        OR @IsOwner = 1
-                    );
-                ";
-
-                using (SqlCommand command =
-                       new SqlCommand(sql, connection))
+                using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@PostID",
-                        SqlDbType.Int).Value =
-                        postID;
-
-                    command.Parameters.Add(
-                        "@CustomerID",
-                        SqlDbType.Int).Value =
-                        customerID;
-
-                    command.Parameters.Add(
-                        "@IsOwner",
-                        SqlDbType.Bit).Value =
-                        isOwner;
+                    command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
+                    command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+                    command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
 
                     connection.Open();
-
                     command.ExecuteNonQuery();
                 }
             }
@@ -1041,44 +1032,38 @@ namespace MarineCore.DataAccess
         // =========================================================
 
         public void DeleteReply(
-            int replyID,
-            int customerID,
-            bool isOwner)
+    int replyID,
+    int customerID,
+    bool isOwner)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
-                    DELETE FROM CommunityReply
+            DELETE FROM CommunityReply
+            WHERE ReplyID = @ReplyID
+              AND
+              (
+                  CustomerID = @CustomerID
+                  OR @IsOwner = 1
+              )
+              AND EXISTS
+              (
+                  SELECT 1
+                  FROM CommunityPost p
+                  INNER JOIN CommunityForum f
+                      ON f.ForumID = p.ForumID
+                  WHERE p.PostID = CommunityReply.PostID
+                    AND f.Status = 'active'
+              );
+        ";
 
-                    WHERE ReplyID = @ReplyID
-
-                    AND
-                    (
-                        CustomerID = @CustomerID
-                        OR @IsOwner = 1
-                    );
-                ";
-
-                using (SqlCommand command =
-                       new SqlCommand(sql, connection))
+                using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@ReplyID",
-                        SqlDbType.Int).Value =
-                        replyID;
-
-                    command.Parameters.Add(
-                        "@CustomerID",
-                        SqlDbType.Int).Value =
-                        customerID;
-
-                    command.Parameters.Add(
-                        "@IsOwner",
-                        SqlDbType.Bit).Value =
-                        isOwner;
+                    command.Parameters.Add("@ReplyID", SqlDbType.Int).Value = replyID;
+                    command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+                    command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
 
                     connection.Open();
-
                     command.ExecuteNonQuery();
                 }
             }
@@ -1094,28 +1079,27 @@ namespace MarineCore.DataAccess
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
-                    UPDATE CommunityPost
+            UPDATE CommunityPost
+            SET IsPinned =
+                CASE
+                    WHEN IsPinned = 1 THEN 0
+                    ELSE 1
+                END
+            WHERE PostID = @PostID
+              AND EXISTS
+              (
+                  SELECT 1
+                  FROM CommunityForum f
+                  WHERE f.ForumID = CommunityPost.ForumID
+                    AND f.Status = 'active'
+              );
+        ";
 
-                    SET IsPinned =
-                        CASE
-                            WHEN IsPinned = 1
-                            THEN 0
-                            ELSE 1
-                        END
-
-                    WHERE PostID = @PostID;
-                ";
-
-                using (SqlCommand command =
-                       new SqlCommand(sql, connection))
+                using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@PostID",
-                        SqlDbType.Int).Value =
-                        postID;
+                    command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
 
                     connection.Open();
-
                     command.ExecuteNonQuery();
                 }
             }
@@ -1412,6 +1396,32 @@ namespace MarineCore.DataAccess
             }
 
             return forums;
+        }
+        public bool IsForumActiveForPost(int postID)
+        {
+            using (SqlConnection connection = DbHelper.GetConnection())
+            {
+                string sql = @"
+            SELECT f.Status
+            FROM CommunityPost p
+            INNER JOIN CommunityForum f
+                ON f.ForumID = p.ForumID
+            WHERE p.PostID = @PostID;";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    return result != null
+                        && string.Equals(
+                            Convert.ToString(result),
+                            "active",
+                            StringComparison.OrdinalIgnoreCase);
+                }
+            }
         }
     }
 }

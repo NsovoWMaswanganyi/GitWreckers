@@ -136,7 +136,26 @@ namespace MarineCore.Pages.Admin
         }
 
 
-        protected void rptForums_ItemCommand(
+        protected void rptForums_ItemCommand(object source,RepeaterCommandEventArgs e)
+        {
+            int forumId;
+            if (!int.TryParse(
+                Convert.ToString(e.CommandArgument),
+                out forumId))
+            {
+                return;
+            }
+
+            // These commands run immediately without confirmation.
+            // Pause/Close/Delete are now triggered via the popup's Yes button.
+            if (e.CommandName == "OpenForum" ||
+                e.CommandName == "ResumeForum" ||
+                e.CommandName == "ReopenForum")
+            {
+                ExecuteForumCommand(e.CommandName, forumId);
+            }
+        }
+        /*protected void rptForums_ItemCommand(
             object source,
             RepeaterCommandEventArgs e)
         {
@@ -226,7 +245,7 @@ namespace MarineCore.Pages.Admin
 
                     break;
             }
-        }
+        }*/
 
 
         private void ShowMessage(
@@ -296,6 +315,70 @@ namespace MarineCore.Pages.Admin
                 "OpenCreateForumModal",
                 script,
                 true);
+        }
+        protected void btnConfirmYes_Click(object sender, EventArgs e)
+        {
+            string commandName = hdnCommandName.Value;
+            string commandArgument = hdnCommandArgument.Value;
+
+            // Clear the hidden fields so a refresh doesn't re-trigger
+            hdnCommandName.Value = "";
+            hdnCommandArgument.Value = "";
+
+            if (string.IsNullOrWhiteSpace(commandName) ||
+                string.IsNullOrWhiteSpace(commandArgument))
+            {
+                return;
+            }
+
+            int forumId;
+            if (!int.TryParse(commandArgument, out forumId))
+            {
+                return;
+            }
+
+            // Reuse the existing switch logic
+            ExecuteForumCommand(commandName, forumId);
+        }
+        private void ExecuteForumCommand(string commandName, int forumId)
+        {
+            switch (commandName)
+            {
+                case "OpenForum":
+                    Response.Redirect(
+                        "~/Pages/Admin/AdminForum.aspx?forumId=" + forumId);
+                    break;
+
+                case "PauseForum":
+                    communityController.SetForumStatus(
+                        forumId, "paused", CurrentCustomerID);
+                    LoadForums();
+                    break;
+
+                case "ResumeForum":
+                    communityController.SetForumStatus(
+                        forumId, "active", CurrentCustomerID);
+                    LoadForums();
+                    break;
+
+                case "CloseForum":
+                    communityController.SetForumStatus(
+                        forumId, "closed", CurrentCustomerID);
+                    LoadForums();
+                    break;
+
+                case "ReopenForum":
+                    communityController.SetForumStatus(
+                        forumId, "active", CurrentCustomerID);
+                    LoadForums();
+                    break;
+
+                case "DeleteForum":
+                    communityController.SetForumStatus(
+                        forumId, "deleted", CurrentCustomerID);
+                    LoadForums();
+                    break;
+            }
         }
     }
 }

@@ -1,7 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="AdminCommunity.aspx.cs" Inherits="MarineCore.Pages.Admin.AdminCommunity" %>
 
 <%@ Import Namespace="MarineCore.DataAccess" %>
-
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
 
     Community Management
@@ -11,6 +10,12 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
 
     Community Management
+
+</asp:Content>
+
+<asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
+
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessage.css" />
 
 </asp:Content>
 
@@ -62,23 +67,12 @@
         <div class="row g-4">
 
             <asp:Repeater
-    ID="rptForums"
-    runat="server"
-    OnItemCommand="rptForums_ItemCommand"
-    OnItemDataBound="rptForums_ItemDataBound">
+                ID="rptForums"
+                runat="server"
+                OnItemCommand="rptForums_ItemCommand"
+                OnItemDataBound="rptForums_ItemDataBound">
 
                 <ItemTemplate>
-                    <h5 class="card-title fw-bold mb-0">
-    <asp:Literal ID="litForumName" runat="server" />
-</h5>
-
-<span ID="spanStatusBadge" runat="server" class="badge">
-    <asp:Literal ID="litStatus" runat="server" />
-</span>
-
-<p class="text-muted">
-    <asp:Literal ID="litDescription" runat="server" />
-</p>
 
                     <div class="col-md-6 col-xl-4">
 
@@ -89,25 +83,18 @@
                                 <div class="d-flex justify-content-between align-items-start mb-3">
 
                                     <h5 class="card-title fw-bold mb-0">
-                                        <%# CommunityViewHelper.Encode(Eval("ForumName")) %>
+                                        <asp:Literal ID="litForumName" runat="server" />
                                     </h5>
 
-                                    <span
-                                        class='badge <%# CommunityViewHelper.GetStatusBadgeClass(
-                                            Convert.ToString(Eval("Status"))
-                                        ) %>'>
-
-                                        <%# CommunityViewHelper.Encode(Eval("Status")) %>
-
+                                    <span ID="spanStatusBadge" runat="server" class="badge">
+                                        <asp:Literal ID="litStatus" runat="server" />
                                     </span>
 
                                 </div>
 
 
                                 <p class="text-muted">
-
-                                    <%# CommunityViewHelper.Encode(Eval("Description")) %>
-
+                                    <asp:Literal ID="litDescription" runat="server" />
                                 </p>
 
 
@@ -152,7 +139,7 @@
                                         CssClass="btn btn-outline-warning btn-sm"
                                         CommandName="PauseForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick="return confirm('Pause this forum? Customers will be able to view it but will not be able to post.');">
+                                        OnClientClick='<%# "showConfirmPopup(\"PauseForum\", " + Eval("ForumID") + ", \"Pause this forum? Customers will be able to view it but will not be able to post.\"); return false;" %>'>
 
                                         Pause
 
@@ -182,7 +169,7 @@
                                         CssClass="btn btn-outline-secondary btn-sm"
                                         CommandName="CloseForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick="return confirm('Close this forum? Customers will no longer see it.');">
+                                        OnClientClick='<%# "showConfirmPopup(\"CloseForum\", " + Eval("ForumID") + ", \"Close this forum? Customers will no longer see it.\"); return false;" %>'>
 
                                         Close
 
@@ -208,7 +195,7 @@
                                         CssClass="btn btn-outline-danger btn-sm"
                                         CommandName="DeleteForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick="return confirm('Delete this forum and its posts? This cannot be undone.');">
+                                        OnClientClick='<%# "showConfirmPopup(\"DeleteForum\", " + Eval("ForumID") + ", \"Delete this forum and its posts? This cannot be undone.\"); return false;" %>'>
 
                                         Delete
 
@@ -231,7 +218,9 @@
     </div>
 
 
-    <!-- CREATE FORUM MODAL -->
+    <!-- ============================================================
+         CREATE FORUM MODAL
+         ============================================================ -->
 
     <div
         class="modal fade"
@@ -324,16 +313,68 @@
     </div>
 
 
-    <style>
+    <!-- ============================================================
+         CONFIRMATION POPUP
+         ============================================================ -->
 
-        .forum-card {
-            transition: transform 0.2s ease;
+    <asp:HiddenField ID="hdnCommandName" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument" runat="server" />
+
+    <div id="confirmOverlay" class="overlay" style="display: none;">
+        <div class="popup-box">
+            <h2>Please confirm</h2>
+
+            <asp:Label
+                ID="lblConfirmMessage"
+                runat="server"
+                Text="">
+            </asp:Label>
+
+            <div class="popup-actions">
+
+                <asp:Button
+                    ID="btnConfirmYes"
+                    runat="server"
+                    Text="Yes, continue"
+                    CssClass="functioning_button_purple"
+                    OnClientClick="fillHiddenFields();"
+                    OnClick="btnConfirmYes_Click" />
+
+                <button
+                    type="button"
+                    class="functioning_button_grey"
+                    onclick="hideConfirmPopup();">
+                    Cancel
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        var pendingCommandName = null;
+        var pendingCommandArgument = null;
+
+        function showConfirmPopup(commandName, commandArgument, message) {
+            pendingCommandName = commandName;
+            pendingCommandArgument = commandArgument;
+
+            document.getElementById('<%= lblConfirmMessage.ClientID %>').textContent = message;
+            document.getElementById('confirmOverlay').style.display = 'flex';
         }
 
-        .forum-card:hover {
-            transform: translateY(-2px);
+        function hideConfirmPopup() {
+            document.getElementById('confirmOverlay').style.display = 'none';
+            pendingCommandName = null;
+            pendingCommandArgument = null;
         }
 
-    </style>
+        function fillHiddenFields() {
+            document.getElementById('<%= hdnCommandName.ClientID %>').value = pendingCommandName || '';
+            document.getElementById('<%= hdnCommandArgument.ClientID %>').value = pendingCommandArgument || '';
+            return true;
+        }
+    </script>
 
 </asp:Content>
