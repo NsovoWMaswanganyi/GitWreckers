@@ -35,13 +35,13 @@
                 <asp:MenuItem Text="Update Docket" ToolTip="Docket Update" Value="Update Docket" Selectable="False">
                     <asp:MenuItem Text="Capture Service Notes" ToolTip="Service Notes" Value="Capture Service Notes" NavigateUrl="~/Pages/Admin/Capture_Notes.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Record Parts Used" ToolTip="Used Parts" Value="Record Parts Used" NavigateUrl="~/Pages/Admin/Record_Part_Used.aspx"></asp:MenuItem>
-                <%--</asp:MenuItem>--%>
+                </asp:MenuItem>
             </Items>
         </asp:Menu>
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <asp:Button ID="Button1" runat="server" Text="Button" PostBackUrl="~/Pages/Admin/AdminCommunity.aspx0" />
+    <asp:Button ID="Button1" runat="server" Text="Button" PostBackUrl="~/Pages/Admin/AdminCommunity.aspx" />
     <div class="services-engine-list">
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
@@ -50,7 +50,8 @@
         <ItemTemplate>
             <div class="small_div_engine_picture">
                 <p>
-                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;                                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
+                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;
+                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
 
                 </p>
 
@@ -69,7 +70,8 @@
                 <div class="selction_of_service">
                      <div class="small_div_engine_picture">
                 <p>
-                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;                                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
+                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp; 
+                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
                 </p>
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">

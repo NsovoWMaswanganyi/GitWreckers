@@ -8,7 +8,7 @@
 
 function viewDetailsForSpecificService(itemId) {
     alert("Front-end caught the ID: " + itemId);
-    window.location.href "/Pages/Admin/ServiceHistory.aspx?serviceID=" + itemId;
+    window.location.href `/Pages/Admin/ServiceHistory.aspx?serviceID=${itemId}`;
     // Return false if you want to stop the page from reloading
     return false;
 

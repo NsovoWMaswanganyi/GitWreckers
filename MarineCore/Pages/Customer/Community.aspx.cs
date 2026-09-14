@@ -205,6 +205,21 @@ namespace MarineCore.Pages.Customer
             }
 
             LoadPosts();
+            bool isPaused = string.Equals(
+    forum.Status,
+    "paused",
+    StringComparison.OrdinalIgnoreCase);
+
+            // Show/hide the paused banner
+            pnlForumPaused.Visible = isPaused;
+
+            // If paused, hide the composer and reply boxes
+            if (isPaused)
+            {
+                btnJoinForum.Visible = false;
+                btnLeaveForum.Visible = false;
+                pnlCreatePost.Visible = false;
+            }
         }
 
 
@@ -356,33 +371,26 @@ namespace MarineCore.Pages.Customer
         // CREATE POST
         // =========================================================
 
-        protected void btnPost_Click(
-            object sender,
-            EventArgs e)
+        protected void btnPost_Click(object sender, EventArgs e)
         {
-            string content =
-                txtPost.Text.Trim();
+            string content = txtPost.Text.Trim();
 
-            if (string.IsNullOrWhiteSpace(
-                content))
+            if (string.IsNullOrWhiteSpace(content))
             {
-                lblPostMessage.Text =
-                    "Please enter something before posting.";
-
+                ShowPopup("Please enter something before posting.");
                 return;
             }
 
-            controller.AddPost(
-                SelectedForumID,
-                CurrentCustomerID,
-                content);
+            int postID =controller.AddPost(SelectedForumID,CurrentCustomerID,content);
+
+            if (postID == 0)
+            {
+                ShowPopup("You must join this active forum before posting.");
+                return;
+            }
 
             txtPost.Text = "";
-
-            lblPostMessage.Text = "";
-
             LoadPosts();
-
             LoadForums();
         }
 
@@ -427,28 +435,33 @@ namespace MarineCore.Pages.Customer
             else if (e.CommandName == "Reply")
             {
                 TextBox txtReply =
-                    e.Item.FindControl(
-                        "txtReply")
-                    as TextBox;
+                    e.Item.FindControl("txtReply") as TextBox;
 
                 if (txtReply == null)
                 {
                     return;
                 }
 
-                string content =
-                    txtReply.Text.Trim();
+                string content = txtReply.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(
-                    content))
+                if (string.IsNullOrWhiteSpace(content))
                 {
+                    ShowPopup("Please enter a reply before submitting.");
                     return;
                 }
 
-                controller.AddReply(
-                    postID,
-                    CurrentCustomerID,
-                    content);
+                int replyID =
+                    controller.AddReply(
+                        postID,
+                        CurrentCustomerID,
+                        content);
+
+                if (replyID == 0)
+                {
+                    // Not a member (or forum is not active) — show the popup.
+                    ShowPopup("You must be a member of this forum to reply.");
+                    return;
+                }
 
                 LoadPosts();
             }
@@ -459,9 +472,7 @@ namespace MarineCore.Pages.Customer
         // LOAD REPLIES INTO EACH POST
         // =========================================================
 
-        protected void rptPosts_ItemDataBound(
-            object sender,
-            RepeaterItemEventArgs e)
+        protected void rptPosts_ItemDataBound(object sender,RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType !=
                     ListItemType.Item
@@ -518,11 +529,14 @@ namespace MarineCore.Pages.Customer
 
             if (btnDeletePost != null)
             {
-                btnDeletePost.Visible =
+                /*btnDeletePost.Visible =
                     post.CustomerID ==
                         CurrentCustomerID
                     ||
-                    IsOwner;
+                    IsOwner;*/
+                btnDeletePost.Visible =
+                    (post.CustomerID == CurrentCustomerID || IsOwner)
+                    && !IsForumPaused();
             }
             Literal litPostInitials = e.Item.FindControl("litPostInitials") as Literal;
 
@@ -530,6 +544,25 @@ namespace MarineCore.Pages.Customer
             {
                 litPostInitials.Text = Server.HtmlEncode(
                     DataAccess.CommunityViewHelper.GetInitials(post.AuthorName));
+            }
+            
+
+            // ---- disable reply box if forum is paused ----
+            if (IsForumPaused())
+            {
+                TextBox txtReply = e.Item.FindControl("txtReply") as TextBox;
+                if (txtReply != null)
+                {
+                    txtReply.Enabled = false;
+                    txtReply.Attributes["placeholder"] =
+                        "This forum is paused. Replies are disabled.";
+                }
+
+                Button btnReply = e.Item.FindControl("btnReply") as Button;
+                if (btnReply != null)
+                {
+                    btnReply.Enabled = false;
+                }
             }
         }
 
@@ -591,6 +624,44 @@ namespace MarineCore.Pages.Customer
                     DataAccess.CommunityViewHelper.GetInitials(reply.AuthorName));
             }
         }
+        private void ShowPopup(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            string script = @"
+        (function () {
+            var overlay = document.getElementById('popupOverlay');
+            if (overlay) { overlay.style.display = 'flex'; }
+        })();
+    ";
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "ShowPopup_" + Guid.NewGuid().ToString("N"),
+                script,
+                true);
+        }
+        protected void BtnClose_Click(object sender, EventArgs e)
+        {
+            string script = @"
+        (function () {
+            var overlay = document.getElementById('popupOverlay');
+            if (overlay) { overlay.style.display = 'none'; }
+        })();
+    ";
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "HidePopup",
+                script,
+                true);
+        }
+        private bool IsForumPaused()
+        {
+            return ViewState["ForumIsPaused"] != null
+                && (bool)ViewState["ForumIsPaused"];
+        }
 
     }
+
 }

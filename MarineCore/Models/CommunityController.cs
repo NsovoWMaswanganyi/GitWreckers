@@ -90,27 +90,14 @@ namespace MarineCore.Models
                 postID);
         }
 
-        public int AddPost(
-            int forumID,
-            int customerID,
-            string content)
+        public int AddPost(int forumID, int customerID, string content)
         {
-            return repository.AddPost(
-                forumID,
-                customerID,
-                content,
-                null);
+            return repository.AddPost(forumID, customerID, content, null);
         }
 
-        public int AddReply(
-            int postID,
-            int customerID,
-            string content)
+        public int AddReply(int postID, int customerID, string content)
         {
-            return repository.AddReply(
-                postID,
-                customerID,
-                content);
+            return repository.AddReply(postID, customerID, content);
         }
 
         public void DeletePost(

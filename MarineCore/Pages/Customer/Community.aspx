@@ -243,6 +243,25 @@
                         </div>
 
                     </div>
+                    <asp:Panel
+    ID="pnlForumPaused"
+    runat="server"
+    CssClass="community-card mb-4 paused-banner"
+    Visible="false">
+
+    <div class="paused-banner-inner">
+        <i class="bi bi-pause-circle-fill"></i>
+        <div>
+            <strong>This forum is paused</strong>
+            <p>
+                An administrator has paused this forum.
+                You can read existing posts, but new posts and replies
+                are disabled until it is resumed.
+            </p>
+        </div>
+    </div>
+
+</asp:Panel>
 
 
                     <!-- POST CREATION -->
@@ -558,6 +577,20 @@
         </div>
 
     </div>
+    <!-- The Popup Overlay (Hidden by default) -->
+<div id="popupOverlay" class="overlay">
+  <div class="popup-box">
+    <h2>Notice</h2>
+       <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+
+      <!-- The Spinner Container (Hidden by default via inline CSS) -->
+<div id="loadingContainer" style="display: none; margin-top: 15px;">
+    <div class="loader-circle"></div>
+    <span>Loading data...</span>
+</div><br />
+   <asp:Button ID="BtnClose" runat="server" Text="Close" CssClass="functioning_button_purple" OnClick="BtnClose_Click"/>
+  </div>
+</div>
 
 
     <script>

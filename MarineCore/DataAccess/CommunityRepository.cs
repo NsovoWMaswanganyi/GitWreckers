@@ -70,7 +70,7 @@ namespace MarineCore.DataAccess
                     INNER JOIN Customer c
                         ON c.customerID = f.CreatedBy
 
-                    WHERE f.Status <> 'deleted'
+                    WHERE f.Status <> 'deleted' AND f.Status <> 'closed'
 
                     ORDER BY f.CreatedAt DESC;
                 ";
@@ -203,7 +203,8 @@ namespace MarineCore.DataAccess
                         ON c.customerID = f.CreatedBy
 
                     WHERE f.ForumID = @ForumID
-                      AND f.Status <> 'deleted';
+  AND f.Status <> 'deleted'
+  AND f.Status <> 'closed';
                 ";
 
                 using (SqlCommand command =
@@ -839,8 +840,8 @@ namespace MarineCore.DataAccess
 
                     if (result == null)
                     {
-                        throw new InvalidOperationException(
-                            "You must join an active forum before posting.");
+                        return 0;//You must join an active forum before posting.
+                       
                     }
 
                     return Convert.ToInt32(result);
@@ -877,15 +878,18 @@ namespace MarineCore.DataAccess
                         @Content
 
                     WHERE EXISTS
-                    (
-                        SELECT 1
-                        FROM CommunityPost p
-                        INNER JOIN CommunityForumMember fm
-                            ON fm.ForumID = p.ForumID
+(
+    SELECT 1
+    FROM CommunityPost p
+    INNER JOIN CommunityForumMember fm
+        ON fm.ForumID = p.ForumID
+    INNER JOIN CommunityForum f
+        ON f.ForumID = p.ForumID
 
-                        WHERE p.PostID = @PostID
-                          AND fm.CustomerID = @CustomerID
-                    );
+    WHERE p.PostID = @PostID
+      AND fm.CustomerID = @CustomerID
+      AND f.Status = 'active'
+);
                 ";
 
                 using (SqlCommand command =
@@ -913,8 +917,7 @@ namespace MarineCore.DataAccess
 
                     if (result == null)
                     {
-                        throw new InvalidOperationException(
-                            "You must be a member of this forum to reply.");
+                        return 0;//You must be a member of this forum to reply.
                     }
 
                     return Convert.ToInt32(result);
