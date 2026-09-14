@@ -1,15 +1,7 @@
-﻿using MarineCore.Pages.Admin;
-using MigraDoc.DocumentObjectModel.Shapes.Charts;
-using PdfSharp.Charting;
-using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Web.Http.Results;
-using System.Web.Services.Description;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
@@ -114,6 +106,30 @@ namespace MarineCore.Models
                 }
             }
         }
+        // =====================================
+        // COMMUNIT FORUM 
+        // =====================================
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         // =====================================
         // SERVICE
         // =====================================

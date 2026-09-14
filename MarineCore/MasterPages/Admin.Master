@@ -16,13 +16,6 @@
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Services.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Open_Docket.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Notification_Sample.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Record_Parts_Used.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Invoice.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/AdminMaster.css"/>
 </head>
 
@@ -112,6 +105,6 @@
 
     </form>
 <script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
-
+    <script src="<%= ResolveUrl("~/Assets/JS/bootstrap.bundle.min.js") %>"></script>
 </body>
 </html>

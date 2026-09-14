@@ -5,6 +5,9 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Services
 </asp:Content>
+<asp:Content ID="Content6" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Services.css"/>  
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="admin-toolbar admin-toolbar--services">
         <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
@@ -32,12 +35,13 @@
                 <asp:MenuItem Text="Update Docket" ToolTip="Docket Update" Value="Update Docket" Selectable="False">
                     <asp:MenuItem Text="Capture Service Notes" ToolTip="Service Notes" Value="Capture Service Notes" NavigateUrl="~/Pages/Admin/Capture_Notes.aspx"></asp:MenuItem>
                     <asp:MenuItem Text="Record Parts Used" ToolTip="Used Parts" Value="Record Parts Used" NavigateUrl="~/Pages/Admin/Record_Part_Used.aspx"></asp:MenuItem>
-                </asp:MenuItem>
+                <%--</asp:MenuItem>--%>
             </Items>
         </asp:Menu>
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
+    <asp:Button ID="Button1" runat="server" Text="Button" PostBackUrl="~/Pages/Admin/AdminCommunity.aspx0" />
     <div class="services-engine-list">
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>

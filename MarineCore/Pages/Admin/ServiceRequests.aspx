@@ -7,6 +7,9 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Service Requests
 </asp:Content>
+<asp:Content ID="Content6" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="input-group mb-3 shadow-sm rounded-pill overflow-hidden search-bar">
    <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>

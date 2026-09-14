@@ -1,0 +1,499 @@
+﻿.community-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.community-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.community-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #52606d;
+    background: #f4f6f8;
+    font-weight: 600;
+}
+
+.community-tab:hover {
+    color: #1f3042;
+    background: #e9edf1;
+}
+
+.community-tab.active {
+    background: #1f3042;
+    color: white;
+}
+
+.community-card {
+    background: white;
+    border: 1px solid #e5e9ed;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.community-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.small-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #7b8794;
+    margin-bottom: 3px;
+}
+
+.community-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.forum-list-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 10px;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+}
+
+.forum-list-item:hover {
+    background: #f5f7f9;
+}
+
+.forum-list-item-active {
+    background: #eef7fa;
+}
+
+.forum-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #e9f3f6;
+    font-size: 1.1rem;
+}
+
+.forum-list-content {
+    min-width: 0;
+}
+
+.forum-name {
+    display: block;
+    color: #1f3042;
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.forum-description {
+    color: #687684;
+    font-size: 0.86rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forum-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+    color: #8a969f;
+    font-size: 0.75rem;
+}
+
+.forum-meta span {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.empty-community,
+.empty-message {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7b8794;
+}
+
+.empty-community i,
+.empty-message i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.empty-community h3,
+.empty-message h3 {
+    color: #1f3042;
+}
+
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.forum-header h2 {
+    margin: 0;
+    color: #1f3042;
+}
+
+.forum-header p {
+    color: #687684;
+    margin-top: 6px;
+}
+
+.forum-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.post-composer {
+    display: flex;
+    gap: 12px;
+}
+
+.composer-body {
+    flex: 1;
+}
+
+.composer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #1f3042;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 0.7rem;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-time {
+    color: #8a969f;
+    font-size: 0.75rem;
+    margin-top: 2px;
+}
+
+.post-content {
+    margin: 18px 0;
+    color: #354052;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reply {
+    display: flex;
+    gap: 10px;
+    padding: 13px 0;
+    border-top: 1px solid #edf0f2;
+}
+
+.reply-body {
+    flex: 1;
+}
+
+.reply-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.reply-header span {
+    color: #8a969f;
+    font-size: 0.72rem;
+}
+
+.reply-content {
+    margin: 5px 0;
+    color: #4c5967;
+    white-space: pre-wrap;
+}
+
+.reply-composer {
+    display: flex;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #edf0f2;
+}
+
+.reply-composer .form-control {
+    flex: 1;
+}
+
+
+/* ============================================================
+   MESSAGES
+   ============================================================ */
+
+.message-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 620px;
+    background: white;
+    border: 1px solid #e5e9ed;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.message-contacts {
+    border-right: 1px solid #e5e9ed;
+    background: #fafbfc;
+}
+
+.message-panel-header {
+    padding: 20px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.contact-item {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    padding: 14px;
+    border: 0;
+    border-bottom: 1px solid #edf0f2;
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+    color: #1f3042;
+}
+
+.contact-item:hover {
+    background: #f0f4f6;
+}
+
+.contact-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-details strong {
+    font-size: 0.9rem;
+}
+
+.contact-details span {
+    font-size: 0.78rem;
+    color: #77838f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.contact-details small {
+    font-size: 0.68rem;
+    color: #9aa4ac;
+    margin-top: 3px;
+}
+
+.message-conversation {
+    min-width: 0;
+}
+
+.conversation-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.conversation-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.conversation-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.conversation-user strong {
+    display: block;
+}
+
+.conversation-user span {
+    color: #8a969f;
+    font-size: 0.75rem;
+}
+
+.message-list {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 470px;
+    max-height: 520px;
+    background: #f8fafb;
+}
+
+.message-row {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.message-row.mine {
+    justify-content: flex-end;
+}
+
+.message-row.theirs {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 72%;
+    padding: 10px 14px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+.message-row.mine .message-bubble {
+    background: #1f3042;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-row.theirs .message-bubble {
+    background: white;
+    color: #354052;
+    border: 1px solid #e1e6ea;
+    border-bottom-left-radius: 4px;
+}
+
+.message-text {
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.message-time {
+    margin-top: 4px;
+    font-size: 0.65rem;
+    opacity: 0.65;
+    text-align: right;
+}
+
+.message-composer {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e5e9ed;
+    background: white;
+}
+
+.message-composer .form-control {
+    resize: none;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .message-container {
+        grid-template-columns: 1fr;
+    }
+
+    .message-contacts {
+        border-right: 0;
+        border-bottom: 1px solid #e5e9ed;
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .forum-header {
+        flex-direction: column;
+    }
+
+    .forum-header-actions {
+        width: 100%;
+    }
+
+    .forum-header-actions .btn {
+        flex: 1;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .community-card {
+        padding: 14px;
+    }
+
+    .message-container {
+        border-radius: 10px;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+
+    .reply-composer {
+        flex-direction: column;
+    }
+
+    .post-header {
+        gap: 10px;
+    }
+
+    .post-actions {
+        display: flex;
+    }
+}

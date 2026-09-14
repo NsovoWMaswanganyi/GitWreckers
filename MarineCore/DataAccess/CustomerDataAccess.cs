@@ -1,8 +1,12 @@
+using MarineCore.MasterPages;
 using MarineCore.Models;
 using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using CustomerModel = MarineCore.Models.Customer;
+
+
 
 namespace MarineCore.DataAccess
 {
@@ -13,12 +17,12 @@ namespace MarineCore.DataAccess
     /// </summary>
     public class CustomerDataAccess
     {
-        public Customer AuthenticateCustomer(string emailAddress, string password)
+        public CustomerModel AuthenticateCustomer(string emailAddress, string password)
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
                        cellphoneNo, emailAddress, isInactive, dateFlaggedInactive,
-                       ISNULL(portalAccess, 1) AS portalAccess
+                       ISNULL(portalAccess, 1) AS portalAccess, UserRole
                 FROM Customer
                 WHERE emailAddress = @EmailAddress
                   AND password = @Password";
@@ -62,12 +66,12 @@ namespace MarineCore.DataAccess
             }
         }
 
-        public Customer GetCustomerById(int customerId)
+        public CustomerModel GetCustomerById(int customerId)
         {
             const string query = @"
                 SELECT customerID, customerFname, customerLname, physicalAddress,
                        cellphoneNo, emailAddress, isInactive, dateFlaggedInactive,
-                       ISNULL(portalAccess, 1) AS portalAccess
+                       ISNULL(portalAccess, 1) AS portalAccess, UserRole
                 FROM Customer
                 WHERE customerID = @CustomerID";
 
@@ -86,9 +90,9 @@ namespace MarineCore.DataAccess
             return null;
         }
 
-        private static Customer MapCustomer(SqlDataReader reader)
+        private static CustomerModel MapCustomer(SqlDataReader reader)
         {
-            return new Customer
+            return new CustomerModel
             {
                 CustomerID = Convert.ToInt32(reader["customerID"]),
                 CustomerFname = reader["customerFname"].ToString(),
@@ -100,7 +104,9 @@ namespace MarineCore.DataAccess
                 DateFlaggedInactive = reader["dateFlaggedInactive"] == DBNull.Value
                     ? (DateTime?)null
                     : Convert.ToDateTime(reader["dateFlaggedInactive"]),
-                PortalAccess = reader["portalAccess"] == DBNull.Value || Convert.ToBoolean(reader["portalAccess"])
+                PortalAccess = reader["portalAccess"] == DBNull.Value || Convert.ToBoolean(reader["portalAccess"]),
+                UserRole = reader.GetOrdinal("UserRole") >= 0 && reader["UserRole"] != DBNull.Value ? Convert.ToString(reader["UserRole"]) : null
+
             };
         }
         public DataTable getAllCustomers()
