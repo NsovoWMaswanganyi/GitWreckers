@@ -205,6 +205,7 @@ namespace MarineCore.Pages.Customer
             }
 
             LoadPosts();
+            LoadAnnouncements();
             bool isPaused = string.Equals(
     forum.Status,
     "paused",
@@ -681,6 +682,13 @@ namespace MarineCore.Pages.Customer
             }
 
             return s.Trim('\n', ' ', '\t');
+        }
+        private void LoadAnnouncements()
+        {
+            rptAnnouncements.DataSource =
+                controller.GetAnnouncements(SelectedForumID);
+
+            rptAnnouncements.DataBind();
         }
 
     }

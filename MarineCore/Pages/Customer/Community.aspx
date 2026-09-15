@@ -7,13 +7,6 @@
     Community
 
 </asp:Content>
-<asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
-
-        <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessage.css" />
-
-
-</asp:Content>
-
 
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
 
@@ -320,7 +313,58 @@
 
                     </asp:Panel>
 
+                    <!-- ANNOUNCEMENTS -->
 
+<asp:Repeater
+    ID="rptAnnouncements"
+    runat="server">
+
+    <ItemTemplate>
+
+        <div class="community-card announcement-card mb-3">
+
+            <div class="post-header">
+
+                <div class="post-user">
+
+                    <div class="avatar avatar-announcement">
+                        <i class="bi bi-megaphone-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            <%# Server.HtmlEncode(
+                                Convert.ToString(Eval("AuthorName"))) %>
+                        </strong>
+
+                        <div class="post-time">
+
+                            <span class="announcement-tag">Announcement</span>
+
+                            <%# Eval("CreatedAt",
+                                "{0:dd MMM yyyy HH:mm}") %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="post-content">
+
+                <%# Server.HtmlEncode(
+                    Convert.ToString(Eval("Content"))) %>
+
+            </div>
+
+        </div>
+
+    </ItemTemplate>
+
+</asp:Repeater>
                     <!-- POSTS -->
 
                     <asp:Repeater

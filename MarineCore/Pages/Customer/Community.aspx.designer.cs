@@ -141,6 +141,15 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Button btnPost;
 
         /// <summary>
+        /// rptAnnouncements control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptAnnouncements;
+
+        /// <summary>
         /// rptPosts control.
         /// </summary>
         /// <remarks>

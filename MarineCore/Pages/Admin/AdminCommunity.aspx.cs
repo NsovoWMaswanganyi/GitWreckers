@@ -345,8 +345,9 @@ namespace MarineCore.Pages.Admin
             switch (commandName)
             {
                 case "OpenForum":
+
                     Response.Redirect(
-                        "~/Pages/Admin/AdminForum.aspx?forumId=" + forumId);
+                        "~/Pages/Admin/AdminForum.aspx?forumID=" + forumId);
                     break;
 
                 case "PauseForum":

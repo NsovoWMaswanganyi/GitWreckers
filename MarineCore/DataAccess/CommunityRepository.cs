@@ -204,7 +204,10 @@ namespace MarineCore.DataAccess
 
                     WHERE f.ForumID = @ForumID
   AND f.Status <> 'deleted'
-  AND f.Status <> 'closed';
+  AND (
+        @IsOwner = 1
+        OR f.Status <> 'closed'
+      );
                 ";
 
                 using (SqlCommand command =
@@ -218,6 +221,9 @@ namespace MarineCore.DataAccess
                         "@CustomerID",
                         SqlDbType.Int).Value = customerID;
 
+                    command.Parameters.Add(
+    "@IsOwner",
+    SqlDbType.Bit).Value = isOwner;
                     connection.Open();
 
                     using (SqlDataReader reader =
@@ -855,69 +861,80 @@ namespace MarineCore.DataAccess
         // =========================================================
 
         public int AddReply(
-            int postID,
-            int customerID,
-            string content)
+    int postID,
+    int customerID,
+    bool isOwner,
+    string content)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
-
             {
                 string sql = @"
-                    INSERT INTO CommunityReply
-                    (
-                        PostID,
-                        CustomerID,
-                        Content
-                    )
+            INSERT INTO CommunityReply
+            (
+                PostID,
+                CustomerID,
+                Content
+            )
 
-                    OUTPUT INSERTED.ReplyID
+            OUTPUT INSERTED.ReplyID
 
-                    SELECT
-                        @PostID,
-                        @CustomerID,
-                        @Content
+            SELECT
+                @PostID,
+                @CustomerID,
+                @Content
 
-                    WHERE EXISTS
-(
-    SELECT 1
-    FROM CommunityPost p
-    INNER JOIN CommunityForumMember fm
-        ON fm.ForumID = p.ForumID
-    INNER JOIN CommunityForum f
-        ON f.ForumID = p.ForumID
+            WHERE EXISTS
+            (
+                SELECT 1
+                FROM CommunityPost p
+                INNER JOIN CommunityForum f
+                    ON f.ForumID = p.ForumID
 
-    WHERE p.PostID = @PostID
-      AND fm.CustomerID = @CustomerID
-      AND f.Status = 'active'
-);
-                ";
+                WHERE p.PostID = @PostID
+                  AND
+                  (
+                      @IsOwner = 1
+                      OR f.Status = 'active'
+                  )
+                  AND
+                  (
+                      @IsOwner = 1
+                      OR EXISTS
+                      (
+                          SELECT 1
+                          FROM CommunityForumMember fm
+                          WHERE fm.ForumID = f.ForumID
+                            AND fm.CustomerID = @CustomerID
+                      )
+                  )
+            );
+        ";
 
-                using (SqlCommand command =
-                       new SqlCommand(sql, connection))
+                using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add(
                         "@PostID",
-                        SqlDbType.Int).Value =
-                        postID;
+                        SqlDbType.Int).Value = postID;
 
                     command.Parameters.Add(
                         "@CustomerID",
-                        SqlDbType.Int).Value =
-                        customerID;
+                        SqlDbType.Int).Value = customerID;
+
+                    command.Parameters.Add(
+                        "@IsOwner",
+                        SqlDbType.Bit).Value = isOwner;
 
                     command.Parameters.Add(
                         "@Content",
-                        SqlDbType.NVarChar).Value =
-                        content;
+                        SqlDbType.NVarChar).Value = content;
 
                     connection.Open();
 
-                    object result =
-                        command.ExecuteScalar();
+                    object result = command.ExecuteScalar();
 
-                    if (result == null)
+                    if (result == null || result == DBNull.Value)
                     {
-                        return 0;//You must be a member of this forum to reply.
+                        return 0;
                     }
 
                     return Convert.ToInt32(result);

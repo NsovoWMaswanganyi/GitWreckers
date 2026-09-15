@@ -95,9 +95,31 @@ namespace MarineCore.Models
             return repository.AddPost(forumID, customerID, content, null);
         }
 
-        public int AddReply(int postID, int customerID, string content)
+        // For customers (existing behaviour preserved)
+        public int AddReply(
+            int postID,
+            int customerID,
+            string content)
         {
-            return repository.AddReply(postID, customerID, content);
+            return repository.AddReply(
+                postID,
+                customerID,
+                false,       // not an owner
+                content);
+        }
+
+
+        // For admins/owners
+        public int AddReplyAsOwner(
+            int postID,
+            int customerID,
+            string content)
+        {
+            return repository.AddReply(
+                postID,
+                customerID,
+                true,        // owner
+                content);
         }
         public bool IsForumActiveForPost(int postID)
         {
@@ -149,6 +171,29 @@ namespace MarineCore.Models
             int customerID)
         {
             repository.ChangeForumStatus(forumID, status);
+        }
+        public int AddAnnouncement(
+    int forumID,
+    int customerID,
+    string content)
+        {
+            return repository.AddAnnouncement(
+                forumID,
+                customerID,
+                content,
+                null);
+        }
+
+
+        public void DeleteAnnouncement(
+            int announcementID,
+            int customerID,
+            bool isOwner)
+        {
+            repository.DeleteAnnouncement(
+                announcementID,
+                customerID,
+                isOwner);
         }
 
     }

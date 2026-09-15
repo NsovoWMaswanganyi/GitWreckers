@@ -4605,6 +4605,7 @@
     <Content Include="packages\Newtonsoft.Json.13.0.3\packageIcon.png" />
     <Content Include="Pages\Admin\AdminCommunity.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
+    <Content Include="Pages\Admin\AdminForum.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\ExportInvoice.aspx" />
@@ -4730,6 +4731,13 @@
     </Compile>
     <Compile Include="Pages\Admin\AdminDashboard.aspx.designer.cs">
       <DependentUpon>AdminDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminForum.aspx.cs">
+      <DependentUpon>AdminForum.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminForum.aspx.designer.cs">
+      <DependentUpon>AdminForum.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Capture_Notes.aspx.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>
