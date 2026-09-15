@@ -388,7 +388,7 @@ namespace MarineCore.Pages.Customer
                 ShowPopup("You must join this active forum before posting.");
                 return;
             }
-
+            NormalizePostContent(txtPost.Text);
             txtPost.Text = "";
             LoadPosts();
             LoadForums();
@@ -668,6 +668,19 @@ namespace MarineCore.Pages.Customer
         {
             return ViewState["ForumIsPaused"] != null
                 && (bool)ViewState["ForumIsPaused"];
+        }
+        private static string NormalizePostContent(string raw)
+        {
+            if (string.IsNullOrEmpty(raw)) return "";
+
+            string s = raw.Replace("\r\n", "\n").Replace("\r", "\n");
+
+            while (s.Contains("\n\n\n"))
+            {
+                s = s.Replace("\n\n\n", "\n\n");
+            }
+
+            return s.Trim('\n', ' ', '\t');
         }
 
     }

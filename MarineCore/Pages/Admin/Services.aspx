@@ -41,7 +41,6 @@
     </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-    <asp:Button ID="Button1" runat="server" Text="Button" PostBackUrl="~/Pages/Admin/AdminCommunity.aspx" />
     <div class="services-engine-list">
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
                 <LayoutTemplate>
@@ -51,7 +50,7 @@
             <div class="small_div_engine_picture">
                 <p>
                     <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("serviceID") +"  |  "+Eval("engineSerialNo")  %></span> &emsp;
-                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
+                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%#GetStatusCssClass(Eval("serviceStatus").ToString())%>'></asp:Label>
 
                 </p>
 

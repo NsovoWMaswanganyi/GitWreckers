@@ -62,6 +62,7 @@
                         <a href="<%= ResolveUrl("~/Pages/Admin/Invoices.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
                         <a href="<%= ResolveUrl("~/Pages/Admin/Parts.aspx") %>"><i class="bi bi-box-seam"></i><span>Parts</span></a>
                         <a href="<%= ResolveUrl("~/Pages/Admin/ServiceRequests.aspx") %>"><i class="bi bi-clipboard-check"></i><span>Service requests</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/AdminCommunity.aspx") %>"><i class="bi bi-chat-left-text"></i><span>Community</span></a>
                     </nav>
                     <div class="admin-actions">
                         <div class="admin-search">

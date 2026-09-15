@@ -7,6 +7,12 @@
     Community
 
 </asp:Content>
+<asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
+
+        <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessage.css" />
+
+
+</asp:Content>
 
 
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
@@ -410,64 +416,55 @@
     OnItemCommand="rptReplies_ItemCommand"
     OnItemDataBound="rptReplies_ItemDataBound">
 
-                                    <ItemTemplate>
+                                   <ItemTemplate>
 
-                                        <div class="reply">
+    <div class="reply">
 
-                                            <div class="avatar avatar-small">
+        <div class="avatar avatar-small">
+            <asp:Literal ID="litReplyInitials" runat="server" />
+        </div>
 
-                                                <%# CommunityViewHelper.GetInitials(
-                                                    Convert.ToString(
-                                                        Eval("AuthorName"))) %>
+        <div class="reply-body">
 
-                                            </div>
+            <!-- NEW: Delete moved into the header row -->
+            <div class="reply-header">
 
+                <strong>
+                    <%# Server.HtmlEncode(
+                        Convert.ToString(Eval("AuthorName"))) %>
+                </strong>
 
-                                            <div class="reply-body">
+                <span>
+                    <%# Eval("CreatedAt",
+                        "{0:dd MMM yyyy HH:mm}") %>
+                </span>
 
-                                                <div class="reply-header">
+                <asp:LinkButton
+                    ID="btnDeleteReply"
+                    runat="server"
+                    CommandName="DeleteReply"
+                    CommandArgument='<%# Eval("ReplyID") %>'
+                    CssClass="reply-delete-link"
+                    OnClientClick="return confirm('Delete this reply?');">
 
-                                                    <strong>
-                                                        <%# Server.HtmlEncode(
-                                                            Convert.ToString(
-                                                                Eval("AuthorName"))) %>
-                                                    </strong>
+                    Delete
 
-                                                    <span>
-                                                        <%# Eval(
-                                                            "CreatedAt",
-                                                            "{0:dd MMM yyyy HH:mm}") %>
-                                                    </span>
+                </asp:LinkButton>
 
-                                                </div>
+            </div>
 
+            <div class="reply-content">
 
-                                                <div class="reply-content">
+                <%# Server.HtmlEncode(
+                    Convert.ToString(Eval("Content"))) %>
 
-                                                    <%# Server.HtmlEncode(
-                                                        Convert.ToString(
-                                                            Eval("Content"))) %>
+            </div>
 
-                                                </div>
+        </div>
 
+    </div>
 
-                                                <asp:LinkButton
-                                                    ID="btnDeleteReply"
-                                                    runat="server"
-                                                    CommandName="DeleteReply"
-                                                    CommandArgument='<%# Eval("ReplyID") %>'
-                                                    CssClass="btn btn-link btn-sm text-danger p-0"
-                                                    >
-
-                                                    Delete
-
-                                                </asp:LinkButton>
-
-                                            </div>
-
-                                        </div>
-
-                                    </ItemTemplate>
+</ItemTemplate>
 
                                 </asp:Repeater>
 
