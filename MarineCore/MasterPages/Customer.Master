@@ -15,7 +15,7 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
     <link href="~/Assets/CSS/CustomerMaster.css" rel="stylesheet" type="text/css" />
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessage.css" />
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessages.css" />
     
 </head>
 

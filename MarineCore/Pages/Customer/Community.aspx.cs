@@ -1,11 +1,10 @@
-﻿using MarineCore.Models;
+﻿using MarineCore.DataAccess;
+using MarineCore.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-
 
 namespace MarineCore.Pages.Customer
 {
@@ -16,77 +15,79 @@ namespace MarineCore.Pages.Customer
 
 
         // =========================================================
-        // CURRENT CUSTOMER
+        // SESSION HELPERS
         // =========================================================
 
         private int CurrentCustomerID
         {
             get
             {
-                int customerID;
-
-                if (!int.TryParse(
-                    Convert.ToString(
-                        Session["CustomerID"]),
-                    out customerID))
-                {
-                    return 0;
-                }
-
-                return customerID;
+                int id;
+                return int.TryParse(
+                    Convert.ToString(Session["CustomerID"]), out id)
+                    ? id : 0;
             }
         }
 
-
-        // =========================================================
-        // OWNER / ADMIN
-        // =========================================================
 
         private bool IsOwner
         {
             get
             {
-                string role =
-                    Convert.ToString(
-                        Session["UserRole"]);
-
-                return role.Equals(
-                           "Admin",
-                           StringComparison.OrdinalIgnoreCase)
-                       ||
-                       role.Equals(
-                           "Owner",
-                           StringComparison.OrdinalIgnoreCase);
+                string role = Convert.ToString(Session["UserRole"]);
+                return role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+                    || role.Equals("Owner", StringComparison.OrdinalIgnoreCase);
             }
         }
 
-
-        // =========================================================
-        // SELECTED FORUM
-        // =========================================================
 
         private int SelectedForumID
         {
             get
             {
-                int forumID;
-
-                if (!int.TryParse(
-                    Convert.ToString(
-                        ViewState["SelectedForumID"]),
-                    out forumID))
-                {
-                    return 0;
-                }
-
-                return forumID;
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["SelectedForumID"]), out id)
+                    ? id : 0;
             }
+            set { ViewState["SelectedForumID"] = value; }
+        }
 
-            set
+
+        private bool IsPaused
+        {
+            get
             {
-                ViewState["SelectedForumID"] =
-                    value;
+                return ViewState["ForumIsPaused"] != null
+                    && (bool)ViewState["ForumIsPaused"];
             }
+            set { ViewState["ForumIsPaused"] = value; }
+        }
+
+
+        private int EditingPostID
+        {
+            get
+            {
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["EditingPostID"]), out id)
+                    ? id : 0;
+            }
+            set { ViewState["EditingPostID"] = value; }
+        }
+
+
+        private int EditingReplyID
+        {
+            get
+            {
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["EditingReplyID"]), out id)
+                    ? id : 0;
+            }
+            set { ViewState["EditingReplyID"] = value; }
         }
 
 
@@ -98,9 +99,7 @@ namespace MarineCore.Pages.Customer
         {
             if (CurrentCustomerID == 0)
             {
-                Response.Redirect(
-                    "~/Pages/Authentication/Login.aspx");
-
+                Response.Redirect("~/Pages/Authentication/Login.aspx");
                 return;
             }
 
@@ -113,11 +112,8 @@ namespace MarineCore.Pages.Customer
             {
                 LoadForums();
 
-                string forum = Request.QueryString["forumID"];
-
                 int forumID;
-
-                if (int.TryParse(forum, out forumID))
+                if (int.TryParse(Request.QueryString["forumID"], out forumID))
                 {
                     SelectForum(forumID);
                 }
@@ -126,245 +122,182 @@ namespace MarineCore.Pages.Customer
 
 
         // =========================================================
-        // LOAD FORUMS
+        // LOADING
         // =========================================================
 
         private void LoadForums()
         {
-            List<Forum> forums =
-                controller.GetForums(
-                    CurrentCustomerID,
-                    IsOwner);
-
-            rptForums.DataSource = forums;
-
+            rptForums.DataSource = controller.GetForums(CurrentCustomerID, IsOwner);
             rptForums.DataBind();
         }
 
 
-        // =========================================================
-        // SELECT FORUM
-        // =========================================================
-
-        private void SelectForum(
-            int forumID)
+        private void LoadAnnouncements()
         {
-            Forum forum =
-                controller.GetForum(
-                    forumID,
-                    CurrentCustomerID,
-                    IsOwner);
+            if (SelectedForumID == 0) return;
+
+            rptAnnouncements.DataSource =
+                controller.GetAnnouncements(SelectedForumID);
+
+            rptAnnouncements.DataBind();
+        }
+
+
+        private void LoadPosts()
+        {
+            if (SelectedForumID == 0) return;
+
+            rptPosts.DataSource = controller.GetPosts(SelectedForumID);
+            rptPosts.DataBind();
+        }
+
+
+        private void SelectForum(int forumID)
+        {
+            Forum forum = controller.GetForum(forumID, CurrentCustomerID, IsOwner);
 
             if (forum == null)
             {
                 pnlNoForum.Visible = true;
-
                 pnlForum.Visible = false;
-
                 return;
             }
 
             SelectedForumID = forumID;
 
             pnlNoForum.Visible = false;
-
             pnlForum.Visible = true;
 
-            lblForumName.Text =
-                Server.HtmlEncode(
-                    forum.ForumName);
+            lblForumName.Text = Server.HtmlEncode(forum.ForumName);
+            lblForumDescription.Text = Server.HtmlEncode(forum.Description ?? "");
 
-            lblForumDescription.Text =
-                Server.HtmlEncode(
-                    forum.Description ?? "");
-
-            bool isMember =
-                forum.IsMember;
-
-            btnJoinForum.Visible =
-                !isMember;
-
-            btnLeaveForum.Visible =
-                isMember;
-
-            pnlCreatePost.Visible =
-                isMember;
-
-            string customerName =
-                Convert.ToString(
-                    Session["CustomerName"]);
-
-            if (!string.IsNullOrWhiteSpace(
-                customerName))
-            {
-                lblComposerInitial.Text =
-                    customerName.Substring(
-                        0,
-                        1)
-                    .ToUpper();
-            }
-
-            LoadPosts();
-            LoadAnnouncements();
+            bool isMember = forum.IsMember;
             bool isPaused = string.Equals(
-    forum.Status,
-    "paused",
-    StringComparison.OrdinalIgnoreCase);
+                forum.Status, "paused", StringComparison.OrdinalIgnoreCase);
 
-            // Show/hide the paused banner
+            IsPaused = isPaused;
+
+            btnJoinForum.Visible = !isMember && !isPaused;
+            btnLeaveForum.Visible = isMember && !isPaused;
+
+            pnlCreatePost.Visible = isMember && !isPaused;
+
             pnlForumPaused.Visible = isPaused;
 
-            // If paused, hide the composer and reply boxes
-            if (isPaused)
+            string customerName = Convert.ToString(Session["CustomerName"]);
+            if (!string.IsNullOrWhiteSpace(customerName))
             {
-                btnJoinForum.Visible = false;
-                btnLeaveForum.Visible = false;
-                pnlCreatePost.Visible = false;
+                lblComposerInitial.Text =
+                    customerName.Substring(0, 1).ToUpper();
             }
+
+            LoadAnnouncements();
+            LoadPosts();
         }
 
 
         // =========================================================
-        // LOAD POSTS
+        // POPUP HELPERS
         // =========================================================
 
-        private void LoadPosts()
+        private void ShowPopup(string message)
         {
-            List<ForumPost> posts =
-                controller.GetPosts(
-                    SelectedForumID);
+            lblMessage.Text = Server.HtmlEncode(message);
 
-            rptPosts.DataSource = posts;
-
-            rptPosts.DataBind();
-        }
-
-
-        // =========================================================
-        // FORUM SELECT COMMAND
-        // =========================================================
-
-        protected void rptForums_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
-        {
-            if (e.CommandName ==
-                "SelectForum")
-            {
-                int forumID =
-                    Convert.ToInt32(
-                        e.CommandArgument);
-
-                SelectForum(forumID);
-            }
-        }
-
-
-        // =========================================================
-        // CREATE FORUM BUTTON
-        // =========================================================
-
-        protected void btnCreateForum_Click(object sender, EventArgs e)
-        {
-            if (!IsOwner)
-            {
-                return;
-            }
-
-            string script = "openCreateForum();";
+            string script = @"
+                (function () {
+                    var o = document.getElementById('popupOverlay');
+                    if (o) { o.style.display = 'flex'; }
+                })();
+            ";
 
             ClientScript.RegisterStartupScript(
                 GetType(),
-                "OpenForumModal",
+                "ShowPopup_" + Guid.NewGuid().ToString("N"),
                 script,
                 true);
         }
 
 
         // =========================================================
-        // SAVE FORUM
+        // FORUM LIST COMMANDS
         // =========================================================
 
-        protected void btnSaveForum_Click(
-            object sender,
-            EventArgs e)
+        protected void rptForums_ItemCommand(
+            object source,
+            RepeaterCommandEventArgs e)
         {
-            string name =
-                txtForumName.Text.Trim();
-
-            string description =
-                txtForumDescription.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(name))
+            if (e.CommandName == "SelectForum")
             {
-                return;
+                SelectForum(Convert.ToInt32(e.CommandArgument));
             }
+        }
 
-            int forumID =
-                controller.CreateForum(
-                    name,
-                    description,
-                    CurrentCustomerID);
 
-            controller.JoinForum(
-                forumID,
-                CurrentCustomerID);
+        // =========================================================
+        // CREATE FORUM (OWNER)
+        // =========================================================
+
+        protected void btnCreateForum_Click(object sender, EventArgs e)
+        {
+            if (!IsOwner) return;
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "OpenForumModal",
+                "openCreateForum();",
+                true);
+        }
+
+
+        protected void btnSaveForum_Click(object sender, EventArgs e)
+        {
+            string name = txtForumName.Text.Trim();
+            string description = txtForumDescription.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name)) return;
+
+            int forumID = controller.CreateForum(
+                name, description, CurrentCustomerID);
+
+            controller.JoinForum(forumID, CurrentCustomerID);
 
             txtForumName.Text = "";
-
             txtForumDescription.Text = "";
 
             LoadForums();
-
             SelectForum(forumID);
         }
 
 
         // =========================================================
-        // JOIN FORUM
+        // JOIN / LEAVE
         // =========================================================
 
-        protected void btnJoinForum_Click(
-            object sender,
-            EventArgs e)
+        protected void btnJoinForum_Click(object sender, EventArgs e)
         {
-            if (SelectedForumID == 0)
-            {
-                return;
-            }
+            if (SelectedForumID == 0) return;
 
-            controller.JoinForum(
-                SelectedForumID,
-                CurrentCustomerID);
+            controller.JoinForum(SelectedForumID, CurrentCustomerID);
 
             LoadForums();
-
-            SelectForum(
-                SelectedForumID);
+            SelectForum(SelectedForumID);
         }
 
 
-        // =========================================================
-        // LEAVE FORUM
-        // =========================================================
-
-        protected void btnLeaveForum_Click(
-            object sender,
-            EventArgs e)
+        protected void btnLeaveForum_Click(object sender, EventArgs e)
         {
-            if (SelectedForumID == 0)
-            {
-                return;
-            }
+            if (SelectedForumID == 0) return;
 
-            controller.LeaveForum(
-                SelectedForumID,
-                CurrentCustomerID);
+            string script = "showConfirmPopup('LeaveForum', " +
+                SelectedForumID + ", 0, " +
+                "'Leave this forum? You will need to rejoin to post again.');";
 
-            LoadForums();
-
-            SelectForum(
-                SelectedForumID);
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "ConfirmLeave",
+                script,
+                true);
         }
 
 
@@ -378,19 +311,28 @@ namespace MarineCore.Pages.Customer
 
             if (string.IsNullOrWhiteSpace(content))
             {
-                ShowPopup("Please enter something before posting.");
+                lblPostMessage.Text = "Please enter something before posting.";
                 return;
             }
 
-            int postID =controller.AddPost(SelectedForumID,CurrentCustomerID,content);
+            if (IsPaused)
+            {
+                ShowPopup("This forum is paused. You cannot post right now.");
+                return;
+            }
+
+            int postID = controller.AddPost(
+                SelectedForumID, CurrentCustomerID, content);
 
             if (postID == 0)
             {
                 ShowPopup("You must join this active forum before posting.");
                 return;
             }
-            NormalizePostContent(txtPost.Text);
+
             txtPost.Text = "";
+            lblPostMessage.Text = "";
+
             LoadPosts();
             LoadForums();
         }
@@ -401,169 +343,169 @@ namespace MarineCore.Pages.Customer
         // =========================================================
 
         protected void rptPosts_ItemCommand(
-    object source,
-    RepeaterCommandEventArgs e)
+            object source,
+            RepeaterCommandEventArgs e)
         {
             int postID = Convert.ToInt32(e.CommandArgument);
 
-            // ----- Delete Post -----
-            if (e.CommandName == "DeletePost")
+            switch (e.CommandName)
             {
-                if (IsForumPaused())
-                {
-                    ShowPopup("This forum has been paused. You can't delete posts right now.");
-                    return;
-                }
+                case "Pin":
+                    if (IsOwner && !IsPaused)
+                    {
+                        controller.TogglePin(postID);
+                        LoadPosts();
+                    }
+                    break;
 
-                controller.DeletePost(
-                    postID,
-                    CurrentCustomerID,
-                    IsOwner);
+                case "Reply":
 
-                LoadPosts();
-                LoadForums();
-                return;
-            }
+                    if (IsPaused)
+                    {
+                        ShowPopup("This forum is paused. You cannot reply right now.");
+                        return;
+                    }
 
-            // ----- Pin -----
-            if (e.CommandName == "Pin")
-            {
-                if (!IsOwner) return;
+                    TextBox txtReply = e.Item.FindControl("txtReply") as TextBox;
+                    if (txtReply == null) return;
 
-                if (IsForumPaused())
-                {
-                    ShowPopup("This forum has been paused. You can't pin posts right now.");
-                    return;
-                }
+                    string content = txtReply.Text.Trim();
+                    if (string.IsNullOrWhiteSpace(content)) return;
 
-                controller.TogglePin(postID);
-                LoadPosts();
-                return;
-            }
+                    int replyID = IsOwner
+                        ? controller.AddReplyAsOwner(postID, CurrentCustomerID, content)
+                        : controller.AddReply(postID, CurrentCustomerID, content);
 
-            // ----- Reply -----
-            if (e.CommandName == "Reply")
-            {
-                TextBox txtReply = e.Item.FindControl("txtReply") as TextBox;
-                if (txtReply == null) return;
+                    if (replyID == 0)
+                    {
+                        ShowPopup("You must be a member of this forum to reply.");
+                        return;
+                    }
 
-                string content = txtReply.Text.Trim();
-                if (string.IsNullOrWhiteSpace(content)) return;
+                    LoadPosts();
+                    break;
 
-                if (IsForumPaused())
-                {
-                    ShowPopup("This forum has been paused. You can't reply right now.");
-                    return;
-                }
+                case "EditPost":
+                    if (IsPaused)
+                    {
+                        ShowPopup("This forum is paused. You cannot edit posts right now.");
+                        return;
+                    }
+                    EditingPostID = postID;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
 
-                int replyID = controller.AddReply(postID, CurrentCustomerID, content);
+                case "SaveEditPost":
 
-                if (replyID == 0)
-                {
-                    ShowPopup("You must be a member of this forum to reply.");
-                    return;
-                }
+                    if (IsPaused)
+                    {
+                        ShowPopup("This forum is paused. You cannot edit posts right now.");
+                        return;
+                    }
 
-                LoadPosts();
+                    TextBox txtEditPost =
+                        e.Item.FindControl("txtEditPost") as TextBox;
+                    if (txtEditPost == null) return;
+                    // Always pass false — even if the current user is an admin,
+                    // the SQL only matches when they are the author.
+                    string newPostContent = (txtEditPost.Text ?? "").Trim();
+                    if (string.IsNullOrWhiteSpace(newPostContent)) return;
+
+                    controller.UpdatePost(
+                        postID, CurrentCustomerID, false, newPostContent);
+
+                    EditingPostID = 0;
+                    LoadPosts();
+                    break;
+
+                case "CancelEdit":
+                    EditingPostID = 0;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
             }
         }
 
 
         // =========================================================
-        // LOAD REPLIES INTO EACH POST
+        // ITEM DATA BOUND — POSTS
         // =========================================================
 
-        protected void rptPosts_ItemDataBound(object sender,RepeaterItemEventArgs e)
+        protected void rptPosts_ItemDataBound(
+            object sender,
+            RepeaterItemEventArgs e)
         {
-            if (e.Item.ItemType !=
-                    ListItemType.Item
-                &&
-                e.Item.ItemType !=
-                    ListItemType.AlternatingItem)
+            if (e.Item.ItemType != ListItemType.Item &&
+                e.Item.ItemType != ListItemType.AlternatingItem)
             {
                 return;
             }
 
-            ForumPost post =
-                e.Item.DataItem
-                as ForumPost;
-
-            if (post == null)
-            {
-                return;
-            }
+            ForumPost post = e.Item.DataItem as ForumPost;
+            if (post == null) return;
 
             Repeater rptReplies =
-                e.Item.FindControl(
-                    "rptReplies")
-                as Repeater;
+                e.Item.FindControl("rptReplies") as Repeater;
 
-            if (rptReplies == null)
+            if (rptReplies != null)
             {
-                return;
+                rptReplies.DataSource = controller.GetReplies(post.PostID);
+                rptReplies.DataBind();
             }
 
-            List<ForumReply> replies = controller.GetReplies(post.PostID);
-
-            rptReplies.DataSource =
-                replies;
-
-            rptReplies.DataBind();
-
-
-            LinkButton btnPin =
-                e.Item.FindControl(
-                    "btnPin")
-                as LinkButton;
-
+            LinkButton btnPin = e.Item.FindControl("btnPin") as LinkButton;
             if (btnPin != null)
             {
-                btnPin.Visible =
-                    IsOwner;
+                btnPin.Visible = IsOwner && !IsPaused;
             }
 
-
             LinkButton btnDeletePost =
-                e.Item.FindControl(
-                    "btnDeletePost")
-                as LinkButton;
+                e.Item.FindControl("btnDeletePost") as LinkButton;
 
             if (btnDeletePost != null)
             {
-                /*btnDeletePost.Visible =
-                    post.CustomerID ==
-                        CurrentCustomerID
-                    ||
-                    IsOwner;*/
                 btnDeletePost.Visible =
                     (post.CustomerID == CurrentCustomerID || IsOwner)
-                    && !IsForumPaused();
+                    && !IsPaused;
             }
-            Literal litPostInitials = e.Item.FindControl("litPostInitials") as Literal;
 
-            if (litPostInitials != null)
+            Panel pnlPostView =
+                e.Item.FindControl("pnlPostView") as Panel;
+
+            Panel pnlPostEdit =
+                e.Item.FindControl("pnlPostEdit") as Panel;
+
+            LinkButton btnEditPost =
+                e.Item.FindControl("btnEditPost") as LinkButton;
+
+            bool editingThisPost = (EditingPostID == post.PostID);
+
+            if (pnlPostView != null)
+                pnlPostView.Visible = !editingThisPost;
+
+            if (pnlPostEdit != null)
+                pnlPostEdit.Visible = editingThisPost;
+
+            if (btnEditPost != null)
             {
-                litPostInitials.Text = Server.HtmlEncode(
-                    DataAccess.CommunityViewHelper.GetInitials(post.AuthorName));
+                // Edit is author-only — admins cannot edit
+                btnEditPost.Visible = (post.CustomerID == CurrentCustomerID)
+                                      && !IsPaused;
             }
-            
 
-            // ---- disable reply box if forum is paused ----
-            if (IsForumPaused())
+            if (IsPaused)
             {
                 TextBox txtReply = e.Item.FindControl("txtReply") as TextBox;
                 if (txtReply != null)
                 {
                     txtReply.Enabled = false;
                     txtReply.Attributes["placeholder"] =
-                        "This forum is paused. Replies are disabled.";
+                        "This forum is paused.";
                 }
 
                 Button btnReply = e.Item.FindControl("btnReply") as Button;
-                if (btnReply != null)
-                {
-                    btnReply.Enabled = false;
-                }
+                if (btnReply != null) btnReply.Enabled = false;
             }
         }
 
@@ -576,35 +518,59 @@ namespace MarineCore.Pages.Customer
             object source,
             RepeaterCommandEventArgs e)
         {
-            if (e.CommandName ==
-                "DeleteReply")
+            int replyID = Convert.ToInt32(e.CommandArgument);
+
+            switch (e.CommandName)
             {
-                int replyID =
-                    Convert.ToInt32(
-                        e.CommandArgument);
+                case "EditReply":
+                    if (IsPaused)
+                    {
+                        ShowPopup("This forum is paused.");
+                        return;
+                    }
+                    EditingReplyID = replyID;
+                    EditingPostID = 0;
+                    LoadPosts();
+                    break;
 
-                controller.DeleteReply(
-                    replyID,
-                    CurrentCustomerID,
-                    IsOwner);
+                case "SaveEditReply":
 
-                LoadPosts();
+                    if (IsPaused)
+                    {
+                        ShowPopup("This forum is paused.");
+                        return;
+                    }
+
+                    TextBox txtEditReply =
+                        e.Item.FindControl("txtEditReply") as TextBox;
+                    if (txtEditReply == null) return;
+
+                    string newContent = (txtEditReply.Text ?? "").Trim();
+                    if (string.IsNullOrWhiteSpace(newContent)) return;
+
+                    controller.UpdateReply(
+                        replyID, CurrentCustomerID, false, newContent);
+
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
+
+                case "CancelEdit":
+                    EditingPostID = 0;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
             }
         }
 
 
         // =========================================================
-        // INITIALS  (kept for backward compatibility;
-        //            the shared helper is now the canonical one)
+        // ITEM DATA BOUND — REPLIES
         // =========================================================
 
-        protected string GetInitials(string name)
-        {
-            return DataAccess.CommunityViewHelper.GetInitials(name);
-        }
         protected void rptReplies_ItemDataBound(
-    object sender,
-    RepeaterItemEventArgs e)
+            object sender,
+            RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType != ListItemType.Item &&
                 e.Item.ItemType != ListItemType.AlternatingItem)
@@ -615,82 +581,90 @@ namespace MarineCore.Pages.Customer
             ForumReply reply = e.Item.DataItem as ForumReply;
             if (reply == null) return;
 
-            // Set the initials literal (if you moved to Literal earlier)
-            Literal litReplyInitials = e.Item.FindControl("litReplyInitials") as Literal;
+            Literal litReplyInitials =
+                e.Item.FindControl("litReplyInitials") as Literal;
+
             if (litReplyInitials != null)
             {
                 litReplyInitials.Text = Server.HtmlEncode(
-                    DataAccess.CommunityViewHelper.GetInitials(reply.AuthorName));
+                    CommunityViewHelper.GetInitials(reply.AuthorName));
             }
 
-            // Hide delete button when forum is paused
-            if (IsForumPaused())
+            LinkButton btnDeleteReply =
+                e.Item.FindControl("btnDeleteReply") as LinkButton;
+
+            if (btnDeleteReply != null)
             {
-                LinkButton btnDeleteReply = e.Item.FindControl("btnDeleteReply") as LinkButton;
-                if (btnDeleteReply != null)
-                {
-                    btnDeleteReply.Visible = false;
-                }
+                btnDeleteReply.Visible =
+                    (reply.CustomerID == CurrentCustomerID || IsOwner)
+                    && !IsPaused;
             }
-        }
-        private void ShowPopup(string message)
-        {
-            lblMessage.Text = Server.HtmlEncode(message);
 
-            string script = @"
-        (function () {
-            var overlay = document.getElementById('popupOverlay');
-            if (overlay) { overlay.style.display = 'flex'; }
-        })();
-    ";
+            Panel pnlReplyView =
+                e.Item.FindControl("pnlReplyView") as Panel;
 
-            ClientScript.RegisterStartupScript(
-                GetType(),
-                "ShowPopup_" + Guid.NewGuid().ToString("N"),
-                script,
-                true);
-        }
-        protected void BtnClose_Click(object sender, EventArgs e)
-        {
-            string script = @"
-        (function () {
-            var overlay = document.getElementById('popupOverlay');
-            if (overlay) { overlay.style.display = 'none'; }
-        })();
-    ";
+            Panel pnlReplyEdit =
+                e.Item.FindControl("pnlReplyEdit") as Panel;
 
-            ClientScript.RegisterStartupScript(
-                GetType(),
-                "HidePopup",
-                script,
-                true);
-        }
-        private bool IsForumPaused()
-        {
-            return ViewState["ForumIsPaused"] != null
-                && (bool)ViewState["ForumIsPaused"];
-        }
-        private static string NormalizePostContent(string raw)
-        {
-            if (string.IsNullOrEmpty(raw)) return "";
+            LinkButton btnEditReply =
+                e.Item.FindControl("btnEditReply") as LinkButton;
 
-            string s = raw.Replace("\r\n", "\n").Replace("\r", "\n");
+            bool editingThisReply = (EditingReplyID == reply.ReplyID);
 
-            while (s.Contains("\n\n\n"))
+            if (pnlReplyView != null)
+                pnlReplyView.Visible = !editingThisReply;
+
+            if (pnlReplyEdit != null)
+                pnlReplyEdit.Visible = editingThisReply;
+
+            if (btnEditReply != null)
             {
-                s = s.Replace("\n\n\n", "\n\n");
+                btnEditReply.Visible = (reply.CustomerID == CurrentCustomerID)
+                                       && !IsPaused;
             }
-
-            return s.Trim('\n', ' ', '\t');
         }
-        private void LoadAnnouncements()
+
+
+        // =========================================================
+        // CONFIRM POPUP — YES HANDLER
+        // =========================================================
+
+        protected void btnConfirmYes_Community(object sender, EventArgs e)
         {
-            rptAnnouncements.DataSource =
-                controller.GetAnnouncements(SelectedForumID);
+            string commandName = hdnCommandName.Value;
+            string arg1Str = hdnCommandArgument.Value;
+            string arg2Str = hdnCommandArgument2.Value;
 
-            rptAnnouncements.DataBind();
+            hdnCommandName.Value = "";
+            hdnCommandArgument.Value = "";
+            hdnCommandArgument2.Value = "";
+
+            if (string.IsNullOrWhiteSpace(commandName)) return;
+
+            int arg1 = 0;
+            int arg2 = 0;
+            int.TryParse(arg1Str, out arg1);
+            int.TryParse(arg2Str, out arg2);
+
+            switch (commandName)
+            {
+                case "DeletePost":
+                    controller.DeletePost(arg1, CurrentCustomerID, IsOwner);
+                    LoadPosts();
+                    LoadForums();
+                    break;
+
+                case "DeleteReply":
+                    controller.DeleteReply(arg1, CurrentCustomerID, IsOwner);
+                    LoadPosts();
+                    break;
+
+                case "LeaveForum":
+                    controller.LeaveForum(SelectedForumID, CurrentCustomerID);
+                    LoadForums();
+                    SelectForum(SelectedForumID);
+                    break;
+            }
         }
-
     }
-
 }

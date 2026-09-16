@@ -293,5 +293,72 @@
         </div>
 
     </div>
+    <!-- ============================================================
+     CONFIRMATION POPUP
+     ============================================================ -->
+
+<asp:HiddenField ID="hdnCommandName" runat="server" />
+<asp:HiddenField ID="hdnCommandArgument" runat="server" />
+<asp:HiddenField ID="hdnCommandArgument2" runat="server" />
+
+<div id="confirmOverlay" class="overlay" style="display: none;">
+    <div class="popup-box">
+        <h2>Please confirm</h2>
+
+        <asp:Label
+            ID="lblConfirmMessage"
+            runat="server"
+            Text="">
+        </asp:Label>
+
+        <div class="popup-actions">
+
+            <asp:Button
+                ID="btnConfirmYes"
+                runat="server"
+                Text="Yes, continue"
+                CssClass="functioning_button_purple"
+                OnClientClick="fillHiddenFields();"
+                OnClick="btnConfirmYes_Click" />
+
+            <button
+                type="button"
+                class="functioning_button_grey"
+                onclick="hideConfirmPopup();">
+                Cancel
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    var pendingCommandName = null;
+    var pendingCommandArgument = null;
+    var pendingCommandArgument2 = null;
+
+    function showConfirmPopup(commandName, arg1, arg2, message) {
+        pendingCommandName = commandName;
+        pendingCommandArgument = arg1;
+        pendingCommandArgument2 = arg2;
+
+        document.getElementById('<%= lblConfirmMessage.ClientID %>').textContent = message;
+        document.getElementById('confirmOverlay').style.display = 'flex';
+    }
+
+    function hideConfirmPopup() {
+        document.getElementById('confirmOverlay').style.display = 'none';
+        pendingCommandName = null;
+        pendingCommandArgument = null;
+        pendingCommandArgument2 = null;
+    }
+
+    function fillHiddenFields() {
+        document.getElementById('<%= hdnCommandName.ClientID %>').value = pendingCommandName || '';
+        document.getElementById('<%= hdnCommandArgument.ClientID %>').value = pendingCommandArgument || '';
+        document.getElementById('<%= hdnCommandArgument2.ClientID %>').value = pendingCommandArgument2 || '';
+        return true;
+    }
+</script>
 
 </asp:Content>

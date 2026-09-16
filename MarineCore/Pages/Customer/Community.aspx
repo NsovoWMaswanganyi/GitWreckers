@@ -1,4 +1,6 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Customer.Master" AutoEventWireup="true" CodeBehind="Community.aspx.cs" Inherits="MarineCore.Pages.Customer.Community" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Customer.Master"
+    AutoEventWireup="true" CodeBehind="Community.aspx.cs"
+    Inherits="MarineCore.Pages.Customer.Community" %>
 
 <%@ Import Namespace="MarineCore.DataAccess" %>
 
@@ -56,7 +58,8 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
-    <link href="<%= ResolveUrl("~/Assets/CSS/CommunityMessages.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Assets/CSS/CommunityMessages.css") %>"
+          rel="stylesheet" />
 
 
     <div class="container-fluid px-0">
@@ -104,9 +107,7 @@
                                     : "" %>">
 
                                 <div class="forum-icon">
-
                                     <i class="bi bi-chat-square-dots"></i>
-
                                 </div>
 
 
@@ -242,25 +243,35 @@
                         </div>
 
                     </div>
+
+
+                    <!-- PAUSED BANNER -->
+
                     <asp:Panel
-    ID="pnlForumPaused"
-    runat="server"
-    CssClass="community-card mb-4 paused-banner"
-    Visible="false">
+                        ID="pnlForumPaused"
+                        runat="server"
+                        CssClass="community-card mb-4 paused-banner"
+                        Visible="false">
 
-    <div class="paused-banner-inner">
-        <i class="bi bi-pause-circle-fill"></i>
-        <div>
-            <strong>This forum is paused</strong>
-            <p>
-                An administrator has paused this forum.
-                You can read existing posts, but new posts and replies
-                are disabled until it is resumed.
-            </p>
-        </div>
-    </div>
+                        <div class="paused-banner-inner">
 
-</asp:Panel>
+                            <i class="bi bi-pause-circle-fill"></i>
+
+                            <div>
+
+                                <strong>This forum is paused</strong>
+
+                                <p>
+                                    An administrator has paused this forum.
+                                    You can read existing posts, but new posts
+                                    and replies are disabled until it is resumed.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </asp:Panel>
 
 
                     <!-- POST CREATION -->
@@ -313,58 +324,63 @@
 
                     </asp:Panel>
 
+
                     <!-- ANNOUNCEMENTS -->
 
-<asp:Repeater
-    ID="rptAnnouncements"
-    runat="server">
+                    <asp:Repeater
+                        ID="rptAnnouncements"
+                        runat="server">
 
-    <ItemTemplate>
+                        <ItemTemplate>
 
-        <div class="community-card announcement-card mb-3">
+                            <div class="community-card announcement-card mb-3">
 
-            <div class="post-header">
+                                <div class="post-header">
 
-                <div class="post-user">
+                                    <div class="post-user">
 
-                    <div class="avatar avatar-announcement">
-                        <i class="bi bi-megaphone-fill"></i>
-                    </div>
+                                        <div class="avatar avatar-announcement">
+                                            <i class="bi bi-megaphone-fill"></i>
+                                        </div>
 
-                    <div>
+                                        <div>
 
-                        <strong>
-                            <%# Server.HtmlEncode(
-                                Convert.ToString(Eval("AuthorName"))) %>
-                        </strong>
+                                            <strong>
+                                                <%# Server.HtmlEncode(
+                                                    Convert.ToString(Eval("AuthorName"))) %>
+                                            </strong>
 
-                        <div class="post-time">
+                                            <div class="post-time">
 
-                            <span class="announcement-tag">Announcement</span>
+                                                <span class="announcement-tag">
+                                                    Announcement
+                                                </span>
 
-                            <%# Eval("CreatedAt",
-                                "{0:dd MMM yyyy HH:mm}") %>
+                                                <%# Eval("CreatedAt",
+                                                    "{0:dd MMM yyyy HH:mm}") %>
 
-                        </div>
+                                            </div>
 
-                    </div>
+                                        </div>
 
-                </div>
+                                    </div>
 
-            </div>
+                                </div>
 
-            <div class="post-content">
+                                <div class="post-content">
 
-                <%# Server.HtmlEncode(
-                    Convert.ToString(Eval("Content"))) %>
+                                    <%# Server.HtmlEncode(
+                                        Convert.ToString(Eval("Content"))) %>
 
-            </div>
+                                </div>
 
-        </div>
+                            </div>
 
-    </ItemTemplate>
+                        </ItemTemplate>
 
-</asp:Repeater>
+                    </asp:Repeater>
+
+
                     <!-- POSTS -->
 
                     <asp:Repeater
@@ -382,9 +398,8 @@
                                     <div class="post-user">
 
                                         <div class="avatar">
-    <asp:Literal ID="litPostInitials" runat="server" />
-</div>
-
+                                            <asp:Literal ID="litPostInitials" runat="server" />
+                                        </div>
 
                                         <div>
 
@@ -432,7 +447,7 @@
                                             CommandName="DeletePost"
                                             CommandArgument='<%# Eval("PostID") %>'
                                             CssClass="btn btn-sm btn-light text-danger"
-                                            >
+                                            OnClientClick='<%# "showConfirmPopup(\"DeletePost\", " + Eval("PostID") + ", 0, \"Delete this post? This cannot be undone.\"); return false;" %>'>
 
                                             <i class="bi bi-trash"></i>
 
@@ -443,72 +458,192 @@
                                 </div>
 
 
-                                <div class="post-content">
+                                <!-- POST — VIEW MODE -->
 
-                                    <%# Server.HtmlEncode(
-                                        Convert.ToString(
-                                            Eval("Content"))) %>
+                                <asp:Panel ID="pnlPostView" runat="server">
 
-                                </div>
+                                    <div class="post-content">
+
+                                        <%# Server.HtmlEncode(
+                                            Convert.ToString(
+                                                Eval("Content"))) %>
+
+                                    </div>
+
+                                    <asp:LinkButton
+                                        ID="btnEditPost"
+                                        runat="server"
+                                        CommandName="EditPost"
+                                        CommandArgument='<%# Eval("PostID") %>'
+                                        CssClass="reply-delete-link">
+
+                                        Edit
+
+                                    </asp:LinkButton>
+
+                                </asp:Panel>
+
+
+                                <!-- POST — EDIT MODE -->
+
+                                <asp:Panel ID="pnlPostEdit"
+                                           runat="server"
+                                           Visible="false"
+                                           CssClass="edit-composer">
+
+                                    <asp:TextBox
+                                        ID="txtEditPost"
+                                        runat="server"
+                                        CssClass="form-control"
+                                        TextMode="MultiLine"
+                                        Rows="3"
+                                        Text='<%# Eval("Content") %>' />
+
+                                    <div class="edit-actions">
+
+                                        <asp:LinkButton
+                                            ID="btnSavePost"
+                                            runat="server"
+                                            CommandName="SaveEditPost"
+                                            CommandArgument='<%# Eval("PostID") %>'
+                                            CssClass="btn btn-sm btn-primary">
+
+                                            Save
+
+                                        </asp:LinkButton>
+
+                                        <asp:LinkButton
+                                            ID="btnCancelEditPost"
+                                            runat="server"
+                                            CommandName="CancelEdit"
+                                            CssClass="btn btn-sm btn-light">
+
+                                            Cancel
+
+                                        </asp:LinkButton>
+
+                                    </div>
+
+                                </asp:Panel>
 
 
                                 <!-- REPLIES -->
 
                                 <asp:Repeater
-    ID="rptReplies"
-    runat="server"
-    OnItemCommand="rptReplies_ItemCommand"
-    OnItemDataBound="rptReplies_ItemDataBound">
+                                    ID="rptReplies"
+                                    runat="server"
+                                    OnItemCommand="rptReplies_ItemCommand"
+                                    OnItemDataBound="rptReplies_ItemDataBound">
 
-                                   <ItemTemplate>
+                                    <ItemTemplate>
 
-    <div class="reply">
+                                        <div class="reply">
 
-        <div class="avatar avatar-small">
-            <asp:Literal ID="litReplyInitials" runat="server" />
-        </div>
+                                            <div class="avatar avatar-small">
+                                                <asp:Literal ID="litReplyInitials" runat="server" />
+                                            </div>
 
-        <div class="reply-body">
+                                            <div class="reply-body">
 
-            <!-- NEW: Delete moved into the header row -->
-            <div class="reply-header">
+                                                <div class="reply-header">
 
-                <strong>
-                    <%# Server.HtmlEncode(
-                        Convert.ToString(Eval("AuthorName"))) %>
-                </strong>
+                                                    <strong>
+                                                        <%# Server.HtmlEncode(
+                                                            Convert.ToString(Eval("AuthorName"))) %>
+                                                    </strong>
 
-                <span>
-                    <%# Eval("CreatedAt",
-                        "{0:dd MMM yyyy HH:mm}") %>
-                </span>
+                                                    <span>
+                                                        <%# Eval("CreatedAt",
+                                                            "{0:dd MMM yyyy HH:mm}") %>
+                                                    </span>
 
-                <asp:LinkButton
-                    ID="btnDeleteReply"
-                    runat="server"
-                    CommandName="DeleteReply"
-                    CommandArgument='<%# Eval("ReplyID") %>'
-                    CssClass="reply-delete-link"
-                    OnClientClick="return confirm('Delete this reply?');">
+                                                    <asp:LinkButton
+                                                        ID="btnEditReply"
+                                                        runat="server"
+                                                        CommandName="EditReply"
+                                                        CommandArgument='<%# Eval("ReplyID") %>'
+                                                        CssClass="reply-delete-link">
 
-                    Delete
+                                                        Edit
 
-                </asp:LinkButton>
+                                                    </asp:LinkButton>
 
-            </div>
+                                                    <asp:LinkButton
+                                                        ID="btnDeleteReply"
+                                                        runat="server"
+                                                        CommandName="DeleteReply"
+                                                        CommandArgument='<%# Eval("ReplyID") %>'
+                                                        CssClass="reply-delete-link"
+                                                        OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
-            <div class="reply-content">
+                                                        Delete
 
-                <%# Server.HtmlEncode(
-                    Convert.ToString(Eval("Content"))) %>
+                                                    </asp:LinkButton>
 
-            </div>
+                                                </div>
 
-        </div>
 
-    </div>
+                                                <!-- REPLY — VIEW MODE -->
 
-</ItemTemplate>
+                                                <asp:Panel ID="pnlReplyView" runat="server">
+
+                                                    <div class="reply-content">
+
+                                                        <%# Server.HtmlEncode(
+                                                            Convert.ToString(Eval("Content"))) %>
+
+                                                    </div>
+
+                                                </asp:Panel>
+
+
+                                                <!-- REPLY — EDIT MODE -->
+
+                                                <asp:Panel ID="pnlReplyEdit"
+                                                           runat="server"
+                                                           Visible="false"
+                                                           CssClass="edit-composer">
+
+                                                    <asp:TextBox
+                                                        ID="txtEditReply"
+                                                        runat="server"
+                                                        CssClass="form-control"
+                                                        TextMode="MultiLine"
+                                                        Rows="2"
+                                                        Text='<%# Eval("Content") %>' />
+
+                                                    <div class="edit-actions">
+
+                                                        <asp:LinkButton
+                                                            ID="btnSaveReply"
+                                                            runat="server"
+                                                            CommandName="SaveEditReply"
+                                                            CommandArgument='<%# Eval("ReplyID") %>'
+                                                            CssClass="btn btn-sm btn-primary">
+
+                                                            Save
+
+                                                        </asp:LinkButton>
+
+                                                        <asp:LinkButton
+                                                            ID="btnCancelEditReply"
+                                                            runat="server"
+                                                            CommandName="CancelEdit"
+                                                            CssClass="btn btn-sm btn-light">
+
+                                                            Cancel
+
+                                                        </asp:LinkButton>
+
+                                                    </div>
+
+                                                </asp:Panel>
+
+                                            </div>
+
+                                        </div>
+
+                                    </ItemTemplate>
 
                                 </asp:Repeater>
 
@@ -548,11 +683,11 @@
     </div>
 
 
-    <!-- CREATE FORUM MODAL -->
+    <!-- ============================================================
+         CREATE FORUM MODAL
+         ============================================================ -->
 
-    <div class="modal fade"
-         id="createForumModal"
-         tabindex="-1">
+    <div class="modal fade" id="createForumModal" tabindex="-1">
 
         <div class="modal-dialog">
 
@@ -564,10 +699,9 @@
                         Create community forum
                     </h5>
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
                     </button>
 
                 </div>
@@ -594,10 +728,9 @@
 
                 <div class="modal-footer">
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
 
                         Cancel
 
@@ -618,33 +751,111 @@
         </div>
 
     </div>
-    <!-- The Popup Overlay (Hidden by default) -->
-<div id="popupOverlay" class="overlay">
-  <div class="popup-box">
-    <h2>Notice</h2>
-       <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
 
-      <!-- The Spinner Container (Hidden by default via inline CSS) -->
-<div id="loadingContainer" style="display: none; margin-top: 15px;">
-    <div class="loader-circle"></div>
-    <span>Loading data...</span>
-</div><br />
-   <asp:Button ID="BtnClose" runat="server" Text="Close" CssClass="functioning_button_purple" OnClick="BtnClose_Click"/>
-  </div>
-</div>
+
+    <!-- ============================================================
+         NOTICE POPUP
+         ============================================================ -->
+
+    <div id="popupOverlay" class="overlay" style="display: none;">
+        <div class="popup-box">
+
+            <h2>Notice</h2>
+
+            <asp:Label ID="lblMessage" runat="server" Text=""></asp:Label>
+
+            <div class="popup-actions">
+
+                <button type="button"
+                        class="functioning_button_purple"
+                        onclick="document.getElementById('popupOverlay').style.display='none';">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         CONFIRMATION POPUP
+         ============================================================ -->
+
+    <asp:HiddenField ID="hdnCommandName" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument2" runat="server" />
+
+    <div id="confirmOverlay" class="overlay" style="display: none;">
+        <div class="popup-box">
+            <h2>Please confirm</h2>
+
+            <asp:Label
+                ID="lblConfirmMessage"
+                runat="server"
+                Text="">
+            </asp:Label>
+
+            <div class="popup-actions">
+
+                <asp:Button
+                    ID="btnConfirmYes"
+                    runat="server"
+                    Text="Yes, continue"
+                    CssClass="functioning_button_purple"
+                    OnClientClick="fillHiddenFields();"
+                    OnClick="btnConfirmYes_Community" />
+
+                <button type="button"
+                        class="functioning_button_grey"
+                        onclick="hideConfirmPopup();">
+                    Cancel
+                </button>
+
+            </div>
+        </div>
+    </div>
 
 
     <script>
         function openCreateForum() {
-
-            var modal =
-                new bootstrap.Modal(
-                    document.getElementById(
-                        'createForumModal'
-                    )
-                );
-
+            var modal = new bootstrap.Modal(
+                document.getElementById('createForumModal'));
             modal.show();
+        }
+
+        var pendingCommandName = null;
+        var pendingCommandArgument = null;
+        var pendingCommandArgument2 = null;
+
+        function showConfirmPopup(commandName, arg1, arg2, message) {
+            pendingCommandName = commandName;
+            pendingCommandArgument = arg1;
+            pendingCommandArgument2 = arg2;
+
+            document.getElementById('<%= lblConfirmMessage.ClientID %>').textContent = message;
+            document.getElementById('confirmOverlay').style.display = 'flex';
+        }
+
+        function hideConfirmPopup() {
+            document.getElementById('confirmOverlay').style.display = 'none';
+            pendingCommandName = null;
+            pendingCommandArgument = null;
+            pendingCommandArgument2 = null;
+        }
+
+        function fillHiddenFields() {
+            document.getElementById('<%= hdnCommandName.ClientID %>').value = pendingCommandName || '';
+            document.getElementById('<%= hdnCommandArgument.ClientID %>').value = pendingCommandArgument || '';
+            document.getElementById('<%= hdnCommandArgument2.ClientID %>').value = pendingCommandArgument2 || '';
+            return true;
+        }
+
+        function showPopup(message) {
+            document.getElementById('<%= lblMessage.ClientID %>').textContent = message;
+            document.getElementById('popupOverlay').style.display = 'flex';
         }
     </script>
 

@@ -1,6 +1,9 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="AdminForum.aspx.cs" Inherits="MarineCore.Pages.Admin.AdminForum" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master"
+    AutoEventWireup="true" CodeBehind="AdminForum.aspx.cs"
+    Inherits="MarineCore.Pages.Admin.AdminForum" %>
 
 <%@ Import Namespace="MarineCore.DataAccess" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
 
     Forum Moderation
@@ -16,7 +19,7 @@
 <asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
 
     <link rel="stylesheet" type="text/css"
-          href="<%= ResolveUrl("~/Assets/CSS/CommunityMessage.css") %>" />
+          href="<%= ResolveUrl("~/Assets/CSS/CommunityMessages.css") %>" />
 
 </asp:Content>
 
@@ -195,7 +198,7 @@
                                 CommandName="DeleteAnnouncement"
                                 CommandArgument='<%# Eval("AnnouncementID") %>'
                                 CssClass="btn btn-sm btn-light text-danger"
-                                OnClientClick="return confirm('Delete this announcement?');">
+                                OnClientClick='<%# "showConfirmPopup(\"DeleteAnnouncement\", " + Eval("AnnouncementID") + ", 0, \"Delete this announcement? This cannot be undone.\"); return false;" %>'>
 
                                 <i class="bi bi-trash"></i>
 
@@ -282,7 +285,7 @@
                                 CommandName="DeletePost"
                                 CommandArgument='<%# Eval("PostID") %>'
                                 CssClass="btn btn-sm btn-light text-danger"
-                                OnClientClick="return confirm('Delete this post?');">
+                                OnClientClick='<%# "showConfirmPopup(\"DeletePost\", " + Eval("PostID") + ", 0, \"Delete this post? This cannot be undone.\"); return false;" %>'>
 
                                 <i class="bi bi-trash"></i>
 
@@ -292,12 +295,70 @@
 
                     </div>
 
-                    <div class="post-content">
 
-                        <%# Server.HtmlEncode(
-                            Convert.ToString(Eval("Content"))) %>
+                    <!-- POST — view mode -->
 
-                    </div>
+                    <asp:Panel ID="pnlPostView" runat="server">
+
+                        <div class="post-content">
+
+                            <%# Server.HtmlEncode(
+                                Convert.ToString(Eval("Content"))) %>
+
+                        </div>
+
+                        <asp:LinkButton
+                            ID="btnEditPost"
+                            runat="server"
+                            CommandName="EditPost"
+                            CommandArgument='<%# Eval("PostID") %>'
+                            CssClass="reply-delete-link">
+
+                            Edit
+
+                        </asp:LinkButton>
+
+                    </asp:Panel>
+
+
+                    <!-- POST — edit mode -->
+
+                    <asp:Panel ID="pnlPostEdit" runat="server" Visible="false">
+
+                        <asp:TextBox
+                            ID="txtEditPost"
+                            runat="server"
+                            CssClass="form-control"
+                            TextMode="MultiLine"
+                            Rows="3"
+                            Text='<%# Eval("Content") %>' />
+
+                        <div class="edit-actions">
+
+                            <asp:LinkButton
+                                ID="btnSavePost"
+                                runat="server"
+                                CommandName="SaveEditPost"
+                                CommandArgument='<%# Eval("PostID") %>'
+                                CssClass="btn btn-sm btn-primary">
+
+                                Save
+
+                            </asp:LinkButton>
+
+                            <asp:LinkButton
+                                ID="btnCancelEditPost"
+                                runat="server"
+                                CommandName="CancelEdit"
+                                CssClass="btn btn-sm btn-light">
+
+                                Cancel
+
+                            </asp:LinkButton>
+
+                        </div>
+
+                    </asp:Panel>
 
 
                     <!-- REPLIES -->
@@ -331,12 +392,23 @@
                                         </span>
 
                                         <asp:LinkButton
+                                            ID="btnEditReply"
+                                            runat="server"
+                                            CommandName="EditReply"
+                                            CommandArgument='<%# Eval("ReplyID") %>'
+                                            CssClass="reply-delete-link">
+
+                                            Edit
+
+                                        </asp:LinkButton>
+
+                                        <asp:LinkButton
                                             ID="btnDeleteReply"
                                             runat="server"
                                             CommandName="DeleteReply"
                                             CommandArgument='<%# Eval("ReplyID") %>'
                                             CssClass="reply-delete-link"
-                                            OnClientClick="return confirm('Delete this reply?');">
+                                            OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
                                             Delete
 
@@ -344,12 +416,59 @@
 
                                     </div>
 
-                                    <div class="reply-content">
 
-                                        <%# Server.HtmlEncode(
-                                            Convert.ToString(Eval("Content"))) %>
+                                    <!-- REPLY — view mode -->
 
-                                    </div>
+                                    <asp:Panel ID="pnlReplyView" runat="server">
+
+                                        <div class="reply-content">
+
+                                            <%# Server.HtmlEncode(
+                                                Convert.ToString(Eval("Content"))) %>
+
+                                        </div>
+
+                                    </asp:Panel>
+
+
+                                    <!-- REPLY — edit mode -->
+
+                                    <asp:Panel ID="pnlReplyEdit" runat="server" Visible="false">
+
+                                        <asp:TextBox
+                                            ID="txtEditReply"
+                                            runat="server"
+                                            CssClass="form-control"
+                                            TextMode="MultiLine"
+                                            Rows="2"
+                                            Text='<%# Eval("Content") %>' />
+
+                                        <div class="edit-actions">
+
+                                            <asp:LinkButton
+                                                ID="btnSaveReply"
+                                                runat="server"
+                                                CommandName="SaveEditReply"
+                                                CommandArgument='<%# Eval("ReplyID") %>'
+                                                CssClass="btn btn-sm btn-primary">
+
+                                                Save
+
+                                            </asp:LinkButton>
+
+                                            <asp:LinkButton
+                                                ID="btnCancelEditReply"
+                                                runat="server"
+                                                CommandName="CancelEdit"
+                                                CssClass="btn btn-sm btn-light">
+
+                                                Cancel
+
+                                            </asp:LinkButton>
+
+                                        </div>
+
+                                    </asp:Panel>
 
                                 </div>
 
@@ -390,7 +509,7 @@
 
 
     <!-- ============================================================
-         POPUP
+         NOTICE POPUP
          ============================================================ -->
 
     <div id="popupOverlay" class="overlay" style="display: none;">
@@ -417,7 +536,74 @@
     </div>
 
 
+    <!-- ============================================================
+         CONFIRMATION POPUP
+         ============================================================ -->
+
+    <asp:HiddenField ID="hdnCommandName" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument2" runat="server" />
+
+    <div id="confirmOverlay" class="overlay" style="display: none;">
+        <div class="popup-box">
+            <h2>Please confirm</h2>
+
+            <asp:Label
+                ID="lblConfirmMessage"
+                runat="server"
+                Text="">
+            </asp:Label>
+
+            <div class="popup-actions">
+
+                <asp:Button
+                    ID="btnConfirmYes"
+                    runat="server"
+                    Text="Yes, continue"
+                    CssClass="functioning_button_purple"
+                    OnClientClick="fillHiddenFields();"
+                    OnClick="btnConfirmYes_AdminForum" />
+
+                <button
+                    type="button"
+                    class="functioning_button_grey"
+                    onclick="hideConfirmPopup();">
+                    Cancel
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
     <script>
+        var pendingCommandName = null;
+        var pendingCommandArgument = null;
+        var pendingCommandArgument2 = null;
+
+        function showConfirmPopup(commandName, arg1, arg2, message) {
+            pendingCommandName = commandName;
+            pendingCommandArgument = arg1;
+            pendingCommandArgument2 = arg2;
+
+            document.getElementById('<%= lblConfirmMessage.ClientID %>').textContent = message;
+            document.getElementById('confirmOverlay').style.display = 'flex';
+        }
+
+        function hideConfirmPopup() {
+            document.getElementById('confirmOverlay').style.display = 'none';
+            pendingCommandName = null;
+            pendingCommandArgument = null;
+            pendingCommandArgument2 = null;
+        }
+
+        function fillHiddenFields() {
+            document.getElementById('<%= hdnCommandName.ClientID %>').value = pendingCommandName || '';
+            document.getElementById('<%= hdnCommandArgument.ClientID %>').value = pendingCommandArgument || '';
+            document.getElementById('<%= hdnCommandArgument2.ClientID %>').value = pendingCommandArgument2 || '';
+            return true;
+        }
+
         function showPopup(message) {
             document.getElementById('<%= lblMessage.ClientID %>').textContent = message;
             document.getElementById('popupOverlay').style.display = 'flex';

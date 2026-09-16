@@ -1,6 +1,9 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="AdminCommunity.aspx.cs" Inherits="MarineCore.Pages.Admin.AdminCommunity" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master"
+    AutoEventWireup="true" CodeBehind="AdminCommunity.aspx.cs"
+    Inherits="MarineCore.Pages.Admin.AdminCommunity" %>
 
 <%@ Import Namespace="MarineCore.DataAccess" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
 
     Community Management
@@ -15,7 +18,8 @@
 
 <asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
 
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessage.css" />
+    <link rel="Stylesheet" type="text/css"
+          href="<%= ResolveUrl("~/Assets/CSS/CommunityMessages.css") %>" />
 
 </asp:Content>
 
@@ -139,7 +143,7 @@
                                         CssClass="btn btn-outline-warning btn-sm"
                                         CommandName="PauseForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick='<%# "showConfirmPopup(\"PauseForum\", " + Eval("ForumID") + ", \"Pause this forum? Customers will be able to view it but will not be able to post.\"); return false;" %>'>
+                                        OnClientClick='<%# "showConfirmPopup(\"PauseForum\", " + Eval("ForumID") + ", 0, \"Pause this forum? Customers will be able to view it but will not be able to post.\"); return false;" %>'>
 
                                         Pause
 
@@ -169,7 +173,7 @@
                                         CssClass="btn btn-outline-secondary btn-sm"
                                         CommandName="CloseForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick='<%# "showConfirmPopup(\"CloseForum\", " + Eval("ForumID") + ", \"Close this forum? Customers will no longer see it.\"); return false;" %>'>
+                                        OnClientClick='<%# "showConfirmPopup(\"CloseForum\", " + Eval("ForumID") + ", 0, \"Close this forum? Customers will no longer see it.\"); return false;" %>'>
 
                                         Close
 
@@ -195,7 +199,7 @@
                                         CssClass="btn btn-outline-danger btn-sm"
                                         CommandName="DeleteForum"
                                         CommandArgument='<%# Eval("ForumID") %>'
-                                        OnClientClick='<%# "showConfirmPopup(\"DeleteForum\", " + Eval("ForumID") + ", \"Delete this forum and its posts? This cannot be undone.\"); return false;" %>'>
+                                        OnClientClick='<%# "showConfirmPopup(\"DeleteForum\", " + Eval("ForumID") + ", 0, \"Delete this forum and its posts? This cannot be undone.\"); return false;" %>'>
 
                                         Delete
 
@@ -319,6 +323,7 @@
 
     <asp:HiddenField ID="hdnCommandName" runat="server" />
     <asp:HiddenField ID="hdnCommandArgument" runat="server" />
+    <asp:HiddenField ID="hdnCommandArgument2" runat="server" />
 
     <div id="confirmOverlay" class="overlay" style="display: none;">
         <div class="popup-box">
@@ -338,7 +343,7 @@
                     Text="Yes, continue"
                     CssClass="functioning_button_purple"
                     OnClientClick="fillHiddenFields();"
-                    OnClick="btnConfirmYes_Click" />
+                    OnClick="btnConfirmYes_AdminCommunity" />
 
                 <button
                     type="button"
@@ -351,14 +356,15 @@
         </div>
     </div>
 
-
     <script>
         var pendingCommandName = null;
         var pendingCommandArgument = null;
+        var pendingCommandArgument2 = null;
 
-        function showConfirmPopup(commandName, commandArgument, message) {
+        function showConfirmPopup(commandName, arg1, arg2, message) {
             pendingCommandName = commandName;
-            pendingCommandArgument = commandArgument;
+            pendingCommandArgument = arg1;
+            pendingCommandArgument2 = arg2;
 
             document.getElementById('<%= lblConfirmMessage.ClientID %>').textContent = message;
             document.getElementById('confirmOverlay').style.display = 'flex';
@@ -368,11 +374,13 @@
             document.getElementById('confirmOverlay').style.display = 'none';
             pendingCommandName = null;
             pendingCommandArgument = null;
+            pendingCommandArgument2 = null;
         }
 
         function fillHiddenFields() {
             document.getElementById('<%= hdnCommandName.ClientID %>').value = pendingCommandName || '';
             document.getElementById('<%= hdnCommandArgument.ClientID %>').value = pendingCommandArgument || '';
+            document.getElementById('<%= hdnCommandArgument2.ClientID %>').value = pendingCommandArgument2 || '';
             return true;
         }
     </script>

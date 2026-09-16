@@ -27,10 +27,8 @@ namespace MarineCore.Pages.Admin
             {
                 int id;
                 return int.TryParse(
-                    Convert.ToString(Session["CustomerID"]),
-                    out id)
-                    ? id
-                    : 0;
+                    Convert.ToString(Session["CustomerID"]), out id)
+                    ? id : 0;
             }
         }
 
@@ -41,15 +39,36 @@ namespace MarineCore.Pages.Admin
             {
                 int id;
                 return int.TryParse(
-                    Convert.ToString(ViewState["SelectedForumID"]),
-                    out id)
-                    ? id
-                    : 0;
+                    Convert.ToString(ViewState["SelectedForumID"]), out id)
+                    ? id : 0;
             }
-            set
+            set { ViewState["SelectedForumID"] = value; }
+        }
+
+
+        private int EditingPostID
+        {
+            get
             {
-                ViewState["SelectedForumID"] = value;
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["EditingPostID"]), out id)
+                    ? id : 0;
             }
+            set { ViewState["EditingPostID"] = value; }
+        }
+
+
+        private int EditingReplyID
+        {
+            get
+            {
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["EditingReplyID"]), out id)
+                    ? id : 0;
+            }
+            set { ViewState["EditingReplyID"] = value; }
         }
 
 
@@ -61,8 +80,7 @@ namespace MarineCore.Pages.Admin
         {
             if (CurrentCustomerID == 0)
             {
-                Response.Redirect(
-                    "~/Pages/Authentication/Login.aspx");
+                Response.Redirect("~/Pages/Authentication/Login.aspx");
                 return;
             }
 
@@ -84,8 +102,7 @@ namespace MarineCore.Pages.Admin
                 int forumID;
 
                 if (int.TryParse(
-                    Request.QueryString["forumID"],
-                    out forumID))
+                    Request.QueryString["forumID"], out forumID))
                 {
                     LoadForum(forumID);
                 }
@@ -108,18 +125,13 @@ namespace MarineCore.Pages.Admin
 
 
         // =========================================================
-        // LOAD FORUM
+        // LOADING
         // =========================================================
 
         private void LoadForum(int forumID)
         {
-            // Admin view uses isOwner: true — must be able to see the
-            // forum even if it is paused or closed.
             Forum forum =
-                controller.GetForum(
-                    forumID,
-                    CurrentCustomerID,
-                    isOwner: true);
+                controller.GetForum(forumID, CurrentCustomerID, true);
 
             if (forum == null)
             {
@@ -140,8 +152,7 @@ namespace MarineCore.Pages.Admin
                 Server.HtmlEncode(forum.Description ?? "");
 
             lblForumStatus.Text =
-                Server.HtmlEncode(
-                    (forum.Status ?? "").ToUpper());
+                Server.HtmlEncode((forum.Status ?? "").ToUpper());
 
             lblForumStatus.CssClass =
                 "badge " +
@@ -154,6 +165,8 @@ namespace MarineCore.Pages.Admin
 
         private void LoadAnnouncements()
         {
+            if (SelectedForumID == 0) return;
+
             rptAnnouncements.DataSource =
                 controller.GetAnnouncements(SelectedForumID);
 
@@ -163,6 +176,8 @@ namespace MarineCore.Pages.Admin
 
         private void LoadPosts()
         {
+            if (SelectedForumID == 0) return;
+
             rptPosts.DataSource =
                 controller.GetPosts(SelectedForumID);
 
@@ -174,9 +189,7 @@ namespace MarineCore.Pages.Admin
         // ANNOUNCEMENTS
         // =========================================================
 
-        protected void btnPostAnnouncement_Click(
-            object sender,
-            EventArgs e)
+        protected void btnPostAnnouncement_Click(object sender, EventArgs e)
         {
             string content =
                 (txtAnnouncement.Text ?? "").Trim();
@@ -185,14 +198,11 @@ namespace MarineCore.Pages.Admin
             {
                 lblAnnouncementMessage.Text =
                     "Please enter an announcement before publishing.";
-
                 return;
             }
 
             controller.AddAnnouncement(
-                SelectedForumID,
-                CurrentCustomerID,
-                content);
+                SelectedForumID, CurrentCustomerID, content);
 
             txtAnnouncement.Text = "";
             lblAnnouncementMessage.Text = "";
@@ -205,55 +215,22 @@ namespace MarineCore.Pages.Admin
             object source,
             RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "DeleteAnnouncement")
-            {
-                int announcementID =
-                    Convert.ToInt32(e.CommandArgument);
-
-                controller.DeleteAnnouncement(
-                    announcementID,
-                    CurrentCustomerID,
-                    isOwner: true);
-
-                LoadAnnouncements();
-            }
-        }
-
-
-        protected void rptAnnouncements_ItemDataBound(
-            object sender,
-            RepeaterItemEventArgs e)
-        {
-            // Nothing extra needed — the author is already announced
-            // as "admin" by the label. Leave the hook for future use
-            // (e.g. adding edit controls).
+            // Deletions are dispatched via the confirm popup.
         }
 
 
         // =========================================================
-        // POSTS
+        // POST COMMANDS
         // =========================================================
 
         protected void rptPosts_ItemCommand(
             object source,
             RepeaterCommandEventArgs e)
         {
-            int postID =
-                Convert.ToInt32(e.CommandArgument);
+            int postID = Convert.ToInt32(e.CommandArgument);
 
             switch (e.CommandName)
             {
-                case "DeletePost":
-
-                    controller.DeletePost(
-                        postID,
-                        CurrentCustomerID,
-                        isOwner: true);
-
-                    LoadPosts();
-                    break;
-
-
                 case "Pin":
 
                     controller.TogglePin(postID);
@@ -266,24 +243,15 @@ namespace MarineCore.Pages.Admin
                     TextBox txtAdminReply =
                         e.Item.FindControl("txtAdminReply") as TextBox;
 
-                    if (txtAdminReply == null)
-                    {
-                        return;
-                    }
+                    if (txtAdminReply == null) return;
 
                     string content =
                         (txtAdminReply.Text ?? "").Trim();
 
-                    if (string.IsNullOrWhiteSpace(content))
-                    {
-                        ShowPopup("Please enter a reply before submitting.");
-                        return;
-                    }
+                    if (string.IsNullOrWhiteSpace(content)) return;
 
                     int replyID = controller.AddReplyAsOwner(
-                        postID,
-                        CurrentCustomerID,
-                        content);
+                        postID, CurrentCustomerID, content);
 
                     if (replyID == 0)
                     {
@@ -293,9 +261,56 @@ namespace MarineCore.Pages.Admin
 
                     LoadPosts();
                     break;
+
+
+                /*case "EditPost":
+
+                    EditingPostID = postID;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
+
+
+                case "SaveEditPost":
+
+                    TextBox txtEditPost =
+                        e.Item.FindControl("txtEditPost") as TextBox;
+
+                    if (txtEditPost == null) return;
+
+                    string newPostContent =
+                        (txtEditPost.Text ?? "").Trim();
+
+                    if (string.IsNullOrWhiteSpace(newPostContent)) return;
+
+                    controller.UpdatePost(
+                        postID, CurrentCustomerID, true, newPostContent);
+
+                    EditingPostID = 0;
+                    LoadPosts();
+                    break;
+                */
+                case "EditPost":
+                    ShowPopup("Only the author can edit this post.");
+                    return;
+
+                case "SaveEditPost":
+                    ShowPopup("Only the author can edit this post.");
+                    return;
+
+                case "CancelEdit":
+
+                    EditingPostID = 0;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
             }
         }
 
+
+        // =========================================================
+        // POST DATA BOUND
+        // =========================================================
 
         protected void rptPosts_ItemDataBound(
             object sender,
@@ -307,32 +322,24 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-
-            ForumPost post =
-                e.Item.DataItem as ForumPost;
-
-            if (post == null)
-            {
-                return;
-            }
+            ForumPost post = e.Item.DataItem as ForumPost;
+            if (post == null) return;
 
 
+            // Post author initials
             Literal litPostInitials =
-                e.Item.FindControl("litPostInitials")
-                as Literal;
+                e.Item.FindControl("litPostInitials") as Literal;
 
             if (litPostInitials != null)
             {
-                litPostInitials.Text =
-                    Server.HtmlEncode(
-                        CommunityViewHelper.GetInitials(
-                            post.AuthorName));
+                litPostInitials.Text = Server.HtmlEncode(
+                    CommunityViewHelper.GetInitials(post.AuthorName));
             }
 
 
+            // Replies for this post
             Repeater rptReplies =
-                e.Item.FindControl("rptReplies")
-                as Repeater;
+                e.Item.FindControl("rptReplies") as Repeater;
 
             if (rptReplies != null)
             {
@@ -341,31 +348,92 @@ namespace MarineCore.Pages.Admin
 
                 rptReplies.DataBind();
             }
+
+
+            // View / edit switch for the post itself
+            Panel pnlPostView =
+                e.Item.FindControl("pnlPostView") as Panel;
+
+            Panel pnlPostEdit =
+                e.Item.FindControl("pnlPostEdit") as Panel;
+
+            bool editingThisPost = (EditingPostID == post.PostID);
+
+            if (pnlPostView != null)
+                pnlPostView.Visible = !editingThisPost;
+
+            if (pnlPostEdit != null)
+                pnlPostEdit.Visible = editingThisPost;
+            LinkButton btnEditPost =e.Item.FindControl("btnEditPost") as LinkButton;
+
+            if (btnEditPost != null)
+            {
+                // Admin view: never show edit — admins can delete but not edit.
+                btnEditPost.Visible = false;
+            }
         }
 
 
         // =========================================================
-        // REPLIES
+        // REPLY COMMANDS
         // =========================================================
 
         protected void rptReplies_ItemCommand(
             object source,
             RepeaterCommandEventArgs e)
         {
-            if (e.CommandName == "DeleteReply")
+            int replyID = Convert.ToInt32(e.CommandArgument);
+
+            switch (e.CommandName)
             {
-                int replyID =
-                    Convert.ToInt32(e.CommandArgument);
+                /*case "EditReply":
 
-                controller.DeleteReply(
-                    replyID,
-                    CurrentCustomerID,
-                    isOwner: true);
+                    EditingReplyID = replyID;
+                    EditingPostID = 0;
+                    LoadPosts();
+                    break;
 
-                LoadPosts();
+
+                case "SaveEditReply":
+
+                    TextBox txtEditReply =
+                        e.Item.FindControl("txtEditReply") as TextBox;
+
+                    if (txtEditReply == null) return;
+
+                    string newContent =
+                        (txtEditReply.Text ?? "").Trim();
+
+                    if (string.IsNullOrWhiteSpace(newContent)) return;
+
+                    controller.UpdateReply(
+                        replyID, CurrentCustomerID, true, newContent);
+
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;*/
+                case "EditReply":
+                    ShowPopup("Only the author can edit this reply.");
+                    return;
+
+                case "SaveEditReply":
+                    ShowPopup("Only the author can edit this reply.");
+                    return;
+
+
+                case "CancelEdit":
+
+                    EditingPostID = 0;
+                    EditingReplyID = 0;
+                    LoadPosts();
+                    break;
             }
         }
 
+
+        // =========================================================
+        // REPLY DATA BOUND
+        // =========================================================
 
         protected void rptReplies_ItemDataBound(
             object sender,
@@ -377,51 +445,124 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-
-            ForumReply reply =
-                e.Item.DataItem as ForumReply;
-
-            if (reply == null)
-            {
-                return;
-            }
+            ForumReply reply = e.Item.DataItem as ForumReply;
+            if (reply == null) return;
 
 
             Literal lit =
-                e.Item.FindControl("litReplyInitials")
-                as Literal;
+                e.Item.FindControl("litReplyInitials") as Literal;
 
             if (lit != null)
             {
-                lit.Text =
-                    Server.HtmlEncode(
-                        CommunityViewHelper.GetInitials(
-                            reply.AuthorName));
+                lit.Text = Server.HtmlEncode(
+                    CommunityViewHelper.GetInitials(reply.AuthorName));
+            }
+
+
+            Panel pnlReplyView =
+                e.Item.FindControl("pnlReplyView") as Panel;
+
+            Panel pnlReplyEdit =
+                e.Item.FindControl("pnlReplyEdit") as Panel;
+
+            bool editingThisReply = (EditingReplyID == reply.ReplyID);
+
+            if (pnlReplyView != null)
+                pnlReplyView.Visible = !editingThisReply;
+
+            if (pnlReplyEdit != null)
+                pnlReplyEdit.Visible = editingThisReply;
+            LinkButton btnEditReply =e.Item.FindControl("btnEditReply") as LinkButton;
+
+            if (btnEditReply != null)
+            {
+                btnEditReply.Visible = false;
             }
         }
 
 
         // =========================================================
-        // POPUP (optional helper)
+        // CONFIRM POPUP — YES HANDLER
+        // =========================================================
+
+        protected void btnConfirmYes_AdminForum(
+            object sender,
+            EventArgs e)
+        {
+            string commandName = hdnCommandName.Value;
+            string arg1Str = hdnCommandArgument.Value;
+            string arg2Str = hdnCommandArgument2.Value;
+
+            hdnCommandName.Value = "";
+            hdnCommandArgument.Value = "";
+            hdnCommandArgument2.Value = "";
+
+            if (string.IsNullOrWhiteSpace(commandName)) return;
+
+            int arg1 = 0;
+            int arg2 = 0;
+            int.TryParse(arg1Str, out arg1);
+            int.TryParse(arg2Str, out arg2);
+
+            switch (commandName)
+            {
+                case "DeletePost":
+
+                    controller.DeletePost(arg1, CurrentCustomerID, true);
+                    LoadPosts();
+                    break;
+
+
+                case "DeleteReply":
+
+                    controller.DeleteReply(arg1, CurrentCustomerID, true);
+                    LoadPosts();
+                    break;
+
+
+                case "DeleteAnnouncement":
+
+                    controller.DeleteAnnouncement(
+                        arg1, CurrentCustomerID, true);
+
+                    LoadAnnouncements();
+                    break;
+            }
+        }
+
+
+        // =========================================================
+        // POPUP HELPER
         // =========================================================
 
         private void ShowPopup(string message)
         {
-            lblMessage.Text =
-                Server.HtmlEncode(message);
+            lblMessage.Text = Server.HtmlEncode(message);
 
             string script = @"
                 (function () {
-                    var overlay = document.getElementById('popupOverlay');
-                    if (overlay) { overlay.style.display = 'flex'; }
+                    var o = document.getElementById('popupOverlay');
+                    if (o) { o.style.display = 'flex'; }
                 })();
             ";
 
-            ClientScript.RegisterStartupScript(
-                GetType(),
-                "ShowPopup_" + Guid.NewGuid().ToString("N"),
-                script,
-                true);
+            if (ScriptManager.GetCurrent(Page) != null)
+            {
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    GetType(),
+                    "ShowPopup_" + Guid.NewGuid().ToString("N"),
+                    script,
+                    true);
+            }
+            else
+            {
+                ClientScript.RegisterStartupScript(
+                    GetType(),
+                    "ShowPopup_" + Guid.NewGuid().ToString("N"),
+                    script,
+                    true);
+            }
         }
     }
 }

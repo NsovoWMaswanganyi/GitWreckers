@@ -195,12 +195,48 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
-        /// BtnClose control.
+        /// hdnCommandName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BtnClose;
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandName;
+
+        /// <summary>
+        /// hdnCommandArgument control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandArgument;
+
+        /// <summary>
+        /// hdnCommandArgument2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandArgument2;
+
+        /// <summary>
+        /// lblConfirmMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblConfirmMessage;
+
+        /// <summary>
+        /// btnConfirmYes control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnConfirmYes;
     }
 }
