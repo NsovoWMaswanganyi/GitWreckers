@@ -37,6 +37,15 @@
         </div>
 
     <div class="white-background">
+
+            <div class="dashboard-card-heading mb-3">
+             <div>
+               <span>Outstanding Invoices</span>
+               <h3>Invoices awaiting payment</h3>
+              </div>
+              <i class="bi bi-receipt fs-4 text-secondary"></i>
+            </div>
+
             <asp:GridView ID="gvOutstanding" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false"  OnRowDataBound="gvOutstanding_RowDataBound"  OnSelectedIndexChanged="gvOutstanding_SelectedIndexChanged"  EmptyDataText="No outstanding invoices found."  DataKeyNames="InvoiceID">
 
                 <Columns>

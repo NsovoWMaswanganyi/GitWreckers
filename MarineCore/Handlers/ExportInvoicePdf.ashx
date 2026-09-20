@@ -1,0 +1,1 @@
+﻿<%@ WebHandler Language="C#" CodeBehind="ExportInvoicePdf.ashx.cs" Class="MarineCore.Handlers.ExportInvoicePdf" %>
