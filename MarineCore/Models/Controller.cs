@@ -106,21 +106,6 @@ namespace MarineCore.Models
                 }
             }
         }
-        // =====================================
-        // COMMUNIT FORUM 
-        // =====================================
-
-        
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1386,6 +1371,43 @@ namespace MarineCore.Models
             }
 
             return partsTable;
+        }
+        public DataTable SearchPartsRecord(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        SELECT
+            partID              AS partID,
+            partName            AS partName,
+            unitCost            AS unitCost,
+            markupPercentage    AS markupPercentage,
+            quantityInHand      AS quantityInHand
+        FROM Part
+        WHERE partName LIKE @searchTerm
+           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+        ORDER BY partName";
+
+            DataTable dataTable = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 100)
+            .Value = "%" + (searchTerm ?? "") + "%";
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dataTable);
+                    connection.Close();
+                }
+                return dataTable;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
         }
 
         // =====================================

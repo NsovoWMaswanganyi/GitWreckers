@@ -418,5 +418,49 @@ namespace MarineCore.Pages.Admin
                 true
             );
         }
+        protected void btnSearch_Click(object sender, EventArgs e)
+        {
+            string searchTerm = txtSearch.Value.Trim();
+
+            
+
+            Controller controller = new Controller();
+            string[] exceptionOccur = new string[1];
+
+            DataTable dt = controller.SearchPartsRecord(searchTerm, exceptionOccur);
+
+            if (dt == null)
+            {
+                ShowMessage("Error searching: " + exceptionOccur[0], "danger");
+                return;
+            }
+
+            DataList_engine_parts.DataSource = dt;
+            DataList_engine_parts.DataBind();
+
+            if (dt.Rows.Count == 0)
+            {
+                ShowMessage($"No parts found for '{searchTerm}'.", "info");
+            }
+            else
+            {
+                lblMessage.Style["display"] = "none";
+            }
+        }
+        private void ShowMessage(string message, string type)
+        {
+            lblMessage.Text = message;
+            if (!string.IsNullOrEmpty(message))
+            {
+                lblMessage.Style["color"] = type == "success" ? "green" :
+                                            type == "danger" ? "red" :
+                                            type == "info" ? "blue" : "";
+                lblMessage.Style["display"] = "block";
+            }
+            else
+            {
+                lblMessage.Style["display"] = "none";
+            }
+        }
     }
 }

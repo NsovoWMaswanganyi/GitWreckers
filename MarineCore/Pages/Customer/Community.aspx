@@ -42,14 +42,7 @@
 
         </a>
 
-        <a class="community-tab"
-           href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
-
-            <i class="bi bi-chat-dots"></i>
-
-            Messages
-
-        </a>
+       
 
     </div>
 
