@@ -1,18 +1,15 @@
 using System;
+using System.Configuration;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
+using System.Net.Mail;
+using System.Text;
 
 namespace MarineCore.Services
 {
     /// <summary>
-    /// Simulated email/notification sending. There's no real SMTP integration yet -
-    /// each method here logs what WOULD have been sent to a text file in App_Data, so
-    /// the full use case flow (including the acknowledgement step) can be demoed and
-    /// tested end-to-end without needing mail server credentials.
-    ///
-    /// TODO: once the team has real SMTP details, replace the body of each method with
-    /// an actual System.Net.Mail.SmtpClient call. The method signatures below shouldn't
-    /// need to change - only what happens inside them.
+    /// Sends customer-facing email through SMTP settings configured in Web.config.
     /// </summary>
     public static class EmailNotificationService
     {
@@ -22,12 +19,12 @@ namespace MarineCore.Services
         public static void SendServiceRequestAcknowledgement(
             string logFolderPath, int customerId, int serviceRequestId, string engineModel)
         {
-            string message = string.Format(
-                "[{0}] SIMULATED EMAIL to CustomerID {1} - Your service request #{2} for your {3} " +
-                "has been received and is pending review by Mr. Marais.",
-                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), customerId, serviceRequestId, engineModel);
+            string subject = "MarineCore service request received";
+            string body = string.Format(
+                "Your service request #{0} for your {1} has been received and is pending review by Mr. Marais.",
+                serviceRequestId, engineModel);
 
-            WriteToLog(logFolderPath, message);
+            SendEmail(GetConfiguredFromAddress(), GetConfiguredFromAddress(), subject, body);
         }
 
         /// <summary>
@@ -44,13 +41,17 @@ namespace MarineCore.Services
         public static void SendWelcomeEmail(
             string logFolderPath, int customerId, string username, string temporaryPassword, string emailAddress)
         {
-            string message = string.Format(
-                "[{0}] SIMULATED EMAIL to {1} (CustomerID {2}) - Welcome to MarineCore! " +
-                "Your login details: Username: {3} | Temporary Password: {4}. " +
-                "Please log in and change your password.",
-                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), emailAddress, customerId, username, temporaryPassword);
+            string subject = "Welcome to MarineCore";
+            string body = string.Format(
+                "Welcome to MarineCore!\n\n" +
+                "Your customer account has been created successfully.\n\n" +
+                "Login details:\n" +
+                "Username: {0}\n" +
+                "Password: {1}\n\n" +
+                "Please keep these details safe and sign in to the MarineCore portal.",
+                username, temporaryPassword);
 
-            WriteToLog(logFolderPath, message);
+            SendEmail(emailAddress, GetConfiguredFromAddress(), subject, body);
         }
 
         /// <summary>
@@ -61,33 +62,88 @@ namespace MarineCore.Services
             string logFolderPath, string emailAddress, string customerName,
             string invoiceReference, decimal amountDue, int daysOutstanding)
         {
-            string message = string.Format(
-                "[{0}] SIMULATED EMAIL to {1} - Hello {2}, invoice {3} has an outstanding balance of R{4}. " +
-                "It has been open for {5} days. Please settle it through the MarineCore portal.",
-                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), emailAddress, customerName,
-                invoiceReference, amountDue.ToString("0.00"), daysOutstanding);
+            string subject = "MarineCore payment reminder";
+            string body = string.Format(
+                "Hello {0},\n\nInvoice {1} has an outstanding balance of R{2}. " +
+                "It has been open for {3} days. Please settle it through the MarineCore portal.",
+                customerName, invoiceReference, amountDue.ToString("0.00"), daysOutstanding);
 
-            WriteToLog(logFolderPath, message);
+            SendEmail(emailAddress, GetConfiguredFromAddress(), subject, body);
         }
 
-        private static void WriteToLog(string logFolderPath, string message)
+        private static void SendEmail(string toAddress, string fromAddress, string subject, string body)
         {
-            try
-            {
-                if (!Directory.Exists(logFolderPath))
-                {
-                    Directory.CreateDirectory(logFolderPath);
-                }
+            SmtpSettings settings = GetSmtpSettings();
 
-                string logFilePath = Path.Combine(logFolderPath, "SimulatedEmailLog.txt");
-                File.AppendAllText(logFilePath, message + Environment.NewLine);
-            }
-            catch (Exception ex)
+            using (MailMessage message = new MailMessage())
             {
-                // A logging failure should never break the actual use case flow the
-                // customer is trying to complete - just note it for debugging.
-                Debug.WriteLine("Failed to write simulated email log: " + ex.Message);
+                message.From = new MailAddress(fromAddress, "MarineCore");
+                message.To.Add(new MailAddress(toAddress));
+                message.Subject = subject;
+                message.Body = body;
+                message.BodyEncoding = Encoding.UTF8;
+
+                using (SmtpClient client = new SmtpClient(settings.Host, settings.Port))
+                {
+                    client.EnableSsl = settings.EnableSsl;
+
+                    if (!string.IsNullOrWhiteSpace(settings.Username))
+                    {
+                        client.Credentials = new NetworkCredential(settings.Username, settings.Password);
+                    }
+
+                    client.Send(message);
+                }
             }
+        }
+
+        private static SmtpSettings GetSmtpSettings()
+        {
+            string host = ConfigurationManager.AppSettings["Smtp:Host"];
+            string fromAddress = ConfigurationManager.AppSettings["Smtp:FromAddress"];
+
+            if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(fromAddress))
+            {
+                throw new InvalidOperationException(
+                    "SMTP is not configured. Set Smtp:Host and Smtp:FromAddress in Web.config.");
+            }
+
+            int port;
+            if (!int.TryParse(ConfigurationManager.AppSettings["Smtp:Port"], out port))
+            {
+                port = 587;
+            }
+
+            bool enableSsl;
+            if (!bool.TryParse(ConfigurationManager.AppSettings["Smtp:EnableSsl"], out enableSsl))
+            {
+                enableSsl = true;
+            }
+
+            return new SmtpSettings
+            {
+                Host = host,
+                Port = port,
+                Username = ConfigurationManager.AppSettings["Smtp:Username"],
+                Password = ConfigurationManager.AppSettings["Smtp:Password"],
+                EnableSsl = enableSsl,
+                FromAddress = fromAddress
+            };
+        }
+
+        private static string GetConfiguredFromAddress()
+        {
+            return GetSmtpSettings().FromAddress;
+        }
+
+        private class SmtpSettings
+        {
+            public string Host { get; set; }
+            public int Port { get; set; }
+            public string Username { get; set; }
+            public string Password { get; set; }
+            public bool EnableSsl { get; set; }
+            public string FromAddress { get; set; }
         }
     }
 }

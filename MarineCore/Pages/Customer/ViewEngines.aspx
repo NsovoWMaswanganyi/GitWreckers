@@ -84,6 +84,8 @@
 
         <%-- ==================== DETAILS VIEW (read-only) ==================== --%>
         <asp:Panel ID="pnlDetails" runat="server" Visible="false">
+            <asp:HiddenField ID="hfSelectedSerialNo" runat="server" />
+            <asp:Label ID="lblEngineUpdateMessage" runat="server" CssClass="maintenance-message" Visible="false" />
             <div class="customer-form-card card">
                 <div class="card-header">Engine details</div>
                 <div class="card-body">
@@ -113,15 +115,62 @@
                         <dt class="col-sm-4">Notes</dt>
                         <dd class="col-sm-8"><asp:Literal ID="litNotes" runat="server" /></dd>
                     </dl>
+
+                    <hr class="my-4" />
+
+                    <h5 class="mb-3">Update engine details</h5>
+                    <p class="text-muted mb-3">You can correct engine details here. The serial number cannot be changed.</p>
+
+                    <div class="customer-form-grid">
+                        <div class="customer-form-field">
+                            <label for="<%= txtEditModel.ClientID %>">Engine model</label>
+                            <asp:TextBox ID="txtEditModel" runat="server" CssClass="form-control" />
+                        </div>
+
+                        <div class="customer-form-field">
+                            <label for="<%= txtEditYear.ClientID %>">Year manufactured</label>
+                            <asp:TextBox ID="txtEditYear" runat="server" CssClass="form-control" TextMode="Number" min="1980" max="9999" step="1" MaxLength="4" oninput="if (this.value.length > 4) this.value = this.value.slice(0, 4);" />
+                        </div>
+
+                        <div class="customer-form-field">
+                            <label for="<%= txtEditHorsepower.ClientID %>">Horsepower</label>
+                            <asp:TextBox ID="txtEditHorsepower" runat="server" CssClass="form-control" TextMode="Number" min="0" step="1" oninput="if (this.value && Number(this.value) < 0) this.value = 0;" />
+                        </div>
+
+                        <div class="customer-form-field">
+                            <label for="<%= ddlEditFuelType.ClientID %>">Fuel type</label>
+                            <asp:DropDownList ID="ddlEditFuelType" runat="server" CssClass="form-select">
+                                <asp:ListItem>Petrol</asp:ListItem>
+                                <asp:ListItem>Diesel</asp:ListItem>
+                                <asp:ListItem>Hybrid</asp:ListItem>
+                                <asp:ListItem>Electric</asp:ListItem>
+                            </asp:DropDownList>
+                        </div>
+
+                        <div class="customer-form-field">
+                            <label for="<%= uploadEditEnginePicture.ClientID %>">Replace engine image</label>
+                            <asp:FileUpload ID="uploadEditEnginePicture" runat="server" CssClass="form-control" />
+                            <span class="customer-form-help">Optional. Leave empty to keep the current image.</span>
+                        </div>
+
+                        <div class="customer-form-field customer-form-field--full">
+                            <label for="<%= txtEditNotes.ClientID %>">Notes</label>
+                            <asp:TextBox ID="txtEditNotes" runat="server" TextMode="MultiLine" Rows="4" CssClass="form-control" />
+                        </div>
+                    </div>
                 </div>
                 <div class="card-footer d-flex flex-wrap gap-2 justify-content-between customer-detail-actions">
                     <asp:Button ID="btnBackToList" runat="server" CssClass="btn btn-secondary"
                         Text="Back to List" OnClick="btnBackToList_Click" />
 
                     <%-- Hands off to A400 (View service status) for this engine --%>
-                    <asp:HyperLink ID="lnkViewServiceStatus" runat="server" CssClass="btn btn-outline-primary">
-                        View Service Status
-                    </asp:HyperLink>
+                    <div class="d-flex flex-wrap gap-2">
+                        <asp:Button ID="btnSaveEngineChanges" runat="server" CssClass="btn btn-primary"
+                            Text="Save Changes" OnClick="btnSaveEngineChanges_Click" />
+                        <asp:HyperLink ID="lnkViewServiceStatus" runat="server" CssClass="btn btn-outline-primary">
+                            View Service Status
+                        </asp:HyperLink>
+                    </div>
                 </div>
             </div>
         </asp:Panel>

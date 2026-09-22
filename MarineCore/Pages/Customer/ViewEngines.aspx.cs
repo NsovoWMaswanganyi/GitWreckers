@@ -78,6 +78,16 @@ namespace MarineCore.Pages.Customer
             litHorsepower.Text = engine.Horsepower.ToString();
             litFuelType.Text = engine.FuelType;
             litNotes.Text = string.IsNullOrWhiteSpace(engine.Notes) ? "-" : engine.Notes;
+            hfSelectedSerialNo.Value = engine.EngineSerialNo;
+            txtEditModel.Text = engine.ModelNo;
+            txtEditYear.Text = engine.YearOfManufacture.ToString();
+            txtEditHorsepower.Text = engine.Horsepower.ToString();
+            if (ddlEditFuelType.Items.FindByValue(engine.FuelType) != null)
+            {
+                ddlEditFuelType.SelectedValue = engine.FuelType;
+            }
+            txtEditNotes.Text = engine.Notes;
+            lblEngineUpdateMessage.Visible = false;
 
             if (engine.HasPicture)
             {
@@ -103,6 +113,71 @@ namespace MarineCore.Pages.Customer
         protected void btnBackToList_Click(object sender, EventArgs e)
         {
             LoadEngineList();
+        }
+
+        protected void btnSaveEngineChanges_Click(object sender, EventArgs e)
+        {
+            string serialNo = hfSelectedSerialNo.Value;
+            int customerId = GetCurrentCustomerId();
+            Engine existingEngine = EngineDataAccess.GetEngineBySerial(serialNo);
+
+            if (existingEngine == null || existingEngine.CustomerID != customerId)
+            {
+                ShowEngineUpdateMessage("We could not find that engine under your account.", false);
+                return;
+            }
+
+            int year;
+            int horsepower;
+            if (!int.TryParse(txtEditYear.Text.Trim(), out year) ||
+                !int.TryParse(txtEditHorsepower.Text.Trim(), out horsepower))
+            {
+                ShowEngineUpdateMessage("Please enter valid numbers for year and horsepower.", false);
+                return;
+            }
+
+            if (year < 1980 || year > 9999)
+            {
+                ShowEngineUpdateMessage("Please enter a 4-digit year from 1980 onwards.", false);
+                return;
+            }
+
+            if (horsepower < 0)
+            {
+                ShowEngineUpdateMessage("Horsepower cannot be negative.", false);
+                return;
+            }
+
+            Engine updatedEngine = new Engine
+            {
+                EngineSerialNo = existingEngine.EngineSerialNo,
+                CustomerID = customerId,
+                ModelNo = txtEditModel.Text.Trim(),
+                YearOfManufacture = year,
+                Horsepower = horsepower,
+                FuelType = ddlEditFuelType.SelectedValue,
+                Notes = txtEditNotes.Text.Trim(),
+                PictureOfEngine = uploadEditEnginePicture.HasFile ? uploadEditEnginePicture.FileBytes : null
+            };
+
+            if (EngineDataAccess.UpdateEngineDetails(updatedEngine, uploadEditEnginePicture.HasFile))
+            {
+                ShowEngineUpdateMessage("Engine details updated successfully.", true);
+                ShowEngineDetails(serialNo);
+                ShowEngineUpdateMessage("Engine details updated successfully.", true);
+                return;
+            }
+
+            ShowEngineUpdateMessage("Unable to update this engine right now. Please try again.", false);
+        }
+
+        private void ShowEngineUpdateMessage(string message, bool success)
+        {
+            lblEngineUpdateMessage.Text = Server.HtmlEncode(message);
+            lblEngineUpdateMessage.CssClass = success
+                ? "maintenance-message maintenance-message--success"
+                : "maintenance-message maintenance-message--danger";
+            lblEngineUpdateMessage.Visible = true;
         }
 
         private int GetCurrentCustomerId()
