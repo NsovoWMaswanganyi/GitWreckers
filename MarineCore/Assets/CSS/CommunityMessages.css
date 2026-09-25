@@ -676,3 +676,396 @@
     border-radius: 8px;
     margin-top: 8px;
 }
+.message-delete-link {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.68rem;
+    color: #ffd1d1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.message-row.theirs .message-delete-link {
+    color: #c0392b;
+}
+
+.message-delete-link:hover {
+    text-decoration: underline;
+}
+/* ============================================================
+   SUPPORT SIDEBAR — ADMIN COMMUNITY PAGE
+   ============================================================ */
+
+/* --- TAB ON THE LEFT EDGE --- */
+
+.support-tab {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 5000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 16px 12px;
+
+    background: #1f3042;
+    color: #ffffff;
+    border: 0;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    cursor: pointer;
+
+    box-shadow: 3px 3px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, background 0.2s ease;
+
+    font-family: inherit;
+}
+
+.support-tab:hover {
+    background: #2a3f56;
+}
+
+.support-tab i {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.support-tab-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.support-tab-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* Shift the tab out of view when the sidebar is open */
+.support-tab.sidebar-open {
+    transform: translateY(-50%) translateX(-120%);
+}
+
+
+/* --- THE SIDEBAR PANEL --- */
+
+.support-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 440px;
+    max-width: 95vw;
+
+    background: #ffffff;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+    z-index: 5001;
+
+    display: flex;
+    flex-direction: column;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.support-sidebar.open {
+    transform: translateX(0);
+}
+
+
+/* --- SIDEBAR HEADER --- */
+
+.support-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #1f3042;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.support-sidebar-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.support-sidebar-close {
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+    line-height: 1;
+}
+
+.support-sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* --- SIDEBAR INBOX --- */
+
+.support-sidebar-inbox {
+    flex: 0 0 auto;
+    max-height: 42%;
+    overflow-y: auto;
+    border-bottom: 1px solid #e5e9ed;
+    background: #fafbfc;
+}
+
+.support-sidebar-inbox .contact-item {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid #edf0f2;
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+    color: #1f3042;
+    font-family: inherit;
+}
+
+.support-sidebar-inbox .contact-item:hover {
+    background: #f0f4f6;
+}
+
+.support-sidebar-inbox .avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #1f3042;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.support-sidebar-inbox .contact-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-details strong {
+    font-size: 0.9rem;
+    color: #1f3042;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-details span {
+    font-size: 0.78rem;
+    color: #77838f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-details small {
+    font-size: 0.68rem;
+    color: #9aa4ac;
+    margin-top: 3px;
+    text-align: left;
+}
+
+
+/* --- CONVERSATION PANEL --- */
+
+.support-sidebar-conversation {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.support-conversation-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.support-conversation-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e9ed;
+    font-size: 0.9rem;
+    color: #1f3042;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.support-conversation-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 16px;
+    background: #f8fafb;
+    min-height: 0;
+}
+
+.support-conversation-composer {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e5e9ed;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.support-conversation-composer .form-control {
+    flex: 1;
+    resize: none;
+}
+
+
+/* --- EMPTY STATES --- */
+
+.support-sidebar-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7b8794;
+    padding: 24px;
+}
+
+.support-sidebar-empty i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: #b8c1c9;
+}
+
+.support-sidebar-empty p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #7b8794;
+}
+/* ============================================================
+   SUPPORT SIDEBAR — MESSAGE BUBBLES
+   (Overrides any inherited spacing / centering)
+   ============================================================ */
+
+.support-conversation-list .message-row {
+    display: flex !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    text-align: left !important;
+}
+
+    .support-conversation-list .message-row.mine {
+        justify-content: flex-end !important;
+    }
+
+    .support-conversation-list .message-row.theirs {
+        justify-content: flex-start !important;
+    }
+
+.support-conversation-list .message-bubble {
+    max-width: 78% !important;
+    padding: 10px 14px !important;
+    border-radius: 15px !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+}
+
+.support-conversation-list .message-row.mine .message-bubble {
+    background: #1f3042 !important;
+    color: #ffffff !important;
+    border-bottom-right-radius: 4px !important;
+}
+
+.support-conversation-list .message-row.theirs .message-bubble {
+    background: #ffffff !important;
+    color: #354052 !important;
+    border: 1px solid #e1e6ea !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+.support-conversation-list .message-text {
+    white-space: pre-wrap !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: normal !important;
+}
+
+.support-conversation-list .message-time {
+    margin-top: 4px !important;
+    padding: 0 !important;
+    font-size: 0.62rem !important;
+    opacity: 0.7 !important;
+    text-align: right !important;
+    line-height: 1 !important;
+}
+.support-conversation-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e9ed;
+    font-size: 0.9rem;
+    color: #1f3042;
+    background: #ffffff;
+    flex-shrink: 0;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+.support-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f1f3f5;
+    color: #1f3042;
+    text-decoration: none;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.support-back-button:hover {
+    background: #e1e6ea;
+    color: #1f3042;
+    text-decoration: none;
+}

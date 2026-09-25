@@ -355,7 +355,213 @@
             </div>
         </div>
     </div>
+    <!-- ============================================================
+     SUPPORT MESSAGES SIDEBAR — SLIDE-OUT FROM LEFT
+     ============================================================ -->
 
+<!-- The tab that sits on the left edge -->
+<button
+    type="button"
+    id="supportTab"
+    class='<%= SupportTabCssClass %>'
+    onclick="toggleSupportSidebar();">
+
+    <i class="bi bi-chat-dots-fill"></i>
+    <span class="support-tab-label">Support</span>
+
+    <asp:Label
+        ID="lblSupportBadge"
+        runat="server"
+        CssClass="support-tab-badge"
+        Visible="false" />
+
+</button>
+
+
+<!-- The sidebar itself -->
+<div id="supportSidebar" class='<%= SupportSidebarCssClass %>'>
+
+    <div class="support-sidebar-header">
+        <h4>Support Inbox</h4>
+        <button type="button"
+                class="support-sidebar-close"
+                onclick="toggleSupportSidebar();">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+    </div>
+
+
+    <!-- Inbox -->
+    <div class="support-sidebar-inbox">
+
+        <asp:Repeater
+            ID="rptSupportContacts"
+            runat="server"
+            OnItemCommand="rptSupportContacts_ItemCommand"
+            OnItemDataBound="rptSupportContacts_ItemDataBound">
+
+            <ItemTemplate>
+
+                <asp:LinkButton
+                    ID="btnSupportContact"
+                    runat="server"
+                    CommandName="OpenSupportConversation"
+                    CommandArgument='<%# Eval("ReceiverCustomerID") %>'
+                    CssClass="contact-item">
+
+                    <div class="avatar">
+                        <asp:Literal ID="litSupportContactInitials" runat="server" />
+                    </div>
+
+                    <div class="contact-details">
+
+                        <strong>
+                            <%# Server.HtmlEncode(
+                                Convert.ToString(Eval("ReceiverName"))) %>
+                        </strong>
+
+                        <span>
+                            <%# Server.HtmlEncode(
+                                Convert.ToString(Eval("MessageText"))) %>
+                        </span>
+
+                        <small>
+                            <%# Eval("SentAt", "{0:dd MMM HH:mm}") %>
+                        </small>
+
+                    </div>
+
+                </asp:LinkButton>
+
+            </ItemTemplate>
+
+        </asp:Repeater>
+
+        <asp:Panel
+            ID="pnlNoSupportContacts"
+            runat="server"
+            Visible="false"
+            CssClass="support-sidebar-empty">
+
+            <i class="bi bi-inbox"></i>
+            <p>No customer messages yet.</p>
+
+        </asp:Panel>
+
+    </div>
+
+
+    <!-- Conversation -->
+    <div class="support-sidebar-conversation">
+
+        <asp:Panel
+            ID="pnlNoSupportConversation"
+            runat="server"
+            CssClass="support-sidebar-empty">
+
+            <i class="bi bi-chat-heart"></i>
+            <p>Select a customer to reply.</p>
+
+        </asp:Panel>
+
+
+        <asp:Panel
+            ID="pnlSupportConversation"
+            runat="server"
+            Visible="false"
+            CssClass="support-conversation-panel">
+
+            <div class="support-conversation-header">
+    <asp:LinkButton
+        ID="btnBackToInbox"
+        runat="server"
+        CssClass="support-back-button"
+        OnClick="btnBackToInbox_Click">
+
+        <i class="bi bi-arrow-left"></i>
+
+    </asp:LinkButton>
+
+    <strong>
+        <asp:Label ID="lblSupportConversationName" runat="server" />
+    </strong>
+</div>
+
+       
+
+            <div class="support-conversation-list">
+
+                <asp:Repeater
+                    ID="rptSupportMessages"
+                    runat="server"
+                    OnItemDataBound="rptSupportMessages_ItemDataBound">
+
+                    <ItemTemplate>
+
+                        <asp:Panel
+                            ID="pnlSupportMessageRow"
+                            runat="server"
+                            CssClass="message-row theirs">
+
+                            <div class="message-bubble">
+
+                                <div class="message-text">
+                                    <%# Server.HtmlEncode(
+                                        Convert.ToString(Eval("MessageText"))) %>
+                                </div>
+
+                                <div class="message-time">
+                                    <%# Eval("SentAt", "{0:dd MMM HH:mm}") %>
+                                </div>
+
+                            </div>
+
+                        </asp:Panel>
+
+                    </ItemTemplate>
+
+                </asp:Repeater>
+
+            </div>
+            
+
+            <div class="support-conversation-composer">
+
+                <asp:TextBox
+                    ID="txtSupportReply"
+                    runat="server"
+                    CssClass="form-control form-control-sm"
+                    placeholder="Reply to customer..."
+                    TextMode="MultiLine"
+                    Rows="2" />
+
+                <asp:Button
+                    ID="btnSupportReply"
+                    runat="server"
+                    Text="Send"
+                    CssClass="btn btn-sm btn-primary"
+                    OnClick="btnSupportReply_Click" />
+
+            </div>
+
+            <asp:Label
+                ID="lblSupportError"
+                runat="server"
+                CssClass="text-danger small" />
+
+        </asp:Panel>
+
+    </div>
+
+</div>
+    <asp:Button
+    ID="btnToggleSupportSidebar"
+    runat="server"
+    Text=""
+    OnClick="btnToggleSupportSidebar_Click"
+    style="display: none;" />
     <script>
         var pendingCommandName = null;
         var pendingCommandArgument = null;
@@ -383,6 +589,52 @@
             document.getElementById('<%= hdnCommandArgument2.ClientID %>').value = pendingCommandArgument2 || '';
             return true;
         }
+        function toggleSupportSidebar() {
+            var sidebar = document.getElementById('supportSidebar');
+            var tab = document.getElementById('supportTab');
+
+            if (!sidebar || !tab) return;
+
+            var isOpen = sidebar.classList.contains('open');
+
+            if (isOpen) {
+                sidebar.classList.remove('open');
+            } else {
+                sidebar.classList.add('open');
+            }
+
+            // Persist the new state on the server so postbacks preserve it
+            __doPostBack('<%= btnToggleSupportSidebar.UniqueID %>', '');
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                var sidebar = document.getElementById('supportSidebar');
+                var tab = document.getElementById('supportTab');
+
+                if (sidebar && sidebar.classList.contains('open')) {
+                    sidebar.classList.remove('open');
+                    if (tab) tab.classList.remove('sidebar-open');
+                }
+            }
+        });
+
+        // Close when clicking outside the sidebar
+        document.addEventListener('click', function (e) {
+            var sidebar = document.getElementById('supportSidebar');
+            var tab = document.getElementById('supportTab');
+
+            if (!sidebar || !tab) return;
+            if (!sidebar.classList.contains('open')) return;
+
+            // If click is inside sidebar or on the tab, ignore
+            if (sidebar.contains(e.target)) return;
+            if (tab.contains(e.target)) return;
+
+            sidebar.classList.remove('open');
+            tab.classList.remove('sidebar-open');
+        });
     </script>
 
 </asp:Content>

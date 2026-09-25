@@ -17,6 +17,171 @@ namespace MarineCore.Pages.Admin
 
         private readonly CustomerDataAccess customerDataAccess =
             new CustomerDataAccess();
+        // =========================================================
+        // FIELD — add near the top of the class
+        // =========================================================
+
+        private readonly MessageController messageController =
+            new MessageController();
+
+
+        // =========================================================
+        // SUPPORT SIDEBAR
+        // =========================================================
+
+        private int SelectedSupportCustomerID
+        {
+            get
+            {
+                int id;
+                return int.TryParse(
+                    Convert.ToString(ViewState["SelectedSupportCustomerID"]), out id)
+                    ? id : 0;
+            }
+            set
+            {
+                ViewState["SelectedSupportCustomerID"] = value;
+            }
+        }
+
+
+        private void LoadSupportInbox()
+        {
+            List<DirectMessage> contacts =
+                messageController.GetAdminInbox(CurrentCustomerID);
+
+            rptSupportContacts.DataSource = contacts;
+            rptSupportContacts.DataBind();
+
+            pnlNoSupportContacts.Visible = contacts.Count == 0;
+        }
+
+
+        private void OpenSupportConversation(int customerID)
+        {
+            if (customerID == CurrentCustomerID) return;
+
+            SelectedSupportCustomerID = customerID;
+            SupportView = "conversation";
+
+            List<DirectMessage> messages =
+                messageController.GetConversation(CurrentCustomerID, customerID);
+
+            pnlNoSupportConversation.Visible = false;
+            pnlSupportConversation.Visible = true;
+
+            rptSupportMessages.DataSource = messages;
+            rptSupportMessages.DataBind();
+
+
+            string otherName = "Customer";
+
+            if (messages.Count > 0)
+            {
+                DirectMessage last = messages[messages.Count - 1];
+
+                otherName = last.SenderCustomerID == customerID
+                    ? last.SenderName
+                    : last.ReceiverName;
+            }
+
+            lblSupportConversationName.Text = Server.HtmlEncode(otherName);
+
+            messageController.MarkConversationRead(
+                CurrentCustomerID,
+                customerID);
+        }
+
+
+        protected void rptSupportContacts_ItemCommand(
+            object source,
+            RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "OpenSupportConversation")
+            {
+                int customerID = Convert.ToInt32(e.CommandArgument);
+                OpenSupportConversation(customerID);
+            }
+        }
+
+
+        protected void rptSupportContacts_ItemDataBound(
+            object sender,
+            RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item &&
+                e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            DirectMessage contact = e.Item.DataItem as DirectMessage;
+            if (contact == null) return;
+
+            Literal lit =
+                e.Item.FindControl("litSupportContactInitials") as Literal;
+
+            if (lit != null)
+            {
+                lit.Text = Server.HtmlEncode(
+                    DataAccess.CommunityViewHelper.GetInitials(contact.ReceiverName));
+            }
+        }
+
+
+        protected void rptSupportMessages_ItemDataBound(
+            object sender,
+            RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item &&
+                e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            DirectMessage message = e.Item.DataItem as DirectMessage;
+            if (message == null) return;
+
+            Panel pnlSupportMessageRow =
+                e.Item.FindControl("pnlSupportMessageRow") as Panel;
+
+            if (pnlSupportMessageRow != null)
+            {
+                pnlSupportMessageRow.CssClass =
+                    message.SenderCustomerID == CurrentCustomerID
+                        ? "message-row mine"
+                        : "message-row theirs";
+            }
+        }
+
+
+        protected void btnSupportReply_Click(object sender, EventArgs e)
+        {
+            if (SelectedSupportCustomerID == 0)
+            {
+                lblSupportError.Text = "Select a customer first.";
+                return;
+            }
+
+            string text = txtSupportReply.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                lblSupportError.Text = "Enter a reply.";
+                return;
+            }
+
+            messageController.SendMessage(
+                CurrentCustomerID,
+                SelectedSupportCustomerID,
+                text);
+
+            txtSupportReply.Text = "";
+            lblSupportError.Text = "";
+
+            LoadSupportInbox();
+            OpenSupportConversation(SelectedSupportCustomerID);
+        }
 
 
         // =========================================================
@@ -49,16 +214,12 @@ namespace MarineCore.Pages.Admin
         {
             if (CurrentCustomerID == 0)
             {
-                Response.Redirect(
-                    "~/Pages/Authentication/Login.aspx");
-
+                Response.Redirect("~/Pages/Authentication/Login.aspx");
                 return;
             }
 
-
             CustomerModel currentCustomer =
                 customerDataAccess.GetCustomerById(CurrentCustomerID);
-
 
             if (currentCustomer == null ||
                 !string.Equals(
@@ -66,16 +227,21 @@ namespace MarineCore.Pages.Admin
                     "Admin",
                     StringComparison.OrdinalIgnoreCase))
             {
-                Response.Redirect(
-                    "~/Pages/Customer/CustomerDashboard.aspx");
-
+                Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
                 return;
             }
-
 
             if (!IsPostBack)
             {
                 LoadForums();
+            }
+
+            // Always load support inbox (and conversation, if one is selected)
+            LoadSupportInbox();
+
+            if (SelectedSupportCustomerID != 0)
+            {
+                OpenSupportConversation(SelectedSupportCustomerID);
             }
         }
 
@@ -341,6 +507,74 @@ namespace MarineCore.Pages.Admin
                 "alert d-block " + cssClass;
 
             lblMessage.Visible = true;
+        }
+        // =========================================================
+        // SIDEBAR VISIBILITY STATE
+        // =========================================================
+
+        private bool SupportSidebarOpen
+        {
+            get
+            {
+                return ViewState["SupportSidebarOpen"] != null
+                    && (bool)ViewState["SupportSidebarOpen"];
+            }
+            set
+            {
+                ViewState["SupportSidebarOpen"] = value;
+            }
+        }
+
+
+        protected string SupportSidebarCssClass
+        {
+            get
+            {
+                return SupportSidebarOpen
+                    ? "support-sidebar open"
+                    : "support-sidebar";
+            }
+        }
+
+
+        protected string SupportTabCssClass
+        {
+            get
+            {
+                return SupportSidebarOpen
+                    ? "support-tab sidebar-open"
+                    : "support-tab";
+            }
+        }
+
+
+        // Tracks which support view we're showing: "inbox" or "conversation"
+        private string SupportView
+        {
+            get
+            {
+                return Convert.ToString(ViewState["SupportView"]) ?? "inbox";
+            }
+            set
+            {
+                ViewState["SupportView"] = value;
+            }
+        }
+        protected void btnToggleSupportSidebar_Click(object sender, EventArgs e)
+        {
+            SupportSidebarOpen = !SupportSidebarOpen;
+
+            LoadSupportInbox();
+        }
+        protected void btnBackToInbox_Click(object sender, EventArgs e)
+        {
+            SelectedSupportCustomerID = 0;
+            SupportView = "inbox";
+
+            pnlNoSupportConversation.Visible = true;
+            pnlSupportConversation.Visible = false;
+
+            LoadSupportInbox();
         }
     }
 }

@@ -4606,6 +4606,7 @@
     <Content Include="Pages\Admin\AdminCommunity.aspx" />
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\AdminForum.aspx" />
+    <Content Include="Pages\Admin\AdminManageMessages.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\ExportInvoice.aspx" />
@@ -4639,6 +4640,7 @@
     <Content Include="Pages\Customer\CustomerProfile.aspx" />
     <Content Include="Pages\Customer\DownloadFinalizedInvoices.aspx" />
     <Content Include="Pages\Customer\MakePayment.aspx" />
+    <Content Include="Pages\Customer\Messages.aspx" />
     <Content Include="Pages\Customer\PortalAccessRevoked.aspx" />
     <Content Include="Pages\Customer\RegisterEngine.aspx" />
     <Content Include="Pages\Customer\RegistrationConfirmation.aspx" />
@@ -4667,6 +4669,7 @@
     <Compile Include="DataAccess\AdminDashboardDataAccess.cs" />
     <Compile Include="DataAccess\InvoiceDataAccess.cs" />
     <Compile Include="DataAccess\MaintenanceDataAccess.cs" />
+    <Compile Include="DataAccess\MessageRepository.cs" />
     <Compile Include="DataAccess\NotificationDataAccess.cs" />
     <Compile Include="DataAccess\PartDataAccess.cs" />
     <Compile Include="DataAccess\ServiceRequestDataAccess.cs" />
@@ -4703,12 +4706,14 @@
     <Compile Include="Models\CommunityController.cs" />
     <Compile Include="Models\Controller.cs" />
     <Compile Include="Models\Customer.cs" />
+    <Compile Include="Models\DirectMessage.cs" />
     <Compile Include="Models\Engine.cs" />
     <Compile Include="Models\Forum.cs" />
     <Compile Include="Models\ForumAnnouncement.cs" />
     <Compile Include="Models\ForumPost.cs" />
     <Compile Include="Models\ForumReply.cs" />
     <Compile Include="Models\Invoice.cs" />
+    <Compile Include="Models\MessageController.cs" />
     <Compile Include="Models\Service.cs" />
     <Compile Include="Models\ServiceDocket.cs" />
     <Compile Include="Models\ServiceNote.cs" />
@@ -4734,6 +4739,13 @@
     </Compile>
     <Compile Include="Pages\Admin\AdminForum.aspx.designer.cs">
       <DependentUpon>AdminForum.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminManageMessages.aspx.cs">
+      <DependentUpon>AdminManageMessages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminManageMessages.aspx.designer.cs">
+      <DependentUpon>AdminManageMessages.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Capture_Notes.aspx.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>
@@ -4965,6 +4977,13 @@
     </Compile>
     <Compile Include="Pages\Customer\MakePayment.aspx.designer.cs">
       <DependentUpon>MakePayment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Customer\Messages.aspx.cs">
+      <DependentUpon>Messages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Customer\Messages.aspx.designer.cs">
+      <DependentUpon>Messages.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Customer\PortalAccessRevoked.aspx.cs">
       <DependentUpon>PortalAccessRevoked.aspx</DependentUpon>

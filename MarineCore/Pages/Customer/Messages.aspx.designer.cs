@@ -11,160 +11,133 @@ namespace MarineCore.Pages.Customer
 {
 
 
-    public partial class Community
+    public partial class Messages
     {
 
         /// <summary>
-        /// btnCreateForum control.
+        /// rptContacts control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnCreateForum;
+        protected global::System.Web.UI.WebControls.Repeater rptContacts;
 
         /// <summary>
-        /// rptForums control.
+        /// pnlNoConversation control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptForums;
+        protected global::System.Web.UI.WebControls.Panel pnlNoConversation;
 
         /// <summary>
-        /// pnlNoForum control.
+        /// pnlConversation control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlNoForum;
+        protected global::System.Web.UI.WebControls.Panel pnlConversation;
 
         /// <summary>
-        /// pnlForum control.
+        /// lblConversationInitial control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlForum;
+        protected global::System.Web.UI.WebControls.Label lblConversationInitial;
 
         /// <summary>
-        /// lblForumName control.
+        /// lblConversationName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblForumName;
+        protected global::System.Web.UI.WebControls.Label lblConversationName;
 
         /// <summary>
-        /// lblForumDescription control.
+        /// rptMessages control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblForumDescription;
+        protected global::System.Web.UI.WebControls.Repeater rptMessages;
 
         /// <summary>
-        /// btnJoinForum control.
+        /// txtMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnJoinForum;
+        protected global::System.Web.UI.WebControls.TextBox txtMessage;
 
         /// <summary>
-        /// btnLeaveForum control.
+        /// btnSendMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnLeaveForum;
+        protected global::System.Web.UI.WebControls.Button btnSendMessage;
 
         /// <summary>
-        /// pnlCreatePost control.
+        /// lblMessageError control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlCreatePost;
+        protected global::System.Web.UI.WebControls.Label lblMessageError;
 
         /// <summary>
-        /// lblComposerInitial control.
+        /// hdnCommandName control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblComposerInitial;
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandName;
 
         /// <summary>
-        /// txtPost control.
+        /// hdnCommandArgument control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtPost;
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandArgument;
 
         /// <summary>
-        /// lblPostMessage control.
+        /// hdnCommandArgument2 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblPostMessage;
+        protected global::System.Web.UI.WebControls.HiddenField hdnCommandArgument2;
 
         /// <summary>
-        /// btnPost control.
+        /// lblConfirmMessage control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnPost;
+        protected global::System.Web.UI.WebControls.Label lblConfirmMessage;
 
         /// <summary>
-        /// rptPosts control.
+        /// btnConfirmYes control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rptPosts;
-
-        /// <summary>
-        /// txtForumName control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtForumName;
-
-        /// <summary>
-        /// txtForumDescription control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtForumDescription;
-
-        /// <summary>
-        /// btnSaveForum control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveForum;
+        protected global::System.Web.UI.WebControls.Button btnConfirmYes;
     }
 }

@@ -51,5 +51,33 @@ namespace MarineCore.Models
                 currentCustomerID,
                 otherCustomerID);
         }
+        public void DeleteMessage(
+    int messageID,
+    int senderCustomerID)
+        {
+            repository.DeleteMessage(
+                messageID,
+                senderCustomerID);
+        }
+        public int GetAdminCustomerID()
+        {
+            return repository.GetAdminCustomerID();
+        }
+
+
+        public void EnsureWelcomeMessage(
+            int adminCustomerID,
+            int customerID)
+        {
+            repository.EnsureWelcomeMessage(
+                adminCustomerID,
+                customerID);
+        }
+
+
+        public List<DirectMessage> GetAdminInbox(int adminCustomerID)
+        {
+            return repository.GetAdminInbox(adminCustomerID);
+        }
     }
 }
