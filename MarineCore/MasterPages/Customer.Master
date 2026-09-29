@@ -15,6 +15,7 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
     <link href="~/Assets/CSS/CustomerMaster.css" rel="stylesheet" type="text/css" />
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessages.css" />
     
 </head>
 
@@ -33,6 +34,7 @@
                     <a href="<%= ResolveUrl("~/Pages/Customer/ViewServiceStatus.aspx") %>"><i class="bi bi-activity"></i><span>Service status</span></a>
                     <a href="<%= ResolveUrl("~/Pages/Customer/ViewEngines.aspx") %>"><i class="bi bi-gear-wide-connected"></i><span>My engines</span></a>
                     <a href="<%= ResolveUrl("~/Pages/Customer/SubmitServiceRequest.aspx") %>"><i class="bi bi-wrench-adjustable"></i><span>Book service</span></a>
+                    <a href="<%= ResolveUrl("~/Pages/Customer/Community.aspx") %>"><i class="bi bi-chat-left-text"></i><span>Community</span></a>
                 </nav>
 
                 <div class="customer-actions">

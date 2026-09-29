@@ -5,6 +5,9 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Capture Service Note
 </asp:Content>
+<asp:Content ID="Content6" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
 

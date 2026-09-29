@@ -1,15 +1,7 @@
-﻿using MarineCore.Pages.Admin;
-using MigraDoc.DocumentObjectModel.Shapes.Charts;
-using PdfSharp.Charting;
-using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Drawing;
-using System.Web.Http.Results;
-using System.Web.Services.Description;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
@@ -19,101 +11,7 @@ namespace MarineCore.Models
         private readonly static string cs = ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
         private readonly static SqlConnection connection = new SqlConnection(cs);
 
-        public int MarineCore_Login(string username, string password)
-        {
-
-            string sqlCommand = "SELECT * FROM [Users] WHERE [Username] = @name AND [UserPassword] = @password";
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-            {
-                command.Parameters.AddWithValue("@name", username);
-                //string hashedPassword = FormsAuthentication.HashPasswordForStoringInConfigFile(password, "SHA1");
-                //Hashing is for final product, but for now the passwords in the DB are not hashed so it is like this
-                command.Parameters.AddWithValue("@password", password);
-                SqlDataAdapter dataAdapter = new SqlDataAdapter();
-                dataAdapter.SelectCommand = command;
-                DataSet users = new DataSet();
-                dataAdapter.Fill(users);
-                if (users.Tables[0].Rows.Count > 0)
-                {
-                    return 1;
-                }
-                else return -1;
-            }
-
-        }
-        public int MariceCore_SignUp(string fName, string lName, string email, string contact, string address, string password, string[] exceptionOccur)
-        {
-            string sqlCommand = "INSERT into [Customer] VALUES (@firstName, @lastName, @email, @cellNumber, @address)";
-            int execute_Result = MarineCore_Register(email, password, exceptionOccur);
-            if (execute_Result == 1)
-            {
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.AddWithValue("@firstName", fName);
-                    command.Parameters.AddWithValue("@lastName", lName);
-                    command.Parameters.AddWithValue("@email", email);
-                    command.Parameters.AddWithValue("@cellNumber", contact);
-                    command.Parameters.AddWithValue("@address", address);
-                    try
-                    {
-                        if (connection.State == System.Data.ConnectionState.Closed)
-                        {
-                            connection.Open();
-                        }
-                        int code = command.ExecuteNonQuery();
-                        connection.Close();
-                        if (code == 1)
-                            return 1;
-                        else
-                            return -1;
-
-                    }
-                    catch (SqlException ex)
-                    {
-                        exceptionOccur[0] = ex.Message;
-                        return -2;
-
-                    }
-                }
-            }
-            else
-            {
-                return -2;
-            }
-
-
-        }
-        private int MarineCore_Register(string email, string password, string[] exceptionOccur)
-        {
-            string sqlCommand = "INSERT into [Users] (Username, UserPassword) VALUES (@email, @password)";
-
-
-            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-            {
-                command.Parameters.AddWithValue("@email", email);
-                command.Parameters.AddWithValue("@password", password);
-                try
-                {
-                    if (connection.State == System.Data.ConnectionState.Closed)
-                    {
-                        connection.Open();
-                    }
-                    int code = command.ExecuteNonQuery();
-                    connection.Close();
-                    if (code == 1)
-                        return 1;
-                    else
-                        return -1;
-
-                }
-                catch (SqlException ex)
-                {
-                    exceptionOccur[0] = ex.Message;
-                    return -2;
-
-                }
-            }
-        }
+        
         // =====================================
         // SERVICE
         // =====================================
@@ -1404,6 +1302,43 @@ namespace MarineCore.Models
             }
 
             return partsTable;
+        }
+        public DataTable SearchPartsRecord(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        SELECT
+            partID              AS partID,
+            partName            AS partName,
+            unitCost            AS unitCost,
+            markupPercentage    AS markupPercentage,
+            quantityInHand      AS quantityInHand
+        FROM Part
+        WHERE partName LIKE @searchTerm
+           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+        ORDER BY partName";
+
+            DataTable dataTable = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 100)
+            .Value = "%" + (searchTerm ?? "") + "%";
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dataTable);
+                    connection.Close();
+                }
+                return dataTable;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
         }
 
         // =====================================

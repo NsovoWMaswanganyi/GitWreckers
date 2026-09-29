@@ -1,0 +1,1 @@
+This is just an easy way to run all those queries with images in a new machine just like the labs as they have their C: drive idk locked or you can't really place stuff in it.

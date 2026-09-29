@@ -1,0 +1,1390 @@
+﻿/* ============================================================
+   MARINECORE — COMMUNITY & MESSAGES STYLESHEET
+   ============================================================
+   Sections:
+     1.  Community header / tabs (+ unread tab badge)
+     2.  Cards
+     3.  Forum list (sidebar of Community.aspx)
+     4.  Empty states
+     5.  Forum header
+     6.  Paused banner
+     7.  Post composer
+     8.  Avatars
+     9.  Posts
+     10. Replies (+ inline delete link)
+     11. Reply composer
+     12. Announcements (light-dark blue theme)
+     13. Announcement buttons — blue override
+     14. Announcement attachment link
+     15. Messages page (customer)
+     16. Message bubbles (shared: customer page + support sidebar)
+     17. Notice + confirm popups
+     18. Generic grey button (Cancel in popups)
+     19. Support sidebar (admin community page)
+         - Tab on the left edge
+         - Tab badge + bounce
+         - Sidebar panel + header
+         - Inbox view (+ unread contacts)
+         - Conversation view
+         - Empty state
+     20. Responsive
+   ============================================================ */
+
+
+
+/* ============================================================
+   1. COMMUNITY HEADER / TABS
+   ============================================================ */
+
+.community-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.community-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.community-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #52606d;
+    background: #f4f6f8;
+    font-weight: 600;
+}
+
+.community-tab:hover {
+    color: #1f3042;
+    background: #e9edf1;
+}
+
+.community-tab.active {
+    background: #1f3042;
+    color: #ffffff;
+}
+
+.community-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 6px;
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 10px;
+    text-align: center;
+}
+
+@keyframes communityTabBadgePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+    70%  { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+.community-tab-badge {
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    animation: communityTabBadgePulse 2s infinite;
+}
+
+
+/* ============================================================
+   2. CARDS
+   ============================================================ */
+
+.community-card {
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    text-align: left;
+}
+
+.community-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.small-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #7b8794;
+    margin-bottom: 3px;
+}
+
+.community-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+
+/* ============================================================
+   3. FORUM LIST
+   ============================================================ */
+
+.forum-list-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 10px;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+}
+
+.forum-list-item:hover {
+    background: #f5f7f9;
+}
+
+.forum-list-item-active {
+    background: #eef7fa;
+}
+
+.forum-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #e9f3f6;
+    font-size: 1.1rem;
+}
+
+.forum-list-content {
+    min-width: 0;
+}
+
+.forum-name {
+    display: block;
+    color: #1f3042;
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.forum-description {
+    color: #687684;
+    font-size: 0.86rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.forum-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+    color: #8a969f;
+    font-size: 0.75rem;
+}
+
+.forum-meta span {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+}
+
+
+/* ============================================================
+   4. EMPTY STATES
+   ============================================================ */
+
+.empty-community,
+.empty-message {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7b8794;
+}
+
+.empty-community i,
+.empty-message i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.empty-community h3,
+.empty-message h3 {
+    color: #1f3042;
+}
+
+
+/* ============================================================
+   5. FORUM HEADER
+   ============================================================ */
+
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.forum-header h2 {
+    margin: 0;
+    color: #1f3042;
+}
+
+.forum-header p {
+    color: #687684;
+    margin-top: 6px;
+}
+
+.forum-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   6. PAUSED BANNER
+   ============================================================ */
+
+.paused-banner-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.paused-banner-inner i {
+    font-size: 32px;
+    color: #d97706;
+    flex-shrink: 0;
+}
+
+.paused-banner-inner strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: #92400e;
+}
+
+.paused-banner-inner p {
+    margin: 0;
+    color: #78350f;
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   7. POST COMPOSER
+   ============================================================ */
+
+.post-composer {
+    display: flex;
+    gap: 12px;
+    text-align: left;
+}
+
+.composer-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.composer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+
+/* ============================================================
+   8. AVATARS
+   ============================================================ */
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #1f3042;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 0.7rem;
+}
+
+
+/* ============================================================
+   9. POSTS
+   ============================================================ */
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-user strong {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.post-time {
+    color: #8a969f;
+    font-size: 0.72rem;
+    margin-top: 1px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.post-content {
+    margin: 8px 0;
+    color: #354052;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+
+/* ============================================================
+   10. REPLIES
+   ============================================================ */
+
+.reply {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #edf0f2;
+    text-align: left;
+}
+
+.reply:first-of-type {
+    margin-top: 6px;
+}
+
+.reply-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.reply-header {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 3px;
+}
+
+.reply-header strong {
+    font-size: 0.88rem;
+}
+
+.reply-header span {
+    color: #8a969f;
+    font-size: 0.7rem;
+    flex: 1;
+}
+
+.reply-content {
+    margin: 0 0 4px 0;
+    color: #4c5967;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.reply-delete-link {
+    font-size: 0.72rem;
+    color: #c0392b;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: 0;
+    flex-shrink: 0;
+}
+
+.reply-delete-link:hover {
+    color: #e74c3c;
+    text-decoration: underline;
+}
+
+.reply-delete-link i,
+.message-delete-link i {
+    font-size: 0.9rem;
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+
+/* ============================================================
+   11. REPLY COMPOSER
+   ============================================================ */
+
+.reply-composer {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 6px;
+    border-top: 1px solid #edf0f2;
+}
+
+.reply-composer .form-control {
+    flex: 1;
+}
+
+
+/* ============================================================
+   12. ANNOUNCEMENTS — LIGHT-DARK BLUE
+   ============================================================ */
+
+.announcement-composer-card {
+    border-left: 5px solid #3b5f8a;
+    background: #eef3f9;
+}
+
+.announcement-composer-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #2c4a6e;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.announcement-composer-header i {
+    font-size: 1.1rem;
+    color: #3b5f8a;
+}
+
+.announcement-composer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.announcement-card {
+    border-left: 5px solid #3b5f8a;
+    background: #eef3f9;
+}
+
+.announcement-card .post-content {
+    color: #2c4a6e;
+}
+
+.avatar-announcement {
+    background: #3b5f8a;
+    color: #ffffff;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.announcement-tag {
+    display: inline-block;
+    background: #3b5f8a;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.admin-reply-composer {
+    background: #eef3f9;
+    border-top: 1px solid #b8c9dd;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
+/* ============================================================
+   13. ANNOUNCEMENT BUTTONS — BLUE OVERRIDE
+   ============================================================ */
+
+.announcement-composer-card .btn.btn-warning,
+.admin-reply-composer .btn.btn-warning,
+.announcement-card .btn.btn-warning,
+button.btn-warning.btn-announcement {
+    background-color: #3b5f8a !important;
+    border-color: #3b5f8a !important;
+    color: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+.announcement-composer-card .btn.btn-warning:hover,
+.admin-reply-composer .btn.btn-warning:hover,
+.announcement-card .btn.btn-warning:hover,
+button.btn-warning.btn-announcement:hover,
+.announcement-composer-card .btn.btn-warning:focus,
+.admin-reply-composer .btn.btn-warning:focus,
+.announcement-card .btn.btn-warning:focus,
+button.btn-warning.btn-announcement:focus {
+    background-color: #2c4a6e !important;
+    border-color: #2c4a6e !important;
+    color: #ffffff !important;
+}
+
+.announcement-composer-card .btn.btn-warning:focus,
+.admin-reply-composer .btn.btn-warning:focus,
+.announcement-card .btn.btn-warning:focus,
+button.btn-warning.btn-announcement:focus {
+    box-shadow: 0 0 0 0.2rem rgba(59, 95, 138, 0.25) !important;
+}
+
+.announcement-composer-card .btn.btn-warning:active,
+.admin-reply-composer .btn.btn-warning:active,
+.announcement-card .btn.btn-warning:active,
+button.btn-warning.btn-announcement:active {
+    background-color: #1f3855 !important;
+    border-color: #1f3855 !important;
+    color: #ffffff !important;
+}
+
+.announcement-composer-card .btn.btn-warning:disabled,
+.admin-reply-composer .btn.btn-warning:disabled,
+.announcement-card .btn.btn-warning:disabled,
+button.btn-warning.btn-announcement:disabled {
+    background-color: #8ba4c1 !important;
+    border-color: #8ba4c1 !important;
+    color: #ffffff !important;
+    opacity: 0.65 !important;
+}
+
+
+/* ============================================================
+   14. ANNOUNCEMENT ATTACHMENT LINK
+   ============================================================ */
+
+.announcement-attachment {
+    margin-top: 8px;
+}
+
+.announcement-attachment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #b8c9dd;
+    color: #3b5f8a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.announcement-attachment-link:hover {
+    background: #f0f4fa;
+    border-color: #3b5f8a;
+    color: #2c4a6e;
+    text-decoration: none;
+}
+
+.announcement-attachment-link i {
+    font-size: 0.9rem;
+}
+
+
+/* ============================================================
+   15. MESSAGES PAGE (customer) — page layout
+   ============================================================ */
+
+.message-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 620px;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.message-contacts {
+    border-right: 1px solid #e5e9ed;
+    background: #fafbfc;
+}
+
+.message-panel-header {
+    padding: 20px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.contact-item {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    padding: 14px;
+    border: 0;
+    border-bottom: 1px solid #edf0f2;
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+    color: #1f3042;
+}
+
+.contact-item:hover {
+    background: #f0f4f6;
+}
+
+.contact-details {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-details strong {
+    font-size: 0.9rem;
+}
+
+.contact-details span {
+    font-size: 0.78rem;
+    color: #77838f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.contact-details small {
+    font-size: 0.68rem;
+    color: #9aa4ac;
+    margin-top: 3px;
+}
+
+.message-conversation {
+    min-width: 0;
+}
+
+.conversation-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.conversation-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.conversation-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.conversation-user strong {
+    display: block;
+}
+
+.conversation-user span {
+    color: #8a969f;
+    font-size: 0.75rem;
+}
+
+.message-composer {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e5e9ed;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.message-composer .form-control {
+    resize: none;
+}
+
+.message-delete-link {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.68rem;
+    color: #ffd1d1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.message-row.theirs .message-delete-link {
+    color: #c0392b;
+}
+
+.message-delete-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   16. MESSAGE BUBBLES — shared across all chat views
+   (Works for .message-list on the customer page AND
+    .support-conversation-list inside the sidebar.)
+   ============================================================ */
+
+/* -- 16a. The scroller container for the customer page -- */
+
+.message-list {
+    flex: 1 1 auto;
+    padding: 20px;
+    overflow-y: auto;
+    min-height: 0;
+    max-height: 520px;
+    background: #f8fafb;
+}
+
+/* -- 16b. Row + bubble: shrinks to fit content -- */
+
+.message-list .message-row,
+.support-conversation-list .message-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin-bottom: 10px;
+    align-items: flex-start;
+}
+
+.message-list .message-row.mine,
+.support-conversation-list .message-row.mine {
+    justify-content: flex-end;
+}
+
+.message-list .message-row.theirs,
+.support-conversation-list .message-row.theirs {
+    justify-content: flex-start;
+}
+
+.message-list .message-bubble,
+.support-conversation-list .message-bubble {
+    display: inline-block;
+    width: auto;
+    max-width: 78%;
+    padding: 8px 12px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.35;
+    text-align: left;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+}
+
+.message-list .message-row.mine .message-bubble,
+.support-conversation-list .message-row.mine .message-bubble {
+    background: #1f3042;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.message-list .message-row.theirs .message-bubble,
+.support-conversation-list .message-row.theirs .message-bubble {
+    background: #ffffff;
+    color: #354052;
+    border: 1px solid #e1e6ea;
+    border-bottom-left-radius: 4px;
+}
+
+.message-list .message-text,
+.support-conversation-list .message-text {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    line-height: 1.35;
+    text-align: left;
+    font-weight: normal;
+}
+
+.message-list .message-time,
+.support-conversation-list .message-time {
+    display: block;
+    margin: 3px 0 0 0;
+    padding: 0;
+    font-size: 0.6rem;
+    opacity: 0.7;
+    text-align: right;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   17. NOTICE + CONFIRM POPUPS
+   ============================================================ */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.popup-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+
+/* ============================================================
+   18. GENERIC GREY BUTTON (Cancel in popups)
+   ============================================================ */
+
+.functioning_button_grey {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: 1px solid #d0d7de;
+    background: #e9edf1;
+    color: #354052;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.functioning_button_grey:hover {
+    background: #dde2e8;
+    border-color: #b8c1c9;
+    color: #1f3042;
+}
+
+.functioning_button_grey:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(143, 155, 168, 0.35);
+}
+
+.functioning_button_grey:active {
+    background: #d0d7de;
+    border-color: #a8b2ba;
+    color: #1f3042;
+}
+
+.functioning_button_grey:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   19. SUPPORT SIDEBAR — ADMIN COMMUNITY PAGE
+   ============================================================ */
+
+/* --- Tab on the left edge --- */
+
+.support-tab {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 5000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 16px 12px;
+
+    background: #1f3042;
+    color: #ffffff;
+    border: 0;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    cursor: pointer;
+
+    box-shadow: 3px 3px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, background 0.2s ease;
+
+    font-family: inherit;
+}
+
+.support-tab:hover {
+    background: #2a3f56;
+}
+
+.support-tab i {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.support-tab-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.support-tab.sidebar-open {
+    transform: translateY(-50%) translateX(-120%);
+}
+
+.support-tab-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 12px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    animation: supportBadgePulse 2s infinite;
+}
+
+@keyframes supportBadgePulse {
+    0%   { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+    70%  { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+
+@keyframes supportTabBounce {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50%      { transform: translateY(-50%) translateX(6px); }
+}
+
+.support-tab.has-unread {
+    animation: supportTabBounce 1.2s ease-in-out infinite;
+    background: #3b5f8a;
+}
+
+.support-tab.has-unread:hover {
+    animation: none;
+    transform: translateY(-50%) translateX(0);
+    background: #2c4a6e;
+}
+
+
+/* --- Sidebar panel --- */
+
+.support-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    max-height: 100vh;
+    width: 440px;
+    max-width: 95vw;
+    background: #ffffff;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+    z-index: 5001;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    text-align: left;
+}
+
+.support-sidebar.open {
+    transform: translateX(0);
+}
+
+
+/* --- Sidebar header --- */
+
+.support-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #1f3042;
+    color: #ffffff;
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.support-sidebar-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: left;
+}
+
+.support-sidebar-close {
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+    line-height: 1;
+}
+
+.support-sidebar-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* --- Inbox view --- */
+
+.support-sidebar-inbox {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    background: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-item {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid #edf0f2;
+    background: transparent;
+    text-align: left;
+    text-decoration: none;
+    color: #1f3042;
+    font-family: inherit;
+    align-items: flex-start;
+}
+
+.support-sidebar-inbox .contact-item:hover {
+    background: #f0f4f6;
+}
+
+.support-sidebar-inbox .avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #1f3042;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.support-sidebar-inbox .contact-details {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-details strong {
+    display: block;
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1f3042;
+    line-height: 1.3;
+    text-align: left;
+    margin: 0;
+}
+
+.support-sidebar-inbox .contact-details span {
+    display: block;
+    width: 100%;
+    font-size: 0.78rem;
+    color: #77838f;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.35;
+    margin: 2px 0 0 0;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-details small {
+    display: block;
+    width: 100%;
+    font-size: 0.68rem;
+    color: #9aa4ac;
+    line-height: 1.2;
+    margin: 4px 0 0 0;
+    text-align: left;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread {
+    background: #eef3f9;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details strong {
+    font-weight: 800;
+    color: #0f1e2d;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details span {
+    color: #354052;
+    font-weight: 600;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details small {
+    color: #3b5f8a;
+    font-weight: 600;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details strong::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #e74c3c;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+
+/* --- Conversation view --- */
+
+.support-conversation-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+}
+
+.support-conversation-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e9ed;
+    background: #ffffff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+
+.support-conversation-header strong {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+    color: #1f3042;
+    text-align: left;
+}
+
+.support-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f1f3f5;
+    color: #1f3042;
+    text-decoration: none;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.support-back-button:hover {
+    background: #e1e6ea;
+    color: #1f3042;
+    text-decoration: none;
+}
+
+.support-conversation-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px;
+    background: #f8fafb;
+    text-align: left;
+    overscroll-behavior: contain;
+}
+
+.support-conversation-composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #e5e9ed;
+    background: #ffffff;
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.support-conversation-composer .form-control {
+    flex: 1 1 auto;
+    resize: none;
+    text-align: left;
+}
+
+
+/* --- Empty state --- */
+
+.support-sidebar-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #7b8794;
+    padding: 24px;
+}
+
+.support-sidebar-empty i {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: #b8c1c9;
+}
+
+.support-sidebar-empty p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #7b8794;
+    text-align: center;
+}
+
+
+/* ============================================================
+   20. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+    .message-container {
+        grid-template-columns: 1fr;
+    }
+
+    .message-contacts {
+        border-right: 0;
+        border-bottom: 1px solid #e5e9ed;
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .forum-header {
+        flex-direction: column;
+    }
+
+    .forum-header-actions {
+        width: 100%;
+    }
+
+    .forum-header-actions .btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .community-card {
+        padding: 14px;
+    }
+
+    .message-container {
+        border-radius: 10px;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+
+    .reply-composer {
+        flex-direction: column;
+    }
+
+    .post-header {
+        gap: 10px;
+    }
+
+    .post-actions {
+        display: flex;
+    }
+}

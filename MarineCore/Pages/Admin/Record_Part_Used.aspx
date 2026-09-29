@@ -5,6 +5,9 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Record Part Used
 </asp:Content>
+<asp:Content ID="Content6" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Record_Parts_Used.css"/>  
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
 
@@ -21,7 +24,15 @@
 </div>
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
-
+            <div class="search-bar-wrapper mb-3">
+    <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
+        <input type="text" class="form-control border-0" placeholder="Search by Part Name or ID" id="txtSearch" runat="server" />
+        <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click">
+            <i class="bi bi-search animated-icon"></i>
+        </button>
+    </div>
+</div>
+        
     <div class="similar_background_div">
 
         <div class="service_parts_used">
@@ -77,7 +88,6 @@
                 </asp:DataList>
             </section>
         </div> 
-        <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
         <div class="similar_background_div_buttons">
              <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click" OnClientClick="showSpinner();"/>
 
@@ -177,4 +187,5 @@ No parts were recorded for this docket.
 
 </div>
 </div>
+
 </asp:Content>

@@ -16,13 +16,6 @@
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
     <link href="~/Content/node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Services.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Open_Docket.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Service_Request.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Notification_Sample.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet_Capture_Notes.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Record_Parts_Used.css"/>  
-    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Invoice.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/AdminMaster.css"/>
 </head>
 
@@ -57,7 +50,7 @@
 
 
 </script>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" enctype="multipart/form-data">>
             <div class="admin-shell">
                 <header class="admin-header">
                     <a class="admin-brand" href="<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>" aria-label="MarineCore administration dashboard">
@@ -71,6 +64,7 @@
                         <a href="<%= ResolveUrl("~/Pages/Admin/Invoices.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
                         <a href="<%= ResolveUrl("~/Pages/Admin/Parts.aspx") %>"><i class="bi bi-box-seam"></i><span>Parts</span></a>
                         <a href="<%= ResolveUrl("~/Pages/Admin/ServiceRequests.aspx") %>"><i class="bi bi-clipboard-check"></i><span>Service requests</span></a>
+                        <a href="<%= ResolveUrl("~/Pages/Admin/AdminCommunity.aspx") %>"><i class="bi bi-chat-left-text"></i><span>Community</span></a>
                     </nav>
                     <div class="admin-actions">
                         <div class="admin-search">
@@ -114,6 +108,6 @@
 
     </form>
 <script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
-
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
 </body>
 </html>

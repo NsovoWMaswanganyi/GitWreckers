@@ -49,42 +49,42 @@ namespace MarineCore.Pages.Authentication
 
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (Page.IsValid)
+            if (!Page.IsValid) return;
+
+            string username = txtUsername_text.Text;
+            string password = txtPassword_text.Text;
+
+            MarineCore.Models.Customer customer =
+                new MarineCore.DataAccess.CustomerDataAccess()
+                    .AuthenticateCustomer(username, password);
+
+            if (customer == null)
             {
-                string username = txtUsername_text.Text;
-                string password = txtPassword_text.Text;
-                MarineCore.Models.Customer customer = new MarineCore.DataAccess.CustomerDataAccess().AuthenticateCustomer(username, password);
-                if (customer != null)
-                {
-                    if (!customer.PortalAccess)
-                    {
-                        
-                        Session["RevokedCustomerEmail"] = customer.EmailAddress;
-                        Response.Redirect("~/Pages/Customer/PortalAccessRevoked.aspx");
-                        return;
-                    }
+                lblMessage.Text = "Invalid login credentials";
+                return;
+            }
 
-                    Session["CustomerID"] = customer.CustomerID;
-                    Session["CustomerName"] = customer.CustomerFname;
-                    // Normalize and check role
-                    string role = (customer.UserRole ?? "").Trim();
+            if (!customer.PortalAccess)
+            {
+                Session["RevokedCustomerEmail"] = customer.EmailAddress;
+                Response.Redirect("~/Pages/Customer/PortalAccessRevoked.aspx");
+                return;
+            }
 
-                    if (role == "Admin")
-                    {
-                        Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
-                    }
-                    else if (role == "Customer")
-                    {
-                        Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
-                    }
-                    else
-                    {
-                        if(customer.CustomerFname=="Admin")
-                            Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
-                        else Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
-                    }
-                }
-                else lblMessage.Text = "Invalid login credentials";
+            Session["CustomerID"] = customer.CustomerID;
+            Session["CustomerName"] = customer.CustomerFname;
+            Session["UserRole"] = customer.UserRole;
+
+            string role = (customer.UserRole ?? "").Trim();
+
+            if (role.Equals("Admin", StringComparison.OrdinalIgnoreCase) ||
+                role.Equals("Owner", StringComparison.OrdinalIgnoreCase))
+            {
+                Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
+            }
+            else
+            {
+                Response.Redirect("~/Pages/Customer/CustomerDashboard.aspx");
             }
         }
     }
