@@ -609,12 +609,12 @@
     }
 }
 /* ============================================================
-   ANNOUNCEMENTS
+   ANNOUNCEMENTS — LIGHT-DARK BLUE
    ============================================================ */
 
 .announcement-composer-card {
-    border-left: 5px solid #f59e0b;
-    background: #fffbeb;
+    border-left: 5px solid #3b5f8a;
+    background: #eef3f9;
 }
 
 .announcement-composer-header {
@@ -622,13 +622,14 @@
     align-items: center;
     gap: 8px;
     font-weight: 700;
-    color: #92400e;
+    color: #2c4a6e;
     margin-bottom: 10px;
     font-size: 0.95rem;
 }
 
     .announcement-composer-header i {
         font-size: 1.1rem;
+        color: #3b5f8a;
     }
 
 .announcement-composer-footer {
@@ -639,13 +640,17 @@
 }
 
 .announcement-card {
-    border-left: 5px solid #f59e0b;
-    background: #fffbeb;
+    border-left: 5px solid #3b5f8a;
+    background: #eef3f9;
 }
 
+    .announcement-card .post-content {
+        color: #2c4a6e;
+    }
+
 .avatar-announcement {
-    background: #f59e0b;
-    color: white;
+    background: #3b5f8a;
+    color: #ffffff;
     width: 42px;
     height: 42px;
     min-width: 42px;
@@ -658,8 +663,8 @@
 
 .announcement-tag {
     display: inline-block;
-    background: #f59e0b;
-    color: white;
+    background: #3b5f8a;
+    color: #ffffff;
     font-size: 0.65rem;
     font-weight: 700;
     padding: 2px 8px;
@@ -670,11 +675,69 @@
 }
 
 .admin-reply-composer {
-    background: #fff8e7;
-    border-top: 1px solid #f1d9a8;
+    background: #eef3f9;
+    border-top: 1px solid #b8c9dd;
     padding: 10px;
     border-radius: 8px;
     margin-top: 8px;
+}
+/* ============================================================
+   ANNOUNCEMENT BUTTONS — BLUE THEME (HARD OVERRIDE)
+   ============================================================ */
+
+/* Force base colour for any button using btn-warning inside
+   an announcement composer or admin reply box */
+.announcement-composer-card .btn.btn-warning,
+.admin-reply-composer .btn.btn-warning,
+.announcement-card .btn.btn-warning,
+button.btn-warning.btn-announcement {
+    background-color: #3b5f8a !important;
+    border-color: #3b5f8a !important;
+    color: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Hover */
+.announcement-composer-card .btn.btn-warning:hover,
+.admin-reply-composer .btn.btn-warning:hover,
+.announcement-card .btn.btn-warning:hover,
+button.btn-warning.btn-announcement:hover {
+    background-color: #2c4a6e !important;
+    border-color: #2c4a6e !important;
+    color: #ffffff !important;
+}
+
+/* Focus */
+.announcement-composer-card .btn.btn-warning:focus,
+.admin-reply-composer .btn.btn-warning:focus,
+.announcement-card .btn.btn-warning:focus,
+button.btn-warning.btn-announcement:focus {
+    background-color: #2c4a6e !important;
+    border-color: #2c4a6e !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 0.2rem rgba(59, 95, 138, 0.25) !important;
+}
+
+/* Active / pressed */
+.announcement-composer-card .btn.btn-warning:active,
+.admin-reply-composer .btn.btn-warning:active,
+.announcement-card .btn.btn-warning:active,
+button.btn-warning.btn-announcement:active {
+    background-color: #1f3855 !important;
+    border-color: #1f3855 !important;
+    color: #ffffff !important;
+}
+
+/* Disabled */
+.announcement-composer-card .btn.btn-warning:disabled,
+.admin-reply-composer .btn.btn-warning:disabled,
+.announcement-card .btn.btn-warning:disabled,
+button.btn-warning.btn-announcement:disabled {
+    background-color: #8ba4c1 !important;
+    border-color: #8ba4c1 !important;
+    color: #ffffff !important;
+    opacity: 0.65 !important;
 }
 .message-delete-link {
     display: inline-block;
@@ -694,6 +757,7 @@
 }
 /* ============================================================
    SUPPORT SIDEBAR — ADMIN COMMUNITY PAGE
+   (Single consolidated block — inbox, conversation, tab)
    ============================================================ */
 
 /* --- TAB ON THE LEFT EDGE --- */
@@ -761,7 +825,6 @@
     text-align: center;
 }
 
-/* Shift the tab out of view when the sidebar is open */
 .support-tab.sidebar-open {
     transform: translateY(-50%) translateX(-120%);
 }
@@ -786,6 +849,8 @@
 
     transform: translateX(-100%);
     transition: transform 0.3s ease;
+
+    text-align: left;
 }
 
 .support-sidebar.open {
@@ -803,6 +868,7 @@
     background: #1f3042;
     color: #ffffff;
     flex-shrink: 0;
+    text-align: left;
 }
 
 .support-sidebar-header h4 {
@@ -810,6 +876,7 @@
     font-size: 1rem;
     font-weight: 700;
     color: #ffffff;
+    text-align: left;
 }
 
 .support-sidebar-close {
@@ -829,14 +896,15 @@
 }
 
 
-/* --- SIDEBAR INBOX --- */
+/* --- SIDEBAR INBOX (visible view) --- */
 
 .support-sidebar-inbox {
-    flex: 0 0 auto;
-    max-height: 42%;
+    flex: 1 1 auto;
     overflow-y: auto;
-    border-bottom: 1px solid #e5e9ed;
     background: #fafbfc;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
 }
 
 .support-sidebar-inbox .contact-item {
@@ -851,6 +919,7 @@
     text-decoration: none;
     color: #1f3042;
     font-family: inherit;
+    align-items: flex-start;
 }
 
 .support-sidebar-inbox .contact-item:hover {
@@ -870,64 +939,101 @@
     font-size: 0.75rem;
     font-weight: 700;
     flex-shrink: 0;
+    margin-top: 2px;
 }
 
 .support-sidebar-inbox .contact-details {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     text-align: left;
 }
 
 .support-sidebar-inbox .contact-details strong {
+    display: block;
+    width: 100%;
     font-size: 0.9rem;
+    font-weight: 700;
     color: #1f3042;
+    line-height: 1.3;
     text-align: left;
+    margin: 0;
 }
 
 .support-sidebar-inbox .contact-details span {
+    display: block;
+    width: 100%;
     font-size: 0.78rem;
     color: #77838f;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-top: 2px;
+    line-height: 1.35;
+    margin: 2px 0 0 0;
     text-align: left;
 }
 
 .support-sidebar-inbox .contact-details small {
+    display: block;
+    width: 100%;
     font-size: 0.68rem;
     color: #9aa4ac;
-    margin-top: 3px;
+    line-height: 1.2;
+    margin: 4px 0 0 0;
     text-align: left;
 }
 
 
-/* --- CONVERSATION PANEL --- */
+/* --- CONVERSATION (hidden view until a customer is selected) --- */
 
-.support-sidebar-conversation {
+.support-conversation-panel {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     min-height: 0;
-}
-
-.support-conversation-panel {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
+    text-align: left;
 }
 
 .support-conversation-header {
     padding: 12px 16px;
     border-bottom: 1px solid #e5e9ed;
-    font-size: 0.9rem;
-    color: #1f3042;
     background: #ffffff;
     flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+}
+
+.support-conversation-header strong {
+    flex: 1 1 auto;
+    font-size: 0.9rem;
+    color: #1f3042;
+    text-align: left;
+}
+
+.support-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f1f3f5;
+    color: #1f3042;
+    text-decoration: none;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.support-back-button:hover {
+    background: #e1e6ea;
+    color: #1f3042;
+    text-decoration: none;
 }
 
 .support-conversation-list {
@@ -936,20 +1042,81 @@
     padding: 16px;
     background: #f8fafb;
     min-height: 0;
+    text-align: left;
 }
 
 .support-conversation-composer {
     display: flex;
+    align-items: flex-end;
     gap: 8px;
     padding: 12px;
     border-top: 1px solid #e5e9ed;
     background: #ffffff;
     flex-shrink: 0;
+    text-align: left;
 }
 
 .support-conversation-composer .form-control {
-    flex: 1;
+    flex: 1 1 auto;
     resize: none;
+    text-align: left;
+}
+
+
+/* --- MESSAGE BUBBLES INSIDE SUPPORT SIDEBAR --- */
+
+.support-conversation-list .message-row {
+    display: flex;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.support-conversation-list .message-row.mine {
+    justify-content: flex-end;
+}
+
+.support-conversation-list .message-row.theirs {
+    justify-content: flex-start;
+}
+
+.support-conversation-list .message-bubble {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.support-conversation-list .message-row.mine .message-bubble {
+    background: #1f3042;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.support-conversation-list .message-row.theirs .message-bubble {
+    background: #ffffff;
+    color: #354052;
+    border: 1px solid #e1e6ea;
+    border-bottom-left-radius: 4px;
+}
+
+.support-conversation-list .message-text {
+    white-space: pre-wrap;
+    line-height: 1.4;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+.support-conversation-list .message-time {
+    margin: 4px 0 0 0;
+    padding: 0;
+    font-size: 0.62rem;
+    opacity: 0.7;
+    text-align: right;
+    line-height: 1;
 }
 
 
@@ -976,96 +1143,236 @@
     margin: 0;
     font-size: 0.85rem;
     color: #7b8794;
+    text-align: center;
+}
+/* Trash icon inside text-link delete buttons */
+.reply-delete-link i,
+.message-delete-link i {
+    font-size: 0.9rem;
+    display: inline-block;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.reply-delete-link:hover i,
+.message-delete-link:hover i {
+    /* hover already handled by the parent link colour rules */
 }
 /* ============================================================
-   SUPPORT SIDEBAR — MESSAGE BUBBLES
-   (Overrides any inherited spacing / centering)
+   GENERIC GREY BUTTON — used for Cancel in popups
    ============================================================ */
 
-.support-conversation-list .message-row {
-    display: flex !important;
-    margin-bottom: 10px !important;
-    width: 100% !important;
-    text-align: left !important;
-}
-
-    .support-conversation-list .message-row.mine {
-        justify-content: flex-end !important;
-    }
-
-    .support-conversation-list .message-row.theirs {
-        justify-content: flex-start !important;
-    }
-
-.support-conversation-list .message-bubble {
-    max-width: 78% !important;
-    padding: 10px 14px !important;
-    border-radius: 15px !important;
-    overflow-wrap: anywhere !important;
-    text-align: left !important;
-}
-
-.support-conversation-list .message-row.mine .message-bubble {
-    background: #1f3042 !important;
-    color: #ffffff !important;
-    border-bottom-right-radius: 4px !important;
-}
-
-.support-conversation-list .message-row.theirs .message-bubble {
-    background: #ffffff !important;
-    color: #354052 !important;
-    border: 1px solid #e1e6ea !important;
-    border-bottom-left-radius: 4px !important;
-}
-
-.support-conversation-list .message-text {
-    white-space: pre-wrap !important;
-    line-height: 1.4 !important;
-    text-align: left !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: 0.9rem !important;
-    font-weight: normal !important;
-}
-
-.support-conversation-list .message-time {
-    margin-top: 4px !important;
-    padding: 0 !important;
-    font-size: 0.62rem !important;
-    opacity: 0.7 !important;
-    text-align: right !important;
-    line-height: 1 !important;
-}
-.support-conversation-header {
-    padding: 12px 16px;
-    border-bottom: 1px solid #e5e9ed;
-    font-size: 0.9rem;
-    color: #1f3042;
-    background: #ffffff;
-    flex-shrink: 0;
-
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-}
-
-.support-back-button {
+.functioning_button_grey {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    gap: 6px;
+
+    padding: 10px 22px;
     border-radius: 8px;
-    background: #f1f3f5;
-    color: #1f3042;
+    border: 1px solid #d0d7de;
+    background: #e9edf1;
+    color: #354052;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
     text-decoration: none;
-    font-size: 1rem;
-    flex-shrink: 0;
-    transition: background 0.15s ease;
+
+    transition: background 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.support-back-button:hover {
-    background: #e1e6ea;
+.functioning_button_grey:hover {
+    background: #dde2e8;
+    border-color: #b8c1c9;
     color: #1f3042;
+}
+
+.functioning_button_grey:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(143, 155, 168, 0.35);
+}
+
+.functioning_button_grey:active {
+    background: #d0d7de;
+    border-color: #a8b2ba;
+    color: #1f3042;
+}
+
+.functioning_button_grey:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* ============================================================
+   SUPPORT TAB — BOUNCE + BADGE
+   ============================================================ */
+
+/* Bounce animation — applied when the tab has unread messages */
+@keyframes supportTabBounce {
+    0%, 100% {
+        transform: translateY(-50%) translateX(0);
+    }
+    50% {
+        transform: translateY(-50%) translateX(6px);
+    }
+}
+
+.support-tab.has-unread {
+    animation: supportTabBounce 1.2s ease-in-out infinite;
+    background: #3b5f8a;
+}
+
+.support-tab.has-unread:hover {
+    animation: none;
+    transform: translateY(-50%) translateX(0);
+    background: #2c4a6e;
+}
+
+/* Red dot badge — already positioned in .support-tab-badge */
+.support-tab-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 12px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+
+    /* Pulse ring effect */
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    animation: supportBadgePulse 2s infinite;
+}
+
+@keyframes supportBadgePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(231, 76, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+}
+
+
+/* ============================================================
+   UNREAD CONTACTS — BOLD
+   ============================================================ */
+
+.support-sidebar-inbox .contact-item.contact-item-unread {
+    background: #eef3f9;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details strong {
+    font-weight: 800;
+    color: #0f1e2d;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details span {
+    color: #354052;
+    font-weight: 600;
+}
+
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details small {
+    color: #3b5f8a;
+    font-weight: 600;
+}
+
+/* Red dot before the name on unread rows */
+.support-sidebar-inbox .contact-item.contact-item-unread .contact-details strong::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #e74c3c;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+/* ============================================================
+   ANNOUNCEMENT ATTACHMENT LINK
+   ============================================================ */
+
+.announcement-attachment {
+    margin-top: 8px;
+}
+
+.announcement-attachment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #b8c9dd;
+
+    color: #3b5f8a;
+    font-size: 0.82rem;
+    font-weight: 600;
     text-decoration: none;
+
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.announcement-attachment-link:hover {
+    background: #f0f4fa;
+    border-color: #3b5f8a;
+    color: #2c4a6e;
+    text-decoration: none;
+}
+
+.announcement-attachment-link i {
+    font-size: 0.9rem;
+}
+/* ============================================================
+   COMMUNITY TAB — UNREAD BADGE
+   ============================================================ */
+
+.community-tab {
+    position: relative;   /* so the badge can position absolutely */
+}
+
+.community-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 6px;
+
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 10px;
+    text-align: center;
+
+    /* Slight pulse so it's noticeable without being distracting */
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    animation: communityTabBadgePulse 2s infinite;
+}
+
+@keyframes communityTabBadgePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(231, 76, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
 }

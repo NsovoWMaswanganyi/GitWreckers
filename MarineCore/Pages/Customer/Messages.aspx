@@ -45,13 +45,19 @@
 
 
         <a class="community-tab active"
-           href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
+   href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
 
-            <i class="bi bi-chat-dots"></i>
+    <i class="bi bi-chat-dots"></i>
 
-            Messages
+    Messages
 
-        </a>
+    <asp:Label
+        ID="lblMessagesTabBadge"
+        runat="server"
+        CssClass="community-tab-badge"
+        Visible="false" />
+
+</a>
 
     </div>
 

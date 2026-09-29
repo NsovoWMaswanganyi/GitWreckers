@@ -1,4 +1,4 @@
-USE [MarineCoreDB];
+USE MarineCoreDB;
 GO
 
 CREATE TABLE dbo.CommunityForum

@@ -604,5 +604,108 @@ namespace MarineCore.DataAccess
 
             return contacts;
         }
+        // =========================================================
+        // GET UNREAD COUNTS PER SENDER (for admin inbox)
+        // =========================================================
+
+        public Dictionary<int, int> GetUnreadCountsBySender(int adminCustomerID)
+        {
+            Dictionary<int, int> counts = new Dictionary<int, int>();
+
+            using (SqlConnection connection = DbHelper.GetConnection())
+            {
+                string sql = @"
+            SELECT
+                SenderCustomerID,
+                COUNT(*) AS UnreadCount
+            FROM DirectMessage
+            WHERE ReceiverCustomerID = @AdminID
+              AND IsRead = 0
+            GROUP BY SenderCustomerID;";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.Add(
+                        "@AdminID", SqlDbType.Int).Value = adminCustomerID;
+
+                    connection.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int senderID = Convert.ToInt32(reader["SenderCustomerID"]);
+                            int count = Convert.ToInt32(reader["UnreadCount"]);
+
+                            counts[senderID] = count;
+                        }
+                    }
+                }
+            }
+
+            return counts;
+        }
+
+
+        // =========================================================
+        // GET TOTAL UNREAD COUNT
+        // =========================================================
+
+        public int GetTotalUnreadCount(int adminCustomerID)
+        {
+            using (SqlConnection connection = DbHelper.GetConnection())
+            {
+                string sql = @"
+            SELECT COUNT(*)
+            FROM DirectMessage
+            WHERE ReceiverCustomerID = @AdminID
+              AND IsRead = 0;";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.Add(
+                        "@AdminID", SqlDbType.Int).Value = adminCustomerID;
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (result == null || result == DBNull.Value)
+                    {
+                        return 0;
+                    }
+
+                    return Convert.ToInt32(result);
+                }
+            }
+        }
+        public int GetUnreadCountForCustomer(int customerID)
+        {
+            using (SqlConnection connection = DbHelper.GetConnection())
+            {
+                string sql = @"
+            SELECT COUNT(*)
+            FROM DirectMessage
+            WHERE ReceiverCustomerID = @CustomerID
+              AND IsRead = 0;";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.Add(
+                        "@CustomerID", SqlDbType.Int).Value = customerID;
+
+                    connection.Open();
+
+                    object result = command.ExecuteScalar();
+
+                    if (result == null || result == DBNull.Value)
+                    {
+                        return 0;
+                    }
+
+                    return Convert.ToInt32(result);
+                }
+            }
+        }
     }
 }

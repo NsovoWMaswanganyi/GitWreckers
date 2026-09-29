@@ -22,5 +22,6 @@ namespace MarineCore.Models
         public DateTime SentAt { get; set; }
 
         public bool IsRead { get; set; }
+        public bool HasUnread { get; set; }
     }
 }

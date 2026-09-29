@@ -1,4 +1,5 @@
 ﻿using MarineCore.DataAccess;
+using MarineCore.MasterPages;
 using MarineCore.Models;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,8 @@ namespace MarineCore.Pages.Customer
     {
         private readonly CommunityController controller =
             new CommunityController();
+        private readonly MessageController controllerTemp =
+            new MessageController();
 
 
         // =========================================================
@@ -102,7 +105,8 @@ namespace MarineCore.Pages.Customer
                 Response.Redirect("~/Pages/Authentication/Login.aspx");
                 return;
             }
-
+            // Load the tab badge count
+            LoadMessagesTabBadge();
             if (!IsOwner)
             {
                 btnCreateForum.Visible = false;
@@ -119,7 +123,22 @@ namespace MarineCore.Pages.Customer
                 }
             }
         }
+       
 
+        private void LoadMessagesTabBadge()
+        {
+            int unread = controllerTemp.GetUnreadCountForCustomer(CurrentCustomerID);
+
+            if (unread > 0)
+            {
+                lblMessagesTabBadge.Text = unread.ToString();
+                lblMessagesTabBadge.Visible = true;
+            }
+            else
+            {
+                lblMessagesTabBadge.Visible = false;
+            }
+        }
 
         // =========================================================
         // LOADING

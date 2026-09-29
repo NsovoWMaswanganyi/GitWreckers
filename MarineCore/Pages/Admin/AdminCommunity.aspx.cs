@@ -50,10 +50,36 @@ namespace MarineCore.Pages.Admin
             List<DirectMessage> contacts =
                 messageController.GetAdminInbox(CurrentCustomerID);
 
+            // Fetch unread counts per sender
+            Dictionary<int, int> unreadCounts =
+                messageController.GetUnreadCountsBySender(CurrentCustomerID);
+
+            // Mark each contact with a HasUnread flag
+            foreach (DirectMessage contact in contacts)
+            {
+                if (unreadCounts.ContainsKey(contact.ReceiverCustomerID))
+                {
+                    contact.HasUnread = true;
+                }
+            }
+
             rptSupportContacts.DataSource = contacts;
             rptSupportContacts.DataBind();
 
             pnlNoSupportContacts.Visible = contacts.Count == 0;
+
+            // Update the tab badge
+            int totalUnread = messageController.GetTotalUnreadCount(CurrentCustomerID);
+
+            if (totalUnread > 0)
+            {
+                lblSupportBadge.Text = totalUnread.ToString();
+                lblSupportBadge.Visible = true;
+            }
+            else
+            {
+                lblSupportBadge.Visible = false;
+            }
         }
 
 
@@ -90,6 +116,7 @@ namespace MarineCore.Pages.Admin
             messageController.MarkConversationRead(
                 CurrentCustomerID,
                 customerID);
+            ShowSupportConversationView();
         }
 
 
@@ -106,8 +133,8 @@ namespace MarineCore.Pages.Admin
 
 
         protected void rptSupportContacts_ItemDataBound(
-            object sender,
-            RepeaterItemEventArgs e)
+    object sender,
+    RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType != ListItemType.Item &&
                 e.Item.ItemType != ListItemType.AlternatingItem)
@@ -118,13 +145,21 @@ namespace MarineCore.Pages.Admin
             DirectMessage contact = e.Item.DataItem as DirectMessage;
             if (contact == null) return;
 
-            Literal lit =
-                e.Item.FindControl("litSupportContactInitials") as Literal;
-
+            // Initials literal
+            Literal lit = e.Item.FindControl("litSupportContactInitials") as Literal;
             if (lit != null)
             {
                 lit.Text = Server.HtmlEncode(
-                    DataAccess.CommunityViewHelper.GetInitials(contact.ReceiverName));
+                    CommunityViewHelper.GetInitials(contact.ReceiverName));
+            }
+
+            // Apply unread styling to the contact LinkButton
+            LinkButton btnContact =
+                e.Item.FindControl("btnSupportContact") as LinkButton;
+
+            if (btnContact != null && contact.HasUnread)
+            {
+                btnContact.CssClass += " contact-item-unread";
             }
         }
 
@@ -239,9 +274,14 @@ namespace MarineCore.Pages.Admin
             // Always load support inbox (and conversation, if one is selected)
             LoadSupportInbox();
 
+
             if (SelectedSupportCustomerID != 0)
             {
                 OpenSupportConversation(SelectedSupportCustomerID);
+            }
+            else
+            {
+                ShowSupportInboxView();
             }
         }
 
@@ -541,9 +581,20 @@ namespace MarineCore.Pages.Admin
         {
             get
             {
-                return SupportSidebarOpen
-                    ? "support-tab sidebar-open"
-                    : "support-tab";
+                string css = "support-tab";
+
+                if (SupportSidebarOpen)
+                {
+                    css += " sidebar-open";
+                }
+
+                int totalUnread = messageController.GetTotalUnreadCount(CurrentCustomerID);
+                if (totalUnread > 0 && !SupportSidebarOpen)
+                {
+                    css += " has-unread";
+                }
+
+                return css;
             }
         }
 
@@ -569,12 +620,21 @@ namespace MarineCore.Pages.Admin
         protected void btnBackToInbox_Click(object sender, EventArgs e)
         {
             SelectedSupportCustomerID = 0;
-            SupportView = "inbox";
-
-            pnlNoSupportConversation.Visible = true;
-            pnlSupportConversation.Visible = false;
+            ShowSupportInboxView();
 
             LoadSupportInbox();
+        }
+        private void ShowSupportInboxView()
+        {
+            pnlSupportInbox.Visible = true;
+            pnlSupportConversation.Visible = false;
+        }
+
+
+        private void ShowSupportConversationView()
+        {
+            pnlSupportInbox.Visible = false;
+            pnlSupportConversation.Visible = true;
         }
     }
 }

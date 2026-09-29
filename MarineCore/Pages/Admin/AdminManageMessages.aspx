@@ -205,8 +205,11 @@
                                             runat="server"
                                             CssClass="message-delete-link"
                                             OnClientClick='<%# "showConfirmPopup(\"DeleteMessage\", " + Eval("MessageID") + ", 0, \"Delete this message? This cannot be undone.\"); return false;" %>'
-                                            Text="Delete"
-                                            Visible="false" />
+
+                                            Visible="false">
+                                            <i class="bi bi-trash"></i>
+
+</asp:LinkButton>
 
                                     </div>
 

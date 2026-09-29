@@ -79,5 +79,19 @@ namespace MarineCore.Models
         {
             return repository.GetAdminInbox(adminCustomerID);
         }
+        public Dictionary<int, int> GetUnreadCountsBySender(int adminCustomerID)
+        {
+            return repository.GetUnreadCountsBySender(adminCustomerID);
+        }
+
+
+        public int GetTotalUnreadCount(int adminCustomerID)
+        {
+            return repository.GetTotalUnreadCount(adminCustomerID);
+        }
+        public int GetUnreadCountForCustomer(int customerID)
+        {
+            return repository.GetUnreadCountForCustomer(customerID);
+        }
     }
 }

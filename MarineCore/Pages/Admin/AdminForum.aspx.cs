@@ -191,8 +191,7 @@ namespace MarineCore.Pages.Admin
 
         protected void btnPostAnnouncement_Click(object sender, EventArgs e)
         {
-            string content =
-                (txtAnnouncement.Text ?? "").Trim();
+            string content =(txtAnnouncement.Text ?? "").Trim();
 
             if (string.IsNullOrWhiteSpace(content))
             {
@@ -200,23 +199,139 @@ namespace MarineCore.Pages.Admin
                     "Please enter an announcement before publishing.";
                 return;
             }
+            // Save the attachment, if any
+            string savedFileName = null;
+            string uploadError = null;
 
+            if (fuAnnouncementAttachment.HasFile)
+            {
+                savedFileName = TrySaveAnnouncementAttachment(
+                    fuAnnouncementAttachment,
+                    out uploadError);
+
+                if (uploadError != null)
+                {
+                    lblAnnouncementMessage.Text = uploadError;
+                    return;
+                }
+            }
             controller.AddAnnouncement(
                 SelectedForumID, CurrentCustomerID, content);
 
             txtAnnouncement.Text = "";
             lblAnnouncementMessage.Text = "";
+            fuAnnouncementAttachment.Attributes.Clear();   // optional — reset file input
+
 
             LoadAnnouncements();
         }
+        // =========================================================
+        // HELPER — SAVE UPLOADED ANNOUNCEMENT ATTACHMENT
+        // =========================================================
 
-
-        protected void rptAnnouncements_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+        private string TrySaveAnnouncementAttachment(
+            FileUpload upload,
+            out string error)
         {
-            // Deletions are dispatched via the confirm popup.
+            error = null;
+
+            // Validate extension
+            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+
+            string[] allowed = { ".pdf", ".doc", ".docx", ".xls", ".xlsx",
+                         ".png", ".jpg", ".jpeg", ".gif", ".txt", ".zip" };
+
+            if (Array.IndexOf(allowed, extension) < 0)
+            {
+                error = "File type not allowed. " +
+                        "Allowed: PDF, Word, Excel, images, text, ZIP.";
+                return null;
+            }
+
+            // Validate size (5 MB)
+            const int MaxBytes = 5 * 1024 * 1024;
+
+            if (upload.PostedFile.ContentLength > MaxBytes)
+            {
+                error = "File is too large. Maximum size is 5 MB.";
+                return null;
+            }
+
+            // Build a unique filename so two uploads don't collide
+            string originalName = System.IO.Path.GetFileName(upload.FileName);
+            string uniqueName = Guid.NewGuid().ToString("N") + extension;
+
+            // Save to disk
+            string folder = Server.MapPath("~/Assets/Images/Uploads/Announcements/");
+
+            if (!System.IO.Directory.Exists(folder))
+            {
+                System.IO.Directory.CreateDirectory(folder);
+            }
+
+            string fullPath = System.IO.Path.Combine(folder, uniqueName);
+
+            try
+            {
+                upload.SaveAs(fullPath);
+            }
+            catch (Exception ex)
+            {
+                error = "Could not save the file. " + ex.Message;
+                return null;
+            }
+
+            // Return the unique name — this is what goes into the DB.
+            // We also stash the original name so the UI can show it.
+            return uniqueName + "|" + originalName;
         }
+        protected void rptAnnouncements_ItemDataBound(
+    object sender,
+    RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item &&
+                e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            ForumAnnouncement announcement = e.Item.DataItem as ForumAnnouncement;
+
+            if (announcement == null) return;
+
+            if (string.IsNullOrWhiteSpace(announcement.AttachmentName))
+            {
+                return;
+            }
+
+            // Split "uniqueFileName|originalName"
+            string[] parts = announcement.AttachmentName.Split('|');
+
+            string storedName = parts[0];
+            string displayName = parts.Length > 1 ? parts[1] : parts[0];
+
+            Panel pnl = e.Item.FindControl("pnlAnnouncementAttachment") as Panel;
+            System.Web.UI.HtmlControls.HtmlAnchor lnk =
+                e.Item.FindControl("lnkAnnouncementAttachment")
+                as System.Web.UI.HtmlControls.HtmlAnchor;
+
+            Literal lbl =
+                e.Item.FindControl("lblAnnouncementAttachmentName") as Literal;
+
+            if (pnl != null) pnl.Visible = true;
+
+            if (lnk != null)
+            {
+                lnk.HRef = ResolveUrl("~/Assets/Images/Uploads/Announcements/" + storedName);
+            }
+
+            if (lbl != null)
+            {
+                lbl.Text = Server.HtmlEncode(displayName);
+            }
+        }
+
+
 
 
         // =========================================================
@@ -522,8 +637,33 @@ namespace MarineCore.Pages.Admin
 
                 case "DeleteAnnouncement":
 
-                    controller.DeleteAnnouncement(
-                        arg1, CurrentCustomerID, true);
+                    // Fetch the announcement first so we can clean up its file
+                    var allAnnouncements = controller.GetAnnouncements(SelectedForumID);
+                    var toDelete = allAnnouncements.Find(a => a.AnnouncementID == arg1);
+
+                    if (toDelete != null &&
+                        !string.IsNullOrWhiteSpace(toDelete.AttachmentName))
+                    {
+                        string[] parts = toDelete.AttachmentName.Split('|');
+                        string storedName = parts[0];
+
+                        string path = Server.MapPath(
+                            "~/Assets/Images/Uploads/Announcements/" + storedName);
+
+                        try
+                        {
+                            if (System.IO.File.Exists(path))
+                            {
+                                System.IO.File.Delete(path);
+                            }
+                        }
+                        catch
+                        {
+                            // Non-fatal — the row will still be deleted.
+                        }
+                    }
+
+                    controller.DeleteAnnouncement(arg1, CurrentCustomerID, true);
 
                     LoadAnnouncements();
                     break;

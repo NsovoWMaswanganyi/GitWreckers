@@ -42,14 +42,20 @@
 
         </a>
 
-        <a class="community-tab"
-           href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
+        <a class="community-tab active"
+   href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
 
-            <i class="bi bi-chat-dots"></i>
+    <i class="bi bi-chat-dots"></i>
 
-            Messages
+    Messages
 
-        </a>
+    <asp:Label
+        ID="lblMessagesTabBadge"
+        runat="server"
+        CssClass="community-tab-badge"
+        Visible="false" />
+
+</a>
 
     </div>
 
@@ -373,6 +379,23 @@
                                         Convert.ToString(Eval("Content"))) %>
 
                                 </div>
+                                <asp:Panel
+    ID="pnlAnnouncementAttachment"
+    runat="server"
+    Visible="false"
+    CssClass="announcement-attachment mt-2">
+
+    <a ID="lnkAnnouncementAttachment"
+       runat="server"
+       target="_blank"
+       class="announcement-attachment-link">
+
+        <i class="bi bi-paperclip"></i>
+        <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
+
+    </a>
+
+</asp:Panel>
 
                             </div>
 
@@ -576,8 +599,7 @@
                                                         CssClass="reply-delete-link"
                                                         OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
-                                                        Delete
-
+<i class="bi bi-trash"></i>
                                                     </asp:LinkButton>
 
                                                 </div>

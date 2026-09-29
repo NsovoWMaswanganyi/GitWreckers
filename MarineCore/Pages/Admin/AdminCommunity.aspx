@@ -201,7 +201,7 @@
                                         CommandArgument='<%# Eval("ForumID") %>'
                                         OnClientClick='<%# "showConfirmPopup(\"DeleteForum\", " + Eval("ForumID") + ", 0, \"Delete this forum and its posts? This cannot be undone.\"); return false;" %>'>
 
-                                        Delete
+Delete
 
                                     </asp:LinkButton>
 
@@ -394,7 +394,10 @@
 
 
     <!-- Inbox -->
-    <div class="support-sidebar-inbox">
+    <asp:Panel
+    ID="pnlSupportInbox"
+    runat="server"
+    CssClass="support-sidebar-inbox">
 
         <asp:Repeater
             ID="rptSupportContacts"
@@ -449,8 +452,7 @@
             <p>No customer messages yet.</p>
 
         </asp:Panel>
-
-    </div>
+        </asp:Panel>
 
 
     <!-- Conversation -->

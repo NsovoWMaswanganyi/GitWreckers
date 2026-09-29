@@ -85,30 +85,43 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
+            // Load the tab badge count
+            LoadMessagesTabBadge();
+
             if (!IsPostBack)
             {
                 if (IsAdmin)
                 {
-                    // Admin sees a list of all customers who messaged them.
                     LoadAdminInbox();
                 }
                 else
                 {
-                    // Customer sees one contact: the admin.
                     LoadAdminContact();
 
-                    // Auto-open the admin conversation and seed the welcome.
                     int adminID = controller.GetAdminCustomerID();
 
                     if (adminID > 0 && adminID != CurrentCustomerID)
                     {
-                        controller.EnsureWelcomeMessage(
-                            adminID,
-                            CurrentCustomerID);
-
+                        controller.EnsureWelcomeMessage(adminID, CurrentCustomerID);
                         OpenConversation(adminID);
                     }
                 }
+            }
+        }
+
+
+        private void LoadMessagesTabBadge()
+        {
+            int unread = controller.GetUnreadCountForCustomer(CurrentCustomerID);
+
+            if (unread > 0)
+            {
+                lblMessagesTabBadge.Text = unread.ToString();
+                lblMessagesTabBadge.Visible = true;
+            }
+            else
+            {
+                lblMessagesTabBadge.Visible = false;
             }
         }
 
@@ -137,13 +150,11 @@ namespace MarineCore.Pages.Customer
 
             if (adminID <= 0)
             {
-                // No admin configured — show empty state.
                 rptContacts.DataSource = null;
                 rptContacts.DataBind();
                 return;
             }
 
-            // Fetch the last message so we can show a preview.
             List<DirectMessage> messages =
                 controller.GetConversation(CurrentCustomerID, adminID);
 
@@ -157,17 +168,20 @@ namespace MarineCore.Pages.Customer
                 lastSent = last.SentAt;
             }
 
+            int unread = controller.GetUnreadCountForCustomer(CurrentCustomerID);
+
             var contacts = new List<DirectMessage>
-            {
-                new DirectMessage
-                {
-                    ReceiverCustomerID = adminID,
-                    ReceiverName = "MarineCore Support",
-                    MessageText = lastText,
-                    SentAt = lastSent,
-                    IsRead = true
-                }
-            };
+    {
+        new DirectMessage
+        {
+            ReceiverCustomerID = adminID,
+            ReceiverName = "MarineCore Support",
+            MessageText = lastText,
+            SentAt = lastSent,
+            IsRead = unread == 0,
+            HasUnread = unread > 0
+        }
+    };
 
             rptContacts.DataSource = contacts;
             rptContacts.DataBind();
@@ -369,8 +383,8 @@ namespace MarineCore.Pages.Customer
         // =========================================================
 
         protected void rptContacts_ItemDataBound(
-            object sender,
-            RepeaterItemEventArgs e)
+    object sender,
+    RepeaterItemEventArgs e)
         {
             if (e.Item.ItemType != ListItemType.Item &&
                 e.Item.ItemType != ListItemType.AlternatingItem)
@@ -379,20 +393,23 @@ namespace MarineCore.Pages.Customer
             }
 
             DirectMessage contact = e.Item.DataItem as DirectMessage;
+            if (contact == null) return;
 
-            if (contact == null)
-            {
-                return;
-            }
-
-            Literal lit =
-                e.Item.FindControl("litContactInitials") as Literal;
-
+            Literal lit = e.Item.FindControl("litContactInitials") as Literal;
             if (lit != null)
             {
                 lit.Text = Server.HtmlEncode(
                     DataAccess.CommunityViewHelper.GetInitials(
                         contact.ReceiverName));
+            }
+
+            // Apply unread styling to the contact LinkButton
+            LinkButton btnContact =
+                e.Item.FindControl("btnContact") as LinkButton;
+
+            if (btnContact != null && contact.HasUnread)
+            {
+                btnContact.CssClass += " contact-item-unread";
             }
         }
 

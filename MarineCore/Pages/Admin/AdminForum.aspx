@@ -127,7 +127,18 @@
                 Rows="3"
                 CssClass="form-control"
                 placeholder="Write an official announcement for this forum..." />
-
+            <div class="mb-3 mt-3">
+        <label class="form-label small text-secondary">
+            Attachment (optional)
+        </label>
+        <asp:FileUpload
+            ID="fuAnnouncementAttachment"
+            runat="server"
+            CssClass="form-control form-control-sm" />
+        <small class="text-muted">
+            Upload an image or document (max 5 MB)
+        </small>
+    </div>
             <div class="announcement-composer-footer">
 
                 <asp:Label
@@ -153,8 +164,7 @@
 
         <asp:Repeater
             ID="rptAnnouncements"
-            runat="server"
-            OnItemCommand="rptAnnouncements_ItemCommand">
+            runat="server">
 
             <ItemTemplate>
 
@@ -214,6 +224,23 @@
                             Convert.ToString(Eval("Content"))) %>
 
                     </div>
+                    <asp:Panel
+    ID="pnlAnnouncementAttachment"
+    runat="server"
+    Visible="false"
+    CssClass="announcement-attachment mt-2">
+
+    <a ID="lnkAnnouncementAttachment"
+       runat="server"
+       target="_blank"
+       class="announcement-attachment-link">
+
+        <i class="bi bi-paperclip"></i>
+        <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
+
+    </a>
+
+</asp:Panel>
 
                 </div>
 
@@ -410,8 +437,7 @@
                                             CssClass="reply-delete-link"
                                             OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
-                                            Delete
-
+<i class="bi bi-trash"></i>
                                         </asp:LinkButton>
 
                                     </div>
