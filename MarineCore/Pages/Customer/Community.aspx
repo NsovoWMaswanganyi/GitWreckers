@@ -42,7 +42,7 @@
 
         </a>
 
-        <a class="community-tab active"
+        <a class="community-tab"
    href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
 
     <i class="bi bi-chat-dots"></i>
@@ -334,8 +334,9 @@
                     <!-- ANNOUNCEMENTS -->
 
                     <asp:Repeater
-                        ID="rptAnnouncements"
-                        runat="server">
+    ID="rptAnnouncements"
+    runat="server"
+    OnItemDataBound="rptAnnouncements_ItemDataBound">
 
                         <ItemTemplate>
 

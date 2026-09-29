@@ -144,9 +144,9 @@ namespace MarineCore.Models
             return repository.GetAnnouncements(forumID);
         }
 
-        public int AddAnnouncement(int forumID, int customerID, string content)
+        public int AddAnnouncement(int forumID,int customerID,string content,string attachmentName)
         {
-            return repository.AddAnnouncement(forumID, customerID, content, null);
+            return repository.AddAnnouncement(forumID, customerID, content, attachmentName);
         }
 
         public void DeleteAnnouncement(

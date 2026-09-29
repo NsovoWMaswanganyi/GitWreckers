@@ -685,5 +685,48 @@ namespace MarineCore.Pages.Customer
                     break;
             }
         }
+        protected void rptAnnouncements_ItemDataBound(
+    object sender,
+    RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item &&
+                e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            ForumAnnouncement announcement = e.Item.DataItem as ForumAnnouncement;
+            if (announcement == null) return;
+
+            if (string.IsNullOrWhiteSpace(announcement.AttachmentName))
+            {
+                return;
+            }
+
+            // Split "uniqueFileName|originalName"
+            string[] parts = announcement.AttachmentName.Split('|');
+
+            string storedName = parts[0];
+            string displayName = parts.Length > 1 ? parts[1] : parts[0];
+
+            Panel pnl = e.Item.FindControl("pnlAnnouncementAttachment") as Panel;
+            System.Web.UI.HtmlControls.HtmlAnchor lnk =
+                e.Item.FindControl("lnkAnnouncementAttachment")
+                as System.Web.UI.HtmlControls.HtmlAnchor;
+            Label lbl = e.Item.FindControl("lblAnnouncementAttachmentName") as Label;
+
+            if (pnl != null) pnl.Visible = true;
+
+            if (lnk != null)
+            {
+                lnk.HRef = ResolveUrl(
+                    "~/Assets/Images/Uploads/Announcements/" + storedName);
+            }
+
+            if (lbl != null)
+            {
+                lbl.Text = Server.HtmlEncode(displayName);
+            }
+        }
     }
 }

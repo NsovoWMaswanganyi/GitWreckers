@@ -163,8 +163,9 @@
              -------------------------------------------------------- -->
 
         <asp:Repeater
-            ID="rptAnnouncements"
-            runat="server">
+    ID="rptAnnouncements"
+    runat="server"
+    OnItemDataBound="rptAnnouncements_ItemDataBound">
 
             <ItemTemplate>
 

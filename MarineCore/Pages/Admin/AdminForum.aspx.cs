@@ -215,8 +215,7 @@ namespace MarineCore.Pages.Admin
                     return;
                 }
             }
-            controller.AddAnnouncement(
-                SelectedForumID, CurrentCustomerID, content);
+            controller.AddAnnouncement(SelectedForumID, CurrentCustomerID, content, savedFileName);
 
             txtAnnouncement.Text = "";
             lblAnnouncementMessage.Text = "";
@@ -315,8 +314,7 @@ namespace MarineCore.Pages.Admin
                 e.Item.FindControl("lnkAnnouncementAttachment")
                 as System.Web.UI.HtmlControls.HtmlAnchor;
 
-            Literal lbl =
-                e.Item.FindControl("lblAnnouncementAttachmentName") as Literal;
+            Label lbl = e.Item.FindControl("lblAnnouncementAttachmentName") as Label;
 
             if (pnl != null) pnl.Visible = true;
 
