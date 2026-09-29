@@ -28,12 +28,12 @@ namespace MarineCore.Pages.Admin
                 // Keep it normal
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
-            
+
             SetSelectedMenuItem();
             if (!IsPostBack)
             {
                 SetInitialRow();
-                Controller controller=new Controller();
+                Controller controller = new Controller();
                 controller.LinkDataList(DataList_engine_parts, new string[1]);
                 LoadDocketsWithParts();
 
@@ -46,17 +46,17 @@ namespace MarineCore.Pages.Admin
 
                 if (!string.IsNullOrWhiteSpace(serviceID))
                 {
-                    if (controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase)||controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
+                    if (controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase) || controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
                     {
                         BlockCollectedAndCompletedService();
-                        
+
                     }
                 }
-                
+
             }
 
- 
-                
+
+
         }
         private void SetSelectedMenuItem()
         {
@@ -122,9 +122,9 @@ namespace MarineCore.Pages.Admin
                 {
                     string receivedValue = "";
                     if (Session["Service_SpecificID"] != null)
-                       receivedValue = Session["Service_SpecificID"].ToString();
-                      
-                    
+                        receivedValue = Session["Service_SpecificID"].ToString();
+
+
                     //Extracting typed text from the screen before adding a row
                     for (int i = 0; i < rptFields_Parts.Items.Count; i++)
                     {
@@ -133,9 +133,9 @@ namespace MarineCore.Pages.Admin
                         DropDownList docketID = (DropDownList)rptFields_Parts.Items[i].FindControl("DropDownList_docketID");
                         TextBox partName = (TextBox)rptFields_Parts.Items[i].FindControl("txtPartName");
                         TextBox partQuantity = (TextBox)rptFields_Parts.Items[i].FindControl("txtPartQuantity");
-                        
+
                         serviceID.Text = receivedValue;
-                        
+
 
                         dtCurrentTable.Rows[i]["serviceID"] = serviceID.Text;
                         dtCurrentTable.Rows[i]["partID"] = partID.Text;
@@ -165,7 +165,7 @@ namespace MarineCore.Pages.Admin
                 string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
                 ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
 
-                DataTable dtCurrentTable =  new DataTable();
+                DataTable dtCurrentTable = new DataTable();
                 DataRow drCurrentRow = null;
 
                 string receivedValue = "";
@@ -187,13 +187,13 @@ namespace MarineCore.Pages.Admin
                 lblMessage.Text = "Added a new record";
             }
         }
-        
+
         protected void DataList_engine_parts_ItemCommand(object source, DataListCommandEventArgs e)
         {
             if (e.CommandName == "CellClick")
             {
                 string[] argument = e.CommandArgument.ToString().Split(',');
-               
+
                 if (rptFields_Parts.Items.Count > 0)// Verify that your Repeater actually has items rendered on the screen
                 {
                     int lastRowIndex = rptFields_Parts.Items.Count - 1;
@@ -262,7 +262,7 @@ namespace MarineCore.Pages.Admin
 
                     lblMessage.Text = "This is the last record and you need it to record parts used.";
                 }
-               
+
             }
 
         }
@@ -277,23 +277,23 @@ namespace MarineCore.Pages.Admin
             {
                 if (item.ItemType == ListItemType.Item || item.ItemType == ListItemType.AlternatingItem)
                 {
-                     TextBox partID = (TextBox)item.FindControl("txtPartID");
-                     TextBox partName = (TextBox)item.FindControl("txtPartName");
-                     DropDownList docketID = (DropDownList)item.FindControl("DropDownList_docketID");
-                     TextBox partQuantity = (TextBox)item.FindControl("txtPartQuantity");
+                    TextBox partID = (TextBox)item.FindControl("txtPartID");
+                    TextBox partName = (TextBox)item.FindControl("txtPartName");
+                    DropDownList docketID = (DropDownList)item.FindControl("DropDownList_docketID");
+                    TextBox partQuantity = (TextBox)item.FindControl("txtPartQuantity");
 
                     Controller controller = new Controller();
                     string[] exceptionOccur = new string[1];
-                    int code = controller.Record_Used_Parts(partID.Text, docketID.SelectedValue,partQuantity.Text, exceptionOccur);
+                    int code = controller.Record_Used_Parts(partID.Text, docketID.SelectedValue, partQuantity.Text, exceptionOccur);
 
                     if (code == 1)
                         lblMessage.Text = "Used Parts recorded succesfully";
                     else if (code == 2)
                     {
-                        lblMessage.Text = "Insufficient quantity for "+ partName.Text;
-                         break;
+                        lblMessage.Text = "Insufficient quantity for " + partName.Text;
+                        break;
                     }
-                       
+
                     else if (code == -1)
                     {
                         lblMessage.Text = "Something went wrong, used parts not recorded";
@@ -310,11 +310,11 @@ namespace MarineCore.Pages.Admin
                         lblMessage.Text = "Something went wrong: " + exceptionOccur[0];
                         break;
                     }
-                        
+
                 }
             }
 
-            
+
         }
         private void LoadDocketsWithParts()
         {
@@ -420,9 +420,9 @@ namespace MarineCore.Pages.Admin
         }
         protected void btnSearch_Click(object sender, EventArgs e)
         {
-            string searchTerm = txtSearch.Value.Trim();
+            string searchTerm = txtSearch.Text.Trim();
 
-            
+
 
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];

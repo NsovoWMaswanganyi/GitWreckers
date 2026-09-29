@@ -72,7 +72,10 @@ namespace MarineCore.Models
                     connection.Open();
                 }
                 int code = command.ExecuteNonQuery();
-                connection.Close();
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
                 if (code == 1)
                     return 1;
                 else
@@ -109,7 +112,10 @@ namespace MarineCore.Models
                 command.Parameters.Add("@docketID", SqlDbType.VarChar, 50).Value = docketCode.Trim();
                 command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
 
-                connection.Open();
+                if (connection.State == System.Data.ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
 
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
@@ -127,7 +133,10 @@ namespace MarineCore.Models
                         };
                     }
                 }
-                connection.Close();
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
             }
 
             return docket;
@@ -531,7 +540,10 @@ namespace MarineCore.Models
 
                     object result = command.ExecuteScalar();
 
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
 
                     if (result == null || result == DBNull.Value)
                     {
@@ -576,7 +588,10 @@ namespace MarineCore.Models
                             connection.Open();
                         }
                         int code = command.ExecuteNonQuery();
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                         if (code == 1)
                             return 1;
                         else
@@ -600,7 +615,10 @@ namespace MarineCore.Models
                             connection.Open();
                         }
                         int code = command.ExecuteNonQuery();
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                         if (code == 1)
                             return 2;
                         else
@@ -635,7 +653,10 @@ namespace MarineCore.Models
                         connection.Open();
                     }
                     object result = command.ExecuteScalar();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                     //  Record not found
                     if (result == null || result == DBNull.Value)
                     {
@@ -690,7 +711,10 @@ namespace MarineCore.Models
                         connection.Open();
                     }
                     object result = command.ExecuteScalar();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                     if (result != null && result != DBNull.Value)
                     {
                         return 1;// an invoices exists
@@ -722,7 +746,10 @@ namespace MarineCore.Models
                 }
 
                 object result = command.ExecuteScalar();
-                connection.Close();
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
 
                 if (result != null && result != DBNull.Value)
                 {
@@ -769,7 +796,10 @@ namespace MarineCore.Models
                             connection.Open();
                         }
                         int code = command.ExecuteNonQuery();
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                         if (code == 1)
                             return 1;
                         else
@@ -800,7 +830,10 @@ namespace MarineCore.Models
                         connection.Open();
                     }
                     object result = command.ExecuteScalar();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                     if (result != null && result != DBNull.Value)
                     {
                         values[0] = result.ToString();//store the customer ID
@@ -844,7 +877,10 @@ namespace MarineCore.Models
                         else
                             values[2] = "0";
                     }
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                 }
 
             }
@@ -886,7 +922,10 @@ namespace MarineCore.Models
 
 
                         }
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                     }
                 }
                 else
@@ -949,7 +988,10 @@ namespace MarineCore.Models
                             connection.Open();
                         }
                         int code = command.ExecuteNonQuery();
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                         if (code == 1)
                             return 1;
                         else
@@ -991,7 +1033,10 @@ namespace MarineCore.Models
 
                     }
                 }
-                connection.Close();
+                if (connection.State == System.Data.ConnectionState.Open)
+                {
+                    connection.Close();
+                }
 
             }
             return values;
@@ -1019,7 +1064,10 @@ namespace MarineCore.Models
                         connection.Open();
                     }
                     int code = command.ExecuteNonQuery();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                     if (code == 1)
                         return 1;
                     else
@@ -1139,7 +1187,10 @@ namespace MarineCore.Models
                         dataAdapter.Fill(dataTable);
                         DataList_engine_parts.DataSource = dataTable;
                         DataList_engine_parts.DataBind();
-                        connection.Close();
+                        if (connection.State == System.Data.ConnectionState.Open)
+                        {
+                            connection.Close();
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -1225,7 +1276,10 @@ namespace MarineCore.Models
                 if (partID != "")
                 {
                     object result = command.ExecuteScalar();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                     if (result != null && result != DBNull.Value)
                     {
                         databaseValue = Convert.ToInt32(result);
@@ -1330,7 +1384,10 @@ namespace MarineCore.Models
                     if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
                     SqlDataAdapter adapter = new SqlDataAdapter(command);
                     adapter.Fill(dataTable);
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
                 }
                 return dataTable;
             }
@@ -1437,9 +1494,15 @@ namespace MarineCore.Models
 
                 try
                 {
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     int code = command.ExecuteNonQuery();
-                    connection.Close();
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
 
                     if (code == 1)
                         return 1;
@@ -2049,7 +2112,10 @@ namespace MarineCore.Models
                         connection.Close();
                     }
 
-                    connection.Open();
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
                     int code = command.ExecuteNonQuery();
                     connection.Close();
 

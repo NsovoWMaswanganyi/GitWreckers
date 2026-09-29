@@ -26,8 +26,11 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
             <div class="search-bar-wrapper mb-3">
     <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
-        <input type="text" class="form-control border-0" placeholder="Search by Part Name or ID" id="txtSearch" runat="server" />
-        <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click">
+        <asp:TextBox ID="txtSearch" runat="server"
+    AutoPostBack="true" class="form-control border-0" placeholder="Search by Part Name or ID"
+    OnTextChanged="btnSearch_Click">
+</asp:TextBox>
+        <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" autopostback="True" onserverclick="btnSearch_Click">
             <i class="bi bi-search animated-icon"></i>
         </button>
     </div>
@@ -37,7 +40,8 @@
 
         <div class="service_parts_used">
             <section>
-                <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+                <div  style="max-height: 650px; overflow-y: auto;">
+<asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
                 <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                     <ContentTemplate>
                         <asp:Repeater ID="rptFields_Parts" runat="server">
@@ -69,10 +73,13 @@
 
 
                 </asp:UpdatePanel>
+                </div>
+                
 
             </section>
             <section>
-                <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
+                <div style="max-height: 650px; overflow-y: auto; overflow-x: hidden;">
+ <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
                     <ItemTemplate>
                         <asp:LinkButton ID="lbtnCell" runat="server" CausesValidation="false" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
                              <asp:Image ID="imgEnginePart" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=part&id=" + Eval("partID")) %>' Width="80px" AlternateText="Engine Part Image"/>
@@ -86,8 +93,11 @@
                         </asp:LinkButton>
                     </ItemTemplate>
                 </asp:DataList>
+                </div>
+               
             </section>
         </div> 
+        <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
         <div class="similar_background_div_buttons">
              <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click" OnClientClick="showSpinner();"/>
 
@@ -119,7 +129,6 @@
 <h5 class="fw-bold mb-1">Parts Used</h5>
 <small class="text-muted">Parts used for each docket linked to this service</small>
 </div>
-<span class="text-secondary fs-5">−</span>
 </div>
 
 <div class="card-body pt-3">

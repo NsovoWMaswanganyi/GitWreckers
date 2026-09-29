@@ -235,7 +235,6 @@
 
                     </div>
 
-                    <span class="text-secondary fs-5">−</span>
 
                 </div>
 
