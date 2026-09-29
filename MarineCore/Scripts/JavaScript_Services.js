@@ -43,3 +43,4 @@ overlay.addEventListener('click', (e) => {
 function showSpinner() {
     document.getElementById('loadingContainer').style.display = 'block';
 }
+

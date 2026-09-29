@@ -33,6 +33,10 @@ namespace MarineCore.Pages.Admin
                 txtServiceID.Text = receivedValue;
                 //lblMessage.Text = "The value from session is: " + receivedValue;
             }
+            txtServiceDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
+
+            //Disable all previous dates by setting the minimum allowed date attribute
+            txtServiceDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");
             SetSelectedMenuItem();
             if (!IsPostBack)
             {

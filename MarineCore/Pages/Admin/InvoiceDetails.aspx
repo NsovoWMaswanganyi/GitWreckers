@@ -34,14 +34,12 @@
 
         <div class="d-flex justify-content-center">
 
-        <!-- ===== INVOICE CARD ===== -->
         <div class="bg-light p-4" >
             <div class="container py-4">
 
                 <div class="card invoice-card">
                     <div class="card-body p-4">
 
-                        <!-- ===== HEADER ===== -->
                         <div class="row align-items-start">
                             <div class="col-md-8">
                                 <div class="d-flex align-items-center">
@@ -68,7 +66,6 @@
 
                         <hr class="my-4" /> 
 
-                        <!-- ===== CUSTOMER DETAILS ===== -->
                         <div class="row">
                             <div class="col-md-6">
                                 <h6 class="section-title">Bill To</h6>
@@ -97,7 +94,6 @@
 
                         <hr class="my-4" />
 
-                        <!-- ===== SERVICES PERFORMED ===== -->
                         <h5 class="section-title mb-3">Services Performed</h5>
 
                         <asp:Repeater ID="rptServices" runat="server">
@@ -117,7 +113,7 @@
                             </ItemTemplate>
                         </asp:Repeater>
 
-                        <!-- ===== TOTALS ===== -->
+                        <!-- TOTALS -->
                         <div class="row justify-content-end">
                             <div class="col-md-5">
                                 <table class="table table-borderless mb-0">
@@ -148,17 +144,19 @@
         </div>
       </div>
 
-       <!-- DOWNLOAD PDF BUTTON -->
      <asp:Panel ID="pnlExportActions" runat="server" Visible="false">
-       <div class="d-flex justify-content-center mt-4">
-          <div class="card bg-light p-4" style="max-width: 600px; width: 100%;">
-             <h6 class="section-title mb-3">Download Invoice</h6>
-              <p class="text-muted mb-3">Download a PDF copy of this invoice.</p>
-              <asp:Button ID="btnDownloadPDF" runat="server" Text=" Download PDF" CssClass="btn btn-primary w-100" OnClientClick="window.print(); return false;" />
+    <div class="d-flex justify-content-center mt-4">
+        <div class="card bg-light p-4" style="max-width: 600px; width: 100%;">
+            <h6 class="section-title mb-3">Export Invoice</h6>
+            <p class="text-muted mb-3">Download a PDF copy, or print it directly.</p>
+            <div class="d-flex gap-2">
+                <asp:Button ID="btnDownloadPDF" runat="server" Text=" Download PDF" CssClass="btn btn-primary flex-fill" OnClick="btnDownloadPDF_Click" />
+                <asp:Button ID="btnPrintInvoice" runat="server" Text=" Print"  CssClass="btn btn-outline-primary flex-fill"  OnClientClick="window.print(); return false;" />
+            </div>
         </div>
     </div>
 </asp:Panel>
 
-    </div>
-
+</div>
+    
 </asp:Content>

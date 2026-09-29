@@ -34,11 +34,6 @@
 </div>
         
     <div class="similar_background_div">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-    
-            <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="btn btn-outline-primary btn-sm"><i class="bi bi-plus-circle"></i>  Add other parts used</asp:LinkButton>
-
-</div>
 
         <div class="service_parts_used">
             <section>
@@ -65,7 +60,7 @@
                                     <asp:Label ID="lblPartName" runat="server" Text="Part Name: "></asp:Label><br />
                                     <asp:TextBox ID="txtPartName" runat="server" Text='<%# Eval("partName") %> ' ></asp:TextBox><br />
                                     <asp:Label ID="lblPartQuantity" runat="server" Text="Quantity: "></asp:Label><br />
-                                    <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true"></asp:TextBox><br />
+                                    <asp:TextBox ID="txtPartQuantity" runat="server" TextMode="Number" AutoPostBack="true" min="0"></asp:TextBox><br />
                                 </div>
                             </ItemTemplate>
                         </asp:Repeater>

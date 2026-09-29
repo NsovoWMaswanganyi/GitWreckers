@@ -22,6 +22,7 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="similar_background_div position-relative">
+
         <!-- Status badge: top center -->
 <div class="position-absolute top-0 start-50 translate-middle-x m-3">
     <asp:Label ID="lblServiceStatus" runat="server" CssClass="badge rounded-pill px-3 py-2"></asp:Label>

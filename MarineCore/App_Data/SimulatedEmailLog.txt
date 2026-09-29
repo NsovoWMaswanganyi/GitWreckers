@@ -1,0 +1,2 @@
+[2026-09-09 13:54:19] SIMULATED EMAIL to narutoemail@gmail.com (CustomerID 12) - Welcome to MarineCore! Your login details: Username: narutoemail@gmail.com | Temporary Password: pass. Please log in and change your password.
+[2026-09-09 13:56:09] SIMULATED EMAIL to CustomerID 12 - Your service request #1010 for your Yamaha Y12 has been received and is pending review by Mr. Marais.

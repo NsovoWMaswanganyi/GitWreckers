@@ -53,14 +53,6 @@ namespace MarineCore.Pages.Admin
             
             Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
         }
-
-        protected void btnNew_Service_Click(object sender, EventArgs e)
-        {
-            Session["IsMenuActive"] = true;
-            Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
-            Response.Redirect("Open_Service_Docket.aspx");
-
-        }
         protected void ddlFilterStatus_SelectedIndexChanged(object sender, EventArgs e)
         {
             ViewState["SelectedServiceStatus"] = ddlFilterStatus.SelectedValue;

@@ -27,7 +27,25 @@
     <div class="page-message">
         <p>Click on a specific service request to see possible actions.</p>
     </div>
+
+
+
    <div class="white-background">
+    <div class="dashboard-card-heading mb-3">
+     <div>
+           <span>Service Requests</span>
+           <h3>All service requests</h3>
+         </div>
+       <i class="bi bi-clipboard-check fs-4 text-secondary"></i>
+    </div>
+
+            <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mb-3">
+                <input type="text" class="form-control border-0" placeholder="Search" id="Text1" runat="server" />
+                <button class="btn btn-light py-0 search-btn" type="button" id="Button1" runat="server" onserverclick="btnSearch_Click">
+                    <i class="bi bi-search animated-icon"></i>
+                </button>
+            </div>
+
         <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found." DataKeyNames="RequestID"> 
 
             <Columns>

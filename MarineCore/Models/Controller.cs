@@ -132,6 +132,40 @@ namespace MarineCore.Models
 
             return docket;
         }
+        public DateTime? GetMinDateForServiceUpdate(string serviceID)
+        {
+            if (string.IsNullOrWhiteSpace(serviceID))
+                return null;
+
+            const string sql = "SELECT dateReceived, dateLastUpdated FROM [Service] WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
+
+            using (var command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                if (connection.State == ConnectionState.Closed)
+                {
+                    connection.Open();
+                }
+                using (var reader = command.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return null; // no record
+
+                    DateTime? dateReceived = null;
+                    DateTime? dateLastUpdated = null;
+
+                    if (reader["dateReceived"] != DBNull.Value)
+                        dateReceived = Convert.ToDateTime(reader["dateReceived"]);
+
+                    if (reader["dateLastUpdated"] != DBNull.Value)
+                        dateLastUpdated = Convert.ToDateTime(reader["dateLastUpdated"]);
+
+                    // Business rule: min date = lastUpdated if exists, else received
+                    return dateLastUpdated ?? dateReceived;
+                }
+            }
+        }
 
         // =====================================
         // UPDATE SERVICE REQUEST (STATUS)

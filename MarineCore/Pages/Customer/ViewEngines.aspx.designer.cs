@@ -51,6 +51,24 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Panel pnlDetails;
 
         /// <summary>
+        /// hfSelectedSerialNo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hfSelectedSerialNo;
+
+        /// <summary>
+        /// lblEngineUpdateMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEngineUpdateMessage;
+
+        /// <summary>
         /// imgEngineDetail control.
         /// </summary>
         /// <remarks>
@@ -123,6 +141,60 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Literal litNotes;
 
         /// <summary>
+        /// txtEditModel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEditModel;
+
+        /// <summary>
+        /// txtEditYear control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEditYear;
+
+        /// <summary>
+        /// txtEditHorsepower control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEditHorsepower;
+
+        /// <summary>
+        /// ddlEditFuelType control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlEditFuelType;
+
+        /// <summary>
+        /// uploadEditEnginePicture control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.FileUpload uploadEditEnginePicture;
+
+        /// <summary>
+        /// txtEditNotes control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtEditNotes;
+
+        /// <summary>
         /// btnBackToList control.
         /// </summary>
         /// <remarks>
@@ -130,6 +202,15 @@ namespace MarineCore.Pages.Customer
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnBackToList;
+
+        /// <summary>
+        /// btnSaveEngineChanges control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSaveEngineChanges;
 
         /// <summary>
         /// lnkViewServiceStatus control.

@@ -40,6 +40,15 @@
     </div>
 
     <div class="white-background">
+
+        <div class="dashboard-card-heading mb-3">
+          <div>
+            <span>Invoice Records</span>
+            <h3>All registered invoices</h3>
+          </div>
+          <i class="bi bi-receipt fs-4 text-secondary"></i>
+       </div>
+
        <asp:GridView ID="gvInvoices" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvInvoices_RowDataBound" OnSelectedIndexChanged="gvInvoices_SelectedIndexChanged" EmptyDataText="No invoices found." DataKeyNames="InvoiceID">
 
               <Columns>

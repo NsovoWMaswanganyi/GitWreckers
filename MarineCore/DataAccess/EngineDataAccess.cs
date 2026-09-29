@@ -193,6 +193,42 @@ namespace MarineCore.DataAccess
             return rows > 0;
         }
 
+        public static bool UpdateEngineDetails(Engine engine, bool updatePicture)
+        {
+            string sql = @"
+                UPDATE Engine
+                SET modelNo = @modelNo,
+                    yearOfManufacture = @yearOfManufacture,
+                    horsePower = @horsePower,
+                    fuelType = @fuelType,
+                    notes = @notes" +
+                (updatePicture ? ", pictureOfEngine = @pictureOfEngine" : "") + @"
+                WHERE engineSerialNo = @engineSerialNo
+                  AND customerID = @customerID";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@engineSerialNo", SqlDbType.VarChar, 50).Value = engine.EngineSerialNo;
+                cmd.Parameters.Add("@modelNo", SqlDbType.VarChar, 50).Value = engine.ModelNo;
+                cmd.Parameters.Add("@yearOfManufacture", SqlDbType.Int).Value = engine.YearOfManufacture;
+                cmd.Parameters.Add("@horsePower", SqlDbType.Int).Value = engine.Horsepower;
+                cmd.Parameters.Add("@fuelType", SqlDbType.VarChar, 50).Value = engine.FuelType;
+                cmd.Parameters.Add("@notes", SqlDbType.VarChar, 255).Value =
+                    string.IsNullOrWhiteSpace(engine.Notes) ? (object)DBNull.Value : engine.Notes;
+                cmd.Parameters.Add("@customerID", SqlDbType.Int).Value = engine.CustomerID;
+
+                if (updatePicture)
+                {
+                    cmd.Parameters.Add("@pictureOfEngine", SqlDbType.VarBinary).Value =
+                        (object)engine.PictureOfEngine ?? DBNull.Value;
+                }
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
         public static Engine GetEngineByRegistration(string serialNo)
         {
             Engine engine = null;

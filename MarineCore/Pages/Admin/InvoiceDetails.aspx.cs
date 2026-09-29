@@ -1,8 +1,9 @@
-﻿using System;
+﻿using MarineCore.Models;
+using System;
 using System.Data;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using MarineCore.Models;
 
 namespace MarineCore.Pages.Admin
 {
@@ -26,6 +27,20 @@ namespace MarineCore.Pages.Admin
 
                 LoadInvoiceDetails(invoiceID);
             }
+        }
+
+        protected void btnDownloadPDF_Click(object sender, EventArgs e)
+        {
+            string invoiceID = Request.QueryString["id"];
+            if (string.IsNullOrEmpty(invoiceID))
+            {
+                Response.Redirect("~/Pages/Admin/Invoices.aspx");
+                return;
+            }
+
+            Response.Redirect(ResolveUrl(
+                "~/Handlers/ExportInvoicePdf.ashx?id=" +
+                HttpUtility.UrlEncode(invoiceID)));
         }
 
         private void LoadInvoiceDetails(string invoiceID)
