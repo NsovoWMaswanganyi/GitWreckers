@@ -65,7 +65,14 @@ namespace MarineCore.Pages.Authentication
 
             try
             {
-                int customerId = new CustomerDataAccess().CreateCustomer(
+                var customerDataAccess = new CustomerDataAccess();
+                if (customerDataAccess.EmailAddressExists(email))
+                {
+                    lblMessage.Text = "This email address is already registered. Please log in or use a different email address.";
+                    return;
+                }
+
+                int customerId = customerDataAccess.CreateCustomer(
                     firstName, lastName, email, cellPhone, physicalAddress, password);
 
                 try
@@ -80,14 +87,19 @@ namespace MarineCore.Pages.Authentication
                         customerId,
                         "Registration");
                 }
-                catch
+                catch (Exception ex)
                 {
-                    // The account was created successfully. Do not show a false
-                    // registration failure just because the confirmation log failed.
+                    lblMessage.Text = "Your account was created, but the confirmation email could not be sent. " +
+                        "Please ask the team to check the email setup. Details: " + Server.HtmlEncode(ex.Message);
+                    return;
                 }
 
                 Session["RegistrationConfirmationEmail"] = email;
                 Response.Redirect("~/Pages/Customer/RegistrationConfirmation.aspx");
+            }
+            catch (InvalidOperationException ex)
+            {
+                lblMessage.Text = Server.HtmlEncode(ex.Message);
             }
             catch (System.Data.SqlClient.SqlException)
             {

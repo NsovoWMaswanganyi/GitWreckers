@@ -40,6 +40,11 @@ namespace MarineCore.DataAccess
         public int CreateCustomer(string firstName, string lastName, string emailAddress,
             string cellphoneNo, string physicalAddress, string password)
         {
+            const string duplicateCheckQuery = @"
+                SELECT COUNT(1)
+                FROM Customer WITH (UPDLOCK, HOLDLOCK)
+                WHERE LOWER(emailAddress) = LOWER(@EmailAddress)";
+
             const string query = @"
                 INSERT INTO Customer
                     (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress, password)
@@ -48,17 +53,50 @@ namespace MarineCore.DataAccess
                     (@FirstName, @LastName, @EmailAddress, @CellphoneNo, @PhysicalAddress, @Password)";
 
             using (SqlConnection conn = DbHelper.GetConnection())
+            {
+                conn.Open();
+                using (SqlTransaction transaction = conn.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    using (SqlCommand duplicateCmd = new SqlCommand(duplicateCheckQuery, conn, transaction))
+                    {
+                        duplicateCmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
+                        if (Convert.ToInt32(duplicateCmd.ExecuteScalar()) > 0)
+                        {
+                            throw new InvalidOperationException("A customer with this email address already exists.");
+                        }
+                    }
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn, transaction))
+                    {
+                        cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 50).Value = firstName;
+                        cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 50).Value = lastName;
+                        cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
+                        cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
+                        cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
+                        cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
+
+                        int customerId = Convert.ToInt32(cmd.ExecuteScalar());
+                        transaction.Commit();
+                        return customerId;
+                    }
+                }
+            }
+        }
+
+        public bool EmailAddressExists(string emailAddress)
+        {
+            const string query = @"
+                SELECT COUNT(1)
+                FROM Customer
+                WHERE LOWER(emailAddress) = LOWER(@EmailAddress)";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                cmd.Parameters.Add("@FirstName", SqlDbType.VarChar, 50).Value = firstName;
-                cmd.Parameters.Add("@LastName", SqlDbType.VarChar, 50).Value = lastName;
                 cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
-                cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
-                cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
-                cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
 
                 conn.Open();
-                return Convert.ToInt32(cmd.ExecuteScalar());
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
             }
         }
 
