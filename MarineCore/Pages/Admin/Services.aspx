@@ -25,6 +25,7 @@
                 <asp:ListItem Text="In Progress" Value="In Progress"></asp:ListItem>
                 <asp:ListItem Text="Awaiting parts" Value="Awaiting parts"></asp:ListItem>
                 <asp:ListItem Text="Completed" Value="Completed"></asp:ListItem>
+                <asp:ListItem Text="Collected" Value="Collected"></asp:ListItem>
             </asp:DropDownList>
         </div>
 
@@ -93,11 +94,8 @@
 
             
         </asp:ListView>
-        
-        
-        <!--<AlternartingItemTemplate></AlternartingItemTemplate>--><!-- This automatically grabs the text from the TextBox -->
-        
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (Service.serviceStatus<>'Collected') AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
+                
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             <asp:SessionParameter Name="FilterStatus" SessionField="SelectedServiceStatus" Type="String" DefaultValue="" />

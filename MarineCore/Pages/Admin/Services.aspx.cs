@@ -25,22 +25,14 @@ namespace MarineCore.Pages.Admin
             // Check if the user clicked our custom Deselect button
             if (e.CommandName == "Deselect")
             {
-                // Setting SelectedIndex to -1 turns off the selection completely
                 ListViewService.SelectedIndex = -1;
-
-                // Re-bind your data source so the list refreshes visually
-                // MyListView.DataBind(); 
-                // 1. Wipe the choice from session memory (or set to false)
                 Session["IsMenuActive"] = false;
                
                 Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
             if (e.CommandName == "Select")
             {
-                // 1. Grab the value from the clicked row
                 string valueToPass = e.CommandArgument.ToString();
-
-                // 2. Store it in Session memory for the next page to use
                 Session["Service_SpecificID"] = valueToPass;
             }
             
@@ -48,9 +40,7 @@ namespace MarineCore.Pages.Admin
       
         protected void ListViewService_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // 1. Save "true" into the session memory
             Session["IsMenuActive"] = true;
-            
             Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
         }
         protected void ddlFilterStatus_SelectedIndexChanged(object sender, EventArgs e)
@@ -82,7 +72,7 @@ namespace MarineCore.Pages.Admin
                     return "badge rounded-pill px-3 py-2 bg-success";
 
                 case "collected":
-                    return "badge rounded-pill px-3 py-2 bg-dark";
+                    return "badge rounded-pill px-3 py-2 bg-dark text-white";
 
                 default:
                     return "badge rounded-pill px-3 py-2 bg-secondary";

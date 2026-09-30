@@ -1397,6 +1397,22 @@ namespace MarineCore.Models
                 return null;
             }
         }
+        public bool UpdateServiceStatus(string serviceID, string newStatus)
+        {
+            string query = @"UPDATE Service SET serviceStatus = @serviceStatus, dateLastUpdated = SYSDATETIME() WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@serviceStatus", SqlDbType.VarChar, 50).Value = newStatus.Trim();
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50).Value = serviceID.Trim();
+
+                if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+
+                int rowsAffected = command.ExecuteNonQuery();
+
+                return rowsAffected > 0;
+            }
+        }
 
         // =====================================
         // INVOICE

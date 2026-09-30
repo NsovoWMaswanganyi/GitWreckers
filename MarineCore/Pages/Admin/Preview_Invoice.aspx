@@ -5,6 +5,9 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Invoice
 </asp:Content>
+<asp:Content ID="Content6" ContentPlaceHolderID="CustomCSS" runat="server">
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/StyleSheet_Invoice.css"/>  
+</asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
         <div class="search_bar_menu_links">
 
@@ -170,17 +173,6 @@
 </div>
         </div>
 </div>
-<!-- THIS IS FOR AZISWA!!!!!!!!!!!!!!!!!!!!
-<hr class="my-4"/>
-
-
-<div class="d-flex justify-content-end gap-2 flex-wrap">
-    <asp:Button ID="btnPrint" runat="server" Text="Print" CssClass="btn btn-outline-secondary"/>
-    <asp:Button ID="btnDownload" runat="server" Text="Download" CssClass="btn btn-outline-dark"/>
-    <asp:Button ID="btnSend" runat="server" Text="Send Invoice" CssClass="btn btn-send"/>
-</div>
-
-        -->
 
 <div class="text-center mt-5 invoice-footer"> Thank you for choosing MarineCore. We appreciate your business.</div>
 

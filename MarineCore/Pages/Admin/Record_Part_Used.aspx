@@ -51,10 +51,10 @@
                                     <asp:Label ID="lblserviceID" runat="server" Text="Service ID: "></asp:Label><br />
                                     <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" Text='<%# Eval("serviceID") %>'></asp:TextBox><br />
                                     <asp:Label ID="lblDocketID" runat="server" Text="Docket ID: "></asp:Label><br />        
-                                    <asp:DropDownList ID="DropDownList_docketID" runat="server" CssClass="form-select form-select-md" DataSourceID="srcFilteredDropdown" DataTextField="docketID">
+                                    <asp:DropDownList ID="DropDownList_docketID" runat="server" CssClass="form-select form-select-md" DataSourceID="srcFilteredDropdown" DataValueField="docketID" DataTextField="docketDisplay">
                                         
                                     </asp:DropDownList><br />
-                                    <asp:SqlDataSource ID="srcFilteredDropdown" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT docketID FROM ServiceDocket WHERE (serviceID LIKE '%' + @FilterText + '%');">
+                                    <asp:SqlDataSource ID="srcFilteredDropdown" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT docketID, serviceTypePerformed, CONCAT('Docket ', docketID, ' - ', serviceTypePerformed) AS docketDisplay FROM ServiceDocket WHERE (serviceID LIKE '%' + @FilterText + '%');">
                                         <SelectParameters>
                                         <asp:ControlParameter ControlID="txtServiceID" Name="FilterText" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false"/>
                                         </SelectParameters>
@@ -99,6 +99,7 @@
         </div> 
         <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
         <div class="similar_background_div_buttons">
+            <asp:Button ID="btnPartsStillToArrive" runat="server" Text="Parts Still To Arrive" CssClass="functioning_button_purple" OnClick="btnPartsStillToArrive_Click" CausesValidation="false" OnClientClick="showSpinner();"/>
              <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click" OnClientClick="showSpinner();"/>
 
         </div>
@@ -196,5 +197,24 @@ No parts were recorded for this docket.
 
 </div>
 </div>
+    <script type="text/javascript">
+function showPartsStatusSuccess(redirectUrl) {
+    var messageElement = document.getElementById('<%= lblMessage.ClientID %>');
 
+    if (messageElement) {
+        messageElement.innerHTML = 'The service status was updated to Awaiting parts.';
+    }
+
+    var modalElement = document.getElementById('partsStatusModal');
+
+    if (modalElement && typeof bootstrap !== 'undefined') {
+        var modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        modal.show();
+    }
+
+    setTimeout(function () {
+        window.location.href = redirectUrl;
+    }, 3000);
+}
+    </script>
 </asp:Content>

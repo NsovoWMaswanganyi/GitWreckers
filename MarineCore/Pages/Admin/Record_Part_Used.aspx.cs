@@ -14,6 +14,7 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Record_Part_Used : System.Web.UI.Page
     {
+        private readonly Controller serviceController = new Controller();
         protected void Page_Load(object sender, EventArgs e)
         {
             // Every single time the page loads, check our server memory
@@ -461,6 +462,64 @@ namespace MarineCore.Pages.Admin
             {
                 lblMessage.Style["display"] = "none";
             }
+        }
+        protected void btnPartsStillToArrive_Click(object sender, EventArgs e)
+        {
+            string serviceID = "";
+            if (Session["Service_SpecificID"] != null)
+            {
+                serviceID = Session["Service_SpecificID"].ToString().Trim();
+            }
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                ShowPartsStatusMessage("The service ID is missing.");
+                return;
+            }
+
+            string currentStatus = serviceController.GetServiceStatusByServiceID(serviceID);
+
+            if (string.IsNullOrWhiteSpace(currentStatus))
+            {
+                ShowPartsStatusMessage("The current status for this service could not be found.");
+                return;
+            }
+
+            currentStatus = currentStatus.Trim();
+
+            if (currentStatus.Equals("Awaiting parts", StringComparison.OrdinalIgnoreCase))
+            {
+                ShowPartsStatusMessage("The status of this service is already Awaiting parts.");
+                return;
+            }
+
+            if (currentStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) || currentStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
+            {
+                ShowPartsStatusMessage("This service cannot be changed to Awaiting parts because its current status is " + currentStatus + ".");
+                return;
+            }
+
+            bool statusUpdated = serviceController.UpdateServiceStatus(serviceID, "Awaiting parts");
+
+            if (!statusUpdated)
+            {
+                ShowPartsStatusMessage("The service status could not be updated.");
+                return;
+            }
+
+            string redirectUrl = ResolveUrl("~/Pages/Admin/Update_Service_Request.aspx?serviceID=" + Server.UrlEncode(serviceID));
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+
+            string script1 = "showPartsStatusSuccess('" + HttpUtility.JavaScriptStringEncode(redirectUrl) + "');";
+            ScriptManager.RegisterStartupScript(this, GetType(), "showPartsStatusSuccess", script1, true);
+        }
+        private void ShowPartsStatusMessage(string message)
+        {
+            lblMessage.Text = Server.HtmlEncode(message);
+
+            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
+            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
         }
     }
 }

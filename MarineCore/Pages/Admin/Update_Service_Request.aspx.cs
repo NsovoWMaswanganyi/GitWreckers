@@ -264,7 +264,7 @@ namespace MarineCore.Pages.Admin
                     return "badge rounded-pill px-3 py-2 bg-success";
 
                 case "collected":
-                    return "badge rounded-pill px-3 py-2 bg-dark";
+                    return "badge rounded-pill px-3 py-2 bg-dark text-white";
 
                 default:
                     return "badge rounded-pill px-3 py-2 bg-secondary";

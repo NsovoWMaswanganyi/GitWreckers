@@ -87,6 +87,15 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.LinkButton LbtnAdd_Parts;
 
         /// <summary>
+        /// btnPartsStillToArrive control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnPartsStillToArrive;
+
+        /// <summary>
         /// btnRecord_Service control.
         /// </summary>
         /// <remarks>
