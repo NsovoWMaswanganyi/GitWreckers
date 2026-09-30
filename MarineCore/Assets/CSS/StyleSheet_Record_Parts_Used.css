@@ -53,16 +53,12 @@
     transition: all 0.2s ease-in-out;
     position: relative;
 }
-.engine_part_btn:hover {
-    border-color: var(--buttons);
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+.engine_part_btn {
+    position: relative;
+    display: block;
+    z-index: 1;
 }
 
-.engine_part_btn:hover .tooltip_text_dataList {
-    visibility: visible;
-    opacity: 1;
-}
 .tooltip_text_dataList {
     visibility: hidden;
     width: 200px;
@@ -72,12 +68,29 @@
     border-radius: 4px;
     padding: 5px;
     position: absolute;
-    z-index: 1;
-    bottom: 105%; /* Position above the cell */
+    z-index: 9999;
+    bottom: 105%;
+    left: 50%;
+    transform: translateX(-50%);
     opacity: 0;
     transition: opacity 0.3s;
-    
 }
+
+.engine_part_btn:hover {
+    z-index: 9999;
+}
+
+    .engine_part_btn:hover .tooltip_text_dataList {
+        visibility: visible;
+        opacity: 1;
+    }
+
+/* First row: tooltip opens downward */
+.engine_parts_datalist tr:first-child .engine_part_btn:hover .tooltip_text_dataList {
+    top: 105%;
+    bottom: auto;
+}
+
 /* Popup Overlay - hidden by default */
 .overlay {
     display: none;

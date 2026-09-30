@@ -32,6 +32,9 @@
 </div>
 
         <asp:Label ID="lblService" runat="server" Text="Service ID: "></asp:Label>
+        <div>
+
+        
             <asp:LinkButton ID="LbtnNotification" runat="server" ToolTip="View Sent Notification" CssClass="notification_sample" Visible="false" PostBackUrl="~/Pages/Admin/Notification_Sample.aspx">
                 <span class="bell-wrap">
                     <i class="bi bi-bell-fill"></i>
@@ -39,7 +42,7 @@
                 </span>
 
             </asp:LinkButton>
-        <br />
+        <br /></div>
         <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True"></asp:TextBox><br />
         <asp:Label ID="lblDate" runat="server" Text="Date: "></asp:Label><br />
         <asp:TextBox ID="txtDate" runat="server" TextMode="Date"></asp:TextBox><br />
