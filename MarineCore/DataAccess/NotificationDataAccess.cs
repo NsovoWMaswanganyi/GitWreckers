@@ -18,6 +18,51 @@ namespace MarineCore.DataAccess
 
     public static class NotificationDataAccess
     {
+        // Runs in the same transaction as the status update: no notification on rollback.
+        public static void AddServiceStatusNotification(SqlConnection conn, SqlTransaction transaction, string serviceId, string status)
+        {
+            const string lookup = @"SELECT e.customerID, s.engineSerialNo, s.serviceStatus
+                FROM Service s WITH (UPDLOCK, HOLDLOCK)
+                INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
+                WHERE s.serviceID = @ServiceID";
+            int customerId;
+            string serial;
+            using (var cmd = new SqlCommand(lookup, conn, transaction))
+            {
+                cmd.Parameters.Add("@ServiceID", SqlDbType.Int).Value = Convert.ToInt32(serviceId);
+                using (var reader = cmd.ExecuteReader())
+                {
+                    if (!reader.Read() || string.Equals(reader["serviceStatus"].ToString().Trim(), status, StringComparison.OrdinalIgnoreCase)) return;
+                    customerId = Convert.ToInt32(reader["customerID"]);
+                    serial = reader["engineSerialNo"].ToString();
+                }
+            }
+            bool identity;
+            using (var cmd = new SqlCommand("SELECT COLUMNPROPERTY(OBJECT_ID('dbo.Notification'), 'notificationID', 'IsIdentity')", conn, transaction))
+                identity = Convert.ToInt32(cmd.ExecuteScalar()) == 1;
+            string sql = identity
+                ? @"INSERT INTO Notification (jobNumber, workCompletedSummary, invoiceAmountDue, customerID)
+                    OUTPUT INSERTED.notificationID VALUES (@JobNumber, @Summary, @AmountDue, @CustomerID)"
+                : @"INSERT INTO Notification (notificationID, jobNumber, workCompletedSummary, invoiceAmountDue, customerID)
+                    OUTPUT INSERTED.notificationID SELECT ISNULL(MAX(notificationID),0)+1, @JobNumber, @Summary, @AmountDue, @CustomerID FROM Notification WITH (UPDLOCK,HOLDLOCK)";
+            using (var cmd = new SqlCommand(sql, conn, transaction))
+            {
+                AddNotificationParameters(cmd, "STATUS-" + serviceId,
+                    "Service #" + serviceId + " (engine " + serial + ") is now " + status + "." +
+                    ((status == "Completed" || status == "Collected") ? " You can book again when you have no other active requests or services." : ""), 0m, customerId);
+                int id = Convert.ToInt32(cmd.ExecuteScalar());
+                foreach (string assignment in new[] { "notificationType = 'Service Status'", "isRead = 0", "notificationDate = GETDATE()" })
+                {
+                    string column = assignment.Split(' ')[0];
+                    using (var metadata = new SqlCommand("IF COL_LENGTH('dbo.Notification', '" + column + "') IS NOT NULL EXEC sp_executesql N'UPDATE Notification SET " + assignment.Replace("'", "''") + " WHERE notificationID = @id', N'@id int', @id", conn, transaction))
+                    {
+                        metadata.Parameters.Add("@id", SqlDbType.Int).Value = id;
+                        metadata.ExecuteNonQuery();
+                    }
+                }
+            }
+        }
+
         public static bool NotificationExists(string jobNumber, int customerId)
         {
             const string query = @"

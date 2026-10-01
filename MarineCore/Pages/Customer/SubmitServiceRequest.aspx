@@ -42,6 +42,7 @@
         <asp:Panel ID="pnlForm" runat="server">
             <div class="customer-section-card">
                 <asp:ValidationSummary ID="valServiceSummary" runat="server" CssClass="customer-validation-summary" HeaderText="Please review the form before sending the request." DisplayMode="BulletList" />
+                <asp:CustomValidator ID="bookingError" runat="server" Display="Dynamic" CssClass="text-danger" />
 
                 <div class="customer-summary-strip">
                     <div class="customer-summary-item">

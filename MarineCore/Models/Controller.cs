@@ -443,6 +443,7 @@ namespace MarineCore.Models
 
         private void UpdateServiceStatusInTransaction(SqlConnection transactionConnection,SqlTransaction transaction, string serviceID, string dateUpdated,string timeUpdate, string serviceStatus)
         {
+            MarineCore.DataAccess.NotificationDataAccess.AddServiceStatusNotification(transactionConnection, transaction, serviceID, serviceStatus);
             const string sql = "UPDATE Service SET dateLastUpdated = @updateDate, serviceStatus = @serviceStatus WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
 
             using (SqlCommand command = new SqlCommand(sql, transactionConnection, transaction))

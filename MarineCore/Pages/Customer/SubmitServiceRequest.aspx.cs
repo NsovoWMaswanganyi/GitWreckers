@@ -91,17 +91,43 @@ namespace MarineCore.Pages.Customer
                 CustomerID = customerId
             };
 
-            int newServiceId = ServiceRequestDataAccess.InsertServiceRequest(request);
+            int newServiceId;
+            try
+            {
+                newServiceId = ServiceRequestDataAccess.InsertServiceRequest(request);
+            }
+            catch (System.Data.SqlClient.SqlException ex)
+            {
+                System.Diagnostics.Trace.TraceError(ex.ToString());
+                bookingError.IsValid = false;
+                bookingError.ErrorMessage = "We could not submit your request. Please try again.";
+                return;
+            }
+            if (newServiceId == -1)
+            {
+                bookingError.IsValid = false;
+                bookingError.ErrorMessage = "You already have an active service request. You can book again once the service is completed. Check Service Status for updates.";
+                return;
+            }
             new CustomerDataAccess().ClearInactiveFlag(customerId);
 
-            // Post-condition: an automated acknowledgement is sent to the customer.
-            // Currently simulated - see EmailNotificationService for the TODO on real SMTP.
-            EmailNotificationService.SendServiceRequestAcknowledgement(
-                Server.MapPath("~/App_Data"), customerId, newServiceId, engine.ModelNo);
+            // The booking is already saved; email failure must not invite a duplicate retry.
+            bool emailSent = true;
+            try
+            {
+                EmailNotificationService.SendServiceRequestAcknowledgement(
+                    Server.MapPath("~/App_Data"), customerId, newServiceId, engine.ModelNo);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(ex.ToString());
+                emailSent = false;
+            }
 
             litConfirmationMessage.Text =
                 "Your service request has been submitted (Reference: #" + newServiceId + "). " +
-                "You'll receive a confirmation shortly, and Mr. Marais will review your request soon.";
+                "The workshop will review your request soon." +
+                (emailSent ? "" : " The confirmation email could not be sent, but your booking is saved.");
 
             pnlForm.Visible = false;
             pnlConfirmation.Visible = true;

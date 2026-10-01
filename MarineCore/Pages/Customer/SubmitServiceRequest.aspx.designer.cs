@@ -13,6 +13,7 @@ namespace MarineCore.Pages.Customer
 
     public partial class SubmitServiceRequest
     {
+        protected global::System.Web.UI.WebControls.CustomValidator bookingError;
 
         /// <summary>
         /// pnlNoEngines control.
