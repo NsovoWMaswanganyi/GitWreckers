@@ -1,58 +1,52 @@
 ﻿using MarineCore.Models;
 using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Admin
 {
-    public partial class Capture_Notes : System.Web.UI.Page
+    public partial class Capture_Notes : WorkflowPageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {
             // Every single time the page loads, check our server memory
             if (Session["IsMenuActive"] != null && (bool)Session["IsMenuActive"] == true)
             {
-                // Keep it active!
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
-
+                Inside_Service_Menu.Attributes["class"] =
+                    "second_action_purple_menu_links active";
             }
             else
             {
-                // Keep it normal
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
+                Inside_Service_Menu.Attributes["class"] =
+                    "second_action_purple_menu_links";
             }
+
             string receivedValue = "0";
-            // Check if the server memory has our saved value
+
             if (Session["Service_SpecificID"] != null)
             {
                 receivedValue = Session["Service_SpecificID"].ToString();
                 txtServiceID.Text = receivedValue;
-                //lblMessage.Text = "The value from session is: " + receivedValue;
             }
-            txtServiceDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
 
-            //Disable all previous dates by setting the minimum allowed date attribute
+            txtServiceDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
             txtServiceDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");
+
             SetSelectedMenuItem();
+
             if (!IsPostBack)
             {
-                Controller controller = new Controller();
-                controller.LoadPreviousServiceNotes(receivedValue, rptPreviousNotes, pnlNoPreviousNotes);
-                if (!string.IsNullOrWhiteSpace(receivedValue) && receivedValue != "0")
-                {
-                    if (controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase) || controller.GetServiceStatusByServiceID(receivedValue).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
-                    {
-                        BlockCollectedAndCompletedService();
-                    }
-                }
-            }
-            
+                serviceController.LoadPreviousServiceNotes(
+                    receivedValue,
+                    rptPreviousNotes,
+                    pnlNoPreviousNotes);
 
+                // Workflow guard
+                ApplyServiceNoteWorkflow();
+            }
         }
+
+
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
@@ -63,105 +57,153 @@ namespace MarineCore.Pages.Admin
             }
         }
 
+
         private void SetSelectedRecursively(MenuItem item, string currentPage)
         {
-            // Only set Selected on selectable items that match current page
-            if (item.Selectable && item.NavigateUrl != null && item.NavigateUrl.ToLower().Contains(currentPage))
+            if (item.Selectable
+                && item.NavigateUrl != null
+                && item.NavigateUrl.ToLower().Contains(currentPage))
             {
                 item.Selected = true;
             }
 
-            // Check all child items
             foreach (MenuItem child in item.ChildItems)
             {
                 SetSelectedRecursively(child, currentPage);
             }
         }
 
+
+        private void ApplyServiceNoteWorkflow()
+        {
+            string serviceID = txtServiceID.Text.Trim();
+
+            // 1. Service ID required
+            if (string.IsNullOrWhiteSpace(serviceID) || serviceID == "0")
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "A service ID is required before a service note can be captured.");
+                return;
+            }
+
+            // 2. Not Completed / Collected
+            if (GuardAgainstFinalisedService(serviceID, "pnlWorkflowForm"))
+            {
+                return;
+            }
+
+            // 3. Must be In Progress
+            if (GuardRequiresInProgress(
+                    serviceID,
+                    "pnlWorkflowForm",
+                    "The service status must be In Progress before a service note can be captured."))
+            {
+                return;
+            }
+
+            // 4. Docket required
+            if (!serviceController.HasServiceDocket(serviceID))
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "Create a service docket before capturing a service note.");
+                return;
+            }
+
+            // 5. Parts required
+            if (!serviceController.HasPartsRecorded(serviceID))
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "Record the parts used for the service docket before capturing a service note.");
+                return;
+            }
+
+            // All good
+            ToggleWorkflowForm("pnlWorkflowForm", true);
+        }
+
+
         protected void btnCapture_Service_Note_Click(object sender, EventArgs e)
         {
-            string serviceID = txtServiceID.Text;
+            // Server-side re-check — blocks crafted POSTs
+            ApplyServiceNoteWorkflow();
+
+            Panel pnl = FindControlRecursive(this, "pnlWorkflowForm") as Panel;
+
+            if (pnl == null || !pnl.Enabled)
+            {
+                return;
+            }
+
+            string serviceID = txtServiceID.Text.Trim();
             string serviceNoteDate = txtServiceDate.Text;
             string observations = txtObservations.Text;
             string guidelines = txtGuidelines.Text;
             string workPerformed = txtWorkPerformed.Text;
             string[] exceptionOccur = new string[1];
 
-            Controller controller = new Controller();
-            int code=controller.Capture_Service_Note(serviceID,serviceNoteDate,observations,guidelines,workPerformed,exceptionOccur);
-            // 2. Inject JavaScript to show the popup after the postback completes
-            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
-            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
+            int code = serviceController.Capture_Service_Note(
+                serviceID,
+                serviceNoteDate,
+                observations,
+                guidelines,
+                workPerformed,
+                exceptionOccur);
+
             if (code == 1)
             {
-                lblMessage.Text = "Service Note captured succesfully";
-               
-            }
-                
-            else if (code == -1)
-            {
-                lblMessage.Text = "Something went wrong, service note not captured";
-                
-               
+                serviceController.LoadPreviousServiceNotes(
+                    serviceID,
+                    rptPreviousNotes,
+                    pnlNoPreviousNotes);
+
+                ShowWorkflowPopup("Service Note captured successfully");
+                return;
             }
 
-            else
+            if (code == -1)
             {
-                lblMessage.Text = "Something went wrong: " + exceptionOccur[0];
-
+                ShowWorkflowPopup("Something went wrong, service note not captured");
+                return;
             }
-                
+
+            ShowWorkflowPopup("Something went wrong: " + exceptionOccur[0]);
         }
+
         protected void BtnClose_Click(object sender, EventArgs e)
         {
             lblMessage.Text = "";
-        }
 
-        protected void rptPreviousNotes_ItemCommand(object source, RepeaterCommandEventArgs e)
-        {
-            if (e.CommandName == "ViewNote")
-            {
-                string[] values = e.CommandArgument.ToString().Split('|');
+            string hideScript =
+                "document.getElementById('popupOverlay').style.display='none';";
 
-                if (values.Length != 2)
-                {
-                    return;
-                }
-
-                string noteCode = values[0].Trim();
-                string serviceID = values[1].Trim();
-
-                Response.Redirect(
-                    "View_Service_Note.aspx?noteCode=" +
-                    Server.UrlEncode(noteCode) +
-                    "&serviceID=" +
-                    Server.UrlEncode(serviceID)
-                );
-            }
-        }
-        
-        private void BlockCollectedAndCompletedService()
-        {
-            txtServiceID.Enabled = false;
-            txtServiceDate.Enabled = false;
-            txtObservations.Enabled = false;
-            txtGuidelines.Enabled = false;
-            txtWorkPerformed.Enabled = false;
-            btnCapture_Service_Note.Enabled = false;
-
-            lblMessage.Text = "Action blocked: This service has already been Collected or Completed. Service Notes can no longer be captured.";
-
-            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
             ClientScript.RegisterStartupScript(
                 this.GetType(),
-                "CollectedServicePopup",
-                script,
-                true
-            );
+                "HidePopupScript_" + Guid.NewGuid().ToString("N"),
+                hideScript,
+                true);
         }
 
+        protected void rptPreviousNotes_ItemCommand(
+            object source,
+            RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "ViewNote") return;
 
+            string[] values = e.CommandArgument.ToString().Split('|');
 
+            if (values.Length != 2) return;
 
+            string noteCode = values[0].Trim();
+            string serviceID = values[1].Trim();
+
+            Response.Redirect(
+                "View_Service_Note.aspx?noteCode=" +
+                Server.UrlEncode(noteCode) +
+                "&serviceID=" +
+                Server.UrlEncode(serviceID));
+        }
     }
 }

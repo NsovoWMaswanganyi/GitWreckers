@@ -8,6 +8,8 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Capture_Payment : System.Web.UI.Page
     {
+        private readonly ServiceController controller = new ServiceController();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -102,7 +104,7 @@ namespace MarineCore.Pages.Admin
         // ===== LOAD INVOICE DETAILS (Pre-populate) =====
         private void LoadInvoiceDetails(string invoiceId)
         {
-            Controller controller = new Controller();
+            ServiceController controller = new ServiceController();
             string[] exceptionOccur = new string[1];
 
             DataTable dt = controller.GetInvoiceForPayment(invoiceId, exceptionOccur);
@@ -140,7 +142,7 @@ namespace MarineCore.Pages.Admin
             string paymentDate = txtDate.Text;
             string[] exceptionOccur = new string[1];
 
-            Controller controller = new Controller();
+            ServiceController controller = new ServiceController();
 
             DataTable dtInvoice = controller.GetInvoiceForPayment(invoiceId, exceptionOccur);
 

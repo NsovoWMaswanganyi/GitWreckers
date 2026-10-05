@@ -11,6 +11,8 @@ namespace MarineCore.Pages.Admin
 {
     public partial class View_Service_Note : System.Web.UI.Page
     {
+        private readonly ServiceController controller = new ServiceController();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -31,8 +33,7 @@ namespace MarineCore.Pages.Admin
 
         private void LoadServiceNote(string noteCode, string serviceID)
         {
-            Controller serviceNoteController = new Controller();
-            ServiceNote serviceNote =serviceNoteController.GetServiceNoteByCodeAndServiceID(noteCode,serviceID);
+            ServiceNote serviceNote =controller.GetServiceNoteByCodeAndServiceID(noteCode,serviceID);
 
             if (serviceNote == null)
             {
