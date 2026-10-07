@@ -28,15 +28,21 @@ namespace MarineCore.Pages.Admin
             {
                 SetInitialRow();
 
-                serviceController.LinkDataList(DataList_engine_parts, new string[1]);
+                OperationResult partsLoadResult = serviceController.LinkDataList(DataList_engine_parts);
 
+                if (partsLoadResult.IsFailure)
+                {
+                    ShowWorkflowPopup(
+                        string.IsNullOrWhiteSpace(partsLoadResult.Message)
+                            ? "Could not load the parts list."
+                            : partsLoadResult.Message);
+                }
                 LoadDocketsWithParts();
 
                 // Workflow guard
                 ApplyPartsWorkflow();
             }
         }
-
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
@@ -63,6 +69,7 @@ namespace MarineCore.Pages.Admin
             }
         }
 
+
         private void ApplyPartsWorkflow()
         {
             string serviceID = "";
@@ -87,12 +94,18 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            // 3. Must be In Progress
-            if (GuardRequiresInProgress(
-                    serviceID,
-                    "pnlWorkflowForm",
-                    "The service status must be In Progress before parts can be recorded."))
+            // 3. Must be In Progress OR Awaiting parts
+            string status = serviceController.GetServiceWorkflowStatus(serviceID);
+
+            bool statusAllowsParts =
+                IsInProgress(status) || IsAwaitingParts(status);
+
+            if (!statusAllowsParts)
             {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "The service status must be In Progress or Awaiting parts " +
+                    "before parts can be recorded.");
                 return;
             }
 
@@ -108,6 +121,7 @@ namespace MarineCore.Pages.Admin
             // All good
             ToggleWorkflowForm("pnlWorkflowForm", true);
         }
+
 
         private void SetInitialRow()
         {
@@ -278,7 +292,6 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         protected void btnRecord_Service_Click(object sender, EventArgs e)
         {
             // Server-side re-check — blocks crafted POSTs
@@ -310,44 +323,45 @@ namespace MarineCore.Pages.Admin
                 if (string.IsNullOrWhiteSpace(partID.Text)) continue;
                 if (string.IsNullOrWhiteSpace(partQuantity.Text)) continue;
 
-                string[] exceptionOccur = new string[1];
+                int quantity;
 
-                int code = serviceController.Record_Used_Parts(
-                    partID.Text,
-                    docketID.SelectedValue,
-                    partQuantity.Text,
-                    exceptionOccur);
+                if (!int.TryParse(partQuantity.Text, out quantity))
+                {
+                    ShowWorkflowPopup(
+                        "Quantity must be a whole number for part " + partName.Text + ".");
+                    LoadDocketsWithParts();
+                    return;
+                }
 
-                if (code == 1)
+                PartUsed partUsed = new PartUsed
+                {
+                    DocketID = docketID.SelectedValue,
+                    PartID = partID.Text.Trim(),
+                    PartName = partName == null ? "" : partName.Text,
+                    QuantityUsed = quantity
+                };
+
+                OperationResult result =
+                    serviceController.RecordUsedPart(partUsed);
+
+                if (result.IsSuccess)
                 {
                     anyRecorded = true;
                     continue;
                 }
 
-                if (code == 2)
+                // Any failure — prerequisite, generic, or exception
+                string errorMessage =
+                    string.IsNullOrWhiteSpace(result.Message)
+                        ? "Something went wrong, used parts not recorded"
+                        : result.Message;
+
+                if (result.Error != null)
                 {
-                    ShowWorkflowPopup("Insufficient quantity for " + partName.Text);
-                    LoadDocketsWithParts();
-                    return;
+                    errorMessage += " | " + result.Error.Message;
                 }
 
-                if (code == -1)
-                {
-                    ShowWorkflowPopup("Something went wrong, used parts not recorded");
-                    LoadDocketsWithParts();
-                    return;
-                }
-
-                if (code == -11)
-                {
-                    ShowWorkflowPopup(
-                        "Something went wrong and rolled back changes, used parts not recorded | "
-                        + exceptionOccur[0]);
-                    LoadDocketsWithParts();
-                    return;
-                }
-
-                ShowWorkflowPopup("Something went wrong: " + exceptionOccur[0]);
+                ShowWorkflowPopup(errorMessage);
                 LoadDocketsWithParts();
                 return;
             }
@@ -356,9 +370,93 @@ namespace MarineCore.Pages.Admin
 
             if (anyRecorded)
             {
+                // Refresh the tile grid so the updated stock is visible immediately
+                OperationResult reloadResult =
+                    serviceController.LinkDataList(DataList_engine_parts);
+
+                if (!reloadResult.IsSuccess)
+                {
+                    ShowWorkflowPopup(
+                        "Used parts were recorded but the tile list could not be refreshed. " +
+                        "Please reload the page. | " + reloadResult.Message);
+                    return;
+                }
+
                 ShowWorkflowPopup("Used Parts recorded successfully");
             }
         }
+
+        protected void btnPartsStillToArrive_Click(object sender, EventArgs e)
+        {
+            // Server-side re-check — blocks crafted POSTs
+            ApplyPartsWorkflow();
+
+            Panel pnl = FindControlRecursive(this, "pnlWorkflowForm") as Panel;
+
+            if (pnl == null || !pnl.Enabled)
+            {
+                return;
+            }
+
+            string serviceID = "";
+
+            if (Session["Service_SpecificID"] != null)
+            {
+                serviceID = Session["Service_SpecificID"].ToString().Trim();
+            }
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                ShowWorkflowPopup("The service ID is missing.");
+                return;
+            }
+
+            string currentStatus =
+                serviceController.GetServiceStatusByServiceID(serviceID);
+
+            if (string.IsNullOrWhiteSpace(currentStatus))
+            {
+                ShowWorkflowPopup(
+                    "The current status for this service could not be found.");
+                return;
+            }
+
+            currentStatus = currentStatus.Trim();
+
+            if (IsAwaitingParts(currentStatus))
+            {
+                ShowWorkflowPopup(
+                    "The status of this service is already Awaiting parts.");
+                return;
+            }
+
+            if (IsCompleted(currentStatus))
+            {
+                ShowWorkflowPopup(
+                    "This service is already Completed and cannot be changed to Awaiting parts.");
+                return;
+            }
+
+            if (IsCollected(currentStatus))
+            {
+                ShowWorkflowPopup(
+                    "This service is already Collected and cannot be changed to Awaiting parts.");
+                return;
+            }
+
+            bool updated =
+                serviceController.UpdateServiceStatus(serviceID, StatusAwaiting);
+
+            if (!updated)
+            {
+                ShowWorkflowPopup("The service status could not be updated.");
+                return;
+            }
+
+            ShowWorkflowPopup(
+                "The service status was updated to Awaiting parts.");
+        }
+
 
         private void LoadDocketsWithParts()
         {
@@ -446,14 +544,16 @@ namespace MarineCore.Pages.Admin
         {
             string searchTerm = txtSearch.Text.Trim();
 
-            string[] exceptionOccur = new string[1];
+            OperationResult result;
 
-            DataTable dt =
-                serviceController.SearchPartsRecord(searchTerm, exceptionOccur);
+            DataTable dt = serviceController.SearchPartsRecord(searchTerm, out result);
 
-            if (dt == null)
+            if (!result.IsSuccess)
             {
-                ShowWorkflowPopup("Error searching: " + exceptionOccur[0]);
+                ShowWorkflowPopup(
+                    string.IsNullOrWhiteSpace(result.Message)
+                        ? "Error searching for parts."
+                        : result.Message);
                 return;
             }
 
@@ -463,6 +563,73 @@ namespace MarineCore.Pages.Admin
             if (dt.Rows.Count == 0)
             {
                 ShowWorkflowPopup("No parts found for '" + searchTerm + "'.");
+            }
+        }
+        protected void rptFields_Parts_ItemDataBound(
+    object sender,
+    RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item
+                && e.Item.ItemType != ListItemType.AlternatingItem)
+            {
+                return;
+            }
+
+            // Get the row's dropdown
+            DropDownList ddl = e.Item.FindControl("DropDownList_docketID") as DropDownList;
+
+            if (ddl == null) return;
+
+            // Read the current service ID
+            string serviceID = "";
+
+            if (Session["Service_SpecificID"] != null)
+            {
+                serviceID = Session["Service_SpecificID"].ToString().Trim();
+            }
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                ddl.Items.Insert(0, new ListItem("-- No service --", ""));
+                return;
+            }
+
+            // Load dockets for this service
+            DataTable dockets;
+
+            OperationResult result =
+                serviceController.GetDocketsForDropdown(serviceID, out dockets);
+
+            if (!result.IsSuccess || dockets == null || dockets.Rows.Count == 0)
+            {
+                ddl.Items.Insert(0, new ListItem("-- No dockets --", ""));
+                return;
+            }
+
+            // Bind
+            ddl.DataSource = dockets;
+            ddl.DataTextField = "docketDisplay";
+            ddl.DataValueField = "docketID";
+            ddl.DataBind();
+
+            ddl.Items.Insert(0, new ListItem("-- Select a docket --", ""));
+
+            // Preserve the previously selected value, if the row carried one
+            if (e.Item.DataItem is DataRowView)
+            {
+                DataRowView row = (DataRowView)e.Item.DataItem;
+                string rowDocketID = Convert.ToString(row["docketID"]);
+
+                if (!string.IsNullOrWhiteSpace(rowDocketID))
+                {
+                    ListItem match = ddl.Items.FindByValue(rowDocketID);
+
+                    if (match != null)
+                    {
+                        ddl.ClearSelection();
+                        match.Selected = true;
+                    }
+                }
             }
         }
     }

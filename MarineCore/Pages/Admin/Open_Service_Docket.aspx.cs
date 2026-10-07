@@ -142,6 +142,7 @@ namespace MarineCore.Pages.Admin
                 serviceType = txtOtherService.Text;
 
             string addProblem = txtAddProblems.Text;
+
             decimal servicePrice;
 
             if (!decimal.TryParse(txtServicePrice.Text, out servicePrice))
@@ -151,32 +152,56 @@ namespace MarineCore.Pages.Admin
             }
 
             string probSolved = txtProbSolved.Text;
-            string start_date = DateTime.Today.ToString("yyyy-MM-dd");
 
-            TimeSpan totalTime =
-                DateTime.ParseExact(dFinished, "yyyy-MM-dd", CultureInfo.InvariantCulture)
-                - DateTime.ParseExact(start_date, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+            // Parse the finished date once
+            DateTime parsedFinished;
 
-            int total_hours = (int)totalTime.TotalHours;
+            if (!DateTime.TryParseExact(
+                    dFinished,
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out parsedFinished))
+            {
+                ShowWorkflowPopup("Please enter a valid finished date.");
+                return;
+            }
 
-            int code = serviceController.Open_service_docket(
-                serviceID,
-                addProblem,
-                start_date,
-                serviceType,
-                servicePrice,
-                probSolved,
-                dFinished,
-                total_hours);
+            // Compute total hours between today and the finished date
+            int totalHours =
+                (int)(parsedFinished.Date - DateTime.Today).TotalHours;
 
-            if (code == 1)
+            // Build the docket object
+            ServiceDocket docket = new ServiceDocket
+            {
+                serviceID = serviceID,
+                problemEncountered = addProblem,
+                problemSolved = probSolved,
+                serviceTypePerformed = serviceType,
+                servicePrice = servicePrice,
+                dateFinished = parsedFinished
+            };
+
+            // Save it
+            OperationResult result =
+                serviceController.OpenServiceDocket(docket, totalHours);
+
+            if (result.IsSuccess)
             {
                 LoadPreviousDockets();
-                ShowWorkflowPopup("Service docket created successfully");
+                ShowWorkflowPopup(
+                    string.IsNullOrWhiteSpace(result.Message)
+                        ? "Service docket created successfully"
+                        : result.Message);
             }
             else
             {
-                ShowWorkflowPopup("Something went wrong, service docket not created");
+                string errorMessage =
+                    string.IsNullOrWhiteSpace(result.Message)
+                        ? "Something went wrong, service docket not created"
+                        : result.Message;
+
+                ShowWorkflowPopup(errorMessage);
             }
         }
 

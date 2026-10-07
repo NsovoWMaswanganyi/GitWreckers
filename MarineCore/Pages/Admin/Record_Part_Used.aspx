@@ -49,20 +49,14 @@
                         <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
                         <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                             <ContentTemplate>
-                                <asp:Repeater ID="rptFields_Parts" runat="server">
+                                <asp:Repeater ID="rptFields_Parts" runat="server" OnItemDataBound="rptFields_Parts_ItemDataBound">
                                     <ItemTemplate>
                                         <div class="used_part_entry">
                                             <asp:LinkButton ID="LbtnDelete_Parts" runat="server" CausesValidation="false" OnClick="LbtnDelete_Parts_Click" CssClass="notification_sample"><i class="bi bi-dash-circle"></i></asp:LinkButton>
                                             <asp:Label ID="lblserviceID" runat="server" Text="Service ID: "></asp:Label><br />
                                             <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" Text='<%# Eval("serviceID") %>'></asp:TextBox><br />
                                             <asp:Label ID="lblDocketID" runat="server" Text="Docket ID: "></asp:Label><br />
-                                            <asp:DropDownList ID="DropDownList_docketID" runat="server" CssClass="form-select form-select-md" DataSourceID="srcFilteredDropdown" DataTextField="docketID">
-                                            </asp:DropDownList><br />
-                                            <asp:SqlDataSource ID="srcFilteredDropdown" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT docketID FROM ServiceDocket WHERE (serviceID LIKE '%' + @FilterText + '%');">
-                                                <SelectParameters>
-                                                    <asp:ControlParameter ControlID="txtServiceID" Name="FilterText" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false"/>
-                                                </SelectParameters>
-                                            </asp:SqlDataSource><br/>
+                                            <asp:DropDownList ID="DropDownList_docketID" runat="server" CssClass="form-select form-select-md"> </asp:DropDownList><br/>
                                             <asp:Label ID="lblPartID" runat="server" Text="Part ID: "></asp:Label><br />
                                             <asp:TextBox ID="txtPartID" runat="server" Text='<%# Eval("partID") %>'></asp:TextBox><br />
                                             <asp:Label ID="lblPartName" runat="server" Text="Part Name: "></asp:Label><br />
@@ -99,6 +93,7 @@
             <asp:LinkButton ID="LbtnAdd_Parts" runat="server" CausesValidation="false" OnClick="LbtnAdd_Parts_Click" CssClass="service_part_used_add_another"><i class="bi bi-plus-circle"></i>Add other parts used</asp:LinkButton>
 
             <div class="similar_background_div_buttons">
+                <asp:Button ID="btnPartsStillToArrive" runat="server" Text="Parts Still To Arrive" CssClass="functioning_button_purple" OnClick="btnPartsStillToArrive_Click" CausesValidation="false" OnClientClick="showSpinner();" />
                 <asp:Button ID="btnRecord_Service" runat="server" Text="Record" CssClass="functioning_button_purple" OnClick="btnRecord_Service_Click" OnClientClick="showSpinner();"/>
             </div>
 
@@ -195,5 +190,17 @@
 
         </div>
     </div>
+
+    <script type="text/javascript">
+        function showSpinner() {
+            var el = document.getElementById('loadingContainer');
+            if (el) el.style.display = 'block';
+        }
+
+        function hideSpinner() {
+            var el = document.getElementById('loadingContainer');
+            if (el) el.style.display = 'none';
+        }
+    </script>
 
 </asp:Content>

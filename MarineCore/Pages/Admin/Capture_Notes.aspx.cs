@@ -138,38 +138,47 @@ namespace MarineCore.Pages.Admin
             }
 
             string serviceID = txtServiceID.Text.Trim();
-            string serviceNoteDate = txtServiceDate.Text;
-            string observations = txtObservations.Text;
-            string guidelines = txtGuidelines.Text;
-            string workPerformed = txtWorkPerformed.Text;
-            string[] exceptionOccur = new string[1];
 
-            int code = serviceController.Capture_Service_Note(
-                serviceID,
-                serviceNoteDate,
-                observations,
-                guidelines,
-                workPerformed,
-                exceptionOccur);
+            DateTime parsedServiceDate;
 
-            if (code == 1)
+            if (!DateTime.TryParse(txtServiceDate.Text, out parsedServiceDate))
+            {
+                ShowWorkflowPopup("Please enter a valid service date.");
+                return;
+            }
+
+            ServiceNote note = new ServiceNote
+            {
+                serviceID = serviceID,
+                serviceDate = parsedServiceDate,
+                observations = txtObservations.Text,
+                guideline = txtGuidelines.Text,
+                workPerformed = txtWorkPerformed.Text
+            };
+
+            OperationResult result =
+                serviceController.CaptureServiceNote(note);
+
+            if (result.IsSuccess)
             {
                 serviceController.LoadPreviousServiceNotes(
                     serviceID,
                     rptPreviousNotes,
                     pnlNoPreviousNotes);
 
-                ShowWorkflowPopup("Service Note captured successfully");
+                ShowWorkflowPopup(
+                    string.IsNullOrWhiteSpace(result.Message)
+                        ? "Service Note captured successfully"
+                        : result.Message);
                 return;
             }
 
-            if (code == -1)
-            {
-                ShowWorkflowPopup("Something went wrong, service note not captured");
-                return;
-            }
+            string errorMessage =
+                string.IsNullOrWhiteSpace(result.Message)
+                    ? "Something went wrong, service note not captured"
+                    : result.Message;
 
-            ShowWorkflowPopup("Something went wrong: " + exceptionOccur[0]);
+            ShowWorkflowPopup(errorMessage);
         }
 
         protected void BtnClose_Click(object sender, EventArgs e)

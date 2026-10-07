@@ -179,24 +179,36 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            string dateUpdated = txtDate.Text;
-            string timeUpdate = DateTime.Now.ToString("HH:mm:ss");
-            string invoiceDate = DateTime.Today.ToString("yyyy-MM-dd");
-            string[] message = new string[1];
+            // Parse the date the user entered
+            DateTime parsedDate;
+
+            if (!DateTime.TryParse(txtDate.Text, out parsedDate))
+            {
+                ShowWorkflowPopup("Please enter a valid date.");
+                return;
+            }
+
+            // Combine the chosen date with the current time
+            DateTime dateUpdated = new DateTime(
+                parsedDate.Year, parsedDate.Month, parsedDate.Day,
+                DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
+
+            ServiceStatusUpdate update = new ServiceStatusUpdate
+            {
+                ServiceID = serviceID,
+                DateUpdated = dateUpdated,
+                ServiceStatus = requestedStatus,
+                InvoiceDate = DateTime.Today
+            };
 
             Session["Invoice_Generating"] = false;
             btnViewInvoice.Visible = false;
             LbtnNotification.Visible = false;
 
-            int code = serviceController.ProcessServiceStatusUpdate(
-                serviceID,
-                dateUpdated,
-                timeUpdate,
-                requestedStatus,
-                invoiceDate,
-                message);
+            OperationResult result =
+                serviceController.ProcessServiceStatusUpdate(update);
 
-            if (code == 1)
+            if (result.Code == 1)
             {
                 btnViewInvoice.Visible = true;
                 LbtnNotification.Visible = true;
@@ -207,44 +219,40 @@ namespace MarineCore.Pages.Admin
                     "document.getElementById('" + btnViewInvoice.ClientID + "').focus();",
                     true);
 
-                if (string.Equals(requestedStatus, StatusCollected,
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    ShowWorkflowPopup(
-                        "Service successfully updated to Collected. " +
-                        "Invoice and notification successfully generated.");
-                }
-                else
-                {
-                    ShowWorkflowPopup(
-                        "Service successfully updated to Completed. " +
-                        "Invoice and notification successfully generated.");
-                }
+                ShowWorkflowPopup(string.IsNullOrWhiteSpace(result.Message)
+                    ? "Service successfully updated."
+                    : result.Message);
             }
-            else if (code == 3)
+            else if (result.Code == 3)
             {
                 btnViewInvoice.Visible = false;
                 LbtnNotification.Visible = false;
                 Session["Invoice_Generating"] = false;
 
-                ShowWorkflowPopup(
-                    "Status successfully updated to Collected. " +
-                    "The existing invoice remains unchanged.");
+                ShowWorkflowPopup(result.Message);
             }
-            else if (code == 2)
+            else if (result.Code == 2)
             {
-                ShowWorkflowPopup(
-                    message.Length > 0 && !string.IsNullOrWhiteSpace(message[0])
-                        ? message[0]
-                        : "Service status updated successfully.");
+                ShowWorkflowPopup(result.Message);
             }
-            else if (code == 0)
+            else if (result.Code == 0)
             {
-                ShowWorkflowPopup(message[0]);
+                // Prerequisite failure
+                ShowWorkflowPopup(result.Message);
             }
             else
             {
-                ShowWorkflowPopup(message[0]);
+                // Generic failure or exception
+                string errorMessage = string.IsNullOrWhiteSpace(result.Message)
+                    ? "Something went wrong."
+                    : result.Message;
+
+                if (result.Error != null)
+                {
+                    errorMessage += " | " + result.Error.Message;
+                }
+
+                ShowWorkflowPopup(errorMessage);
             }
 
             LoadServiceStatus();

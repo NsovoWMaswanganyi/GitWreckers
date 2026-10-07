@@ -4716,12 +4716,17 @@
     <Compile Include="Models\ForumPost.cs" />
     <Compile Include="Models\ForumReply.cs" />
     <Compile Include="Models\Invoice.cs" />
+    <Compile Include="Models\InvoicePayment.cs" />
     <Compile Include="Models\MessageController.cs" />
+    <Compile Include="Models\Notification.cs" />
+    <Compile Include="Models\OperationalResult.cs" />
+    <Compile Include="Models\PartsUsed.cs" />
     <Compile Include="Models\Service.cs" />
     <Compile Include="Models\ServiceController.cs" />
     <Compile Include="Models\ServiceDocket.cs" />
     <Compile Include="Models\ServiceNote.cs" />
     <Compile Include="Models\ServiceRequest.cs" />
+    <Compile Include="Models\ServiceStatusUpdate.cs" />
     <Compile Include="Models\WorkFlowPagesBase.cs">
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
