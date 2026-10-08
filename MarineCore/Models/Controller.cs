@@ -1535,19 +1535,20 @@ namespace MarineCore.Models
 
         // SERVICE REQUESTS - Aziswa
 
-        public DataTable GetAllServiceRequests(string[] exceptionOccur)
+        public DataTable GetAllServiceRequests(string status, string[] exceptionOccur)
         {
             string sqlCommand = @"WITH RankedEngines AS (
-                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
-                              FROM Engine),
-                              RankedRequests AS (
-                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
-                              FROM ServiceRequest)
-                          SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
-                          FROM RankedRequests rr
-                          INNER JOIN Customer c ON rr.customerID = c.customerID
-                          INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
-                          ORDER BY rr.serviceID";
+                      SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                      FROM Engine),
+                      RankedRequests AS (
+                      SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                      FROM ServiceRequest)
+                  SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                  FROM RankedRequests rr
+                  INNER JOIN Customer c ON rr.customerID = c.customerID
+                  INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                  WHERE rr.serviceRequestStatus = @status
+                  ORDER BY rr.serviceID";
 
             DataTable dt = new DataTable();
 
@@ -1555,6 +1556,8 @@ namespace MarineCore.Models
             {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
+                    command.Parameters.AddWithValue("@status", status);
+
                     if (connection.State == System.Data.ConnectionState.Open)
                     {
                         connection.Close();

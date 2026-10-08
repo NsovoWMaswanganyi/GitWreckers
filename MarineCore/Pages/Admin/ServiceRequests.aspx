@@ -34,19 +34,19 @@
     <div class="dashboard-card-heading mb-3">
      <div>
            <span>Service Requests</span>
-           <h3>All service requests</h3>
+           <h3>Manage Service Requests</h3>
          </div>
        <i class="bi bi-clipboard-check fs-4 text-secondary"></i>
     </div>
 
-            <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar mb-3">
-                <input type="text" class="form-control border-0" placeholder="Search" id="Text1" runat="server" />
-                <button class="btn btn-light py-0 search-btn" type="button" id="Button1" runat="server" onserverclick="btnSearch_Click">
-                    <i class="bi bi-search animated-icon"></i>
-                </button>
-            </div>
+       <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select mb-3"
+            AutoPostBack="true" OnSelectedIndexChanged="ddlStatusFilter_SelectedIndexChanged">
+            <asp:ListItem Text="Pending"  Value="Pending"  />
+            <asp:ListItem Text="Accepted" Value="Accepted" />
+            <asp:ListItem Text="Declined" Value="Declined" />
+       </asp:DropDownList>
 
-        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found." DataKeyNames="RequestID"> 
+        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found for this status." DataKeyNames="RequestID"> 
 
             <Columns>
                 <asp:BoundField DataField="RequestID" HeaderText="Request ID" />

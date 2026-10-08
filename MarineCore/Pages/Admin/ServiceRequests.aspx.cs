@@ -15,8 +15,14 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
+                ddlStatusFilter.SelectedValue = "Pending";
                 LoadServiceRequests();
             }
+        }
+
+        protected void ddlStatusFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadServiceRequests();
         }
 
         private void LoadServiceRequests()
@@ -24,7 +30,8 @@ namespace MarineCore.Pages.Admin
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetAllServiceRequests(exceptionOccur);
+            string status = ddlStatusFilter.SelectedValue;
+            DataTable dt = controller.GetAllServiceRequests(status, exceptionOccur);
 
             if (dt == null)
             {
