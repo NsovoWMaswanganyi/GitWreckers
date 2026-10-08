@@ -28,6 +28,7 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
+    
     <div class="container-fluid py-4">
 
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -456,7 +457,7 @@ Delete
 
 
     <!-- Conversation -->
-    <div class="support-sidebar-conversation">
+    
 
         <asp:Panel
             ID="pnlNoSupportConversation"
@@ -557,7 +558,7 @@ Delete
 
     </div>
 
-</div>
+
     <asp:Button
     ID="btnToggleSupportSidebar"
     runat="server"
