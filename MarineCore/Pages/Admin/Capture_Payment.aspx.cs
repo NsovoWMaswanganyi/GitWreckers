@@ -12,13 +12,11 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
 
                 string invoiceId = Request.QueryString["id"];
 
                 if (!string.IsNullOrEmpty(invoiceId))
                 {
-                    // Invoice ID passed from list — show form
                     pnlInvoiceList.Visible = false;
                     pnlPaymentForm.Visible = true;
                     txtInvoiceId.Text = invoiceId;
@@ -26,7 +24,6 @@ namespace MarineCore.Pages.Admin
                 }
                 else
                 {
-                    // No invoice ID — show outstanding invoices list
                     pnlInvoiceList.Visible = true;
                     pnlPaymentForm.Visible = false;
                     LoadOutstandingInvoices();
@@ -34,7 +31,6 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-        // ===== LOAD OUTSTANDING INVOICES =====
         private void LoadOutstandingInvoices()
         {
             Controller controller = new Controller();
@@ -99,7 +95,6 @@ namespace MarineCore.Pages.Admin
             gvOutstanding.DataBind();
         }
 
-        // ===== LOAD INVOICE DETAILS (Pre-populate) =====
         private void LoadInvoiceDetails(string invoiceId)
         {
             Controller controller = new Controller();
@@ -137,7 +132,6 @@ namespace MarineCore.Pages.Admin
             string invoiceId = txtInvoiceId.Text.Trim();
             string method = GetSelectedPaymentMethod();
             string amountText = txtAmount.Text.Trim();
-            string paymentDate = txtDate.Text;
             string[] exceptionOccur = new string[1];
 
             Controller controller = new Controller();
@@ -176,7 +170,6 @@ namespace MarineCore.Pages.Admin
 
             if (code == 1)
             {
-                ClearForm();
                 ShowFeedback($"Payment of R{amount:F2} saved!", "success");
             }
             else if (code == -2)
@@ -233,7 +226,6 @@ namespace MarineCore.Pages.Admin
             rbCash.Checked = false;
             txtAmount.Text = string.Empty;
             txtInvoiceId.Text = string.Empty;
-            txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
             lblFeedback.Visible = false;
             btnSave.Enabled = true;
         }

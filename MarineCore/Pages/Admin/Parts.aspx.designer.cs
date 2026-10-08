@@ -30,7 +30,7 @@ namespace MarineCore.Pages.Admin
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputText txtSearch;
+        protected global::System.Web.UI.HtmlControls.HtmlInputGenericControl txtSearch;
 
         /// <summary>
         /// btnSearch control.
