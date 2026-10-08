@@ -6,17 +6,6 @@ using MarineCore.DataAccess;
 
 namespace MarineCore.Handlers
 {
-    /// <summary>
-    /// Streams a picture stored as varbinary(MAX) back to the browser as a real image
-    /// response, so it can be used directly as an &lt;img src="..."&gt; or
-    /// asp:Image ImageUrl.
-    ///
-    /// Usage: ~/Handlers/ImageHandler.ashx?entity=engine&amp;id=PJ12345U123456P
-    ///
-    /// Supported entity values:
-    ///   engine - looks up Engine.pictureOfEngine via EngineDataAccess
-    ///   part   - looks up Part.pictureOfPart via PartDataAccess
-    /// </summary>
     public class ImageHandler : IHttpHandler
     {
         public void ProcessRequest(HttpContext context)
@@ -53,22 +42,26 @@ namespace MarineCore.Handlers
                     return;
             }
 
+            // If there is no image in the database, fall back to the shared placeholder.
             if (imageBytes == null || imageBytes.Length == 0)
             {
-                context.Response.StatusCode = 404;
-                return;
+                string placeholderPath = context.Server.MapPath("~/Assets/Images/Engine_Parts/no-image.png");
+
+                if (System.IO.File.Exists(placeholderPath))
+                {
+                    imageBytes = System.IO.File.ReadAllBytes(placeholderPath);
+                }
+                else
+                {
+                    context.Response.StatusCode = 404;
+                    return;
+                }
             }
 
             context.Response.ContentType = DetectImageContentType(imageBytes);
             context.Response.BinaryWrite(imageBytes);
         }
 
-        /// <summary>
-        /// Sniffs the first few bytes to work out the image format, since the database
-        /// only stores raw bytes with no accompanying MIME type column. Confirmed via
-        /// SSMS that current engine pictures start with 0x89504E47 (the PNG signature),
-        /// but this checks for JPEG/GIF too in case that ever changes.
-        /// </summary>
         private static string DetectImageContentType(byte[] data)
         {
             if (data.Length >= 8 &&
@@ -89,7 +82,6 @@ namespace MarineCore.Handlers
                 return "image/gif";
             }
 
-            // Fallback - browsers often still render this correctly by sniffing content
             return "application/octet-stream";
         }
 

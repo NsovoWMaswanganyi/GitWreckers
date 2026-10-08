@@ -39,7 +39,7 @@
 
                 <div class="part-details-container">
                     <div class="border rounded p-3">
-
+                           <div id="lblMessage" runat="server" class="part-alert" style="display: none;"></div>
                         <div class="form-group" id="divPartID" runat="server">
                             <label class="form-label">Part ID</label>
                             <input type="text" id="txtPartID" runat="server" class="form-control" readonly="readonly" />
@@ -79,7 +79,6 @@
                             <button type="button" id="btnCancel" runat="server" class="btn btn-secondary btn-sm" onserverclick="btnCancel_Click">Cancel</button>
                         </div>
 
-                        <span id="lblMessage" runat="server" class="mt-2 d-block" style="display: none; font-size: 0.85rem;"></span>
                     </div>
                 </div>
 
@@ -87,7 +86,7 @@
                     <div class="part-grid">
                         <asp:Repeater ID="rptParts" runat="server" OnItemCommand="rptParts_ItemCommand">
                             <ItemTemplate>
-                                <div class="part-item">
+                                <div class='<%# GetPartItemCss(Eval("PartID")) %>'>
                                     <asp:LinkButton ID="lbtnPart" runat="server"
                                         CommandName="SelectPart"
                                         CommandArgument='<%# Eval("PartID") %>'

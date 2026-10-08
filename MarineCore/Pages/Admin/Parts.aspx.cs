@@ -9,6 +9,12 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Parts : System.Web.UI.Page
     {
+        private string _selectedPartId
+        {
+            get { return (string)(ViewState["SelectedPartId"] ?? ""); }
+            set { ViewState["SelectedPartId"] = value; }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -82,16 +88,25 @@ namespace MarineCore.Pages.Admin
             return ResolveUrl("~/Handlers/ImageHandler.ashx?entity=part&id=" + Server.UrlEncode(partId.ToString()));
         }
 
+        protected string GetPartItemCss(object partId)
+        {
+            string id = partId == null ? "" : partId.ToString();
+            return id == _selectedPartId ? "part-item part-item--selected" : "part-item";
+        }
 
         protected void rptParts_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "SelectPart")
             {
                 string partID = e.CommandArgument.ToString();
+                _selectedPartId = partID;
+                LoadParts();
                 LoadPartDetails(partID);
                 divPartID.Visible = true;
                 txtPartID.Attributes["readonly"] = "readonly";
                 imgPreview.Style["display"] = "none";
+
+                ShowMessage("Editing part " + partID + ". Update the fields on the left and click Save.", "info");
             }
         }
 
@@ -125,7 +140,9 @@ namespace MarineCore.Pages.Admin
 
         protected void btnAddNew_Click(object sender, EventArgs e)
         {
+            _selectedPartId = "";
             ClearForm();
+            LoadParts();
             divPartID.Visible = false;
             txtPartName.Focus();
             imgPreview.Style["display"] = "none";
@@ -249,7 +266,9 @@ namespace MarineCore.Pages.Admin
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            _selectedPartId = "";
             ClearForm();
+            LoadParts();
             divPartID.Visible = true;
             txtPartID.Attributes["readonly"] = "readonly";
             imgPreview.Style["display"] = "none";
@@ -268,11 +287,10 @@ namespace MarineCore.Pages.Admin
         private void ShowMessage(string message, string type)
         {
             lblMessage.InnerText = message;
+
             if (!string.IsNullOrEmpty(message))
             {
-                lblMessage.Style["color"] = type == "success" ? "green" :
-                                            type == "danger" ? "red" :
-                                            type == "info" ? "blue" : "";
+                lblMessage.Attributes["class"] = "part-alert part-alert--" + type;
                 lblMessage.Style["display"] = "block";
             }
             else
