@@ -11,6 +11,8 @@ namespace MarineCore.Pages.Admin
 {
     public partial class ServiceRequests : System.Web.UI.Page
     {
+        private readonly Controller controller = new Controller();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -21,7 +23,6 @@ namespace MarineCore.Pages.Admin
 
         private void LoadServiceRequests()
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             DataTable dt = controller.GetAllServiceRequests(exceptionOccur);
@@ -68,7 +69,6 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             DataTable dt = controller.SearchAllServiceRequests(searchTerm, exceptionOccur);

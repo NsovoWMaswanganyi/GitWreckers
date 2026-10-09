@@ -72,10 +72,7 @@
 
         <div class="row g-4">
 
-            <!-- =================================================
-                 FORUM LIST
-                 ================================================= -->
-
+            
             <div class="col-lg-4">
 
                 <div class="community-card">
@@ -230,12 +227,12 @@
 
                             <div class="forum-header-actions">
 
-                                <asp:Button
-                                    ID="btnJoinForum"
-                                    runat="server"
-                                    Text="Join forum"
-                                    CssClass="btn btn-primary"
-                                    OnClick="btnJoinForum_Click" />
+                                <asp:Button ID="btnJoinForum"
+    runat="server"
+    Text="Join forum"
+    CssClass="btn btn-primary"
+    OnClientClick="openForumRulesModal(); return false;"
+    UseSubmitBehavior="false" />
 
                                 <asp:Button
                                     ID="btnLeaveForum"
@@ -840,9 +837,89 @@
             </div>
         </div>
     </div>
+  
+<div class="modal fade" id="forumRulesModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 border-0 shadow">
 
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">
+                    Forum Rules
+                </h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p class="mb-3">
+                    Before joining this forum, please read and accept the
+                    community rules.
+                </p>
+
+                <ul class="small">
+                    <li>Be respectful to other members.</li>
+                    <li>No advertising or spam.</li>
+                    <li>Keep posts relevant to marine engines and the forum topic.</li>
+                    <li>Do not share personal or sensitive information.</li>
+                    <li>MarineCore may remove content that breaks these rules.</li>
+                </ul>
+
+                <div class="form-check mt-3">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="chkAcceptRules"
+                           onclick="toggleJoinConfirm();" />
+
+                    <label class="form-check-label" for="chkAcceptRules">
+                        I have read and accept the forum rules.
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-0">
+
+                <button type="button"
+                        class="btn btn-secondary rounded-3"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <asp:Button ID="btnConfirmJoin"
+                    runat="server"
+                    Text="Join forum"
+                    CssClass="btn btn-primary rounded-3"
+                    Enabled="false"
+                    OnClick="btnConfirmJoin_Click" />
+
+            </div>
+
+        </div>
+    </div>
+</div>
 
     <script>
+        function toggleJoinConfirm() {
+            var checkbox = document.getElementById('chkAcceptRules');
+            var btn = document.getElementById('<%= btnConfirmJoin.ClientID %>');
+
+            if (!checkbox || !btn) return;
+
+            btn.disabled = !checkbox.checked;
+        }
+
+        function openForumRulesModal() {
+            var modalEl = document.getElementById('forumRulesModal');
+
+            if (!modalEl) return;
+
+            var modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        }
         function openCreateForum() {
             var modal = new bootstrap.Modal(
                 document.getElementById('createForumModal'));

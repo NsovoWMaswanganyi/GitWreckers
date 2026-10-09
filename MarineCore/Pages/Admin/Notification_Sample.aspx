@@ -46,14 +46,7 @@
                 </td>
             </tr>
         </table>
-        <div class="notification_animation_sent">
-            <div class="envelope">
-                <div class="flap"></div>
-                <div class="paper"></div>
-                <div class="body"></div>
-            </div>
-            
-        </div>
+        
 
 
         <div class="similar_background_div_buttons">
