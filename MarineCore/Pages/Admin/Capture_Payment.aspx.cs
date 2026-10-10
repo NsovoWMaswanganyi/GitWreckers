@@ -10,14 +10,10 @@ namespace MarineCore.Pages.Admin
     {
         private readonly ServiceController serviceController = new ServiceController();
 
-
-        
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
-
                 string invoiceId = Request.QueryString["id"];
 
                 if (!string.IsNullOrEmpty(invoiceId))
@@ -59,9 +55,7 @@ namespace MarineCore.Pages.Admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(
-                        gvOutstanding, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvOutstanding, "Select$" + e.Row.RowIndex);
 
                 e.Row.Style["cursor"] = "pointer";
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
@@ -75,8 +69,7 @@ namespace MarineCore.Pages.Admin
             if (gvOutstanding.SelectedRow != null)
             {
                 string invoiceId = gvOutstanding.SelectedRow.Cells[0].Text;
-                Response.Redirect(
-                    $"~/Pages/Admin/Capture_Payment.aspx?id={invoiceId}");
+                Response.Redirect($"~/Pages/Admin/Capture_Payment.aspx?id={invoiceId}");
             }
         }
 
@@ -94,8 +87,7 @@ namespace MarineCore.Pages.Admin
             Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchOutstandingInvoices(
-                searchTerm, exceptionOccur);
+            DataTable dt = controller.SearchOutstandingInvoices(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
@@ -118,11 +110,7 @@ namespace MarineCore.Pages.Admin
 
             if (!result.IsSuccess)
             {
-                ShowFeedback(
-                    string.IsNullOrWhiteSpace(result.Message)
-                        ? "Error loading invoice."
-                        : result.Message,
-                    "error");
+                ShowFeedback(string.IsNullOrWhiteSpace(result.Message)? "Error loading invoice.": result.Message,"error");
                 return;
             }
 
@@ -169,16 +157,11 @@ namespace MarineCore.Pages.Admin
             // ---- Re-fetch the invoice to validate against current DB state ----
             OperationResult fetchResult;
 
-            DataTable dtInvoice = serviceController.GetInvoiceForPayment(
-                invoiceIdText, out fetchResult);
+            DataTable dtInvoice = serviceController.GetInvoiceForPayment(invoiceIdText, out fetchResult);
 
             if (!fetchResult.IsSuccess)
             {
-                ShowFeedback(
-                    string.IsNullOrWhiteSpace(fetchResult.Message)
-                        ? "Error loading invoice."
-                        : fetchResult.Message,
-                    "error");
+                ShowFeedback(string.IsNullOrWhiteSpace(fetchResult.Message)? "Error loading invoice.": fetchResult.Message,"error");
                 return;
             }
 
@@ -209,8 +192,7 @@ namespace MarineCore.Pages.Admin
 
             if (amount != totalAmount)
             {
-                ShowFeedback(
-                    $"Amount must be R{totalAmount:F2}", "error");
+                ShowFeedback($"Amount must be R{totalAmount:F2}", "error");
                 return;
             }
 
@@ -231,20 +213,16 @@ namespace MarineCore.Pages.Admin
             };
 
             // ---- Save ----
-            OperationResult saveResult =
-                serviceController.UpdateInvoicePaymentStatus(payment);
+            OperationResult saveResult = serviceController.UpdateInvoicePaymentStatus(payment);
 
             if (saveResult.IsSuccess)
             {
                 ClearForm();
-                ShowFeedback(
-                    $"Payment of R{amount:F2} saved!", "success");
+                ShowFeedback($"Payment of R{amount:F2} saved!", "success");
                 return;
             }
 
-            string errorMessage = string.IsNullOrWhiteSpace(saveResult.Message)
-                ? "Payment failed. Try again."
-                : saveResult.Message;
+            string errorMessage = string.IsNullOrWhiteSpace(saveResult.Message)? "Payment failed. Try again.": saveResult.Message;
 
             if (saveResult.Error != null)
             {
