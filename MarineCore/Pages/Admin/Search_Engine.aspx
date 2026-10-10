@@ -85,7 +85,7 @@
     <div class="card-header">Engine details</div>
     <div class="card-body">
         <div class="text-center mb-4">
-            <asp:Image ID="pictureEngine" runat="server" CssClass="img-fluid rounded" style="max-height: 220px; object-fit: cover;" />
+            <asp:Image ID="pictureEngine" runat="server" OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" CssClass="img-fluid rounded" style="max-height: 220px; object-fit: cover;" />
             <i id="iconEngine" runat="server" class="bi bi-gear-wide-connected" style="font-size: 5rem; color: #5881A6;"></i>
        </div>
     <table class="marine-table no-th-border no-td-border w-100">

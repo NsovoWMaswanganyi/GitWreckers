@@ -34,3 +34,11 @@ UPDATE Part SET partPictureFileName ='piston_ringset.jpg' WHERE partID=200021;
 UPDATE Part SET partPictureFileName ='Reed_valve.jpg' WHERE partID=200022;
 UPDATE Part SET partPictureFileName ='Skeg.jpeg' WHERE partID=200023;
 UPDATE Part SET partPictureFileName ='Solenoid.jpg' WHERE partID=200024;
+
+
+
+ALTER TABLE Engine
+DROP COLUMN pictureOfEngine;
+
+ALTER TABLE Part
+DROP COLUMN pictureOfPart;

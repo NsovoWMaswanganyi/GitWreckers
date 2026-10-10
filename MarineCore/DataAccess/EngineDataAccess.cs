@@ -82,35 +82,7 @@ namespace MarineCore.DataAccess
             return null;
         }
 
-        /// <summary>
-        /// Fetches ONLY the raw image bytes for one engine. This is the one method
-        /// allowed to touch the pictureOfEngine column, and it's only ever called by
-        /// ImageHandler.ashx when a browser actually requests that image - never as
-        /// part of loading a list or detail page.
-        /// </summary>
-        public static byte[] GetEnginePictureBytes(string engineSerialNo)
-        {
-            const string query = @"
-                SELECT pictureOfEngine
-                FROM Engine
-                WHERE engineSerialNo = @EngineSerialNo";
-
-            using (SqlConnection conn = DbHelper.GetConnection())
-            using (SqlCommand cmd = new SqlCommand(query, conn))
-            {
-                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
-
-                conn.Open();
-                object result = cmd.ExecuteScalar();
-
-                if (result == null || result == DBNull.Value)
-                {
-                    return null;
-                }
-
-                return (byte[])result;
-            }
-        }
+       
         public static string GetEnginePictureFileName(string engineSerialNo)
         {
             const string query = @"
@@ -137,7 +109,11 @@ namespace MarineCore.DataAccess
 
         /// <summary>
         /// Maps the current row of a SqlDataReader to an Engine object.
-        /// Note: PictureOfEngine is intentionally left null here - see GetEnginePictureBytes.
+        /// The engine image is not loaded as bytes; instead, the filename is read into
+        /// enginePictureFileName and the actual image is fetched from
+        /// ~/Assets/Images/Engines/ at render time (see ImageHelper.GetEngineImageUrl).
+        /// HasPicture is a derived flag (true when a filename is present), used by the
+        /// UI to decide between rendering the image or a fallback icon.
         /// </summary>
         private static Engine MapEngine(SqlDataReader reader)
         {
