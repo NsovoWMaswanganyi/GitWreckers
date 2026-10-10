@@ -10,6 +10,9 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Preview_Invoice : System.Web.UI.Page
     {
+        private readonly ServiceController serviceController = new ServiceController();
+        private readonly Controller controller = new Controller();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -29,7 +32,6 @@ namespace MarineCore.Pages.Admin
         {
            
             string[] invoiceDetails = new string[15];
-            Controller controller = new Controller();
             controller.Invoice_Info_Query(invoiceDetails,serviceID);
             lblInvoiceNumber.Text = "INV-2026-"+invoiceDetails[4];
             if (invoiceDetails[9] == "True")
@@ -72,28 +74,6 @@ namespace MarineCore.Pages.Admin
             lblMessage.Text = "Invoice has been finalised.";
 
         }
-        /*
-         * THIS IS FOR AZISWA!!!!!!!!!!!!!!!!!!!!
-         * protected void btnPrint_Click(object sender, EventArgs e)
-        {
-            ClientScript.RegisterStartupScript(
-                this.GetType(),
-                "Print",
-                "window.print();",
-                true);
-        }
-
-        protected void btnDownload_Click(object sender, EventArgs e)
-        {
-            // TODO:
-            // Generate PDF
-        }
-
-        protected void btnSend_Click(object sender, EventArgs e)
-        {
-            // TODO:
-            // Send invoice by email
-        }*/
 
         protected string GetBadge(string category)
         {
@@ -120,12 +100,10 @@ namespace MarineCore.Pages.Admin
         }
         private void LoadServices(string serviceID)
         {
-            Controller controller = new Controller();
-            controller.LoadServices(serviceID, rptCategories);
+            serviceController.LoadServices(serviceID, rptCategories);
         }
         private void LoadPartsUsedInServiceDocket()
         {
-            Controller controller = new Controller();
             foreach (RepeaterItem item in rptCategories.Items)
             {
                 if (item.ItemType == ListItemType.Item || item.ItemType == ListItemType.AlternatingItem)
@@ -133,7 +111,7 @@ namespace MarineCore.Pages.Admin
                     Label docketID = (Label)item.FindControl("lblDocketID");
                     Repeater rptPartsUsed = (Repeater)item.FindControl("rptPartsUsed");
 
-                    controller.LoadPartsUsed(docketID.Text, rptPartsUsed);
+                    serviceController.LoadPartsUsed(docketID.Text, rptPartsUsed);
                 }
             }
         }

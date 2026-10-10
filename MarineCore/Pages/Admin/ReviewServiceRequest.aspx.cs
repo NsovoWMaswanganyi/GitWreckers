@@ -8,6 +8,8 @@ namespace MarineCore.Pages.Admin
 {
     public partial class ReviewServiceRequest : System.Web.UI.Page
     {
+        private readonly Controller controller = new Controller();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -26,7 +28,6 @@ namespace MarineCore.Pages.Admin
 
         private void LoadRequestDetails(string requestId)
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             DataTable dt = controller.GetServiceRequestDetails(requestId, exceptionOccur);
@@ -83,7 +84,6 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             int result = controller.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
@@ -121,7 +121,6 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             int result = controller.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);

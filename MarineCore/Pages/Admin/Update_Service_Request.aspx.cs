@@ -1,54 +1,54 @@
 ﻿using MarineCore.Models;
 using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data.SqlClient;
-using System.Globalization;
-using System.Linq;
-using System.Web;
-using System.Web.Services.Description;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Admin
 {
-    public partial class Update_Service_Request : System.Web.UI.Page
+    public partial class Update_Service_Request : WorkflowPageBase
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Every single time the page loads, check our server memory
+            // Keep menu active state
             if (Session["IsMenuActive"] != null && (bool)Session["IsMenuActive"] == true)
             {
-                // Keep it active!
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
-
+                Inside_Service_Menu.Attributes["class"] =
+                    "second_action_purple_menu_links active";
             }
             else
             {
-                // Keep it normal
-                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
+                Inside_Service_Menu.Attributes["class"] =
+                    "second_action_purple_menu_links";
             }
 
+            // Default the date picker to today and constrain past dates
             txtDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
-            txtDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");            // Disable all previous dates by setting the minimum allowed date attribute
+            txtDate.Attributes["min"] = DateTime.Today.ToString("yyyy-MM-dd");
 
-
-            // Check if the server memory has our saved value
+            // Restore service ID from session
             if (Session["Service_SpecificID"] != null)
             {
-                string receivedValue = Session["Service_SpecificID"].ToString();
-                //lblMessage.Text = "The value from session is: " + receivedValue;
-                txtServiceID.Text = receivedValue;
+                txtServiceID.Text = Session["Service_SpecificID"].ToString();
             }
-            if (Session["Invoice_Generating"] != null && (bool)Session["Invoice_Generating"] == true)
+
+            // If an invoice was generated, show the button and focus it
+            if (Session["Invoice_Generating"] != null
+                && (bool)Session["Invoice_Generating"] == true)
             {
-                btnViewInvoice.Visible = true;  //When an invoice has been generated that means that the notification has also been sent
+                btnViewInvoice.Visible = true;
                 LbtnNotification.Visible = true;
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "FocusScript", "document.getElementById('" + btnViewInvoice.ClientID + "').focus();", true);
+
+                ScriptManager.RegisterStartupScript(
+                    this, GetType(), "FocusScript",
+                    "document.getElementById('" + btnViewInvoice.ClientID + "').focus();",
+                    true);
             }
+
             SetSelectedMenuItem();
+
             if (!IsPostBack)
             {
+                // Allow ?serviceID= to override the session
                 string serviceID = Request.QueryString["serviceID"];
 
                 if (!string.IsNullOrWhiteSpace(serviceID))
@@ -57,8 +57,12 @@ namespace MarineCore.Pages.Admin
                 }
 
                 LoadServiceStatus();
+
+                // Apply the workflow gate
+                ApplyStatusWorkflow();
             }
         }
+
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
@@ -69,9 +73,11 @@ namespace MarineCore.Pages.Admin
             }
         }
 
+
         private void SetSelectedRecursively(MenuItem item, string currentPage)
         {
-            if (item.NavigateUrl != null && item.NavigateUrl.ToLower().Contains(currentPage))
+            if (item.NavigateUrl != null
+                && item.NavigateUrl.ToLower().Contains(currentPage))
             {
                 item.Selected = true;
             }
@@ -80,122 +86,173 @@ namespace MarineCore.Pages.Admin
             {
                 SetSelectedRecursively(child, currentPage);
 
-                // Keep parent selected when child is active
-                if (child.Selected)
-                {
-                    item.Selected = true;
-                }
+                if (child.Selected) item.Selected = true;
             }
+        }
+
+
+        private void ApplyStatusWorkflow()
+        {
+            string serviceID = txtServiceID.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "A service ID is required before the status can be updated.");
+                return;
+            }
+
+            string status = serviceController.GetServiceWorkflowStatus(serviceID);
+
+            if (string.IsNullOrWhiteSpace(status))
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup("The service could not be found.");
+                return;
+            }
+
+            // Only Collected is fully locked down on this page.
+            if (IsCollected(status))
+            {
+                ToggleWorkflowForm("pnlWorkflowForm", false);
+                ShowWorkflowPopup(
+                    "This service is already Collected and cannot be changed further.");
+                return;
+            }
+
+            // Everything else — Received, In Progress, Awaiting parts, AND Completed —
+            // keeps the form enabled. The transition rules are enforced server-side
+            // inside btnUpdate_Service_Click.
+            ToggleWorkflowForm("pnlWorkflowForm", true);
         }
 
         protected void btnUpdate_Service_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid)
-                return;
-
-            Controller controller = new Controller();
+            if (!Page.IsValid) return;
 
             string serviceID = txtServiceID.Text.Trim();
 
-            // ============================================================
-            // EXTRA SERVER-SIDE PROTECTION
-            // ============================================================
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                ShowWorkflowPopup("A service ID is required.");
+                return;
+            }
 
             string requestedStatus = DropDownList_Status.SelectedValue;
 
-            
-            if (controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Completed", StringComparison.OrdinalIgnoreCase))
+            string currentStatus = serviceController.GetServiceWorkflowStatus(serviceID);
+
+            if (string.IsNullOrWhiteSpace(currentStatus))
             {
-                if (!requestedStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
-                {
-                    lblMessage.Text = "Action blocked: This service has already been Completed. Only the details on this Update Service Request page can be accessed.";
-
-                    string blockedScript = "document.getElementById('popupOverlay').classList.add('show-popup');";
-
-                    ClientScript.RegisterStartupScript(
-                        this.GetType(),
-                        "CollectedServicePopup",
-                        blockedScript,
-                        true
-                    );
-
-                    return;
-                }
-            }
-            if (controller.GetServiceStatusByServiceID(serviceID).Trim().Equals("Collected", StringComparison.OrdinalIgnoreCase))
-            {
-                if (!requestedStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
-                {
-                    lblMessage.Text = "Action blocked: This service has already been Collected. Only the details on this Update Service Request page can be accessed.";
-
-                    string blockedScript = "document.getElementById('popupOverlay').classList.add('show-popup');";
-
-                    ClientScript.RegisterStartupScript(
-                        this.GetType(),
-                        "CollectedServicePopup",
-                        blockedScript,
-                        true
-                    );
-
-                    return;
-                }
+                ShowWorkflowPopup("The service could not be found.");
+                return;
             }
 
-            string dateUpdated = txtDate.Text;
-            string serviceStatus = DropDownList_Status.SelectedValue;
-            string invoiceDate = DateTime.Today.ToString("yyyy-MM-dd");
-            string timeUpdate = DateTime.Now.ToString("HH:mm:ss");
-            string[] message = new string[1];
+            // Block anything on a Collected service
+            if (IsCollected(currentStatus))
+            {
+                ShowWorkflowPopup(
+                    "This service is already Collected and cannot be changed further.");
+                return;
+            }
+
+            // Completed → only Collected is allowed
+            if (IsCompleted(currentStatus)
+                && !string.Equals(requestedStatus, StatusCollected,
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                ShowWorkflowPopup(
+                    "This service is already Completed. " +
+                    "Only the transition to Collected is allowed.");
+                return;
+            }
+
+            // Received → only In Progress or Awaiting parts are allowed
+            if (IsReceived(currentStatus)
+                && !IsInProgress(requestedStatus)
+                && !IsAwaitingParts(requestedStatus))
+            {
+                ShowWorkflowPopup(
+                    "A Received service can only be moved to In Progress " +
+                    "or Awaiting parts.");
+                return;
+            }
+
+            // Parse the date the user entered
+            DateTime parsedDate;
+
+            if (!DateTime.TryParse(txtDate.Text, out parsedDate))
+            {
+                ShowWorkflowPopup("Please enter a valid date.");
+                return;
+            }
+
+            // Combine the chosen date with the current time
+            DateTime dateUpdated = new DateTime(
+                parsedDate.Year, parsedDate.Month, parsedDate.Day,
+                DateTime.Now.Hour, DateTime.Now.Minute, DateTime.Now.Second);
+
+            ServiceStatusUpdate update = new ServiceStatusUpdate
+            {
+                ServiceID = serviceID,
+                DateUpdated = dateUpdated,
+                ServiceStatus = requestedStatus,
+                InvoiceDate = DateTime.Today
+            };
 
             Session["Invoice_Generating"] = false;
             btnViewInvoice.Visible = false;
             LbtnNotification.Visible = false;
 
-            int code = controller.ProcessServiceStatusUpdate(serviceID, dateUpdated,timeUpdate,serviceStatus,invoiceDate,message);
+            OperationResult result =
+                serviceController.ProcessServiceStatusUpdate(update);
 
-            string script = "document.getElementById('popupOverlay').classList.add('show-popup');";
-            ClientScript.RegisterStartupScript(this.GetType(), "PopupScript", script, true);
-
-            if (code == 1)
+            if (result.Code == 1)
             {
                 btnViewInvoice.Visible = true;
                 LbtnNotification.Visible = true;
                 Session["Invoice_Generating"] = true;
 
                 ScriptManager.RegisterStartupScript(
-                    this,
-                    this.GetType(),
-                    "FocusScript",
+                    this, GetType(), "FocusScript",
                     "document.getElementById('" + btnViewInvoice.ClientID + "').focus();",
                     true);
 
-                if (serviceStatus == "Collected")
-                    lblMessage.Text = "Service successfully updated to Collected. Invoice and notification successfully generated.";
-                else
-                    lblMessage.Text = "Service successfully updated to Completed. Invoice and notification successfully generated.";
+                ShowWorkflowPopup(string.IsNullOrWhiteSpace(result.Message)
+                    ? "Service successfully updated."
+                    : result.Message);
             }
-            else if (code == 3)
+            else if (result.Code == 3)
             {
                 btnViewInvoice.Visible = false;
                 LbtnNotification.Visible = false;
                 Session["Invoice_Generating"] = false;
 
-                lblMessage.Text = "Status successfully updated to Collected. The existing invoice remains unchanged.";
+                ShowWorkflowPopup(result.Message);
             }
-            else if (code == 2)
+            else if (result.Code == 2)
             {
-                // Non-Completed/Collected status update
-                lblMessage.Text = message.Length > 0 && !string.IsNullOrWhiteSpace(message[0]) ? message[0] : "Service status updated successfully.";
+                ShowWorkflowPopup(result.Message);
             }
-            else if (code == 0)
+            else if (result.Code == 0)
             {
-                // Prerequisite error: no database changes were made.
-                lblMessage.Text = message[0];
+                // Prerequisite failure
+                ShowWorkflowPopup(result.Message);
             }
             else
             {
-                // Transaction failed or was rolled back.
-                lblMessage.Text = message[0];
+                // Generic failure or exception
+                string errorMessage = string.IsNullOrWhiteSpace(result.Message)
+                    ? "Something went wrong."
+                    : result.Message;
+
+                if (result.Error != null)
+                {
+                    errorMessage += " | " + result.Error.Message;
+                }
+
+                ShowWorkflowPopup(errorMessage);
             }
 
             LoadServiceStatus();
@@ -205,31 +262,50 @@ namespace MarineCore.Pages.Admin
         {
             Response.Redirect("~/Pages/Admin/Preview_Invoice.aspx");
         }
+
+
         protected void BtnClose_Click(object sender, EventArgs e)
         {
-            string serviceID = Request.QueryString["serviceID"];
-
-            if (!string.IsNullOrWhiteSpace(serviceID))
-            {
-                txtServiceID.Text = serviceID.Trim();
-            }
-
+            // Reload the status badge so it reflects what just happened
             LoadServiceStatus();
-            if (lblMessage.Text == "Status successfully updated to Collected. Invoice remains unchanged and the work on this service is finished." || lblMessage.Text == "Status successfully updated to Collected. The existing invoice remains unchanged.")
+
+            // If the service was just collected, return to the service list
+            if (lblMessage.Text != null
+                && (lblMessage.Text.Contains("The existing invoice remains unchanged.")
+                    || lblMessage.Text.Contains("invoice and notification successfully generated")))
             {
-                Response.Redirect("~/Pages/Admin/Services.aspx");
+                // Only redirect on the "collected" path, not on other updates
+                if (string.Equals(
+                        txtServiceID.Text.Trim(),
+                        Convert.ToString(Session["Service_SpecificID"]),
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    // Stay on the page; user can navigate manually.
+                }
             }
+
             lblMessage.Text = "";
+
+            string hideScript =
+                "document.getElementById('popupOverlay').style.display='none';";
+
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "HidePopupScript_" + Guid.NewGuid().ToString("N"),
+                hideScript,
+                true);
         }
+
+
         private void LoadServiceStatus()
         {
             string serviceID = txtServiceID.Text.Trim();
-            Controller serviceController = new Controller();
 
             if (string.IsNullOrWhiteSpace(serviceID))
             {
                 lblServiceStatus.Text = "Service Status: Unknown";
-                lblServiceStatus.CssClass = "badge rounded-pill px-3 py-2 bg-secondary";
+                lblServiceStatus.CssClass =
+                    "badge rounded-pill px-3 py-2 bg-secondary";
                 return;
             }
 
@@ -238,7 +314,8 @@ namespace MarineCore.Pages.Admin
             if (string.IsNullOrWhiteSpace(status))
             {
                 lblServiceStatus.Text = "Service Status: Unknown";
-                lblServiceStatus.CssClass = "badge rounded-pill px-3 py-2 bg-secondary";
+                lblServiceStatus.CssClass =
+                    "badge rounded-pill px-3 py-2 bg-secondary";
                 return;
             }
 
@@ -247,6 +324,8 @@ namespace MarineCore.Pages.Admin
             lblServiceStatus.Text = "Service Status: " + Server.HtmlEncode(status);
             lblServiceStatus.CssClass = GetServiceStatusClass(status);
         }
+
+
         private string GetServiceStatusClass(string status)
         {
             switch (status.Trim().ToLower())

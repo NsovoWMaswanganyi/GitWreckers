@@ -14,10 +14,7 @@ namespace MarineCore.Models
             repository = new CommunityRepository();
         }
 
-        // =========================================================
-        // FORUMS
-        // =========================================================
-
+      
         public List<Forum> GetForums(int customerID, bool isOwner)
         {
             return repository.GetForums(customerID, isOwner);
@@ -53,10 +50,6 @@ namespace MarineCore.Models
             return repository.IsForumActiveForPost(postID);
         }
 
-        // =========================================================
-        // MEMBERSHIP
-        // =========================================================
-
         public void JoinForum(int forumID, int customerID)
         {
             repository.JoinForum(forumID, customerID);
@@ -66,10 +59,6 @@ namespace MarineCore.Models
         {
             repository.LeaveForum(forumID, customerID);
         }
-
-        // =========================================================
-        // POSTS
-        // =========================================================
 
         public List<ForumPost> GetPosts(int forumID)
         {
@@ -100,10 +89,7 @@ namespace MarineCore.Models
             repository.TogglePin(postID);
         }
 
-        // =========================================================
-        // REPLIES
-        // =========================================================
-
+        
         public List<ForumReply> GetReplies(int postID)
         {
             return repository.GetReplies(postID);
@@ -135,10 +121,7 @@ namespace MarineCore.Models
             repository.DeleteReply(replyID, customerID, isOwner);
         }
 
-        // =========================================================
-        // ANNOUNCEMENTS
-        // =========================================================
-
+       
         public List<ForumAnnouncement> GetAnnouncements(int forumID)
         {
             return repository.GetAnnouncements(forumID);
@@ -155,6 +138,10 @@ namespace MarineCore.Models
             bool isOwner)
         {
             repository.DeleteAnnouncement(announcementID, customerID, isOwner);
+        }
+        public bool HasAcceptedTerms(int forumID, int customerID)
+        {
+            return repository.HasAcceptedTerms(forumID, customerID);
         }
     }
 }

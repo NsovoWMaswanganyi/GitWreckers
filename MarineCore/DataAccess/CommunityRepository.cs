@@ -8,10 +8,7 @@ namespace MarineCore.DataAccess
 {
     public class CommunityRepository
     {
-        // =========================================================
-        // FORUMS
-        // =========================================================
-
+        
         public List<Forum> GetForums(int customerID, bool isOwner)
         {
             List<Forum> forums = new List<Forum>();
@@ -384,39 +381,37 @@ namespace MarineCore.DataAccess
         }
 
 
-        // =========================================================
-        // MEMBERSHIP
-        // =========================================================
-
         public void JoinForum(int forumID, int customerID)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
-                    IF NOT EXISTS
-                    (
-                        SELECT 1
-                        FROM CommunityForumMember
-                        WHERE ForumID = @ForumID
-                          AND CustomerID = @CustomerID
-                    )
-                    BEGIN
-                        INSERT INTO CommunityForumMember
-                        (
-                            ForumID,
-                            CustomerID
-                        )
-                        SELECT
-                            @ForumID,
-                            @CustomerID
-                        WHERE EXISTS
-                        (
-                            SELECT 1
-                            FROM CommunityForum
-                            WHERE ForumID = @ForumID
-                              AND Status = 'active'
-                        );
-                    END;";
+            IF NOT EXISTS
+            (
+                SELECT 1
+                FROM CommunityForumMember
+                WHERE ForumID = @ForumID
+                  AND CustomerID = @CustomerID
+            )
+            BEGIN
+                INSERT INTO CommunityForumMember
+                (
+                    ForumID,
+                    CustomerID,
+                    TermsAccepted
+                )
+                SELECT
+                    @ForumID,
+                    @CustomerID,
+                    1
+                WHERE EXISTS
+                (
+                    SELECT 1
+                    FROM CommunityForum
+                    WHERE ForumID = @ForumID
+                      AND Status = 'active'
+                );
+            END;";
 
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
@@ -425,6 +420,28 @@ namespace MarineCore.DataAccess
 
                     connection.Open();
                     command.ExecuteNonQuery();
+                }
+            }
+        }
+        public bool HasAcceptedTerms(int forumID, int customerID)
+        {
+            using (SqlConnection connection = DbHelper.GetConnection())
+            {
+                string sql = @"
+            SELECT COUNT(*)
+            FROM CommunityForumMember
+            WHERE ForumID = @ForumID
+              AND CustomerID = @CustomerID
+              AND TermsAccepted = 1;";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
+                    command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+
+                    connection.Open();
+
+                    return Convert.ToInt32(command.ExecuteScalar()) > 0;
                 }
             }
         }
