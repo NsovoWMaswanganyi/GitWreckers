@@ -168,8 +168,8 @@
     <Content Include="Assets\CSS\StyleSheet_Open_Docket.css" />
     <Content Include="Assets\CSS\StyleSheet_Services.css" />
     <Content Include="Assets\Images\cargo-ship.png" />
-    <Content Include="Assets\Images\Engine-placeholder - Copy.png" />
     <Content Include="Assets\Images\Engine-placeholder.png" />
+    <Content Include="Assets\Images\Engines\engine_picture.png" />
     <Content Include="Assets\Images\Engine_Parts\Check_Valve.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Clutch_Dog.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Connecting_Rod_Kit.png" />
@@ -189,6 +189,7 @@
     <Content Include="Assets\Images\Engine_Parts\no-image.png" />
     <Content Include="Assets\Images\Engine_Parts\Nozzle.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Oil_seal.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Parts_Image_Placeholder.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Piston_Pin_Clips.jpg" />
     <Content Include="Assets\Images\Engine_Parts\piston_ringset.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Reed_valve.jpg" />
@@ -4676,6 +4677,7 @@
     <Compile Include="Handlers\ExportInvoicePdf.ashx.cs">
       <DependentUpon>ExportInvoicePdf.ashx</DependentUpon>
     </Compile>
+    <Compile Include="Handlers\ImageHelper.cs" />
     <Compile Include="Handlers\InvoiceDownloadHandler.ashx.cs">
       <DependentUpon>InvoiceDownloadHandler.ashx</DependentUpon>
     </Compile>
@@ -5073,7 +5075,7 @@
     <Content Include="Content\node_modules\bootstrap-icons\README.md" />
     <Content Include="Content\package-lock.json" />
     <Content Include="Content\package.json" />
-    <Content Include="Assets\Images\Engine_Parts\Cylinder liner.webp" />
+    <Content Include="Assets\Images\Engine_Parts\Cylinder_liner.webp" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\180.webp" />
     <Content Include="bin\MarineCore.dll.config" />
     <Content Include="bin\roslyn\csc.exe.config" />

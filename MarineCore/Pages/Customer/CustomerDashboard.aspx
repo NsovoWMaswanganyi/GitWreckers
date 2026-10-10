@@ -51,7 +51,7 @@
         <div class="dashboard-card dashboard-card--last-service">
             <div class="dashboard-card-heading"><div><span>Service history</span><h3>Last serviced engine</h3></div></div>
             <asp:Panel ID="pnlLastService" runat="server" CssClass="dashboard-last-service">
-                <asp:Panel ID="pnlLastServiceImage" runat="server" CssClass="dashboard-engine-image"><asp:Image ID="imgLastServiced" runat="server" AlternateText="Last serviced engine" /></asp:Panel>
+                <asp:Panel ID="pnlLastServiceImage" runat="server" CssClass="dashboard-engine-image"><asp:Image ID="imgLastServiced" runat="server" OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" AlternateText="Last serviced engine" /></asp:Panel>
                 <asp:Panel ID="pnlLastServiceFallback" runat="server" CssClass="dashboard-engine-fallback"><i class="bi bi-gear-wide-connected"></i></asp:Panel>
                 <div><span class="dashboard-complete"><i class="bi bi-check-circle-fill"></i> <asp:Label ID="lblServiceStatus" runat="server" /></span><h4><asp:Label ID="lblEngineName" runat="server" /></h4><p>Serial: <asp:Label ID="lblEngineSerial" runat="server" /></p><p>Last updated <asp:Label ID="lblDateServiced" runat="server" /></p></div>
             </asp:Panel>

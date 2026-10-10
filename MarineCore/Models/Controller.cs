@@ -826,9 +826,13 @@ namespace MarineCore.Models
 
         public DataTable GetAllPartsWithImages(string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
-                          FROM Part
-                          ORDER BY partName";
+            string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        ORDER BY partName";
 
             DataTable dt = new DataTable();
 
@@ -838,10 +842,13 @@ namespace MarineCore.Models
                 {
                     if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
                     if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+
                     SqlDataAdapter adapter = new SqlDataAdapter(command);
                     adapter.Fill(dt);
+
                     connection.Close();
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -853,7 +860,7 @@ namespace MarineCore.Models
 
         public DataTable GetPartDetails(string partID, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand, partPictureFileName
                           FROM Part
                           WHERE partID = @partID";
 
@@ -880,10 +887,17 @@ namespace MarineCore.Models
             }
         }
 
-        public int AddPart(string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        public int AddPart(
+    string partName,
+    string unitCost,
+    string markup,
+    string quantity,
+    string partPictureFileName,
+    string[] exceptionOccur)
         {
-            string sqlCommand = @"INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, pictureOfPart)
-                          VALUES (@partName, @unitCost, @markup, @quantity, @image)";
+            string sqlCommand = @"
+        INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
+        VALUES (@partName, @unitCost, @markup, @quantity, @partPictureFileName)";
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
@@ -892,18 +906,11 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@markup", markup);
                 command.Parameters.AddWithValue("@quantity", quantity);
 
-                SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
-
-                if (imageBytes != null && imageBytes.Length > 0)
-                {
-                    imageParam.Value = imageBytes;
-                }
-                else
-                {
-                    imageParam.Value = DBNull.Value;
-                }
-
-                command.Parameters.Add(imageParam);
+                command.Parameters.AddWithValue(
+                    "@partPictureFileName",
+                    string.IsNullOrWhiteSpace(partPictureFileName)
+                        ? (object)DBNull.Value
+                        : partPictureFileName);
 
                 try
                 {
@@ -926,19 +933,20 @@ namespace MarineCore.Models
             }
         }
 
-        public int UpdatePart(string partID, string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        public int UpdatePart(string partID,string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
-            string sqlCommand = @"UPDATE Part
-                          SET partName = @partName,
-                              unitCost = @unitCost,
-                              markupPercentage = @markup,
-                              quantityInHand = @quantity";
+            string sqlCommand = @"
+        UPDATE Part
+        SET partName = @partName,
+            unitCost = @unitCost,
+            markupPercentage = @markup,
+            quantityInHand = @quantity";
 
-            bool hasImage = imageBytes != null && imageBytes.Length > 0;
+            bool hasNewImage = !string.IsNullOrWhiteSpace(partPictureFileName);
 
-            if (hasImage)
+            if (hasNewImage)
             {
-                sqlCommand += ", pictureOfPart = @image";
+                sqlCommand += ", partPictureFileName = @partPictureFileName";
             }
 
             sqlCommand += " WHERE partID = @partID";
@@ -951,11 +959,9 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@markup", markup);
                 command.Parameters.AddWithValue("@quantity", quantity);
 
-                if (hasImage)
+                if (hasNewImage)
                 {
-                    SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
-                    imageParam.Value = imageBytes;
-                    command.Parameters.Add(imageParam);
+                    command.Parameters.AddWithValue("@partPictureFileName", partPictureFileName);
                 }
 
                 try
@@ -984,11 +990,15 @@ namespace MarineCore.Models
 
         public DataTable SearchParts(string searchTerm, string[] exceptionOccur)
         {
-            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
-                          FROM Part
-                          WHERE partName LIKE @searchTerm
-                             OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
-                          ORDER BY partName";
+            string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        WHERE partName LIKE @searchTerm
+           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+        ORDER BY partName";
 
             DataTable dt = new DataTable();
 
@@ -1000,10 +1010,13 @@ namespace MarineCore.Models
 
                     if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
                     if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+
                     SqlDataAdapter adapter = new SqlDataAdapter(command);
                     adapter.Fill(dt);
+
                     connection.Close();
                 }
+
                 return dt;
             }
             catch (SqlException ex)

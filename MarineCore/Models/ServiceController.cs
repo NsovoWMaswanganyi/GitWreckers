@@ -947,8 +947,9 @@ if (isCollected)
             }
 
             const string sqlCommand = @"
-        SELECT partID, partName, unitCost, markupPercentage, quantityInHand
-        FROM Part;";
+    SELECT partID, partName, unitCost, markupPercentage, quantityInHand,
+           partPictureFileName
+    FROM Part;";
 
             try
             {
@@ -1227,9 +1228,7 @@ if (isCollected)
         }
 
 
-        public DataTable SearchPartsRecord(
-    string searchTerm,
-    out OperationResult result)
+        public DataTable SearchPartsRecord(string searchTerm,out OperationResult result)
         {
             const string sqlCommand = @"
         SELECT
@@ -1237,7 +1236,8 @@ if (isCollected)
             partName            AS partName,
             unitCost            AS unitCost,
             markupPercentage    AS markupPercentage,
-            quantityInHand      AS quantityInHand
+            quantityInHand      AS quantityInHand,
+            partPictureFileName AS partPictureFileName
         FROM Part
         WHERE partName LIKE @searchTerm
            OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
@@ -1250,8 +1250,7 @@ if (isCollected)
                 using (SqlConnection connection = new SqlConnection(cs))
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
-                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 100)
-                        .Value = "%" + (searchTerm ?? "") + "%";
+                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 100).Value = "%" + (searchTerm ?? "") + "%";
 
                     connection.Open();
 
@@ -1266,8 +1265,7 @@ if (isCollected)
             }
             catch (Exception ex)
             {
-                result = OperationResult.ExceptionResult(
-                    -2, "Could not search for parts.", ex);
+                result = OperationResult.ExceptionResult(-2, "Could not search for parts.", ex);
                 return null;
             }
         }

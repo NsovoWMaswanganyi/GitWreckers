@@ -32,6 +32,8 @@ namespace MarineCore.DataAccess
         public string ServiceStatus { get; set; }
         public DateTime CompletionDate { get; set; }
         public bool HasPicture { get; set; }
+        public string enginePictureFileName { get; set; }
+
     }
 
     /// <summary>
@@ -97,7 +99,8 @@ namespace MarineCore.DataAccess
             const string query = @"
                 SELECT TOP 1 s.engineSerialNo, s.serviceStatus, s.dateReceived,
                        s.dateLastUpdated, e.modelNo,
-                       CASE WHEN e.pictureOfEngine IS NULL THEN 0 ELSE 1 END AS hasPicture
+                       CASE WHEN e.enginePictureFileName IS NULL
+                    OR e.enginePictureFileName = '' THEN 0 ELSE 1 END AS hasPicture, e.enginePictureFileName
                 FROM Service s
                 INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
                 WHERE e.customerID = @CustomerID
@@ -122,7 +125,8 @@ namespace MarineCore.DataAccess
                             CompletionDate = reader["dateLastUpdated"] == DBNull.Value
                                 ? Convert.ToDateTime(reader["dateReceived"])
                                 : Convert.ToDateTime(reader["dateLastUpdated"]),
-                            HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1
+                            HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1,
+                            enginePictureFileName = reader["enginePictureFileName"] == DBNull.Value ? null : reader["enginePictureFileName"].ToString()
                         };
                     }
                 }

@@ -94,9 +94,10 @@
                                         style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
 
                                         <asp:Image ID="imgPart" runat="server"
-                                            ImageUrl='<%# GetPartImageUrl(Eval("PartID")) %>'
+                                            ImageUrl='<%# GetPartImageUrl(Eval("partPictureFileName")) %>'
                                             CssClass="part-image"
-                                            AlternateText='<%# Eval("PartName") %>' />
+                                            AlternateText='<%# Eval("PartName") %>' 
+                                            OnError="this.onerror=null; this.src='/Assets/Images/Engine_Parts/Parts_Image_Placeholder.jpg';" />
 
                                         <span class="part-name"><%# Eval("PartName") %></span>
                                     </asp:LinkButton>

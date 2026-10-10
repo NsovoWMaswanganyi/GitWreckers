@@ -23,5 +23,6 @@ namespace MarineCore.Models
         /// icon without having to fetch the actual BLOB just to check.
         /// </summary>
         public bool HasPicture { get; set; }
+        public string enginePictureFileName { get; set; }  
     }
 }

@@ -72,14 +72,9 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-        protected string GetPartImageUrl(object partId)
+        protected string GetPartImageUrl(object pictureFileName)
         {
-            if (partId == DBNull.Value || partId == null)
-            {
-                return "/Assets/Images/Engine_Parts/no-image.png";
-            }
-
-            return ResolveUrl("~/Handlers/ImageHandler.ashx?entity=part&id=" + Server.UrlEncode(partId.ToString()));
+            return MarineCore.Models.ImageHelper.GetPartImageUrl(this.Page, pictureFileName);
         }
 
 
@@ -208,11 +203,23 @@ namespace MarineCore.Pages.Admin
                     return;
                 }
             }
+            string pictureFileName = null;
+            if (fuPartImage.HasFile)
+            {
+                string saveError;
 
+                pictureFileName = TrySavePartImage(fuPartImage, out saveError);
+
+                if (saveError != null)
+                {
+                    ShowMessage(saveError, "danger");
+                    return;
+                }
+            }
             if (divPartID.Visible)
             {
                 string partID = txtPartID.Value.Trim();
-                int result = controller.UpdatePart(partID, partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
+                int result = controller.UpdatePart(partID, partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
 
                 if (result == 1)
                 {
@@ -230,7 +237,7 @@ namespace MarineCore.Pages.Admin
             }
             else
             {
-                int result = controller.AddPart(partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
+                int result = controller.AddPart(partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
 
                 if (result == 1)
                 {
@@ -244,6 +251,75 @@ namespace MarineCore.Pages.Admin
                 {
                     ShowMessage("Failed to add part: " + exceptionOccur[0], "danger");
                 }
+            }
+        }
+        /// <summary>
+        /// Saves the uploaded file to ~/Assets/Images/Engine_Parts/ and returns
+        /// the resulting filename (without path). On failure, errorMessage is set
+        /// to a user-readable string and the return value is null.
+        /// </summary>
+        private string TrySavePartImage(FileUpload upload, out string errorMessage)
+        {
+            errorMessage = null;
+
+            if (upload == null || !upload.HasFile)
+            {
+                return null;
+            }
+
+            // 1. Validate the extension
+            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+
+            string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
+
+            if (Array.IndexOf(allowed, extension) < 0)
+            {
+                errorMessage = "Unsupported image format. Allowed: PNG, JPG, JPEG, GIF, WEBP, BMP.";
+                return null;
+            }
+
+            // 2. Validate the size (max 5 MB)
+            const int MaxBytes = 5 * 1024 * 1024;
+
+            if (upload.PostedFile.ContentLength > MaxBytes)
+            {
+                errorMessage = "Image is too large. Maximum size is 5 MB.";
+                return null;
+            }
+
+            // 3. Build a unique filename so two uploads with the same original name don't clash
+            string originalName = System.IO.Path.GetFileNameWithoutExtension(upload.FileName);
+            string uniqueName = Guid.NewGuid().ToString("N").Substring(0, 8);
+
+            // Use the original name plus a short unique suffix
+            // Sanitize the original name (strip anything that isn't a safe character)
+            string safeName = System.Text.RegularExpressions.Regex.Replace(
+                originalName,
+                @"[^A-Za-z0-9_\-]",
+                "_");
+
+            string finalFileName = safeName + "_" + uniqueName + extension;
+
+            // 4. Save to disk
+            string folder = Server.MapPath("~/Assets/Images/Engine_Parts/");
+
+            try
+            {
+                if (!System.IO.Directory.Exists(folder))
+                {
+                    System.IO.Directory.CreateDirectory(folder);
+                }
+
+                string fullPath = System.IO.Path.Combine(folder, finalFileName);
+
+                upload.SaveAs(fullPath);
+
+                return finalFileName;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = "Could not save the image: " + ex.Message;
+                return null;
             }
         }
 
