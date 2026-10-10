@@ -30,6 +30,7 @@ namespace MarineCore.Pages.Admin
             }
         }
 
+        /*
         private void ShowServiceStatus(string engineSerialNo)
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
@@ -66,40 +67,53 @@ namespace MarineCore.Pages.Admin
 
             //pnlList.Visible = false;
             pnlDetails.Visible = true;
-        }
+        }*/
 
-        /*private void ShowServiceStatus(string engineSerialNo)
+
+        private void ShowServiceStatus(string engineSerialNo)
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
 
-            List<Service> services = ServiceDataAccess.GetAllServicesForEngine(engineSerialNo);
+            if (engine == null)
+            {
+                pnlDetails.Visible = false;
+                return;
+            }
 
-            litModel.Text = engine.ModelNo;
-            litSerialNo.Text = engine.EngineSerialNo;
+            // Get all services for this engine
+            List<Service> services =
+                ServiceDataAccess.GetAllServicesForEngine(engineSerialNo);
 
-            if (services == null || services.Count == 0)
+            // Display engine details
+            litModel.Text = Server.HtmlEncode(engine.ModelNo);
+            litSerialNo.Text = Server.HtmlEncode(engine.EngineSerialNo);
+
+            // Bind all services to the GridView
+            gvServiceHistory.DataSource = services;
+            gvServiceHistory.DataBind();
+
+            // Display the latest service status in the badge
+            if (services.Count == 0)
             {
                 lblStatusBadge.Text = "No service on record";
-                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 bg-secondary";
-
-                servicesList.DataSource = null;
-                servicesList.DataBind();
+                lblStatusBadge.CssClass =
+                    "badge fs-6 px-3 py-2 bg-secondary";
             }
             else
             {
-                // Displays the latest service first
                 Service latestService = services[0];
 
-                lblStatusBadge.Text = latestService.ServiceStatus;
-                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 "
-                    + GetStatusBadgeClass(latestService.ServiceStatus);
+                lblStatusBadge.Text =
+                    Server.HtmlEncode(latestService.ServiceStatus);
 
-                servicesList.DataSource = services;
-                servicesList.DataBind();
+                lblStatusBadge.CssClass =
+                    "badge fs-6 px-3 py-2 " +
+                    GetStatusBadgeClass(latestService.ServiceStatus);
             }
 
             pnlDetails.Visible = true;
-        }*/
+        }
+
         protected string GetStatusBadgeClass(string status)
         {
             switch (status)

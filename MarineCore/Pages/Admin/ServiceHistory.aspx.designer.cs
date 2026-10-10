@@ -24,15 +24,6 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Panel pnlDetails;
 
         /// <summary>
-        /// lblStatusBadge control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblStatusBadge;
-
-        /// <summary>
         /// litModel control.
         /// </summary>
         /// <remarks>
@@ -51,48 +42,21 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.WebControls.Literal litSerialNo;
 
         /// <summary>
-        /// litServiceType control.
+        /// lblStatusBadge control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litServiceType;
+        protected global::System.Web.UI.WebControls.Label lblStatusBadge;
 
         /// <summary>
-        /// litReason control.
+        /// gvServiceHistory control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litReason;
-
-        /// <summary>
-        /// litDateReceived control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litDateReceived;
-
-        /// <summary>
-        /// litEstCompletion control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litEstCompletion;
-
-        /// <summary>
-        /// litLastUpdated control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litLastUpdated;
+        protected global::System.Web.UI.WebControls.GridView gvServiceHistory;
     }
 }
