@@ -68,6 +68,38 @@ namespace MarineCore.Pages.Admin
             pnlDetails.Visible = true;
         }
 
+        /*private void ShowServiceStatus(string engineSerialNo)
+        {
+            Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
+
+            List<Service> services = ServiceDataAccess.GetAllServicesForEngine(engineSerialNo);
+
+            litModel.Text = engine.ModelNo;
+            litSerialNo.Text = engine.EngineSerialNo;
+
+            if (services == null || services.Count == 0)
+            {
+                lblStatusBadge.Text = "No service on record";
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 bg-secondary";
+
+                servicesList.DataSource = null;
+                servicesList.DataBind();
+            }
+            else
+            {
+                // Displays the latest service first
+                Service latestService = services[0];
+
+                lblStatusBadge.Text = latestService.ServiceStatus;
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 "
+                    + GetStatusBadgeClass(latestService.ServiceStatus);
+
+                servicesList.DataSource = services;
+                servicesList.DataBind();
+            }
+
+            pnlDetails.Visible = true;
+        }*/
         protected string GetStatusBadgeClass(string status)
         {
             switch (status)

@@ -156,7 +156,7 @@ namespace MarineCore.DataAccess
                 string query = @"
                     SELECT customerID, customerFname, customerLname
                     FROM Customer
-                    ORDER BY customerLname, customerFname";
+                    ORDER BY customerID";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 
