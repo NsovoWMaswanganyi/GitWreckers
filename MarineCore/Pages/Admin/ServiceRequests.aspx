@@ -50,7 +50,7 @@
             <asp:ListItem Text="Declined" Value="Declined" />
        </asp:DropDownList>
 
-        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found for this status or filter." DataKeyNames="RequestID"> 
+        <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found for this search or selected status." DataKeyNames="RequestID"> 
 
             <Columns>
                 <asp:BoundField DataField="RequestID" HeaderText="Request ID" />

@@ -426,12 +426,11 @@ namespace MarineCore.Models
                               SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
                               FROM ServiceRequest
                              )
-                               SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                               SELECT rr.serviceID AS RequestID, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
                                FROM RankedRequests rr
                                INNER JOIN Customer c ON rr.customerID = c.customerID
                                INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
                                WHERE (CAST(rr.serviceID AS VARCHAR(20)) LIKE @searchTerm
-                                 OR rr.serviceDescription LIKE @searchTerm
                                  OR c.customerFname LIKE @searchTerm
                                  OR c.customerLname LIKE @searchTerm
                                  OR re.modelNo LIKE @searchTerm
