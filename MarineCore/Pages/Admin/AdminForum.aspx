@@ -136,7 +136,7 @@
             runat="server"
             CssClass="form-control form-control-sm" />
         <small class="text-muted">
-            Upload an image or document (max 5 MB)
+            Upload an image or pdf document (max 5 MB)
         </small>
     </div>
             <div class="announcement-composer-footer">

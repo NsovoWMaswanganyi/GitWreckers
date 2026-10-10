@@ -1388,3 +1388,50 @@ button.btn-warning.btn-announcement:disabled {
         display: flex;
     }
 }
+
+/* ============================================================
+   AT THE VERY BOTTOM OF CommunityMessages.css
+   ============================================================ */
+
+#supportSidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    z-index: 5001 !important;
+}
+
+#supportSidebar > * {
+    min-height: 0 !important;
+}
+
+#supportSidebar .support-sidebar-header {
+    flex-shrink: 0 !important;
+}
+
+#supportSidebar .support-conversation-panel {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+#supportSidebar .support-conversation-header {
+    flex-shrink: 0 !important;
+}
+
+#supportSidebar .support-conversation-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+#supportSidebar .support-conversation-composer {
+    flex-shrink: 0 !important;
+}

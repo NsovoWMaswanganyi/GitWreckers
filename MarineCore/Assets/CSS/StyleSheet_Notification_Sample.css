@@ -81,3 +81,132 @@
     max-width: 90%;
     text-align: center;
 }
+/* ============================================================
+   NOTIFICATION ENVELOPE — TOP RIGHT OF THE STATUS UPDATE PAGE
+   ============================================================ */
+
+.notification-bell-wrap {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+}
+
+/* The clickable round button that contains the envelope */
+.notification_sample {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: #ffffff;
+    border: 1px solid #e5e9ed;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 123, 255, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .notification_sample:hover {
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 123, 255, 0.35);
+    }
+
+/* ============================================================
+   THE MINI ENVELOPE
+   ============================================================ */
+
+.mini-envelope {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 30px;
+    perspective: 200px;
+}
+
+/* The back of the envelope */
+.mini-envelope-body {
+    position: absolute;
+    inset: 0;
+    background: #007bff;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+/* The letter that rises */
+.mini-envelope-paper {
+    position: absolute;
+    left: 5px;
+    right: 5px;
+    bottom: 4px;
+    height: 18px;
+    background: #c7c4c4;
+    border-radius: 3px;
+    z-index: 2;
+    animation: paperMove 2s infinite ease-in-out;
+}
+
+/* The flap that opens */
+.mini-envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #4da3ff;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    transform-origin: top center;
+    z-index: 3;
+    backface-visibility: hidden;
+    animation: flapOpenClose 2s infinite ease-in-out;
+}
+
+/* The red dot indicating a new notification */
+.mini-envelope-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 12px;
+    height: 12px;
+    background: #e74c3c;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    animation: dotPulse 2s infinite;
+}
+
+
+@keyframes flapOpenClose {
+    0%, 100% {
+        transform: rotateX(0deg);
+    }
+
+    50% {
+        transform: rotateX(180deg);
+    }
+}
+
+@keyframes paperMove {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+@keyframes dotPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(231, 76, 60, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+}

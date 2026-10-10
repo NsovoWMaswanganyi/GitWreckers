@@ -195,11 +195,11 @@ namespace MarineCore.Pages.Customer
                 forum.Status, "paused", StringComparison.OrdinalIgnoreCase);
 
             IsPaused = isPaused;
+            bool hasAccepted = controller.HasAcceptedTerms(forumID, CurrentCustomerID);
 
-            btnJoinForum.Visible = !isMember && !isPaused;
-            btnLeaveForum.Visible = isMember && !isPaused;
-
-            pnlCreatePost.Visible = isMember && !isPaused;
+            btnJoinForum.Visible = !hasAccepted && !isPaused;
+            btnLeaveForum.Visible = hasAccepted && !isPaused;
+            pnlCreatePost.Visible = hasAccepted && !isPaused;
 
             pnlForumPaused.Visible = isPaused;
 
@@ -289,11 +289,8 @@ namespace MarineCore.Pages.Customer
         }
 
 
-        // =========================================================
-        // JOIN / LEAVE
-        // =========================================================
 
-        protected void btnJoinForum_Click(object sender, EventArgs e)
+        protected void btnConfirmJoin_Click(object sender, EventArgs e)
         {
             if (SelectedForumID == 0) return;
 
@@ -301,6 +298,19 @@ namespace MarineCore.Pages.Customer
 
             LoadForums();
             SelectForum(SelectedForumID);
+
+            // Reset the checkbox in the browser
+            string script =
+                "var cb = document.getElementById('chkAcceptRules');" +
+                "if (cb) cb.checked = false;" +
+                "var b = document.getElementById('" + btnConfirmJoin.ClientID + "');" +
+                "if (b) b.disabled = true;";
+
+            ClientScript.RegisterStartupScript(
+                GetType(),
+                "ResetRulesCheckbox_" + Guid.NewGuid().ToString("N"),
+                script,
+                true);
         }
 
 

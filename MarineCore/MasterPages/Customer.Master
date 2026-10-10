@@ -71,6 +71,9 @@
 </div>
 
     </form>
+    <script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+
 </body>
 
 

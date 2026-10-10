@@ -10,6 +10,8 @@ namespace MarineCore.Pages.Admin
 {
     public partial class View_Service_Docket : System.Web.UI.Page
     {
+        private readonly ServiceController controller = new ServiceController();
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -32,8 +34,7 @@ namespace MarineCore.Pages.Admin
             try
             {
                 lblDebug.Text = "Received docketID: [" + Server.HtmlEncode(docketCode) + "] | Received serviceID: [" + Server.HtmlEncode(serviceID) + "]";
-                Controller serviceDocketController = new Controller();
-                ServiceDocket docket = serviceDocketController.GetDocketByCodeAndServiceID(docketCode, serviceID);
+                ServiceDocket docket = controller.GetDocketByCodeAndServiceID(docketCode, serviceID);
 
                 if (docket == null)
                 {
