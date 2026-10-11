@@ -43,12 +43,12 @@
        <i class="bi bi-clipboard-check fs-4 text-secondary"></i>
     </div>
 
-       <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select mb-3"
-            AutoPostBack="true" OnSelectedIndexChanged="ddlStatusFilter_SelectedIndexChanged">
-            <asp:ListItem Text="Pending"  Value="Pending"  />
-            <asp:ListItem Text="Accepted" Value="Accepted" />
-            <asp:ListItem Text="Declined" Value="Declined" />
-       </asp:DropDownList>
+    <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select mb-3" AutoPostBack="true" OnSelectedIndexChanged="ddlStatusFilter_SelectedIndexChanged">
+       <asp:ListItem Text="All requests" Value="" />
+       <asp:ListItem Text="Pending"  Value="Pending"  />
+       <asp:ListItem Text="Accepted" Value="Accepted" />
+       <asp:ListItem Text="Declined" Value="Declined" />
+    </asp:DropDownList>
 
         <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found for this search or selected status." DataKeyNames="RequestID"> 
 

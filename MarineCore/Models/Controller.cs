@@ -367,21 +367,23 @@ namespace MarineCore.Models
         }
         // SERVICE REQUESTS - Aziswa
 
-        public DataTable GetAllServiceRequests(string[] exceptionOccur)
+        public DataTable GetAllServiceRequests(string status, string[] exceptionOccur)
         {
-            string sqlCommand = @" SELECT sr.serviceID AS RequestID, sr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, e.modelNo AS EngineModel, sr.serviceRequestStatus   AS Status
-                    FROM ServiceRequest sr
-                    INNER JOIN Customer c ON sr.customerID = c.customerID
-                    LEFT JOIN Engine e ON sr.engineSerialNo = e.engineSerialNo
-                    WHERE sr.serviceRequestStatus = @status
-                    ORDER BY sr.serviceID";
+            string sqlCommand = @"SELECT sr.serviceID AS RequestID, sr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, e.modelNo AS EngineModel, sr.serviceRequestStatus AS Status
+                          FROM ServiceRequest sr
+                          INNER JOIN Customer c ON sr.customerID = c.customerID
+                          LEFT JOIN Engine e ON sr.engineSerialNo = e.engineSerialNo
+                          WHERE (@status = '' OR sr.serviceRequestStatus = @status)
+                          ORDER BY sr.serviceID";
 
-                DataTable dt = new DataTable();
+            DataTable dt = new DataTable();
 
-              try
-              {
+            try
+            {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
+                    command.Parameters.AddWithValue("@status", status ?? "");
+
                     if (connection.State == System.Data.ConnectionState.Open)
                     {
                         connection.Close();
@@ -395,12 +397,12 @@ namespace MarineCore.Models
                     adapter.Fill(dt);
                 }
                 return dt;
-              }
-               catch (SqlException ex)
-              {
+            }
+            catch (SqlException ex)
+            {
                 exceptionOccur[0] = ex.Message;
                 return null;
-              }
+            }
         }
 
         public DataTable SearchAllServiceRequests(string searchTerm, string[] exceptionOccur)

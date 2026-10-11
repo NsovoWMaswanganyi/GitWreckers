@@ -48,8 +48,7 @@ namespace MarineCore.Pages.Admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(gvRequests, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] =Page.ClientScript.GetPostBackClientHyperlink(gvRequests, "Select$" + e.Row.RowIndex);
                 e.Row.Style["cursor"] = "pointer";
 
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
