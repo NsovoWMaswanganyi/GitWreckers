@@ -367,7 +367,7 @@ namespace MarineCore.Models
         }
         // SERVICE REQUESTS - Aziswa
 
-        public DataTable GetAllServiceRequests(string status, string[] exceptionOccur)
+        public DataTable GetAllServiceRequests(string[] exceptionOccur)
         {
             string sqlCommand = @" SELECT sr.serviceID AS RequestID, sr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, e.modelNo AS EngineModel, sr.serviceRequestStatus   AS Status
                     FROM ServiceRequest sr
@@ -382,8 +382,6 @@ namespace MarineCore.Models
               {
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
-                    command.Parameters.AddWithValue("@status", status);
-
                     if (connection.State == System.Data.ConnectionState.Open)
                     {
                         connection.Close();
