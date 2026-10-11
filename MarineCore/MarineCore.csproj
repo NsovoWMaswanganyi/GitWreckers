@@ -4672,6 +4672,7 @@
     <Compile Include="DataAccess\MessageRepository.cs" />
     <Compile Include="DataAccess\NotificationDataAccess.cs" />
     <Compile Include="DataAccess\PartDataAccess.cs" />
+    <Compile Include="DataAccess\PaymentDataAccess.cs" />
     <Compile Include="DataAccess\ServiceRequestDataAccess.cs" />
     <Compile Include="Handlers\ExportInvoicePdf.ashx.cs">
       <DependentUpon>ExportInvoicePdf.ashx</DependentUpon>

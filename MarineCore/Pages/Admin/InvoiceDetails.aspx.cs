@@ -1,4 +1,5 @@
 ﻿using MarineCore.Models;
+using MarineCore.DataAccess;
 using System;
 using System.Data;
 using System.Web;
@@ -22,7 +23,6 @@ namespace MarineCore.Pages.Admin
                     return;
                 }
 
-                // Show email export section only if mode = export
                 pnlExportActions.Visible = (mode == "export");
 
                 LoadInvoiceDetails(invoiceID);
@@ -45,10 +45,9 @@ namespace MarineCore.Pages.Admin
 
         private void LoadInvoiceDetails(string invoiceID)
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetInvoiceDetails(invoiceID, exceptionOccur);
+            DataTable dt = InvoiceDataAccess.GetInvoiceDetails(invoiceID, exceptionOccur);
 
             if (dt == null || dt.Rows.Count == 0)
             {
@@ -59,28 +58,23 @@ namespace MarineCore.Pages.Admin
 
             DataRow row = dt.Rows[0];
 
-            // Header
             lblInvoiceNumber.Text = row["InvoiceID"].ToString();
             lblInvoiceDate.Text = Convert.ToDateTime(row["InvoiceDate"]).ToString("dd MMM yyyy");
             DateTime dueDate = Convert.ToDateTime(row["InvoiceDate"]).AddDays(30);
             lblDueDate.Text = dueDate.ToString("dd MMM yyyy");
 
-            // Customer
             lblCustomerName.Text = row["Customer"].ToString();
             lblVesselName.Text = row["EngineModel"]?.ToString() ?? "N/A";
 
-            // Status
             string status = row["Status"].ToString();
             lblStatus.Text = status;
             lblStatus.CssClass = "status-badge " + (status == "Paid" ? "status-paid" : "status-unpaid");
 
-            // Totals
             lblSubtotal.Text = "R " + String.Format("{0:N2}", row["Subtotal"]);
             lblVAT.Text = "R " + String.Format("{0:N2}", row["VAT"]);
             lblTotal.Text = "R " + String.Format("{0:N2}", row["Total"]);
 
-            // Services
-            DataTable dtServices = controller.GetInvoiceServices(invoiceID, exceptionOccur);
+            DataTable dtServices = InvoiceDataAccess.GetInvoiceServices(invoiceID, exceptionOccur);
             rptServices.DataSource = dtServices;
             rptServices.DataBind();
         }

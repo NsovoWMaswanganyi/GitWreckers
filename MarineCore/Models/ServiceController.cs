@@ -8,8 +8,7 @@ namespace MarineCore.Models
 {
     public class ServiceController
     {
-        private static readonly string cs =
-            ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
+        private static readonly string cs =ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
 
 
         // ==========================================================
@@ -1480,109 +1479,6 @@ if (isCollected)
                     rptPartsUSed.DataSource = data_table;
                     rptPartsUSed.DataBind();
                 }
-            }
-        }
-
-
-        public DataTable GetInvoiceForPayment(
-    string invoiceID,
-    out OperationResult result)
-        {
-            const string sqlCommand = @"
-        SELECT i.invoiceID,
-               i.totalAmount AS TotalAmount,
-               i.isPayed AS IsPayed,
-               i.method AS PaymentMethod,
-               CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
-        FROM Invoice i
-        WHERE i.invoiceID = @invoiceID;";
-
-            DataTable dt = new DataTable();
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(cs))
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
-
-                    connection.Open();
-
-                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
-                    {
-                        adapter.Fill(dt);
-                    }
-                }
-
-                result = OperationResult.Success();
-                return dt;
-            }
-            catch (Exception ex)
-            {
-                result = OperationResult.ExceptionResult(
-                    -2, "Could not load the invoice for payment.", ex);
-                return null;
-            }
-        }
-
-
-        public OperationResult UpdateInvoicePaymentStatus(InvoicePayment payment)
-        {
-            if (payment == null)
-            {
-                return OperationResult.Failed("The payment data is missing.");
-            }
-
-            if (payment.InvoiceID <= 0)
-            {
-                return OperationResult.Failed("An invoice ID is required.");
-            }
-
-            if (string.IsNullOrWhiteSpace(payment.Method))
-            {
-                return OperationResult.Failed("A payment method is required.");
-            }
-
-            const string sqlCommand = @"
-        UPDATE Invoice
-        SET isPayed = @isPayed,
-            amount = @amount,
-            method = @method
-        WHERE invoiceID = @invoiceID;";
-
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(cs))
-                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
-                {
-                    command.Parameters.Add("@isPayed", SqlDbType.Bit)
-                        .Value = payment.IsPayed ? 1 : 0;
-
-                    command.Parameters.Add("@invoiceID", SqlDbType.Int)
-                        .Value = payment.InvoiceID;
-
-                    command.Parameters.Add("@amount", SqlDbType.Decimal)
-                        .Value = payment.Amount;
-
-                    command.Parameters.Add("@method", SqlDbType.VarChar, 50)
-                        .Value = payment.Method.Trim();
-
-                    connection.Open();
-
-                    int rows = command.ExecuteNonQuery();
-
-                    if (rows == 1)
-                    {
-                        return OperationResult.Success("Payment recorded successfully.");
-                    }
-
-                    return OperationResult.Failed("The payment could not be recorded.");
-                }
-            }
-            catch (Exception ex)
-            {
-                return OperationResult.ExceptionResult(
-                    -2, "The payment could not be recorded.", ex);
             }
         }
         public OperationResult GetDocketsForDropdown(
