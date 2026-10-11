@@ -4,6 +4,7 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using MarineCore.Models;
+using MarineCore.DataAccess;
 
 namespace MarineCore.Pages.Admin
 {
@@ -29,10 +30,9 @@ namespace MarineCore.Pages.Admin
 
         private void LoadParts()
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetAllPartsWithImages(exceptionOccur);
+            DataTable dt = PartDataAccess.GetAllPartsWithImages(exceptionOccur);
 
             if (dt == null)
             {
@@ -54,10 +54,9 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchParts(searchTerm, exceptionOccur);
+            DataTable dt = PartDataAccess.SearchParts(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
@@ -115,10 +114,9 @@ namespace MarineCore.Pages.Admin
             lblMessage.Style["display"] = "none";
             lblMessage.InnerText = "";
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetPartDetails(partID, exceptionOccur);
+            DataTable dt = PartDataAccess.GetPartDetails(partID, exceptionOccur);
 
             if (dt == null || dt.Rows.Count == 0)
             {
@@ -151,7 +149,6 @@ namespace MarineCore.Pages.Admin
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             string partName = txtPartName.Value.Trim();
@@ -229,7 +226,7 @@ namespace MarineCore.Pages.Admin
             if (divPartID.Visible)
             {
                 string partID = txtPartID.Value.Trim();
-                int result = controller.UpdatePart(partID, partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
+                int result = PartDataAccess.UpdatePart(partID, partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
 
                 if (result == 1)
                 {
@@ -247,7 +244,7 @@ namespace MarineCore.Pages.Admin
             }
             else
             {
-                int result = controller.AddPart(partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
+                int result = PartDataAccess.AddPart(partName, unitCost, markup, quantity, imageBytes, exceptionOccur);
 
                 if (result == 1)
                 {

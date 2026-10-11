@@ -1,4 +1,5 @@
 ﻿using MarineCore.Models;
+using MarineCore.DataAccess;
 using System;
 using System.Data;
 using System.Web.UI;
@@ -18,10 +19,9 @@ namespace MarineCore.Pages.Admin
 
         private void LoadOutstandingInvoices()
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetOutstandingInvoices(exceptionOccur);
+            DataTable dt = InvoiceDataAccess.GetOutstandingInvoices(exceptionOccur);
 
             if (dt == null)
             {
@@ -65,10 +65,9 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchOutstandingInvoices(searchTerm, exceptionOccur);
+            DataTable dt = InvoiceDataAccess.SearchOutstandingInvoices(searchTerm, exceptionOccur);
 
             if (dt == null)
             {

@@ -1,4 +1,4 @@
-﻿using MarineCore.Models;
+﻿using MarineCore.DataAccess;
 using MarineCore.Services;
 using System;
 using System.Data;
@@ -20,8 +20,7 @@ namespace MarineCore.Handlers
 
             string[] exceptionOccur = new string[1];
 
-            Controller controller = new Controller();
-            DataTable invoiceTable = controller.GetInvoiceDetails(invoiceId, exceptionOccur);
+            DataTable invoiceTable = InvoiceDataAccess.GetInvoiceDetails(invoiceId, exceptionOccur);
 
             if (invoiceTable == null || invoiceTable.Rows.Count == 0)
             {
@@ -29,7 +28,7 @@ namespace MarineCore.Handlers
                 return;
             }
 
-            DataTable servicesTable = controller.GetInvoiceServices(invoiceId, exceptionOccur);
+            DataTable servicesTable = InvoiceDataAccess.GetInvoiceServices(invoiceId, exceptionOccur);
 
             byte[] pdfBytes = ExportInvoiceRenderer.Render(
                 invoiceTable.Rows[0],

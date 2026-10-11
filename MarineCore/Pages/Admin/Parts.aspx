@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Manage Parts" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Parts.aspx.cs" Inherits="MarineCore.Pages.Admin.Parts" EnableEventValidation="false" %>
+﻿<%@ Page Title="Manage Parts" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Parts.aspx.cs" Inherits="MarineCore.Pages.Admin.Parts" MaintainScrollPositionOnPostback="true" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
     Manage Parts
@@ -87,15 +87,9 @@
                         <asp:Repeater ID="rptParts" runat="server" OnItemCommand="rptParts_ItemCommand">
                             <ItemTemplate>
                                 <div class='<%# GetPartItemCss(Eval("PartID")) %>'>
-                                    <asp:LinkButton ID="lbtnPart" runat="server"
-                                        CommandName="SelectPart"
-                                        CommandArgument='<%# Eval("PartID") %>'
-                                        style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
+                                    <asp:LinkButton ID="lbtnPart" runat="server" CommandName="SelectPart" CommandArgument='<%# Eval("PartID") %>' style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
 
-                                        <asp:Image ID="imgPart" runat="server"
-                                            ImageUrl='<%# GetPartImageUrl(Eval("PartID")) %>'
-                                            CssClass="part-image"
-                                            AlternateText='<%# Eval("PartName") %>' />
+                                        <asp:Image ID="imgPart" runat="server"  ImageUrl='<%# GetPartImageUrl(Eval("PartID")) %>'  CssClass="part-image"  AlternateText='<%# Eval("PartName") %>' />
 
                                         <span class="part-name"><%# Eval("PartName") %></span>
                                     </asp:LinkButton>
