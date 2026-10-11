@@ -188,21 +188,7 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            byte[] imageBytes = null;
-
-            if (fuPartImage.HasFile)
-            {
-                if (fuPartImage.PostedFile.ContentType.StartsWith("image/"))
-                {
-                    imageBytes = new byte[fuPartImage.PostedFile.InputStream.Length];
-                    fuPartImage.PostedFile.InputStream.Read(imageBytes, 0, imageBytes.Length);
-                }
-                else
-                {
-                    ShowMessage("Please upload a valid image file (JPG, PNG, GIF).", "danger");
-                    return;
-                }
-            }
+            
             string pictureFileName = null;
             if (fuPartImage.HasFile)
             {
@@ -219,10 +205,15 @@ namespace MarineCore.Pages.Admin
             if (divPartID.Visible)
             {
                 string partID = txtPartID.Value.Trim();
+                // Capture the OLD filename before the update, so we can
+                // delete the orphaned file after the DB write succeeds.
+                string oldPictureFileName = GetCurrentPartPictureFileName(partID);
                 int result = controller.UpdatePart(partID, partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
 
                 if (result == 1)
                 {
+                    TryDeletePartImageIfReplaced(oldPictureFileName, pictureFileName);
+
                     LoadParts();
                     LoadPartDetails(partID);
 
@@ -254,9 +245,10 @@ namespace MarineCore.Pages.Admin
             }
         }
         /// <summary>
-        /// Saves the uploaded file to ~/Assets/Images/Engine_Parts/ and returns
-        /// the resulting filename (without path). On failure, errorMessage is set
-        /// to a user-readable string and the return value is null.
+        /// Saves the uploaded file to ~/Assets/Images/Engine_Parts/ using a
+        /// hash-based content-addressed filename. Re-uploading the same file
+        /// produces the same name and does not create a duplicate on disk.
+        /// On failure, errorMessage is set and the return value is null.
         /// </summary>
         private string TrySavePartImage(FileUpload upload, out string errorMessage)
         {
@@ -268,7 +260,9 @@ namespace MarineCore.Pages.Admin
             }
 
             // 1. Validate the extension
-            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+            string extension = System.IO.Path
+                .GetExtension(upload.FileName)
+                .ToLowerInvariant();
 
             string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
 
@@ -287,20 +281,37 @@ namespace MarineCore.Pages.Admin
                 return null;
             }
 
-            // 3. Build a unique filename so two uploads with the same original name don't clash
-            string originalName = System.IO.Path.GetFileNameWithoutExtension(upload.FileName);
-            string uniqueName = Guid.NewGuid().ToString("N").Substring(0, 8);
+            // 3. Read bytes and compute a SHA-256 hash of the content
+            byte[] bytes = upload.FileBytes;
 
-            // Use the original name plus a short unique suffix
-            // Sanitize the original name (strip anything that isn't a safe character)
+            string hash;
+
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] hashBytes = sha.ComputeHash(bytes);
+                hash = BitConverter.ToString(hashBytes)
+                    .Replace("-", "")
+                    .Substring(0, 16)
+                    .ToLowerInvariant();
+            }
+
+            // 4. Build the filename from the original name + content hash
+            string originalName = System.IO.Path
+                .GetFileNameWithoutExtension(upload.FileName);
+
             string safeName = System.Text.RegularExpressions.Regex.Replace(
                 originalName,
                 @"[^A-Za-z0-9_\-]",
                 "_");
 
-            string finalFileName = safeName + "_" + uniqueName + extension;
+            if (string.IsNullOrWhiteSpace(safeName))
+            {
+                safeName = "part";
+            }
 
-            // 4. Save to disk
+            string finalFileName = safeName + "_" + hash + extension;
+
+            // 5. Save only if this exact content hasn't been saved before
             string folder = Server.MapPath("~/Assets/Images/Engine_Parts/");
 
             try
@@ -312,7 +323,10 @@ namespace MarineCore.Pages.Admin
 
                 string fullPath = System.IO.Path.Combine(folder, finalFileName);
 
-                upload.SaveAs(fullPath);
+                if (!System.IO.File.Exists(fullPath))
+                {
+                    System.IO.File.WriteAllBytes(fullPath, bytes);
+                }
 
                 return finalFileName;
             }
@@ -320,6 +334,71 @@ namespace MarineCore.Pages.Admin
             {
                 errorMessage = "Could not save the image: " + ex.Message;
                 return null;
+            }
+        }
+
+
+        /// <summary>
+        /// Reads the current picture filename for a part from the database.
+        /// Used to know which file to delete after an update replaces it.
+        /// </summary>
+        private string GetCurrentPartPictureFileName(string partID)
+        {
+            Controller controller = new Controller();
+            string[] exceptionOccur = new string[1];
+
+            DataTable dt = controller.GetPartDetails(partID, exceptionOccur);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return null;
+            }
+
+            DataRow row = dt.Rows[0];
+
+            // Guard: only read the column if it exists in the result.
+            if (!dt.Columns.Contains("partPictureFileName"))
+            {
+                return null;
+            }
+
+            return row["partPictureFileName"] == DBNull.Value
+                ? null
+                : row["partPictureFileName"].ToString();
+        }
+
+
+        /// <summary>
+        /// Deletes the previous part image from disk when a new one was uploaded
+        /// and the filename actually changed. Does nothing if:
+        ///   - there was no previous file
+        ///   - no new file was uploaded
+        ///   - the new file has the same name (same content, hash-based dedup)
+        /// Never throws; a failed delete leaves a harmless orphan.
+        /// </summary>
+        private void TryDeletePartImageIfReplaced(string oldFileName, string newFileName)
+        {
+            if (string.IsNullOrWhiteSpace(oldFileName)) return;
+            if (string.IsNullOrWhiteSpace(newFileName)) return;
+
+            if (string.Equals(oldFileName, newFileName, StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            try
+            {
+                string folder = Server.MapPath("~/Assets/Images/Engine_Parts/");
+                string fullPath = System.IO.Path.Combine(folder, oldFileName);
+
+                if (System.IO.File.Exists(fullPath))
+                {
+                    System.IO.File.Delete(fullPath);
+                }
+            }
+            catch
+            {
+                // Non-fatal.
             }
         }
 

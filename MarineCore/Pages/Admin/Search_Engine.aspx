@@ -1,5 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Search_Engine.aspx.cs" Inherits="MarineCore.Pages.Admin.Search_Engine" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
+    Search Engine
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="PageTitle" runat="server">
     Engine Information

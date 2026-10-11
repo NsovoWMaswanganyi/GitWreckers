@@ -69,7 +69,7 @@
                         <div class="form-group">
                             <label class="form-label">Part Image</label>
                             <asp:FileUpload ID="fuPartImage" runat="server" CssClass="form-control-file" />
-                            <small class="text-muted">Upload a picture of the part (JPG, PNG, GIF)</small>
+                            <small class="text-muted">Upload a picture of the part (PNG, JPG, JPEG, GIF, WEBP, BMP)</small>
                             <br />
                             <asp:Image ID="imgPreview" runat="server" CssClass="mt-2" style="max-width: 100px; max-height: 100px; display: none;" />
                         </div>

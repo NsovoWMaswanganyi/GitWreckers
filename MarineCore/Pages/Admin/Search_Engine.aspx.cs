@@ -84,8 +84,7 @@ namespace MarineCore.Pages.Admin
                     engine.Horsepower.ToString();
                 lblFuelType.Text = engine.FuelType;
 
-                if (engine.HasPicture &&
-    !string.IsNullOrWhiteSpace(engine.enginePictureFileName))
+                if (engine.HasPicture &&!string.IsNullOrWhiteSpace(engine.enginePictureFileName))
                 {
                     pictureEngine.ImageUrl =
                         MarineCore.Models.ImageHelper.GetEngineImageUrl(

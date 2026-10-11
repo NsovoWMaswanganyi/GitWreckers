@@ -16,9 +16,10 @@ namespace MarineCore.Models
         public string FuelType { get; set; }
         public string Notes { get; set; }
         /// <summary>
-        /// Derived flag (not a real column) - true if pictureOfEngine IS NOT NULL in the
-        /// database. Lets the UI decide whether to render an image or a placeholder
-        /// icon without having to fetch the actual BLOB just to check.
+        /// Derived flag (not a real column) - true when enginePictureFileName contains a
+        /// filename. Computed in the SELECT (based on enginePictureFileName being non-null
+        /// and non-empty) and mapped into this property. The UI uses it to decide whether
+        /// to render the image or a fallback icon.
         /// </summary>
         public bool HasPicture { get; set; }
         public string enginePictureFileName { get; set; }  

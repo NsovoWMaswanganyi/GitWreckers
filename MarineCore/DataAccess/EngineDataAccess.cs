@@ -16,9 +16,10 @@ namespace MarineCore.DataAccess
     {
         /// <summary>
         /// Returns every engine registered under a given customer.
-        /// Deliberately does NOT select pictureOfEngine itself (that's a potentially
-        /// large varbinary(MAX) column) - only a cheap "does one exist" flag, so the
-        /// list page can decide whether to render an image or a placeholder.
+        /// The image is not loaded as bytes here - the query returns the stored filename
+        /// (enginePictureFileName) plus a derived HasPicture flag, so the list page can
+        /// decide whether to render the image or a fallback icon. The actual file is
+        /// served directly from ~/Assets/Images/Engines/ at render time.
         /// </summary>
         public static List<Engine> GetEnginesByCustomer(int customerId)
         {
@@ -234,47 +235,40 @@ namespace MarineCore.DataAccess
 
         public static Engine GetEngineByRegistration(string serialNo)
         {
-            Engine engine = null;
+            const string query = @"
+        SELECT engineSerialNo,
+               customerID,
+               modelNo,
+               yearOfManufacture,
+               horsePower,
+               fuelType,
+               notes,
+               CASE WHEN enginePictureFileName IS NULL
+                         OR enginePictureFileName = ''
+                    THEN 0
+                    ELSE 1
+               END AS HasPicture,
+               enginePictureFileName
+        FROM Engine
+        WHERE engineSerialNo = @serialNumber";
+
             using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                string query = @"
-                SELECT engineSerialNo,
-                   modelNo,
-                   yearOfManufacture,
-                   horsePower,
-                   fuelType,
-                   customerID,
-                   enginePictureFileName
-                FROM Engine
-                WHERE engineSerialNo = @serialNumber";
+                cmd.Parameters.Add("@serialNumber", SqlDbType.VarChar, 50).Value = serialNo;
 
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    cmd.Parameters.AddWithValue("@serialNumber", serialNo);
-
-                    conn.Open();
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    if (reader.Read())
                     {
-                        if (reader.Read())
-                        {
-                            engine = new Engine
-                            {
-                                EngineSerialNo = reader["engineSerialNo"].ToString(),
-                                ModelNo = reader["modelNo"].ToString(),
-                                YearOfManufacture = Convert.ToInt32(reader["yearOfManufacture"]),
-                                Horsepower = Convert.ToInt32(reader["horsePower"]),
-                                FuelType = reader["fuelType"].ToString(),
-                                CustomerID = Convert.ToInt32(reader["customerID"]),
-
-                                enginePictureFileName = reader["enginePictureFileName"] == DBNull.Value ? null : reader["enginePictureFileName"].ToString()
-                            };
-                        }
+                        return MapEngine(reader);
                     }
                 }
             }
 
-            return engine;
+            return null;
         }
 
         public static List<Engine> GetEnginesBySearch(string search)
