@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="ReviewServiceRequest.aspx.cs" Inherits="MarineCore.Pages.Admin.ReviewServiceRequest" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="ReviewServiceRequest.aspx.cs" MaintainScrollPositionOnPostback="true" Inherits="MarineCore.Pages.Admin.ReviewServiceRequest" %>
      <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server"> 
          Review Service Request 
  </asp:Content> 
@@ -12,7 +12,7 @@
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server"> 
               <div class="content-card"> 
-                   <!-- WHITE BACKGROUND --> 
+                 
               <div class="white-background mt-4 review-request-card"> 
                    <div class="request-header m-2"> 
                       <h4 class="mb-0">Service Request: <asp:Label ID="lblRequestID" runat="server" Text=""></asp:Label></h4> 
@@ -20,7 +20,6 @@
  
               <div class="row p-3"> 
  
-                   <!-- LEFT COLUMN: Customer & Engine Details --> 
               <div class="col-md-6 p-1"> 
  
                     <div class="details-section pb-3"> 
