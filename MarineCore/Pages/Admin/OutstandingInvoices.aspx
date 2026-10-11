@@ -10,10 +10,10 @@
         <div class="search_bar_menu_links mb-3">
 
          <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
-             <input type="text" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server"/>
-                <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" >
-                  <i class="bi bi-search animated-icon"></i>
-                </button>
+             <input type="search" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
+               <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
+                 <i class="bi bi-search animated-icon"></i>
+               </button>
         </div>
 
     <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">

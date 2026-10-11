@@ -147,3 +147,57 @@
    color: white;
    font-size: 1rem;
 }
+
+.part-alert {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    border-left: 5px solid;
+}
+
+.part-alert--success {
+    background-color: #d4edda;
+    border-left-color: #2e7d32;
+    color: #155724;
+}
+
+.part-alert--danger {
+    background-color: #f8d7da;
+    border-left-color: #c0392b;
+    color: #721c24;
+}
+
+.part-alert--warning {
+    background-color: #fff3cd;
+    border-left-color: #b8860b;
+    color: #664d03;
+}
+
+.part-alert--info {
+    background-color: #d1ecf1;
+    border-left-color: #1a6b8a;
+    color: #0c5460;
+}
+
+.part-item {
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.35rem;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+}
+
+    .part-item:hover {
+        background-color: #f7f9fb;
+        border-color: #cfd8dc;
+    }
+
+.part-item--selected {
+    border-color: #0b4f6c;
+    background-color: #e6f0f5;
+    box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.15);
+}
