@@ -5,6 +5,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Sign Up</title>
+         <link rel="icon" type="image/png" href="/Assets/Images/Logo.png"/>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
     <link href="/Assets/CSS/Stylesheet.css" rel="Stylesheet" type="text/css" />
 </head>

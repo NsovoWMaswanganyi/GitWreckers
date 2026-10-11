@@ -9,6 +9,7 @@
     <title>
         <asp:ContentPlaceHolder ID="title" runat="server"></asp:ContentPlaceHolder>
     </title>
+     <link rel="icon" type="image/png" href="/Assets/Images/Logo.png"/>
 
     <asp:ContentPlaceHolder ID="CustomCSS" runat="server"> </asp:ContentPlaceHolder>
 

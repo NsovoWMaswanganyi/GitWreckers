@@ -1,0 +1,21 @@
+On the part page, when searching for a part not there, it must say that part is not there. and when there is no parts it must say that there are no parts.
+
+The popup confirmation consistency.
+
+When adding an engine on the customer page, you only add a new one from the dashboard. can't an add button be on the 'My Engines' page?
+
+Service request has many searching buttons, it may be idk confusing.
+
+
+Database error: Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+Operation cancelled by user.
+
+big textboxes
+
+when pressing ;Record; on the Recording page say there ar eno details, noting happens
+
+
+Notification reads the last pushed workxcompleted summary not the entire work completed according to service notes.
+
+
+Admin notifications from admin side: New service request, invoice paid, parts are low in quantity, engine collected
