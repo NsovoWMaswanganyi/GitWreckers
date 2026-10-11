@@ -3,13 +3,12 @@ using System.Data;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using MarineCore.Models;
+using MarineCore.DataAccess;
 
 namespace MarineCore.Pages.Admin
 {
     public partial class ReviewServiceRequest : System.Web.UI.Page
     {
-        private readonly Controller controller = new Controller();
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -30,7 +29,7 @@ namespace MarineCore.Pages.Admin
         {
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetServiceRequestDetails(requestId, exceptionOccur);
+            DataTable dt = ServiceRequestDataAccess.GetServiceRequestDetails(requestId, exceptionOccur);
 
             if (dt == null || dt.Rows.Count == 0)
             {
@@ -86,7 +85,7 @@ namespace MarineCore.Pages.Admin
 
             string[] exceptionOccur = new string[1];
 
-            int result = controller.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
+            int result = ServiceRequestDataAccess.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
 
             if (result == 1)
             {
@@ -123,7 +122,7 @@ namespace MarineCore.Pages.Admin
 
             string[] exceptionOccur = new string[1];
 
-            int result = controller.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
+            int result = ServiceRequestDataAccess.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
 
             if (result == 1)
             {
