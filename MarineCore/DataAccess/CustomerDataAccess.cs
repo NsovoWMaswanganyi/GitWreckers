@@ -155,8 +155,8 @@ namespace MarineCore.DataAccess
             {
                 string query = @"
                     SELECT customerID, customerFname, customerLname
-                    FROM Customer WHERE UserRole<>'Admin'
-                    ORDER BY customerLname, customerFname";
+                    FROM Customer
+                    ORDER BY customerID";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 
@@ -175,7 +175,7 @@ namespace MarineCore.DataAccess
                 string query = @"
                     SELECT customerID, customerFname, customerLname
                     FROM Customer
-                    WHERE UserRole<>'Admin' AND customerFname LIKE @Search
+                    WHERE customerFname LIKE @Search
                        OR customerLname LIKE @Search";
 
                 SqlCommand cmd = new SqlCommand(query, conn);

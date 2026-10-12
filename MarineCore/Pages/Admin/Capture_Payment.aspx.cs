@@ -1,4 +1,5 @@
 ﻿using MarineCore.Models;
+using MarineCore.DataAccess;
 using System;
 using System.Data;
 using System.Web.UI;
@@ -8,16 +9,10 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Capture_Payment : System.Web.UI.Page
     {
-        private readonly ServiceController serviceController = new ServiceController();
-
-
-        
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
-
                 string invoiceId = Request.QueryString["id"];
 
                 if (!string.IsNullOrEmpty(invoiceId))
@@ -36,13 +31,11 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         private void LoadOutstandingInvoices()
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetOutstandingInvoices(exceptionOccur);
+            DataTable dt = InvoiceDataAccess.GetOutstandingInvoices(exceptionOccur);
 
             if (dt == null)
             {
@@ -54,14 +47,11 @@ namespace MarineCore.Pages.Admin
             gvOutstanding.DataBind();
         }
 
-
         protected void gvOutstanding_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(
-                        gvOutstanding, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvOutstanding, "Select$" + e.Row.RowIndex);
 
                 e.Row.Style["cursor"] = "pointer";
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
@@ -69,17 +59,14 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         protected void gvOutstanding_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (gvOutstanding.SelectedRow != null)
             {
                 string invoiceId = gvOutstanding.SelectedRow.Cells[0].Text;
-                Response.Redirect(
-                    $"~/Pages/Admin/Capture_Payment.aspx?id={invoiceId}");
+                Response.Redirect($"~/Pages/Admin/Capture_Payment.aspx?id={invoiceId}");
             }
         }
-
 
         protected void btnSearch_Click(object sender, EventArgs e)
         {
@@ -91,11 +78,9 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchOutstandingInvoices(
-                searchTerm, exceptionOccur);
+            DataTable dt = InvoiceDataAccess.SearchOutstandingInvoices(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
@@ -107,22 +92,15 @@ namespace MarineCore.Pages.Admin
             gvOutstanding.DataBind();
         }
 
-
-        
         private void LoadInvoiceDetails(string invoiceId)
         {
             OperationResult result;
 
-            DataTable dt = serviceController.GetInvoiceForPayment(
-                invoiceId, out result);
+            DataTable dt = PaymentDataAccess.GetInvoiceForPayment(invoiceId, out result);
 
             if (!result.IsSuccess)
             {
-                ShowFeedback(
-                    string.IsNullOrWhiteSpace(result.Message)
-                        ? "Error loading invoice."
-                        : result.Message,
-                    "error");
+                ShowFeedback(string.IsNullOrWhiteSpace(result.Message) ? "Error loading invoice." : result.Message, "error");
                 return;
             }
 
@@ -148,7 +126,6 @@ namespace MarineCore.Pages.Admin
             btnSave.Enabled = true;
         }
 
-
         protected void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
@@ -157,7 +134,6 @@ namespace MarineCore.Pages.Admin
             string method = GetSelectedPaymentMethod();
             string amountText = txtAmount.Text.Trim();
 
-            // ---- Parse the invoice ID to int ----
             int invoiceId;
 
             if (!int.TryParse(invoiceIdText, out invoiceId))
@@ -166,19 +142,13 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            // ---- Re-fetch the invoice to validate against current DB state ----
             OperationResult fetchResult;
 
-            DataTable dtInvoice = serviceController.GetInvoiceForPayment(
-                invoiceIdText, out fetchResult);
+            DataTable dtInvoice = PaymentDataAccess.GetInvoiceForPayment(invoiceIdText, out fetchResult);
 
             if (!fetchResult.IsSuccess)
             {
-                ShowFeedback(
-                    string.IsNullOrWhiteSpace(fetchResult.Message)
-                        ? "Error loading invoice."
-                        : fetchResult.Message,
-                    "error");
+                ShowFeedback(string.IsNullOrWhiteSpace(fetchResult.Message) ? "Error loading invoice." : fetchResult.Message, "error");
                 return;
             }
 
@@ -198,7 +168,6 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            // ---- Validate the amount ----
             decimal amount;
 
             if (!decimal.TryParse(amountText, out amount))
@@ -209,19 +178,16 @@ namespace MarineCore.Pages.Admin
 
             if (amount != totalAmount)
             {
-                ShowFeedback(
-                    $"Amount must be R{totalAmount:F2}", "error");
+                ShowFeedback($"Amount must be R{totalAmount:F2}", "error");
                 return;
             }
 
-            // ---- Validate the payment method ----
             if (string.IsNullOrWhiteSpace(method))
             {
                 ShowFeedback("Please select a payment method.", "error");
                 return;
             }
 
-            // ---- Build the payment object ----
             InvoicePayment payment = new InvoicePayment
             {
                 InvoiceID = invoiceId,
@@ -230,21 +196,16 @@ namespace MarineCore.Pages.Admin
                 Method = method
             };
 
-            // ---- Save ----
-            OperationResult saveResult =
-                serviceController.UpdateInvoicePaymentStatus(payment);
+            OperationResult saveResult = PaymentDataAccess.UpdateInvoicePaymentStatus(payment);
 
             if (saveResult.IsSuccess)
             {
                 ClearForm();
-                ShowFeedback(
-                    $"Payment of R{amount:F2} saved!", "success");
+                ShowFeedback($"Payment of R{amount:F2} saved!", "success");
                 return;
             }
 
-            string errorMessage = string.IsNullOrWhiteSpace(saveResult.Message)
-                ? "Payment failed. Try again."
-                : saveResult.Message;
+            string errorMessage = string.IsNullOrWhiteSpace(saveResult.Message) ? "Payment failed. Try again." : saveResult.Message;
 
             if (saveResult.Error != null)
             {
@@ -254,12 +215,10 @@ namespace MarineCore.Pages.Admin
             ShowFeedback(errorMessage, "error");
         }
 
-
         protected void btnBackToList_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Pages/Admin/Capture_Payment.aspx");
         }
-
 
         private string GetSelectedPaymentMethod()
         {
@@ -268,7 +227,6 @@ namespace MarineCore.Pages.Admin
             if (rbCash.Checked) return "Cash";
             return string.Empty;
         }
-
 
         private void ShowFeedback(string message, string type)
         {
@@ -292,7 +250,6 @@ namespace MarineCore.Pages.Admin
             lblFeedback.Visible = true;
         }
 
-
         private void ClearForm()
         {
             rbCard.Checked = true;
@@ -300,7 +257,6 @@ namespace MarineCore.Pages.Admin
             rbCash.Checked = false;
             txtAmount.Text = string.Empty;
             txtInvoiceId.Text = string.Empty;
-            txtDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
             lblFeedback.Visible = false;
             btnSave.Enabled = true;
         }

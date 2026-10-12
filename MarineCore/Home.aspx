@@ -499,7 +499,7 @@
             </div>
             <div class="footer-bottom">
                 <div class="container">
-                    © 2026 Seagull Engine. All Rights Reserved.
+                    © 2026 Marine Core. All Rights Reserved.
                 </div>
             </div>
         </footer>

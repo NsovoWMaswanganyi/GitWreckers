@@ -225,5 +225,216 @@ namespace MarineCore.DataAccess
         {
             return reader[columnName] != DBNull.Value && Convert.ToBoolean(reader[columnName]);
         }
+
+        /// <summary>
+        /// Returns every invoice with the customer name and paid/unpaid status.
+        /// Ordered by most recent first.
+        /// </summary>
+        public static DataTable GetAllInvoices(string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                                        FROM Invoice i
+                                        INNER JOIN Customer c ON i.customerID = c.customerID
+                                        ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Searches invoices by invoice ID, customer first/last name, or exact status.
+        /// </summary>
+        public static DataTable SearchInvoices(string searchTerm, string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                                        FROM Invoice i
+                                        INNER JOIN Customer c ON i.customerID = c.customerID
+                                        WHERE (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm OR CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END = @searchTermExact)
+                                        ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 300).Value = "%" + (searchTerm ?? "") + "%";
+                    command.Parameters.Add("@searchTermExact", SqlDbType.VarChar, 100).Value = searchTerm ?? "";
+
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Returns the full details of a single invoice: customer, engine,
+        /// amounts, and status.
+        /// </summary>
+        public static DataTable GetInvoiceDetails(string invoiceID, string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, i.invoiceDate AS InvoiceDate, i.subTotal AS Subtotal, i.VAT AS VAT, i.totalAmount AS Total, i.amount AS AmountPaid, (i.totalAmount - i.amount) AS Outstanding, c.customerFname + ' ' + c.customerLname AS Customer, c.emailAddress AS Email, c.cellphoneNo AS Phone, c.physicalAddress AS Address, s.serviceID AS ServiceID, e.modelNo AS EngineModel, sr.serviceDescription AS Description, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                                        FROM Invoice i
+                                        INNER JOIN Customer c ON i.customerID = c.customerID
+                                        LEFT JOIN Service s ON i.serviceID = s.serviceID
+                                        LEFT JOIN Engine e ON s.engineSerialNo = e.engineSerialNo
+                                        LEFT JOIN ServiceRequest sr ON s.serviceID = sr.serviceID
+                                        WHERE i.invoiceID = @invoiceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = Convert.ToInt32(invoiceID);
+
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Returns the service line items attached to an invoice.
+        /// </summary>
+        public static DataTable GetInvoiceServices(string invoiceID, string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT sd.serviceTypePerformed AS ServiceType, sd.problemSolved AS ProblemSolved, sd.problemEncountered AS ProblemEncountered, sd.servicePrice AS ServicePrice
+                                        FROM ServiceDocket sd
+                                        INNER JOIN Service s ON sd.serviceID = s.serviceID
+                                        INNER JOIN Invoice i ON s.serviceID = i.serviceID
+                                        WHERE i.invoiceID = @invoiceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = Convert.ToInt32(invoiceID);
+
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Returns every unpaid invoice for the Outstanding Invoices page.
+        /// </summary>
+        public static DataTable GetOutstandingInvoices(string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                                        FROM Invoice i
+                                        INNER JOIN Customer c ON i.customerID = c.customerID
+                                        WHERE i.isPayed = 0
+                                        ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Searches unpaid invoices by invoice ID, customer first/last name.
+        /// </summary>
+        public static DataTable SearchOutstandingInvoices(string searchTerm, string[] exceptionOccur)
+        {
+            const string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                                        FROM Invoice i
+                                        INNER JOIN Customer c ON i.customerID = c.customerID
+                                        WHERE i.isPayed = 0
+                                          AND (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm)
+                                        ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand command = new SqlCommand(sqlCommand, conn))
+                {
+                    command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 300).Value = "%" + (searchTerm ?? "") + "%";
+
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
     }
 }

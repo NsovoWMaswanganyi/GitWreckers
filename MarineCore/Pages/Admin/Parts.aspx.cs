@@ -4,11 +4,18 @@ using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
 using MarineCore.Models;
+using MarineCore.DataAccess;
 
 namespace MarineCore.Pages.Admin
 {
     public partial class Parts : System.Web.UI.Page
     {
+        private string _selectedPartId
+        {
+            get { return (string)(ViewState["SelectedPartId"] ?? ""); }
+            set { ViewState["SelectedPartId"] = value; }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -23,10 +30,9 @@ namespace MarineCore.Pages.Admin
 
         private void LoadParts()
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetAllPartsWithImages(exceptionOccur);
+            DataTable dt = PartDataAccess.GetAllPartsWithImages(exceptionOccur);
 
             if (dt == null)
             {
@@ -48,10 +54,9 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchParts(searchTerm, exceptionOccur);
+            DataTable dt = PartDataAccess.SearchParts(searchTerm, exceptionOccur);
 
             if (dt == null)
             {
@@ -77,16 +82,25 @@ namespace MarineCore.Pages.Admin
             return MarineCore.Models.ImageHelper.GetPartImageUrl(this.Page, pictureFileName);
         }
 
+        protected string GetPartItemCss(object partId)
+        {
+            string id = partId == null ? "" : partId.ToString();
+            return id == _selectedPartId ? "part-item part-item--selected" : "part-item";
+        }
 
         protected void rptParts_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "SelectPart")
             {
                 string partID = e.CommandArgument.ToString();
+                _selectedPartId = partID;
+                LoadParts();
                 LoadPartDetails(partID);
                 divPartID.Visible = true;
                 txtPartID.Attributes["readonly"] = "readonly";
                 imgPreview.Style["display"] = "none";
+
+                ShowMessage("Editing part " + partID + ". Update the fields on the left and click Save.", "info");
             }
         }
 
@@ -95,10 +109,9 @@ namespace MarineCore.Pages.Admin
             lblMessage.Style["display"] = "none";
             lblMessage.InnerText = "";
 
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetPartDetails(partID, exceptionOccur);
+            DataTable dt = PartDataAccess.GetPartDetails(partID, exceptionOccur);
 
             if (dt == null || dt.Rows.Count == 0)
             {
@@ -120,7 +133,9 @@ namespace MarineCore.Pages.Admin
 
         protected void btnAddNew_Click(object sender, EventArgs e)
         {
+            _selectedPartId = "";
             ClearForm();
+            LoadParts();
             divPartID.Visible = false;
             txtPartName.Focus();
             imgPreview.Style["display"] = "none";
@@ -129,7 +144,6 @@ namespace MarineCore.Pages.Admin
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
             string partName = txtPartName.Value.Trim();
@@ -404,7 +418,9 @@ namespace MarineCore.Pages.Admin
 
         protected void btnCancel_Click(object sender, EventArgs e)
         {
+            _selectedPartId = "";
             ClearForm();
+            LoadParts();
             divPartID.Visible = true;
             txtPartID.Attributes["readonly"] = "readonly";
             imgPreview.Style["display"] = "none";
@@ -423,11 +439,10 @@ namespace MarineCore.Pages.Admin
         private void ShowMessage(string message, string type)
         {
             lblMessage.InnerText = message;
+
             if (!string.IsNullOrEmpty(message))
             {
-                lblMessage.Style["color"] = type == "success" ? "green" :
-                                            type == "danger" ? "red" :
-                                            type == "info" ? "blue" : "";
+                lblMessage.Attributes["class"] = "part-alert part-alert--" + type;
                 lblMessage.Style["display"] = "block";
             }
             else

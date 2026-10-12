@@ -1,4 +1,5 @@
 ﻿using MarineCore.Models;
+using MarineCore.DataAccess;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,21 +12,26 @@ namespace MarineCore.Pages.Admin
 {
     public partial class ServiceRequests : System.Web.UI.Page
     {
-        private readonly Controller controller = new Controller();
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                ddlStatusFilter.SelectedValue = "Pending";
                 LoadServiceRequests();
             }
+        }
+
+        protected void ddlStatusFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadServiceRequests();
         }
 
         private void LoadServiceRequests()
         {
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetAllServiceRequests(exceptionOccur);
+            string status = ddlStatusFilter.SelectedValue;
+            DataTable dt = ServiceRequestDataAccess.GetAllServiceRequests(status, exceptionOccur);
 
             if (dt == null)
             {
@@ -41,8 +47,7 @@ namespace MarineCore.Pages.Admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(gvRequests, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvRequests, "Select$" + e.Row.RowIndex);
                 e.Row.Style["cursor"] = "pointer";
 
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
@@ -71,7 +76,7 @@ namespace MarineCore.Pages.Admin
 
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.SearchAllServiceRequests(searchTerm, exceptionOccur);
+            DataTable dt = ServiceRequestDataAccess.SearchAllServiceRequests(searchTerm, exceptionOccur);
 
             if (dt == null)
             {

@@ -30,6 +30,21 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
 
     <div class="similar_background_div">
+
+        <asp:Panel ID="pnlExportActions" runat="server" Visible="false">
+               <div class="d-flex justify-content-center mt-4">
+                  <div class="card bg-light p-4" style="max-width: 810px; width: 100%;">
+                    <h6 class="section-title mb-3">Export Invoice</h6>
+                    <p class="text-muted mb-3">Download a PDF copy, or print it directly.</p>
+                       <div class="d-flex gap-2">
+                         <asp:Button ID="btnDownloadPDF" runat="server" Text=" Download PDF" CssClass="btn btn-primary flex-fill" OnClick="btnDownloadPDF_Click" />
+                         <asp:Button ID="btnPrintInvoice" runat="server" Text=" Print" CssClass="btn btn-outline-primary flex-fill btn-print-invoice" OnClientClick="window.print(); return false;" /></div>
+                      </div>
+             </div>
+        </asp:Panel>
+
+        <br />
+
         <asp:Label ID="lblMessage" runat="server" Text="" Visible="false"></asp:Label>
 
         <div class="d-flex justify-content-center">
@@ -47,7 +62,7 @@
                                     <div>
                                         <h2 class="company-name mb-0">MarineCore</h2>
                                         <small class="company-address">
-                                            Marine Engine Services • 1234 Harbor Drive, Marina Bay • (555) 123-4567
+                                            Marine Engine Services • 1234 Harbor Drive, Marina Bay • +27 21 555 1234
                                         </small>
                                     </div>
                                 </div>
@@ -144,18 +159,7 @@
         </div>
       </div>
 
-     <asp:Panel ID="pnlExportActions" runat="server" Visible="false">
-    <div class="d-flex justify-content-center mt-4">
-        <div class="card bg-light p-4" style="max-width: 600px; width: 100%;">
-            <h6 class="section-title mb-3">Export Invoice</h6>
-            <p class="text-muted mb-3">Download a PDF copy, or print it directly.</p>
-            <div class="d-flex gap-2">
-                <asp:Button ID="btnDownloadPDF" runat="server" Text=" Download PDF" CssClass="btn btn-primary flex-fill" OnClick="btnDownloadPDF_Click" />
-                <asp:Button ID="btnPrintInvoice" runat="server" Text=" Print"  CssClass="btn btn-outline-primary flex-fill"  OnClientClick="window.print(); return false;" />
-            </div>
-        </div>
-    </div>
-</asp:Panel>
+     
 
 </div>
     

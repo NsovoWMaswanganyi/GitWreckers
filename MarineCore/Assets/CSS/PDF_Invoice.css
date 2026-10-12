@@ -203,3 +203,17 @@
     font-weight: 600;
 }
 
+.btn-print-invoice {
+    color: #0b4f6c;
+    background-color: #fff;
+    border-color: #0b4f6c;
+}
+
+.admin-content .btn-print-invoice:hover,
+.admin-content .btn-print-invoice:focus,
+.admin-content .btn-print-invoice:active {
+    color: #fff !important;
+    background-color: #0b4f6c !important;
+    border-color: #0b4f6c !important;
+}
+

@@ -197,6 +197,37 @@ namespace MarineCore.DataAccess
 
             return null;
         }
+        //still working on this
+        public static List<Service> GetAllServicesForEngine(string engineSerialNo)
+        {
+            const string query = @"
+            SELECT serviceID, engineSerialNo, dateReceived,
+               reasonForService, estimatedCompletionDate, 
+               serviceStatus, dateLastUpdated
+            FROM Service
+            WHERE engineSerialNo = @EngineSerialNo
+            ORDER BY dateReceived DESC, serviceID DESC";
+
+            List<Service> services = new List<Service>();
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
+
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        services.Add(MapService(reader));
+                    }
+                }
+            }
+
+            return services;
+        }
 
         private static Service MapService(SqlDataReader reader)
         {
