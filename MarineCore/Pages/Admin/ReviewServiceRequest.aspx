@@ -11,9 +11,8 @@
 </asp:Content> 
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server"> 
-              <div class="content-card"> 
                  
-              <div class="white-background mt-4 review-request-card"> 
+              <div class="white-background review-request-card"> 
                    <div class="request-header m-2"> 
                       <h4 class="mb-0">Service Request: <asp:Label ID="lblRequestID" runat="server" Text=""></asp:Label></h4> 
               </div> 
@@ -103,7 +102,6 @@
  
         </div> 
  
-    </div> 
-  </div> 
+    </div>
  
 </asp:Content>

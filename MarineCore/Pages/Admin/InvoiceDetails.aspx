@@ -62,7 +62,7 @@
                                     <div>
                                         <h2 class="company-name mb-0">MarineCore</h2>
                                         <small class="company-address">
-                                            Marine Engine Services • 1234 Harbor Drive, Marina Bay • (555) 123-4567
+                                            Marine Engine Services • 1234 Harbor Drive, Marina Bay • +27 21 555 1234
                                         </small>
                                     </div>
                                 </div>
