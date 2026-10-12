@@ -4623,6 +4623,7 @@
     <Content Include="Pages\Admin\AdminDashboard.aspx" />
     <Content Include="Pages\Admin\AdminForum.aspx" />
     <Content Include="Pages\Admin\AdminManageMessages.aspx" />
+    <Content Include="Pages\Admin\AdminNotification.aspx" />
     <Content Include="Pages\Admin\Capture_Notes.aspx" />
     <Content Include="Pages\Admin\Capture_Payment.aspx" />
     <Content Include="Pages\Admin\ExportInvoice.aspx" />
@@ -4773,6 +4774,13 @@
     </Compile>
     <Compile Include="Pages\Admin\AdminManageMessages.aspx.designer.cs">
       <DependentUpon>AdminManageMessages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminNotification.aspx.cs">
+      <DependentUpon>AdminNotification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\AdminNotification.aspx.designer.cs">
+      <DependentUpon>AdminNotification.aspx</DependentUpon>
     </Compile>
     <Compile Include="Pages\Admin\Capture_Notes.aspx.cs">
       <DependentUpon>Capture_Notes.aspx</DependentUpon>

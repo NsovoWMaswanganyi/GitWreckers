@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarineCore.DataAccess;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -12,7 +13,33 @@ namespace MarineCore.MasterPages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                LoadAdminNotificationBadge();
+            }
+        }
 
+        private void LoadAdminNotificationBadge()
+        {
+            int adminId = NotificationDataAccess.GetAdminCustomerId();
+
+            if (adminId == 0)
+            {
+                lblAdminNotifBadge.Visible = false;
+                return;
+            }
+
+            int unread = NotificationDataAccess.GetUnreadNotificationCount(adminId);
+
+            if (unread > 0)
+            {
+                lblAdminNotifBadge.Text = unread > 99 ? "99+" : unread.ToString();
+                lblAdminNotifBadge.Visible = true;
+            }
+            else
+            {
+                lblAdminNotifBadge.Visible = false;
+            }
         }
     }
 }

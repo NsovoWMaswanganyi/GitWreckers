@@ -294,5 +294,65 @@ namespace MarineCore.DataAccess
 
             return value.Length <= maxLength ? value : value.Substring(0, maxLength);
         }
+
+        /// <summary>
+        /// Returns the customerID of the (single) admin account.
+        /// Returns 0 if no admin is found.
+        /// </summary>
+        public static int GetAdminCustomerId()
+        {
+            const string query = @"
+        SELECT TOP 1 customerID
+        FROM Customer
+        WHERE LTRIM(RTRIM(ISNULL(UserRole, ''))) = 'Admin'
+        ORDER BY customerID";
+
+            using (SqlConnection conn = DbHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                conn.Open();
+                object result = cmd.ExecuteScalar();
+
+                if (result == null || result == DBNull.Value)
+                {
+                    return 0;
+                }
+
+                return Convert.ToInt32(result);
+            }
+        }
+
+
+        /// <summary>
+        /// Adds a notification for the admin, deduped by the composite key
+        /// (notificationKey, adminCustomerId). Safe to call repeatedly with the
+        /// same key — only the first call inserts. Returns the new notificationID,
+        /// or 0 if the notification already existed.
+        /// </summary>
+        public static int AddAdminNotification(
+            string notificationKey,
+            string summary,
+            string notificationType)
+        {
+            int adminId = GetAdminCustomerId();
+
+            if (adminId == 0)
+            {
+                return 0;
+            }
+
+            // Dedupe — one notification per (key, admin)
+            if (NotificationExists(notificationKey, adminId))
+            {
+                return 0;
+            }
+
+            return AddNotification(
+                notificationKey,
+                summary,
+                0m,
+                adminId,
+                notificationType);
+        }
     }
 }

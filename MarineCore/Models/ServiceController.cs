@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarineCore.DataAccess;
+using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
@@ -472,6 +473,15 @@ if (isCollected)
                                 update.ServiceID, update.DateUpdated, "Collected");
 
                             transaction.Commit();
+                            if (update.ServiceStatus.Equals("Collected", StringComparison.OrdinalIgnoreCase))
+                            {
+                                string engineSerial = GetEngineSerialForService(update.ServiceID);
+
+                                NotificationDataAccess.AddAdminNotification(
+                                    "ENGCOLLECTED-SRV-" + update.ServiceID,
+                                    "Service " + update.ServiceID + " (" + engineSerial + ") has been collected.",
+                                    "Engine Collected");
+                            }
 
                             return OperationResult.SuccessWithCode(
                                 3,
@@ -1518,6 +1528,40 @@ if (isCollected)
             {
                 return OperationResult.ExceptionResult(
                     -2, "Could not load the dockets for this service.", ex);
+            }
+        }
+        /// <summary>
+        /// Returns the engine serial number for a given service.
+        /// Returns an empty string if the service doesn't exist or has no engine.
+        /// </summary>
+        private string GetEngineSerialForService(string serviceID)
+        {
+            if (string.IsNullOrWhiteSpace(serviceID))
+            {
+                return "";
+            }
+
+            const string query = @"
+        SELECT engineSerialNo
+        FROM Service
+        WHERE LTRIM(RTRIM(serviceID)) = @serviceID;";
+
+            using (SqlConnection connection = new SqlConnection(cs))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@serviceID", SqlDbType.VarChar, 50)
+                    .Value = serviceID.Trim();
+
+                connection.Open();
+
+                object result = command.ExecuteScalar();
+
+                if (result == null || result == DBNull.Value)
+                {
+                    return "";
+                }
+
+                return result.ToString().Trim();
             }
         }
     }

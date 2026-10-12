@@ -10,7 +10,6 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Parts : System.Web.UI.Page
     {
-        private readonly Controller controller = new Controller();
         private string _selectedPartId
         {
             get { return (string)(ViewState["SelectedPartId"] ?? ""); }
@@ -223,7 +222,7 @@ namespace MarineCore.Pages.Admin
                 // Capture the OLD filename before the update, so we can
                 // delete the orphaned file after the DB write succeeds.
                 string oldPictureFileName = GetCurrentPartPictureFileName(partID);
-                int result = controller.UpdatePart(partID, partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
+                int result = PartDataAccess.UpdatePart(partID, partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
 
                 if (result == 1)
                 {
@@ -243,7 +242,7 @@ namespace MarineCore.Pages.Admin
             }
             else
             {
-                int result = controller.AddPart(partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
+                int result = PartDataAccess.AddPart(partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
 
                 if (result == 1)
                 {
@@ -359,10 +358,10 @@ namespace MarineCore.Pages.Admin
         /// </summary>
         private string GetCurrentPartPictureFileName(string partID)
         {
-            Controller controller = new Controller();
+            //Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
 
-            DataTable dt = controller.GetPartDetails(partID, exceptionOccur);
+            DataTable dt = PartDataAccess.GetPartDetails(partID, exceptionOccur);
 
             if (dt == null || dt.Rows.Count == 0)
             {

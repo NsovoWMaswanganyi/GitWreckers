@@ -7,8 +7,16 @@ EXEC sp_MSforeachtable "ALTER TABLE ? NOCHECK CONSTRAINT ALL";
 -- 2. Clear all data from every table
 EXEC sp_MSforeachtable "DELETE FROM ?";
 
--- 3. Resets auto-increment seed counters back to 1
-EXEC sp_MSforeachtable "DBCC CHECKIDENT ('?', RESEED, 0)";
+-- REVISED STEP 3: Resets identity back to its original design default
+EXEC sp_MSforeachtable "
+    IF OBJECTPROPERTY(OBJECT_ID('?'), 'IsUserTable') = 1 
+       AND EXISTS(SELECT 1 FROM sys.identity_columns WHERE object_id = OBJECT_ID('?'))
+    BEGIN
+        -- This looks at your original CREATE TABLE design and uses that specific starting number
+        DECLARE @seed_value INT = (SELECT IDENT_SEED('?'));
+        DBCC CHECKIDENT ('?', RESEED, @seed_value) WITH NO_INFOMSGS;
+    END
+";
 
 -- 4. Re-enable all foreign key constraints
 EXEC sp_MSforeachtable "ALTER TABLE ? WITH CHECK CHECK CONSTRAINT ALL";

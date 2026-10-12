@@ -74,7 +74,20 @@
                             <button type="button" class="admin-icon-action" aria-label="Search" onclick="toggleEngineSearch()"><i class="bi bi-search"></i></button>
                         </div>
                         
-                        <button type="button" class="admin-icon-action" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+<a href="<%= ResolveUrl("~/Pages/Admin/AdminNotification.aspx") %>"
+   class="admin-icon-action"
+   aria-label="Notifications">
+
+    <span class="admin-icon-wrapper">
+        <i class="bi bi-bell"></i>
+        <asp:Label
+            ID="lblAdminNotifBadge"
+            runat="server"
+            CssClass="admin-icon-badge"
+            Visible="false" />
+    </span>
+
+</a>                       
                         <button type="button" class="admin-profile"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="Admin"></asp:Label></span></button>
                         <a class="admin-logout" href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
                     </div>

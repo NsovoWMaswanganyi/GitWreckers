@@ -733,7 +733,14 @@ body:has(.customer-shell) {
     background: #fff;
     transition: transform .2s ease, box-shadow .2s ease;
 }
-
+.customer-notification-row,
+.customer-notification-row *,
+.customer-notification-row:hover,
+.customer-notification-row:hover *,
+.customer-notification-row:focus,
+.customer-notification-row:focus * {
+    text-decoration: none !important;
+}
 .customer-notification-row:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(27, 67, 89, .08);

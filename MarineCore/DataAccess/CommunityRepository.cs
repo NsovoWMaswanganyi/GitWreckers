@@ -606,6 +606,26 @@ namespace MarineCore.DataAccess
                     {
                         return 0;
                     }
+                    // Check the new post count for this forum
+                    const string countQuery = @"
+    SELECT COUNT(*) FROM CommunityPost WHERE ForumID = @ForumID";
+
+                    using (var conn = DbHelper.GetConnection())
+                    using (var cmd = new System.Data.SqlClient.SqlCommand(countQuery, conn))
+                    {
+                        cmd.Parameters.Add("@ForumID", System.Data.SqlDbType.Int).Value = forumID;
+                        conn.Open();
+
+                        int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+                        if (count == 50)
+                        {
+                            NotificationDataAccess.AddAdminNotification(
+                                "FORUMACTIVE-" + forumID,
+                                "Forum #" + forumID + " has reached 50 posts. Consider pausing or closing it.",
+                                "Forum Activity");
+                        }
+                    }
 
                     return Convert.ToInt32(result);
                 }

@@ -1,7 +1,8 @@
-﻿using System;
+﻿using MarineCore.Models;
+using MarineCore.Pages.Admin;
+using System;
 using System.Data;
 using System.Data.SqlClient;
-using MarineCore.Models;
 
 namespace MarineCore.DataAccess
 {
@@ -91,8 +92,50 @@ namespace MarineCore.DataAccess
 
                     if (rows == 1)
                     {
+                        // Fetch invoice details for the notification text
+                        const string query = @"
+        SELECT i.jobNumberReference, i.totalAmount,
+               c.customerFname + ' ' + c.customerLname AS CustomerName
+        FROM Invoice i
+        INNER JOIN Customer c ON c.customerID = i.customerID
+        WHERE i.invoiceID = @InvoiceID";
+
+                        try
+                        {
+                            using (SqlConnection notifyConn = DbHelper.GetConnection())
+                            using (SqlCommand notifyCmd = new SqlCommand(query, notifyConn))
+                            {
+                                notifyCmd.Parameters.Add("@InvoiceID", SqlDbType.Int)
+                                    .Value = payment.InvoiceID;
+
+                                notifyConn.Open();
+
+                                using (SqlDataReader reader = notifyCmd.ExecuteReader())
+                                {
+                                    if (reader.Read())
+                                    {
+                                        string jobRef = Convert.ToString(reader["jobNumberReference"]);
+                                        decimal amount = Convert.ToDecimal(reader["totalAmount"]);
+                                        string customerName = Convert.ToString(reader["CustomerName"]);
+
+                                        NotificationDataAccess.AddAdminNotification(
+                                            "INVPAID-" + payment.InvoiceID,
+                                            customerName + " paid invoice " + jobRef +
+                                            " for R" + amount.ToString("N2") + ".",
+                                            "Invoice Paid");
+                                    }
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // Notification failure is non-fatal — the payment itself was recorded.
+                            // Swallow the exception so the caller still sees success.
+                        }
+
                         return OperationResult.Success("Payment recorded successfully.");
                     }
+
 
                     return OperationResult.Failed("The payment could not be recorded.");
                 }

@@ -96,8 +96,8 @@ namespace MarineCore.Pages.Customer
 
             // Post-condition: an automated acknowledgement is sent to the customer.
             // Currently simulated - see EmailNotificationService for the TODO on real SMTP.
-            EmailNotificationService.SendServiceRequestAcknowledgement(
-                Server.MapPath("~/App_Data"), customerId, newServiceId, engine.ModelNo);
+            //EmailNotificationService.SendServiceRequestAcknowledgement(
+                //Server.MapPath("~/App_Data"), customerId, newServiceId, engine.ModelNo);
 
             litConfirmationMessage.Text =
                 "Your service request has been submitted (Reference: #" + newServiceId + "). " +

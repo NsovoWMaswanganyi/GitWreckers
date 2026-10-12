@@ -74,7 +74,7 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static DataTable GetPartDetails(string partID, string[] exceptionOccur)
         {
-            const string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand
+            const string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand, partPictureFileName
                                         FROM Part
                                         WHERE partID = @partID";
 
@@ -103,30 +103,40 @@ namespace MarineCore.DataAccess
         }
 
         /// <summary>
-        /// Inserts a new part. imageBytes may be null for parts with no picture -
-        /// the column then stores NULL, and ImageHandler falls back to the placeholder.
+        /// Inserts a new part. partPictureFileName may be null or empty for parts
+        /// with no picture — the column stores NULL, and the page falls back to
+        /// the placeholder image.
         /// Returns 1 on success, -1 if no rows affected, -2 on SQL error.
         /// </summary>
-        public static int AddPart(string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        public static int AddPart(string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
-            const string sqlCommand = @"INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, pictureOfPart)
-                                        VALUES (@partName, @unitCost, @markup, @quantity, @image)";
+            const string sqlCommand = @"
+                INSERT INTO Part
+                    (partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
+                VALUES
+                    (@partName, @unitCost, @markup, @quantity, @partPictureFileName)";
 
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
-                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100).Value = partName;
-                    command.Parameters.Add("@unitCost", SqlDbType.Decimal).Value = Convert.ToDecimal(unitCost);
-                    command.Parameters.Add("@markup", SqlDbType.Decimal).Value = Convert.ToDecimal(markup);
-                    command.Parameters.Add("@quantity", SqlDbType.Int).Value = Convert.ToInt32(quantity);
+                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100)
+                        .Value = partName;
 
-                    SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
-                    imageParam.Value = (imageBytes != null && imageBytes.Length > 0)
-                        ? (object)imageBytes
-                        : DBNull.Value;
-                    command.Parameters.Add(imageParam);
+                    command.Parameters.Add("@unitCost", SqlDbType.Decimal)
+                        .Value = Convert.ToDecimal(unitCost);
+
+                    command.Parameters.Add("@markup", SqlDbType.Decimal)
+                        .Value = Convert.ToDecimal(markup);
+
+                    command.Parameters.Add("@quantity", SqlDbType.Int)
+                        .Value = Convert.ToInt32(quantity);
+
+                    command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255)
+                        .Value = string.IsNullOrWhiteSpace(partPictureFileName)
+                            ? (object)DBNull.Value
+                            : partPictureFileName;
 
                     conn.Open();
                     int code = command.ExecuteNonQuery();
@@ -141,24 +151,27 @@ namespace MarineCore.DataAccess
             }
         }
 
+        
         /// <summary>
-        /// Updates an existing part. If imageBytes is null or empty, the existing
-        /// picture is kept - only the text fields are updated.
+        /// Updates an existing part.
+        /// If partPictureFileName is null or empty, the existing picture is kept —
+        /// only the text fields are updated.
         /// Returns 1 on success, -1 if no rows affected, -2 on SQL error.
         /// </summary>
-        public static int UpdatePart(string partID, string partName, string unitCost, string markup, string quantity, byte[] imageBytes, string[] exceptionOccur)
+        public static int UpdatePart(string partID,string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
-            string sqlCommand = @"UPDATE Part
-                                  SET partName = @partName,
-                                      unitCost = @unitCost,
-                                      markupPercentage = @markup,
-                                      quantityInHand = @quantity";
+            string sqlCommand = @"
+                UPDATE Part
+                SET partName = @partName,
+                    unitCost = @unitCost,
+                    markupPercentage = @markup,
+                    quantityInHand = @quantity";
 
-            bool hasImage = imageBytes != null && imageBytes.Length > 0;
+            bool hasNewImage = !string.IsNullOrWhiteSpace(partPictureFileName);
 
-            if (hasImage)
+            if (hasNewImage)
             {
-                sqlCommand += ", pictureOfPart = @image";
+                sqlCommand += ", partPictureFileName = @partPictureFileName";
             }
 
             sqlCommand += " WHERE partID = @partID";
@@ -168,17 +181,25 @@ namespace MarineCore.DataAccess
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
-                    command.Parameters.Add("@partID", SqlDbType.Int).Value = Convert.ToInt32(partID);
-                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100).Value = partName;
-                    command.Parameters.Add("@unitCost", SqlDbType.Decimal).Value = Convert.ToDecimal(unitCost);
-                    command.Parameters.Add("@markup", SqlDbType.Decimal).Value = Convert.ToDecimal(markup);
-                    command.Parameters.Add("@quantity", SqlDbType.Int).Value = Convert.ToInt32(quantity);
+                    command.Parameters.Add("@partID", SqlDbType.Int)
+                        .Value = Convert.ToInt32(partID);
 
-                    if (hasImage)
+                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100)
+                        .Value = partName;
+
+                    command.Parameters.Add("@unitCost", SqlDbType.Decimal)
+                        .Value = Convert.ToDecimal(unitCost);
+
+                    command.Parameters.Add("@markup", SqlDbType.Decimal)
+                        .Value = Convert.ToDecimal(markup);
+
+                    command.Parameters.Add("@quantity", SqlDbType.Int)
+                        .Value = Convert.ToInt32(quantity);
+
+                    if (hasNewImage)
                     {
-                        SqlParameter imageParam = new SqlParameter("@image", SqlDbType.VarBinary, -1);
-                        imageParam.Value = imageBytes;
-                        command.Parameters.Add(imageParam);
+                        command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255)
+                            .Value = partPictureFileName;
                     }
 
                     conn.Open();

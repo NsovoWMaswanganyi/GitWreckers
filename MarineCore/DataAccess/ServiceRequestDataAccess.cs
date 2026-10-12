@@ -18,23 +18,77 @@ namespace MarineCore.DataAccess
         public static int InsertServiceRequest(ServiceRequest request)
         {
             const string query = @"
-                INSERT INTO ServiceRequest (engineModel, serviceDescription, customerID)
-                VALUES (@EngineModel, @ServiceDescription, @CustomerID);
-                SELECT CAST(SCOPE_IDENTITY() AS INT);";
+        INSERT INTO ServiceRequest (engineModel, serviceDescription, customerID)
+        VALUES (@EngineModel, @ServiceDescription, @CustomerID);
+        SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                // NOTE: varchar lengths below are a reasonable guess (not confirmed against
-                // the actual column definitions) - if SQL Server throws a truncation error,
-                // widen these to match the real column sizes.
                 cmd.Parameters.Add("@EngineModel", SqlDbType.VarChar, 100).Value = request.EngineModel;
                 cmd.Parameters.Add("@ServiceDescription", SqlDbType.VarChar, 1000).Value = request.ServiceDescription;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = request.CustomerID;
 
                 conn.Open();
                 object result = cmd.ExecuteScalar();
-                return Convert.ToInt32(result);
+
+                if (result == null || result == DBNull.Value)
+                {
+                    return 0;
+                }
+
+                int newRequestId = Convert.ToInt32(result);
+
+                // Fire the admin notification — best-effort, never blocks the insert.
+                TryNotifyAdminNewRequest(newRequestId, request.CustomerID);
+
+                return newRequestId;
+            }
+        }
+
+
+        /// <summary>
+        /// Best-effort: inserts an admin notification for a newly-submitted service request.
+        /// Failures are swallowed — the request itself is unaffected.
+        /// </summary>
+        private static void TryNotifyAdminNewRequest(int requestId, int customerId)
+        {
+            const string query = @"
+        SELECT c.customerFname + ' ' + c.customerLname AS CustomerName
+        FROM Customer c
+        WHERE c.customerID = @CustomerID";
+
+            try
+            {
+                string customerName = "a customer";
+
+                using (SqlConnection conn = DbHelper.GetConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
+
+                    conn.Open();
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        string name = Convert.ToString(result).Trim();
+                        if (!string.IsNullOrWhiteSpace(name))
+                        {
+                            customerName = name;
+                        }
+                    }
+                }
+
+                NotificationDataAccess.AddAdminNotification(
+                    "NEWREQUEST-" + requestId,
+                    "New service request from " + customerName +
+                    " (request #" + requestId + ").",
+                    "New Service Request");
+            }
+            catch
+            {
+                // Non-fatal.
             }
         }
 
