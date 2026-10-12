@@ -56,7 +56,7 @@
                     </p>
                     <div class="hero-buttons">
                         <a href="#services" class="primary-btn">Explore Our Services</a>
-                        <a href="Pages\Authentication\Login.aspx" class="secondary-btn">Client Portal Login</a> <!-- Will change it later to take the user to the login page-->
+                        <a href="Pages\Authentication\Login.aspx" class="secondary-btn">Client Portal Login</a> 
                     </div>
                 </div>
                 <div class="hero-features">
@@ -509,7 +509,7 @@
             </div>
             <div class="footer-bottom">
                 <div class="container">
-                    © 2026 Seagull Engine. All Rights Reserved.
+                    © 2026 Marine Core. All Rights Reserved.
                 </div>
             </div>
         </footer>
