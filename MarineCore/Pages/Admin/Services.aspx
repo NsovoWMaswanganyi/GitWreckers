@@ -59,9 +59,12 @@
                     
                     <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                         <article class="service_article">
-                    <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image" OnError="this.src='/Assets/Images/engine_picture.png'; this.onerror=null;" />
-                    </article>
-                    </asp:LinkButton>
+<asp:Image ID="imgEngine"
+    runat="server"
+    ImageUrl='<%# MarineCore.Models.ImageHelper.GetEngineImageUrl(Page, Eval("enginePictureFileName")) %>'
+    Width="100px"
+    AlternateText="Engine Image"
+OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" />                    </asp:LinkButton>
                 </section>
             </div>
             
@@ -76,9 +79,12 @@
                 <section>
                      <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
                      <article class="service_article">
-                    <asp:Image ID="imgEngine" runat="server" ImageUrl='<%# ResolveUrl("~/Handlers/ImageHandler.ashx?entity=engine&id=" + Eval("engineSerialNo")) %>' Width="100px" AlternateText="Engine Image" OnError="this.src='/Assets/Images/engine_picture.png'; this.onerror=null;" />
-
-                     </article>
+<asp:Image ID="imgEngine"
+    runat="server"
+    ImageUrl='<%# MarineCore.Models.ImageHelper.GetEngineImageUrl(Page, Eval("enginePictureFileName")) %>'
+    Width="100px"
+    AlternateText="Engine Image"
+    OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" />                     </article>
                      </asp:LinkButton>
                 </section>
                 
@@ -95,7 +101,7 @@
             
         </asp:ListView>
                 
-        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.pictureOfEngine, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
+        <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.enginePictureFileName, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
             <asp:SessionParameter Name="FilterStatus" SessionField="SelectedServiceStatus" Type="String" DefaultValue="" />

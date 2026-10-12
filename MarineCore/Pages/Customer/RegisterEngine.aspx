@@ -75,7 +75,7 @@
                     <div class="customer-form-field">
                         <label for="<%= enginePicture.ClientID %>">Engine image</label>
                         <asp:FileUpload ID="enginePicture" runat="server" CssClass="form-control" />
-                        <span class="customer-form-help">Optional. JPG/PNG photos work best.</span>
+                        <span class="customer-form-help">Optional. (PNG, JPG, JPEG, GIF, WEBP, BMP) photos work best.</span>
                     </div>
 
                     <div class="customer-form-field customer-form-field--full">

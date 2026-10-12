@@ -49,11 +49,15 @@
                     <article class="customer-hero-card h-100">
                         <div class="text-center mb-3">
                             <%-- Real picture, only rendered when the engine actually has one --%>
-                            <asp:Image ID="imgEngine" runat="server" CssClass="img-fluid rounded"
+                            <asp:Image ID="imgEngine"
+                                runat="server"
+                                CssClass="img-fluid rounded"
                                 style="max-height: 150px; object-fit: cover;"
                                 Visible='<%# Convert.ToBoolean(Eval("HasPicture")) %>'
-                                ImageUrl='<%# "~/Handlers/ImageHandler.ashx?entity=engine&id=" + Server.UrlEncode(Eval("EngineSerialNo").ToString()) %>'
-                                AlternateText='<%# Eval("ModelNo") %>' />
+                                ImageUrl='<%# MarineCore.Models.ImageHelper.GetEngineImageUrl(Page, Eval("enginePictureFileName")) %>'
+                                AlternateText='<%# Eval("ModelNo") %>' 
+                                OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" />
+
 
                             <%-- Fallback icon when no picture is stored for this engine --%>
                             <i class="bi bi-gear-wide-connected" style="font-size: 3rem; color: #5881A6;"

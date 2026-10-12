@@ -168,8 +168,8 @@
     <Content Include="Assets\CSS\StyleSheet_Open_Docket.css" />
     <Content Include="Assets\CSS\StyleSheet_Services.css" />
     <Content Include="Assets\Images\cargo-ship.png" />
-    <Content Include="Assets\Images\Engine-placeholder - Copy.png" />
     <Content Include="Assets\Images\Engine-placeholder.png" />
+    <Content Include="Assets\Images\Engines\engine_picture.png" />
     <Content Include="Assets\Images\Engine_Parts\Check_Valve.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Clutch_Dog.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Connecting_Rod_Kit.png" />
@@ -189,6 +189,7 @@
     <Content Include="Assets\Images\Engine_Parts\no-image.png" />
     <Content Include="Assets\Images\Engine_Parts\Nozzle.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Oil_seal.jpg" />
+    <Content Include="Assets\Images\Engine_Parts\Parts_Image_Placeholder.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Piston_Pin_Clips.jpg" />
     <Content Include="Assets\Images\Engine_Parts\piston_ringset.jpg" />
     <Content Include="Assets\Images\Engine_Parts\Reed_valve.jpg" />
@@ -197,13 +198,28 @@
     <Content Include="Assets\Images\engine_picture.png" />
     <Content Include="Assets\Images\file.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\back-icon.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\bw-330-outrage-sailfish.jpeg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\call-icon.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\customers.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine-placeholder.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Engine.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\groupPeople.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\helmet.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\hourglass.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\image_Capture_Service_Notes.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\magnifyingGlass.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\mechanics.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\mrMarai.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\oilCan.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\search.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\searchColor.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\shield.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\shieldWithBolt.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\spanner.png" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\Tropical Treasures_ Island Adventure Color Inspirations.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\wrench.png" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\yacht-post-825x510.jpg" />
+    <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\yamaha-f350-2024_8013.jpg" />
     <Content Include="Assets\Images\logn_img.png" />
     <Content Include="Assets\Images\Logo.png" />
     <Content Include="Assets\Images\out_door.png" />
@@ -4677,11 +4693,9 @@
     <Compile Include="Handlers\ExportInvoicePdf.ashx.cs">
       <DependentUpon>ExportInvoicePdf.ashx</DependentUpon>
     </Compile>
+    <Compile Include="Handlers\ImageHelper.cs" />
     <Compile Include="Handlers\InvoiceDownloadHandler.ashx.cs">
       <DependentUpon>InvoiceDownloadHandler.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="Handlers\ImageHandler.ashx.cs">
-      <DependentUpon>ImageHandler.ashx</DependentUpon>
     </Compile>
     <Compile Include="Home.aspx.cs">
       <DependentUpon>Home.aspx</DependentUpon>
@@ -5074,7 +5088,7 @@
     <Content Include="Content\node_modules\bootstrap-icons\README.md" />
     <Content Include="Content\package-lock.json" />
     <Content Include="Content\package.json" />
-    <Content Include="Assets\Images\Engine_Parts\Cylinder liner.webp" />
+    <Content Include="Assets\Images\Engine_Parts\Cylinder_liner.webp" />
     <Content Include="Assets\Images\Imgs_Used_In_UI_Designs\180.webp" />
     <Content Include="bin\MarineCore.dll.config" />
     <Content Include="bin\roslyn\csc.exe.config" />
@@ -5087,7 +5101,6 @@
     <Content Include="bin\roslyn\vbc.exe.config" />
     <Content Include="bin\roslyn\vbc.rsp" />
     <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
-    <Content Include="Handlers\ImageHandler.ashx" />
     <Content Include="Handlers\ExportInvoicePdf.ashx" />
     <None Include="packages.config" />
     <Content Include="Scripts\bootstrap.min.js.map" />

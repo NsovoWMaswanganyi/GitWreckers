@@ -5,6 +5,8 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Home</title>
+         <link rel="icon" type="image/png" href="/Assets/Images/Logo.png"/>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
     <link href="Assets/CSS/StyleSheet_HomePage_Theme.css" rel="stylesheet" type="text/css" />
@@ -32,7 +34,7 @@
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
-                <a href="Pages\Authentication\Login.aspx" class="login-btn">Client Login</a>
+                <a href="Pages\Authentication\Login.aspx" class="login-btn">Login</a>
             </div>
         </header>
 
@@ -56,7 +58,7 @@
                     </p>
                     <div class="hero-buttons">
                         <a href="#services" class="primary-btn">Explore Our Services</a>
-                        <a href="Pages\Authentication\Login.aspx" class="secondary-btn">Client Portal Login</a> 
+                        <a href="Pages\Authentication\Login.aspx" class="secondary-btn">Portal Login</a> <!-- Will change it later to take the user to the login page-->
                     </div>
                 </div>
                 <div class="hero-features">
@@ -104,7 +106,6 @@
             <div class="container mission-grid">
                 <div class="mission-content">
                     <div class="section-label">
-                        <span>01</span>
                         <div class="line"></div>
                         <p>OUR MISSION</p>
                     </div>
@@ -158,7 +159,7 @@
                 </div>
                 <div class="mission-image">
                     <div class="image-glow"></div>
-                    <img src="" alt="Workshop"/>
+                    <img src="/Assets/Images/Imgs_Used_In_UI_Designs/bw-330-outrage-sailfish.jpeg" alt="Workshop"/>
                     <div class="workshop-status">
                         <span class="status-dot"></span>
                         WORKSHOP OPERATIONAL
@@ -172,7 +173,6 @@
             <div class="container">
                 <div class="section-header">
                     <div class="section-label">
-                        <span>02</span>
                         <div class="line"></div>
                         <p>WHY CHOOSE US</p>
                     </div>
@@ -216,7 +216,6 @@
             <div class="container">
                 <div class="services-header">
                     <div class="section-label">
-                        <span>03</span>
                         <div class="line"></div>
                         <p>OUR SERVICES</p>
                     </div>
@@ -344,7 +343,7 @@
                     </p>
                     <div class="cta-buttons">
                         <a href="#contact" class="btn-primary">Book a Service Today</a>
-                        <a href="#" class="btn-secondary">Access Client Portal</a>
+                        <a href="Pages\Authentication\Login.aspx" class="btn-secondary">Access Portal</a>
                     </div>
                 </div>
             </div>
@@ -355,7 +354,6 @@
             <div class="container">
                 <div class="section-header">
                     <div class="section-label">
-                        <span>04</span>
                         <div class="line"></div>
                         <p>CLIENT REVIEWS</p>
                     </div>
@@ -424,7 +422,6 @@
         
         <div class="contact-header">
             <div class="section-label">
-                <span>05</span>
                 <div class="line"></div>
                 <p>CONTACT US</p>
             </div>
@@ -443,7 +440,7 @@
                     our marine engineers are ready to help.
                 </p>
                 <div class="contact-image">
-                    <img src="" alt="MarineCore Workshop" />
+                    <img src="/Assets/Images/Imgs_Used_In_UI_Designs/yamaha-f350-2024_8013.jpg" alt="MarineCore Workshop" />
                 </div>
             </div>
             
@@ -498,14 +495,7 @@
                         <li>Safety Inspections</li>
                     </ul>
                 </div>
-                <div>
-                    <h4>Follow Us</h4>
-                    <div class="social-links">
-                        <a href="#">Facebook</a>
-                        <a href="#">Instagram</a>
-                        <a href="#">LinkedIn</a>
-                    </div>
-                </div>
+               
             </div>
             <div class="footer-bottom">
                 <div class="container">

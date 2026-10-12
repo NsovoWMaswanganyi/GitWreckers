@@ -69,7 +69,7 @@
                         <div class="form-group">
                             <label class="form-label">Part Image</label>
                             <asp:FileUpload ID="fuPartImage" runat="server" CssClass="form-control-file" />
-                            <small class="text-muted">Upload a picture of the part (JPG, PNG, GIF)</small>
+                            <small class="text-muted">Upload a picture of the part (PNG, JPG, JPEG, GIF, WEBP, BMP)</small>
                             <br />
                             <asp:Image ID="imgPreview" runat="server" CssClass="mt-2" style="max-width: 100px; max-height: 100px; display: none;" />
                         </div>
@@ -89,7 +89,11 @@
                                 <div class='<%# GetPartItemCss(Eval("PartID")) %>'>
                                     <asp:LinkButton ID="lbtnPart" runat="server" CommandName="SelectPart" CommandArgument='<%# Eval("PartID") %>' style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
 
-                                        <asp:Image ID="imgPart" runat="server"  ImageUrl='<%# GetPartImageUrl(Eval("PartID")) %>'  CssClass="part-image"  AlternateText='<%# Eval("PartName") %>' />
+                                        <asp:Image ID="imgPart" runat="server"
+                                            ImageUrl='<%# GetPartImageUrl(Eval("partPictureFileName")) %>'
+                                            CssClass="part-image"
+                                            AlternateText='<%# Eval("PartName") %>' 
+                                            OnError="this.onerror=null; this.src='/Assets/Images/Engine_Parts/Parts_Image_Placeholder.jpg';" />
 
                                         <span class="part-name"><%# Eval("PartName") %></span>
                                     </asp:LinkButton>

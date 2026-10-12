@@ -4,18 +4,16 @@ using System.Data.SqlClient;
 
 namespace MarineCore.DataAccess
 {
-    /// <summary>
-    /// Small part-specific database helpers used by shared infrastructure such as
-    /// ImageHandler.ashx.
-    /// </summary>
+    
     public static class PartDataAccess
     {
-        public static byte[] GetPartPictureBytes(int partId)
+        
+        public static string GetPartPictureFileName(int partId)
         {
             const string query = @"
-                SELECT pictureOfPart
-                FROM Part
-                WHERE partID = @PartID";
+            SELECT partPictureFileName
+            FROM Part
+            WHERE partID = @PartID";
 
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -30,7 +28,7 @@ namespace MarineCore.DataAccess
                     return null;
                 }
 
-                return (byte[])result;
+                return result.ToString();
             }
         }
 

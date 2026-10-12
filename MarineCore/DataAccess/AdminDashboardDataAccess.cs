@@ -62,7 +62,7 @@ namespace MarineCore.DataAccess
         {
             return new AdminDashboardSummary
             {
-                TotalCustomers = ExecuteCount("SELECT COUNT(*) FROM Customer"),
+                TotalCustomers = ExecuteCount("SELECT COUNT(*) FROM Customer WHERE UserRole='Customer'"),
                 PendingServiceRequests = ExecuteCount(@"
                     SELECT COUNT(*)
                     FROM ServiceRequest

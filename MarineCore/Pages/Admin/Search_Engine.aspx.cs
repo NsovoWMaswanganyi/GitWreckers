@@ -65,46 +65,6 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-        /*private void LoadEngine(string registration)
-        {
-            Engine engine = EngineDataAccess.GetEngineByRegistration(registration);
-
-            pnlSearchResults.Visible = false;
-            pnlEngineDetails.Visible = true;
-
-            if (engine != null)
-            {
-                lblSerialNo.Text = engine.EngineSerialNo;
-                lblModelNo.Text = engine.ModelNo;
-                lblYear.Text = engine.YearOfManufacture.ToString();
-                lblHorsePower.Text = engine.Horsepower.ToString();
-                lblFuelType.Text = engine.FuelType;
-
-                if (engine.PictureOfEngine != null && engine.PictureOfEngine.Length > 0)
-                {
-                    string base64String =
-                        Convert.ToBase64String(engine.PictureOfEngine);
-
-                    pictureEngine.ImageUrl =
-                        "data:image/jpeg;base64," + base64String;
-                    pictureEngine.Visible = true;
-                    iconEngine.Visible = false;
-                }
-                else
-                {
-                    pictureEngine.Visible = false;
-                    iconEngine.Visible = true;
-                }
-                // A400 (View service status) takes the engine serial number as a query string parameter
-                lnkServiceHistory.NavigateUrl = "ServiceHistory.aspx?serialNo=" +
-                    Server.UrlEncode(engine.EngineSerialNo);
-
-            }
-            else
-            {
-                lblMessage.Text = "No engine was found.";
-            }
-        }*/
 
         private void LoadEngine(string registration)
         {
@@ -124,16 +84,12 @@ namespace MarineCore.Pages.Admin
                     engine.Horsepower.ToString();
                 lblFuelType.Text = engine.FuelType;
 
-                if (engine.PictureOfEngine != null &&
-                    engine.PictureOfEngine.Length > 0)
+                if (engine.HasPicture &&!string.IsNullOrWhiteSpace(engine.enginePictureFileName))
                 {
-                    string base64String =
-                        Convert.ToBase64String(
-                            engine.PictureOfEngine);
-
                     pictureEngine.ImageUrl =
-                        "data:image/jpeg;base64," +
-                        base64String;
+                        MarineCore.Models.ImageHelper.GetEngineImageUrl(
+                            this.Page,
+                            engine.enginePictureFileName);
 
                     pictureEngine.Visible = true;
                     iconEngine.Visible = false;

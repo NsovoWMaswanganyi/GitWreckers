@@ -68,8 +68,7 @@ namespace MarineCore.Pages.Customer
             imgLastServiced.Visible = service.HasPicture;
             if (service.HasPicture)
             {
-                imgLastServiced.ImageUrl = "~/Handlers/ImageHandler.ashx?entity=engine&id=" +
-                    Server.UrlEncode(service.EngineSerialNo);
+                imgLastServiced.ImageUrl = MarineCore.Models.ImageHelper.GetEngineImageUrl(this.Page,service.enginePictureFileName);
             }
         }
 

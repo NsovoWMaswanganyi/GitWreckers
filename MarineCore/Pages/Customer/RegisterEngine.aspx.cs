@@ -1,6 +1,7 @@
-using System;
 using MarineCore.DataAccess;
 using MarineCore.Models;
+using System;
+using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Customer
 {
@@ -42,6 +43,21 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
+            // ---- Save the uploaded image to disk (if any) ----
+            string pictureFileName = null;
+            string uploadError = null;
+
+            if (enginePicture.HasFile)
+            {
+                pictureFileName = TrySaveEngineImage(enginePicture, out uploadError);
+
+                if (uploadError != null)
+                {
+                    ShowMessage(uploadError, false);
+                    return;
+                }
+            }
+
             Engine engine = new Engine
             {
                 EngineSerialNo = serialNo,
@@ -51,7 +67,7 @@ namespace MarineCore.Pages.Customer
                 FuelType = ddlFuelType.SelectedValue,
                 Notes = txtNotes.Text.Trim(),
                 CustomerID = customerId,
-                PictureOfEngine = enginePicture.HasFile ? enginePicture.FileBytes : null
+                enginePictureFileName = pictureFileName
             };
 
             if (EngineDataAccess.AddEngine(engine))
@@ -93,6 +109,87 @@ namespace MarineCore.Pages.Customer
             txtHorsepower.Text = "";
             ddlFuelType.SelectedIndex = 0;
             txtNotes.Text = "";
+        }
+        private string TrySaveEngineImage(FileUpload upload, out string errorMessage)
+        {
+            errorMessage = null;
+
+            if (upload == null || !upload.HasFile)
+            {
+                return null;
+            }
+
+            string extension = System.IO.Path
+                .GetExtension(upload.FileName)
+                .ToLowerInvariant();
+
+            string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
+
+            if (Array.IndexOf(allowed, extension) < 0)
+            {
+                errorMessage = "Unsupported image format. Allowed: PNG, JPG, JPEG, GIF, WEBP, BMP.";
+                return null;
+            }
+
+            const int MaxBytes = 5 * 1024 * 1024;
+
+            if (upload.PostedFile.ContentLength > MaxBytes)
+            {
+                errorMessage = "Image is too large. Maximum size is 5 MB.";
+                return null;
+            }
+
+            byte[] bytes = upload.FileBytes;
+
+            string hash;
+
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] hashBytes = sha.ComputeHash(bytes);
+                hash = BitConverter.ToString(hashBytes)
+                    .Replace("-", "")
+                    .Substring(0, 16)
+                    .ToLowerInvariant();
+            }
+
+            string originalName = System.IO.Path
+                .GetFileNameWithoutExtension(upload.FileName);
+
+            string safeName = System.Text.RegularExpressions.Regex.Replace(
+                originalName,
+                @"[^A-Za-z0-9_\-]",
+                "_");
+
+            if (string.IsNullOrWhiteSpace(safeName))
+            {
+                safeName = "engine";
+            }
+
+            string finalFileName = safeName + "_" + hash + extension;
+
+            string folder = Server.MapPath("~/Assets/Images/Engines/");
+
+            try
+            {
+                if (!System.IO.Directory.Exists(folder))
+                {
+                    System.IO.Directory.CreateDirectory(folder);
+                }
+
+                string fullPath = System.IO.Path.Combine(folder, finalFileName);
+
+                if (!System.IO.File.Exists(fullPath))
+                {
+                    System.IO.File.WriteAllBytes(fullPath, bytes);
+                }
+
+                return finalFileName;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = "Could not save the image: " + ex.Message;
+                return null;
+            }
         }
     }
 }

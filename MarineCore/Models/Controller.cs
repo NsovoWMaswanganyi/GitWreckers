@@ -365,6 +365,661 @@ namespace MarineCore.Models
             return values;
 
         }
+        // SERVICE REQUESTS - Aziswa
+
+        public DataTable GetAllServiceRequests(string[] exceptionOccur)
+        {
+            string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest)
+                          SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                          FROM RankedRequests rr
+                          INNER JOIN Customer c ON rr.customerID = c.customerID
+                          INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                          ORDER BY rr.serviceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable SearchAllServiceRequests(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine
+                              ),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest
+                             )
+                               SELECT rr.serviceID AS RequestID, rr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, re.modelNo AS EngineModel, rr.serviceRequestStatus AS Status
+                               FROM RankedRequests rr
+                               INNER JOIN Customer c ON rr.customerID = c.customerID
+                               INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                               WHERE (CAST(rr.serviceID AS VARCHAR(20)) LIKE @searchTerm
+                                 OR rr.serviceDescription LIKE @searchTerm
+                                 OR c.customerFname LIKE @searchTerm
+                                 OR c.customerLname LIKE @searchTerm
+                                 OR re.modelNo LIKE @searchTerm
+                                 OR rr.serviceRequestStatus LIKE @searchTerm)
+                          ORDER BY rr.serviceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetServiceRequestDetails(string requestId, string[] exceptionOccur)
+        {
+            string sqlCommand = @"WITH RankedEngines AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY engineSerialNo) AS rn
+                              FROM Engine),
+                              RankedRequests AS (
+                              SELECT *, ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY serviceID) AS rn
+                              FROM ServiceRequest)
+
+                          SELECT rr.serviceID AS RequestID, c.customerFname + ' ' + c.customerLname AS Customer, c.emailAddress AS EmailAddress, c.cellphoneNo AS Phone, c.physicalAddress AS Address, re.modelNo AS EngineModel, re.engineSerialNo AS SerialNo, re.horsePower AS Horsepower, re.fuelType AS FuelType, re.yearOfManufacture AS Year, rr.serviceDescription AS Description, rr.serviceRequestStatus AS Status, rr.comment AS Comment
+                          FROM RankedRequests rr
+                          INNER JOIN Customer c ON rr.customerID = c.customerID
+                          INNER JOIN RankedEngines re ON c.customerID = re.customerID AND rr.rn = re.rn
+                          WHERE rr.serviceID = @requestId";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+
+
+        /*Review Service Request*/
+        public int AcceptServiceRequest(string requestId, string reason, string[] exceptionOccur)
+        {
+            string sqlCommand = @"DECLARE @engineSerialNo NVARCHAR(50);
+                          DECLARE @customerID INT;
+                          DECLARE @serviceDescription NVARCHAR(MAX);
+
+                          SELECT @engineSerialNo = e.engineSerialNo,
+                                 @customerID = sr.customerID,
+                                 @serviceDescription = sr.serviceDescription
+                          FROM ServiceRequest sr
+                          INNER JOIN Engine e ON sr.customerID = e.customerID
+                          WHERE sr.serviceID = @requestId;
+
+                          SET IDENTITY_INSERT Service ON;
+
+                          INSERT INTO Service (serviceID, dateReceived, reasonForService, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
+                          VALUES (@requestId, GETDATE(), @serviceDescription, DATEADD(day, 7, GETDATE()), 'Received', @engineSerialNo, GETDATE());
+
+                          SET IDENTITY_INSERT Service OFF;
+
+                          UPDATE ServiceRequest
+                          SET serviceRequestStatus = 'Accepted',
+                              comment = @reason
+                          WHERE serviceID = @requestId;
+
+                          SELECT @customerID;";
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+                    command.Parameters.AddWithValue("@reason", reason);
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    object customerIdResult = command.ExecuteScalar();
+                    connection.Close();
+
+                    if (customerIdResult == null || customerIdResult == DBNull.Value)
+                    {
+                        return -1;
+                    }
+
+                    MarineCore.DataAccess.NotificationDataAccess.AddNotification(
+                        requestId,
+                        "Your service request " + requestId + " has been ACCEPTED. Comment: " + reason,
+                        0m,
+                        Convert.ToInt32(customerIdResult),
+                        "Service Request - Accepted");
+
+                    return 1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return -2;
+            }
+        }
+
+
+        public int DeclineServiceRequest(string requestId, string reason, string[] exceptionOccur)
+        {
+            try
+            {
+                string sqlCommand = @"DECLARE @customerID INT;
+
+                              SELECT @customerID = customerID
+                              FROM ServiceRequest
+                              WHERE serviceID = @requestId;
+
+                              UPDATE ServiceRequest
+                              SET serviceRequestStatus = 'Declined',
+                                  comment = @reason
+                              WHERE serviceID = @requestId;
+
+                              SELECT @customerID;";
+
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@requestId", requestId);
+                    command.Parameters.AddWithValue("@reason", reason);
+
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    object customerIdResult = command.ExecuteScalar();
+                    connection.Close();
+
+                    if (customerIdResult == null || customerIdResult == DBNull.Value)
+                    {
+                        return -1;
+                    }
+
+                    MarineCore.DataAccess.NotificationDataAccess.AddNotification(
+                        requestId,
+                        "Your service request " + requestId + " has been DECLINED. Comment: " + reason,
+                        0m,
+                        Convert.ToInt32(customerIdResult),
+                        "Service Request - Declined");
+
+                    return 1;
+                }
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return -2;
+            }
+        }
+
+        /*Invoices */
+        public DataTable GetAllInvoices(string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          INNER JOIN Customer c ON i.customerID = c.customerID
+                          ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable SearchInvoices(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          INNER JOIN Customer c ON i.customerID = c.customerID
+                          WHERE (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm OR CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END = @searchTermExact)
+                          ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+                    command.Parameters.AddWithValue("@searchTermExact", searchTerm);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetInvoiceDetails(string invoiceID, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, i.invoiceDate AS InvoiceDate, i.subTotal AS Subtotal, i.VAT AS VAT, i.totalAmount AS Total, i.amount AS AmountPaid, (i.totalAmount - i.amount) AS Outstanding, c.customerFname + ' ' + c.customerLname AS Customer, c.emailAddress AS Email, c.cellphoneNo AS Phone, c.physicalAddress AS Address, s.serviceID AS ServiceID, e.modelNo AS EngineModel, sr.serviceDescription AS Description, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          INNER JOIN Customer c ON i.customerID = c.customerID
+                          LEFT JOIN Service s ON i.serviceID = s.serviceID
+                          LEFT JOIN Engine e ON s.engineSerialNo = e.engineSerialNo
+                          LEFT JOIN ServiceRequest sr ON s.serviceID = sr.serviceID
+                          WHERE i.invoiceID = @invoiceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetInvoiceServices(string invoiceID, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT sd.serviceTypePerformed AS ServiceType, sd.problemSolved AS ProblemSolved, sd.problemEncountered AS ProblemEncountered, sd.servicePrice AS ServicePrice
+                          FROM ServiceDocket sd
+                          INNER JOIN Service s ON sd.serviceID = s.serviceID
+                          INNER JOIN Invoice i ON s.serviceID = i.serviceID
+                          WHERE i.invoiceID = @invoiceID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@invoiceID", invoiceID);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        /*Outstanding Invoices*/
+
+        public DataTable GetOutstandingInvoices(string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          INNER JOIN Customer c ON i.customerID = c.customerID
+                          WHERE i.isPayed = 0
+                          ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable SearchOutstandingInvoices(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
+                          FROM Invoice i
+                          INNER JOIN Customer c ON i.customerID = c.customerID
+                          WHERE i.isPayed = 0
+                            AND (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm)
+                          ORDER BY i.invoiceDate DESC";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+
+        // PARTS
+
+        public DataTable GetAllPartsWithImages(string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        ORDER BY partName";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+
+                    connection.Close();
+                }
+
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public DataTable GetPartDetails(string partID, string[] exceptionOccur)
+        {
+            string sqlCommand = @"SELECT partID AS PartID, partName AS PartName, unitCost AS UnitCost, markupPercentage AS MarkupPercentage, quantityInHand AS QuantityInHand, partPictureFileName
+                          FROM Part
+                          WHERE partID = @partID";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@partID", partID);
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+                    connection.Close();
+                }
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
+
+        public int AddPart(
+    string partName,
+    string unitCost,
+    string markup,
+    string quantity,
+    string partPictureFileName,
+    string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
+        VALUES (@partName, @unitCost, @markup, @quantity, @partPictureFileName)";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@partName", partName);
+                command.Parameters.AddWithValue("@unitCost", unitCost);
+                command.Parameters.AddWithValue("@markup", markup);
+                command.Parameters.AddWithValue("@quantity", quantity);
+
+                command.Parameters.AddWithValue(
+                    "@partPictureFileName",
+                    string.IsNullOrWhiteSpace(partPictureFileName)
+                        ? (object)DBNull.Value
+                        : partPictureFileName);
+
+                try
+                {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    connection.Open();
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    return code == 1 ? 1 : -1;
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+                }
+            }
+        }
+
+        public int UpdatePart(string partID,string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        UPDATE Part
+        SET partName = @partName,
+            unitCost = @unitCost,
+            markupPercentage = @markup,
+            quantityInHand = @quantity";
+
+            bool hasNewImage = !string.IsNullOrWhiteSpace(partPictureFileName);
+
+            if (hasNewImage)
+            {
+                sqlCommand += ", partPictureFileName = @partPictureFileName";
+            }
+
+            sqlCommand += " WHERE partID = @partID";
+
+            using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+            {
+                command.Parameters.AddWithValue("@partID", partID);
+                command.Parameters.AddWithValue("@partName", partName);
+                command.Parameters.AddWithValue("@unitCost", unitCost);
+                command.Parameters.AddWithValue("@markup", markup);
+                command.Parameters.AddWithValue("@quantity", quantity);
+
+                if (hasNewImage)
+                {
+                    command.Parameters.AddWithValue("@partPictureFileName", partPictureFileName);
+                }
+
+                try
+                {
+                    if (connection.State == System.Data.ConnectionState.Open)
+                    {
+                        connection.Close();
+                    }
+
+                    if (connection.State == System.Data.ConnectionState.Closed)
+                    {
+                        connection.Open();
+                    }
+                    int code = command.ExecuteNonQuery();
+                    connection.Close();
+
+                    return code == 1 ? 1 : -1;
+                }
+                catch (SqlException ex)
+                {
+                    exceptionOccur[0] = ex.Message;
+                    return -2;
+                }
+            }
+        }
+
+        public DataTable SearchParts(string searchTerm, string[] exceptionOccur)
+        {
+            string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        WHERE partName LIKE @searchTerm
+           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+        ORDER BY partName";
+
+            DataTable dt = new DataTable();
+
+            try
+            {
+                using (SqlCommand command = new SqlCommand(sqlCommand, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    if (connection.State == System.Data.ConnectionState.Open) { connection.Close(); }
+                    if (connection.State == System.Data.ConnectionState.Closed) { connection.Open(); }
+
+                    SqlDataAdapter adapter = new SqlDataAdapter(command);
+                    adapter.Fill(dt);
+
+                    connection.Close();
+                }
+
+                return dt;
+            }
+            catch (SqlException ex)
+            {
+                exceptionOccur[0] = ex.Message;
+                return null;
+            }
+        }
 
     }
 }
