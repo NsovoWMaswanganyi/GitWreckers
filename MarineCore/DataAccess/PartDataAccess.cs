@@ -39,9 +39,13 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static DataTable GetAllPartsWithImages(string[] exceptionOccur)
         {
-            const string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
-                                        FROM Part
-                                        ORDER BY partName";
+            const string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        ORDER BY partName";
 
             DataTable dt = new DataTable();
 
@@ -195,11 +199,15 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static DataTable SearchParts(string searchTerm, string[] exceptionOccur)
         {
-            const string sqlCommand = @"SELECT partID AS PartID, partName AS PartName
-                                        FROM Part
-                                        WHERE partName LIKE @searchTerm
-                                           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
-                                        ORDER BY partName";
+            const string sqlCommand = @"
+        SELECT
+            partID              AS PartID,
+            partName            AS PartName,
+            partPictureFileName AS partPictureFileName
+        FROM Part
+        WHERE partName LIKE @searchTerm
+           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+        ORDER BY partName";
 
             DataTable dt = new DataTable();
 

@@ -22,7 +22,7 @@
         <h1>Messages</h1>
 
         <p>
-            Send private messages to other customers.
+            Send private messages to MarineCore and get support.
         </p>
 
     </div>

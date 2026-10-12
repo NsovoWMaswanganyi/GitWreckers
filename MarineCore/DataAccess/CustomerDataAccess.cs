@@ -155,8 +155,9 @@ namespace MarineCore.DataAccess
             {
                 string query = @"
                     SELECT customerID, customerFname, customerLname
-                    FROM Customer
-                    ORDER BY customerID";
+FROM Customer
+WHERE ISNULL(UserRole, '') <> 'Admin'
+ORDER BY customerID";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 
@@ -174,9 +175,10 @@ namespace MarineCore.DataAccess
             {
                 string query = @"
                     SELECT customerID, customerFname, customerLname
-                    FROM Customer
-                    WHERE customerFname LIKE @Search
-                       OR customerLname LIKE @Search";
+FROM Customer
+WHERE (customerFname LIKE @Search
+    OR customerLname LIKE @Search)
+  AND ISNULL(UserRole, '') <> 'Admin'";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@Search", "%" + searchText + "%");

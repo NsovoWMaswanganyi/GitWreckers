@@ -10,6 +10,7 @@ namespace MarineCore.Pages.Admin
 {
     public partial class Parts : System.Web.UI.Page
     {
+        private readonly Controller controller = new Controller();
         private string _selectedPartId
         {
             get { return (string)(ViewState["SelectedPartId"] ?? ""); }

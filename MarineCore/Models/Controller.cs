@@ -882,13 +882,7 @@ namespace MarineCore.Models
             }
         }
 
-        public int AddPart(
-    string partName,
-    string unitCost,
-    string markup,
-    string quantity,
-    string partPictureFileName,
-    string[] exceptionOccur)
+        public int AddPart(string partName,string unitCost, string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
             string sqlCommand = @"
         INSERT INTO Part (partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
