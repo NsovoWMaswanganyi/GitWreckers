@@ -158,7 +158,7 @@
                 </div>
                 <div class="mission-image">
                     <div class="image-glow"></div>
-                    <img src="/Assets/Images/Imgs_Used_In_UI_Designs/mechanics.png" alt="Workshop"/>
+                    <img src="" alt="Workshop"/>
                     <div class="workshop-status">
                         <span class="status-dot"></span>
                         WORKSHOP OPERATIONAL
@@ -443,7 +443,7 @@
                     our marine engineers are ready to help.
                 </p>
                 <div class="contact-image">
-                    <img src="/Assets/Images/Imgs_Used_In_UI_Designs/mrMarai.png" alt="MarineCore Workshop" />
+                    <img src="" alt="MarineCore Workshop" />
                 </div>
             </div>
             
