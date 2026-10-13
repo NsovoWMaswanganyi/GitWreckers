@@ -6,9 +6,8 @@ namespace MarineCore.Models
     ///
     /// ServiceRequest table:
     ///   serviceID          (PK, identity)
-    ///   engineModel        varchar - just the model name as text, NOT a foreign key to
-    ///                      Engine.engineSerialNo. Confirmed with the team this is
-    ///                      intentional for now.
+    ///   engineModel        model name for display
+    ///   engineSerialNo     (FK -> Engine)
     ///   serviceDescription
     ///   customerID         (FK -> Customer)
     /// </summary>
@@ -16,6 +15,7 @@ namespace MarineCore.Models
     {
         public int ServiceID { get; set; }
         public string EngineModel { get; set; }
+        public string EngineSerialNo { get; set; }
         public string ServiceDescription { get; set; }
         public int CustomerID { get; set; }
 

@@ -74,8 +74,7 @@ namespace MarineCore.Pages.Customer
             int customerId = GetCurrentCustomerId();
             string selectedSerialNo = ddlEngine.SelectedValue;
 
-            // The dropdown only stores the serial number as its value; look the engine
-            // back up to get its model name, since that's what ServiceRequest stores.
+            // Look up the selected engine and verify ownership before saving its link.
             Engine engine = EngineDataAccess.GetEngineBySerial(selectedSerialNo);
             if (engine == null || engine.CustomerID != customerId)
             {
@@ -87,6 +86,7 @@ namespace MarineCore.Pages.Customer
             var request = new ServiceRequest
             {
                 EngineModel = engine.ModelNo,
+                EngineSerialNo = engine.EngineSerialNo,
                 ServiceDescription = txtDescription.Text.Trim(),
                 CustomerID = customerId
             };

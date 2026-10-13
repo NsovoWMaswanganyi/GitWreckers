@@ -5,7 +5,7 @@ ADD enginePictureFileName NVARCHAR(255) NULL;
 ALTER TABLE Part
 ADD partPictureFileName NVARCHAR(255) NULL;
 
-
+GO
 
 UPDATE Engine SET enginePictureFileName= 'engine_picture.png';
 
@@ -35,7 +35,7 @@ UPDATE Part SET partPictureFileName ='Reed_valve.jpg' WHERE partID=200022;
 UPDATE Part SET partPictureFileName ='Skeg.jpeg' WHERE partID=200023;
 UPDATE Part SET partPictureFileName ='Solenoid.jpg' WHERE partID=200024;
 
-
+GO
 
 ALTER TABLE Engine
 DROP COLUMN pictureOfEngine;
