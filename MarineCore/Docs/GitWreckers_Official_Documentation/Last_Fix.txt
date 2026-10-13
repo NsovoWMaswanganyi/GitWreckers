@@ -19,3 +19,7 @@ Notification reads the last pushed workxcompleted summary not the entire work co
 
 
 Admin notifications from admin side: invoice paid, parts are low in quantity, engine collected, forum has 50 messages (admin must go pause it or close it, or delete it), a service request has been sent (This can just be the number of the requests generated), a reminder on working on an engine that has been received (status) for more than 3 days (but to test if it works we're just going to do 5 min). 
+
+
+
+A forgot password button that must use the email notification.

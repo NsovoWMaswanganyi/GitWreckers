@@ -18,7 +18,7 @@ body:has(.admin-shell) {
 
 .admin-shell { min-height: 100vh; }
 .admin-header { position: sticky; top: 0; display: flex; align-items: center; gap: 22px; height: 76px; padding: 0 32px; background: rgba(16, 42, 67, .97); border: 0; box-shadow: 0 5px 22px rgba(16, 42, 67, .18); z-index: 20; }
-.admin-brand, .admin-actions, .admin-actions a, .admin-actions button { display: flex; align-items: center; }
+.admin-brand, .admin-actions, .admin-actions a, .admin-actions button { display: flex; align-items: center; text-decoration: none;}
 .admin-brand { gap: 10px; color: #fff; text-decoration: none; flex-shrink: 0; }
 .admin-brand-mark { width: 43px; height: 43px; margin: 0; object-fit: contain; }
 .admin-brand-copy { display: grid; line-height: 1.1; }
@@ -1040,4 +1040,20 @@ body:has(.admin-shell) {
     line-height: 14px;
     text-align: center;
     border-radius: 7px;
+}
+/* Modern standard */
+::placeholder {
+    font-style: italic;
+    opacity: 1; /* Ensures consistent color across browsers */
+}
+
+/* For older browsers (Safari, Chrome, Firefox, IE) */
+::-webkit-input-placeholder {
+    font-style: italic;
+}
+:-ms-input-placeholder {
+    font-style: italic;
+}
+::-moz-placeholder {
+    font-style: italic;
 }

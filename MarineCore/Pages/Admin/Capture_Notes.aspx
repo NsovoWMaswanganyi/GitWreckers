@@ -93,7 +93,7 @@
                         <asp:TextBox ID="txtObservations"
                             runat="server"
                             TextMode="MultiLine"
-                            Rows="10"
+                            Rows="7"
                             Columns="40"
                             CssClass="all_textareas"
                             placeholder="The engine was rusty a little bit and it'll need maintenance soon.">
@@ -110,7 +110,7 @@
                         <asp:TextBox ID="txtGuidelines"
                             runat="server"
                             TextMode="MultiLine"
-                            Rows="10"
+                            Rows="7"
                             Columns="40"
                             CssClass="all_textareas"
                             placeholder="Oil the Reed Valve after every 6 months and make sure to let the engine start for 5 minutes before using it in the sea.">
@@ -127,7 +127,7 @@
                         <asp:TextBox ID="txtWorkPerformed"
                             runat="server"
                             TextMode="MultiLine"
-                            Rows="10"
+                            Rows="7"
                             Columns="40"
                             CssClass="all_textareas"
                             placeholder="Upgraded the engine Skeg...">

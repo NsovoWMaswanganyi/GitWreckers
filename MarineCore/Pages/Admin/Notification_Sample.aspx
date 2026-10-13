@@ -41,7 +41,7 @@
 
                 </td>
                 <td>
-                    <asp:TextBox ID="txtWorkSummary" runat="server" TextMode="MultiLine" Rows="10" Columns="50" ReadOnly="True" CssClass="all_input_textbox"></asp:TextBox>
+                    <asp:TextBox ID="txtWorkSummary" runat="server" TextMode="MultiLine" Rows="7" Columns="50" ReadOnly="True" CssClass="all_input_textbox"></asp:TextBox>
 
                 </td>
             </tr>

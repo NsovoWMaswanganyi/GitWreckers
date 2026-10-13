@@ -42,24 +42,6 @@ namespace MarineCore.Pages.Authentication
         protected global::System.Web.UI.WebControls.Menu loginSignUpNavBar;
 
         /// <summary>
-        /// login control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button login;
-
-        /// <summary>
-        /// signUp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button signUp;
-
-        /// <summary>
         /// lblUsername control.
         /// </summary>
         /// <remarks>

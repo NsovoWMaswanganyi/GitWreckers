@@ -970,3 +970,20 @@ body:has(.customer-shell) {
         width: 100%;
     }
 }
+
+/* Modern standard */
+::placeholder {
+    font-style: italic;
+    opacity: 1; /* Ensures consistent color across browsers */
+}
+
+/* For older browsers (Safari, Chrome, Firefox, IE) */
+::-webkit-input-placeholder {
+    font-style: italic;
+}
+:-ms-input-placeholder {
+    font-style: italic;
+}
+::-moz-placeholder {
+    font-style: italic;
+}

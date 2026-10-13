@@ -39,6 +39,8 @@ namespace MarineCore.MasterPages
 
             NotificationDataAccess.EnsureFinalizedInvoiceNotificationsForCustomer(customerId);
             notificationDot.Visible = NotificationDataAccess.GetUnreadNotificationCount(customerId) > 0;
+            notificationDot.InnerText = ""+NotificationDataAccess.GetUnreadNotificationCount(customerId);
         }
+
     }
 }

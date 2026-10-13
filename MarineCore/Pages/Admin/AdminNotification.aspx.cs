@@ -111,41 +111,40 @@ namespace MarineCore.Pages.Admin
 
 
         private void EnsureAgingServiceNotifications()
+{
+    // Services in 'Received' status for 3+ days trigger an aging notification.
+    const int AgingThresholdDays = 3;
+
+    const string query = @"
+        SELECT serviceID, engineSerialNo
+        FROM Service
+        WHERE LTRIM(RTRIM(serviceStatus)) = 'Received'
+          AND DATEDIFF(DAY, dateReceived, GETDATE()) >= @Threshold";
+
+    using (var conn = DbHelper.GetConnection())
+    using (var cmd = new SqlCommand(query, conn))
+    {
+        cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int).Value = AgingThresholdDays;
+
+        conn.Open();
+
+        using (var reader = cmd.ExecuteReader())
         {
-            // Change to DATEDIFF(DAY, ...) > 3 for production; 5 minutes for testing.
-            const int AgingThresholdMinutes = 5;
-
-            const string query = @"
-                SELECT serviceID, engineSerialNo
-                FROM Service
-                WHERE LTRIM(RTRIM(serviceStatus)) = 'Received'
-                  AND DATEDIFF(MINUTE, dateReceived, GETDATE()) >= @Threshold";
-
-            using (var conn = DbHelper.GetConnection())
-            using (var cmd = new SqlCommand(query, conn))
+            while (reader.Read())
             {
-                cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int)
-                    .Value = AgingThresholdMinutes;
+                int serviceId = Convert.ToInt32(reader["serviceID"]);
+                string engineSerial = Convert.ToString(reader["engineSerialNo"]);
 
-                conn.Open();
-
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        int serviceId = Convert.ToInt32(reader["serviceID"]);
-                        string engineSerial = Convert.ToString(reader["engineSerialNo"]);
-
-                        NotificationDataAccess.AddAdminNotification(
-                            "AGING-SRV-" + serviceId,
-                            "Service SRV-" + serviceId + " (" + engineSerial +
-                            ") has been in 'Received' for over " +
-                            AgingThresholdMinutes + " minutes.",
-                            "Service Aging");
-                    }
-                }
+                NotificationDataAccess.AddAdminNotification(
+                    "AGING-SRV-" + serviceId,
+                    "Service SRV-" + serviceId + " (" + engineSerial +
+                    ") has been in 'Received' for over " +
+                    AgingThresholdDays + " days.",
+                    "Service Aging");
             }
         }
+    }
+}
 
 
         private void EnsureUnreviewedRequestNotifications()
@@ -270,7 +269,7 @@ namespace MarineCore.Pages.Admin
             }
 
             if (jobNumber.StartsWith("NEWREQUEST-", StringComparison.OrdinalIgnoreCase))
-                return ResolveUrl("~/Pages/Admin/Service_Requests.aspx");
+                return ResolveUrl("~/Pages/Admin/ServiceRequests.aspx");
 
             if (jobNumber.StartsWith("AGING-SRV-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/Services.aspx");
@@ -281,10 +280,6 @@ namespace MarineCore.Pages.Admin
             return null;
         }
 
-
-        // =========================================================
-        // RENDERING HELPERS
-        // =========================================================
 
         protected string GetNotificationRowClass(bool isRead)
         {

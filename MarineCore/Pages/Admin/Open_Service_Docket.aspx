@@ -34,18 +34,9 @@
 
                 <div class="similar_background_div">
 
-                    <!-- Service ID stays OUTSIDE the workflow panel -->
-                    <asp:Label ID="lblServiceID"
-                        runat="server"
-                        Text="Service ID: ">
-                    </asp:Label>
+                    <asp:Label ID="lblServiceID" runat="server" Text="Service ID: "> </asp:Label>
                     <br />
-
-                    <asp:TextBox ID="txtServiceID"
-                        runat="server"
-                        ReadOnly="True"
-                        CssClass="all_input_textbox w-100">
-                    </asp:TextBox>
+                    <asp:TextBox ID="txtServiceID" runat="server" ReadOnly="True" CssClass="all_input_textbox w-100"> </asp:TextBox>
                     <br />
 
                     <!-- Everything editable goes inside the panel -->
@@ -55,52 +46,20 @@
 
                             <section class="col-md-5">
 
-                                <asp:Label ID="lblDateFinished"
-                                    runat="server"
-                                    Text="Date Finished:">
-                                </asp:Label>
+                                <asp:Label ID="lblDateFinished" runat="server" Text="Date Finished:"></asp:Label>
                                 <br />
 
-                                <asp:TextBox ID="txtDateFinished"
-                                    runat="server"
-                                    TextMode="Date"
-                                    CssClass="all_input_textbox w-100">
-                                </asp:TextBox>
+                                <asp:TextBox ID="txtDateFinished" runat="server" TextMode="Date" CssClass="all_input_textbox w-100"> </asp:TextBox>
                                 <br />
 
                             </section>
 
-                            <!--<section class="col-md-7 d-flex align-items-center justify-content-center">
-
-                                <div class="text-center text-muted p-4">
-
-                                    <div class="fs-1 mb-2">
-                                        ⚓
-                                    </div>
-
-                                    <p class="mb-0">
-                                        Complete the service docket details.
-                                    </p>
-
-                                </div>
-
-                            </section>!-->
 
                         </div>
 
-                        <!-- Service type -->
-                        <asp:Label ID="lblServiceTypePerformed"
-                            runat="server"
-                            Text="Service type:">
-                        </asp:Label>
+                        <asp:Label ID="lblServiceTypePerformed" runat="server" Text="Service type:"> </asp:Label>
                         <br />
-
-                        <asp:DropDownList ID="DropDownListService"
-                            runat="server"
-                            AutoPostBack="true"
-                            OnSelectedIndexChanged="DropDownListService_SelectedIndexChanged"
-                            CssClass="form-select form-select-md w-100">
-
+                        <asp:DropDownList ID="DropDownListService" runat="server" AutoPostBack="true" OnSelectedIndexChanged="DropDownListService_SelectedIndexChanged" CssClass="form-select form-select-md w-100">
                             <asp:ListItem>Routine Maintenance</asp:ListItem>
                             <asp:ListItem>Inspection</asp:ListItem>
                             <asp:ListItem>Repair</asp:ListItem>
@@ -110,25 +69,13 @@
                         </asp:DropDownList>
                         <br />
 
-                        <asp:Label ID="lblOtherService"
-                            runat="server"
-                            Text="Specify the type of service:"
-                            Visible="False">
-                        </asp:Label>
+                        <asp:Label ID="lblOtherService" runat="server" Text="Specify the type of service:" Visible="False"> </asp:Label>
                         <br />
 
-                        <asp:TextBox ID="txtOtherService"
-                            runat="server"
-                            CssClass="all_input_textbox w-100"
-                            Visible="False">
-                        </asp:TextBox>
+                        <asp:TextBox ID="txtOtherService" runat="server" CssClass="all_input_textbox w-100" Visible="False"> </asp:TextBox>
                         <br />
 
-                        <!-- Price -->
-                        <asp:Label ID="lblServicePrice"
-                            runat="server"
-                            Text="Service Price:">
-                        </asp:Label>
+                        <asp:Label ID="lblServicePrice" runat="server" Text="Service Price:"> </asp:Label>
                         <br />
 
                         <asp:TextBox ID="txtServicePrice"
@@ -163,13 +110,12 @@
                         <asp:TextBox ID="txtAddProblems"
                             runat="server"
                             TextMode="MultiLine"
-                            Rows="10"
+                            Rows="7"
                             CssClass="all_input_textbox w-100"
                             placeholder="The engine has some stones inside it causing it to make unusual noises.">
                         </asp:TextBox>
                         <br />
 
-                        <!-- Submit -->
                         <div class="similar_background_div_buttons">
 
                             <asp:Button ID="btnOpenDocket"
@@ -183,7 +129,6 @@
 
                     </asp:Panel>
 
-                    <!-- Popup overlay stays OUTSIDE the panel -->
                     <div id="popupOverlay" class="overlay" style="display: none;">
 
                         <div class="popup-box">

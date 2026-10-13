@@ -18,6 +18,7 @@
     <link href="~/Content/node_modules/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>  
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/AdminMaster.css"/>
+    <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CustomerMaster.css"/>
 </head>
 
 
@@ -88,8 +89,8 @@
     </span>
 
 </a>                       
-                        <button type="button" class="admin-profile"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="Admin"></asp:Label></span></button>
-                        <a class="admin-logout" href="<%= ResolveUrl("~/Home.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
+                        <a id="lnkProfile" runat="server" class="admin-profile"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="My Account"></asp:Label></span></a>
+                        <a class="admin-logout" href="<%= ResolveUrl("~/Pages/Authentication/Logout.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
                     </div>
                 </header>
 
@@ -121,7 +122,6 @@
 </div>
 
     </form>
-<script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
 </body>
 </html>

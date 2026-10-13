@@ -336,34 +336,83 @@ namespace MarineCore.Models
         public string[] NotificationDetails(string serviceID)
         {
             string[] values = new string[4];
-            string sqlCommand = "SELECT ServiceNote.workPerformed, Invoice.jobNumberReference, Invoice.totalAmount, Invoice.customerID FROM ServiceNote INNER JOIN Service ON ServiceNote.serviceID=Service.serviceID INNER JOIN Invoice ON Service.serviceID=Invoice.serviceID WHERE Service.serviceID=@serviceID";
+
+            const string sqlCommand = @"
+        SELECT
+            ServiceNote.workPerformed,
+            Invoice.jobNumberReference,
+            Invoice.totalAmount,
+            Invoice.customerID
+        FROM ServiceNote
+        INNER JOIN Service ON ServiceNote.serviceID = Service.serviceID
+        INNER JOIN Invoice ON Service.serviceID = Invoice.serviceID
+        WHERE Service.serviceID = @serviceID
+        ORDER BY ServiceNote.noteCode";  
 
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
+
                 if (connection.State == System.Data.ConnectionState.Closed)
                 {
                     connection.Open();
                 }
+
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
+                    var workPerformedParts = new System.Collections.Generic.List<string>();
+                    bool firstRow = true;
+
                     while (reader.Read())
                     {
-                        values[0] = reader["jobNumberReference"].ToString();
-                        values[1] = Convert.ToString(reader["totalAmount"]);
-                        values[2] = reader["workPerformed"].ToString();
-                        values[3] = reader["customerID"].ToString();
+                        if (firstRow)
+                        {
+                            // These columns come from Invoice — same value on every row.
+                            // Grab them once.
+                            values[0] = reader["jobNumberReference"] == DBNull.Value
+                                ? ""
+                                : reader["jobNumberReference"].ToString();
 
+                            values[1] = reader["totalAmount"] == DBNull.Value
+                                ? "0"
+                                : Convert.ToString(reader["totalAmount"]);
+
+                            values[3] = reader["customerID"] == DBNull.Value
+                                ? ""
+                                : reader["customerID"].ToString();
+
+                            firstRow = false;
+                        }
+
+                        // Accumulate all workPerformed values
+                        string part = reader["workPerformed"] == DBNull.Value
+                            ? ""
+                            : reader["workPerformed"].ToString().Trim();
+
+                        if (!string.IsNullOrEmpty(part))
+                        {
+                            workPerformedParts.Add(part);
+                        }
+                    }
+
+                    // Join them into one combined summary
+                    values[2] = string.Join(" | ", workPerformedParts);
+
+                    // cap it to fit the notification summary column
+                    const int maxLength = 255;
+                    if (values[2].Length > maxLength)
+                    {
+                        values[2] = values[2].Substring(0, maxLength - 3) + "...";
                     }
                 }
+
                 if (connection.State == System.Data.ConnectionState.Open)
                 {
                     connection.Close();
                 }
-
             }
-            return values;
 
+            return values;
         }
         // SERVICE REQUESTS - Aziswa
 

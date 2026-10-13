@@ -17,6 +17,7 @@
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/Stylesheet.css"/>
     <link href="Assets/CSS/StyleSheet_HomePage.css" rel="stylesheet" type="text/css"  />
     <link href="~/Assets/CSS/CustomerMaster.css" rel="stylesheet" type="text/css" />
+    <link href="~/Assets/CSS/AdminMaster.css" rel="stylesheet" type="text/css" />
     <link rel="Stylesheet" type="text/css" href="/Assets/CSS/CommunityMessages.css" />
     
 </head>
@@ -41,7 +42,7 @@
 
                 <div class="customer-actions">
                     <a class="header-action header-action--invoice" href="<%= ResolveUrl("~/Pages/Customer/MakePayment.aspx") %>"><i class="bi bi-receipt"></i><span>Invoices</span></a>
-                    <a id="lnkNotifications" runat="server" class="icon-action notification-action" aria-label="Notifications"><i class="bi bi-bell"></i><span id="notificationDot" runat="server" class="notification-dot" visible="false"></span></a>
+                    <a id="lnkNotifications" runat="server" class="icon-action notification-action" aria-label="Notifications"><i class="bi bi-bell"></i><span id="notificationDot" runat="server" class="admin-icon-badge" visible="false"></span></a>
                     <a id="lnkProfile" runat="server" class="profile-action"><i class="bi bi-person-circle"></i><span><asp:Label ID="Label1" runat="server" Text="My account"></asp:Label></span></a>
                     <a class="logout-btn" href="<%= ResolveUrl("~/Pages/Authentication/Logout.aspx") %>"><i class="bi bi-box-arrow-right"></i><span>Logout</span></a>
                 </div>
@@ -73,7 +74,6 @@
 </div>
 
     </form>
-    <script type="text/javascript" src="<%= ResolveUrl("~/Scripts/JavaScript_Services.js") %>"></script>
     <script src="<%= ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
 
 </body>
