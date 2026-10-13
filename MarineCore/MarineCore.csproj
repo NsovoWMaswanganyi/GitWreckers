@@ -3,8 +3,13 @@
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <ItemGroup>
     <Content Include="Pages\Admin\AddCustomer.aspx" />
-    <Compile Include="Pages\Admin\AddCustomer.aspx.cs"><DependentUpon>AddCustomer.aspx</DependentUpon></Compile>
-    <Compile Include="Pages\Admin\AddCustomer.aspx.designer.cs"><DependentUpon>AddCustomer.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Admin\AddCustomer.aspx.cs">
+      <DependentUpon>AddCustomer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Admin\AddCustomer.aspx.designer.cs">
+      <DependentUpon>AddCustomer.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
