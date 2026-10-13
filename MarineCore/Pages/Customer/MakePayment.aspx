@@ -104,7 +104,6 @@
                             <asp:RadioButtonList ID="rblMethod" runat="server" RepeatDirection="Horizontal" CssClass="mb-1">
                                 <asp:ListItem Text="EFT" Value="EFT" />
                                 <asp:ListItem Text="Card" Value="Card" />
-                                <asp:ListItem Text="Cash" Value="Cash" />
                             </asp:RadioButtonList>
                             <asp:RequiredFieldValidator ID="rfvMethod" runat="server" ControlToValidate="rblMethod"
                                 CssClass="text-danger d-block" ErrorMessage="Please choose a payment method." Display="Dynamic" />

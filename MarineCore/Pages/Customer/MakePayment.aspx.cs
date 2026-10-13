@@ -128,6 +128,12 @@ namespace MarineCore.Pages.Customer
             }
 
             string method = rblMethod.SelectedValue;
+            if (method != "Card" && method != "EFT")
+            {
+                lblFormError.Text = "Please select Card or EFT.";
+                lblFormError.Visible = true;
+                return;
+            }
 
             if (method == "Card" && MissingCardDetails())
             {

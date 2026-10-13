@@ -13,7 +13,7 @@
                 <i class="bi bi-search animated-icon"></i>
             </button>
         </div>
-        <asp:HyperLink ID="hlAddCustomer" runat="server" NavigateUrl="~/Pages/Authentication/Signup.aspx" CssClass="add-customer-action" ToolTip="Add customer" Text="Add customer">
+        <asp:HyperLink ID="hlAddCustomer" runat="server" NavigateUrl="~/Pages/Admin/AddCustomer.aspx" CssClass="add-customer-action" ToolTip="Add customer" Text="Add customer">
         </asp:HyperLink>
     </div>
 </asp:Content>
