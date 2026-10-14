@@ -60,7 +60,7 @@ namespace MarineCore.Pages.Admin
             else
             {
                 lblMessage.ForeColor = System.Drawing.Color.Red;
-                lblMessage.Text = "Unable to register engine.";
+                lblMessage.Text = "Sorry, we couldn't register your engine. Check your serial number, your engine is already registered to the system.";
             }
         }
         protected void btnSubmit_Click(object sender, EventArgs e)

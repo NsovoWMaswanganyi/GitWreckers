@@ -27,6 +27,7 @@
     <div class="page-message">
         <p>Review customer information and update safe contact details.</p>
     </div>
+        <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" />
     <table class="marine-table no-th-border no-td-border w-100">
         <tr>
             <td>Customer ID</td>
@@ -58,7 +59,7 @@
         <asp:Button ID="btnUpdate" runat="server" Text="Update customer" OnClick="btnUpdate_Click" CssClass="functioning_button_purple"/>
     </div>
     <br />
-    <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" />
+    
     </div>
     </div>
     </div>

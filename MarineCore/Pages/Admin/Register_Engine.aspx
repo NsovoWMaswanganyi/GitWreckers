@@ -17,6 +17,7 @@
         </section>
 
         <section class="admin-form-card">
+            <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" ForeColor="Green"></asp:Label>
             <p class="admin-required-note"><span class="admin-required-asterisk">*</span> Required fields</p>
 
             <div class="admin-form-grid">
@@ -66,7 +67,7 @@
                 <asp:Button ID="btnRegiter" runat="server" Text="Register engine" CssClass="functioning_button_purple" OnClick="btnRegister_Click" />
             </div>
 
-            <asp:Label ID="lblMessage" runat="server" CssClass="admin-message" ForeColor="Green"></asp:Label>
+            
         </section>
     </div>
 
