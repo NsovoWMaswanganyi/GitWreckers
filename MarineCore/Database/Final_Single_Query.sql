@@ -251,115 +251,6 @@ ALTER COLUMN markupPercentage DECIMAL(10,2);
 GO
 
 ---  ======================== 003
-
-
-
-
-INSERT INTO Customer (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress) VALUES
-('Liam', 'Johnson', 'liamjohnson@gmail.com', '+27 82 345 6789', '45 Ocean View Drive, Summerstrand, Port Elizabeth, South Africa'),
-('Sophia', 'Miller', 'sophiamiller@yahoo.com', '+27 83 987 6543', '12 Greenfields Avenue, Rondebosch, Cape Town, South Africa'),
-('Noah', 'Smith', 'noah2smith@gmail.com', '+27 81 234 5670', '89 Maple Street, Hatfield, Pretoria, South Africa'),
-('Emma', 'Brown', 'emmabrown@yahoo.com', '+27 84 765 4321', '77 Rosebank Road, Sandton, Johannesburg, South Africa'),
-('Ethan', 'Williams', 'ethan1williams@gmail.com', '+27 82 111 2233', '21 Blue Lagoon Street, Durban North, Durban, South Africa'),
-('Ava', 'Taylor', 'avataylor@gmail.com', '+27 83 555 6677', '10 Olive Grove, Stellenbosch, Western Cape, South Africa');
-GO
-
-
-INSERT INTO Engine VALUES
-('0T123456', 'MDL-A1', 2018, 150, 'Petrol', 'Compact engine, reliable for small cars', 1,'engine_picture.png'),
-('6G4-X-1005452', 'MDL-B2', 2020, 220, 'Diesel', 'High torque, suitable for trucks', 2,'engine_picture.png'),
-('1A234567', 'MDL-C3', 2019, 180, 'Hybrid', 'Fuel efficient, eco-friendly design', 3,'engine_picture.png'),
-('0F765432', 'MDL-D4', 2021, 300, 'Petrol', 'Performance engine for sports cars', 4,'engine_picture.png'),
-('6H5-Y-2006789', 'MDL-E5', 2017, 120, 'Diesel', 'Durable engine, used in utility vehicles', 5,'engine_picture.png'),
-('0R987654', 'MDL-F6', 2022, 200, 'Electric', 'Zero emissions, advanced battery system', 3,'engine_picture.png');
-GO
-
-INSERT INTO Service VALUES
-('2026-05-01', 'Routine Maintenance', 'Annual check-up and oil change', '2026-05-05', 'Completed', '0T123456'),
-('2026-05-03', 'Repair', 'Fuel pump malfunction', '2026-05-10', 'Awaiting Parts', '6G4-X-1005452'),
-('2026-05-07', 'Inspection', 'Customer reported unusual noise', '2026-05-09', 'In Progress', '1A234567'), -- 1003
-('2026-05-10', 'Upgrade', 'Performance tuning requested', '2026-05-15', 'Received', '0F765432'),
-('2026-05-12', 'Repair', 'Overheating issue', '2026-05-18', 'In Progress', '6H5-Y-2006789'),
-('2026-05-15', 'Routine Maintenance', 'Battery system diagnostics', '2026-05-20', 'Collected', '0R987654'); -- 1005
-GO
-
-INSERT INTO ServiceDocket VALUES
-('Oil leakage detected during inspection', 1000, '2026-05-01', 'Yes', '2026-05-03', 2),
-('Fuel pump failure causing engine stall', 1001, '2026-05-03', 'No', NULL, 0),
-('Unusual knocking noise in cylinder', 1002, '2026-05-07', 'Yes', '2026-05-08', 1),
-('Performance tuning adjustments required', 1003, '2026-05-10', 'Yes', NULL, 0),
-('Overheating due to coolant system blockage', 1004, '2026-05-12', 'Yes', '2026-05-15', 3),
-('Battery diagnostics revealed faulty cells', 1005, '2026-05-15', 'Yes', '2026-05-17', 2);
-GO
-
-INSERT INTO ServiceNote VALUES
-('Follow manufacturer’s maintenance schedule', 'Oil levels low, filter dirty', '2026-05-01', 'Oil and filter replaced', 1000),
-('Check fuel system thoroughly', 'Fuel pump not delivering pressure', '2026-05-03', 'Fuel pump removed and tested', 1001),
-('Inspect cylinder and piston assembly', 'Knocking noise traced to worn piston ring', '2026-05-07', 'Replaced piston rings', 1002),
-('Performance tuning per customer request', 'Engine response slightly delayed', '2026-05-10', 'Adjusted timing and upgraded spark plugs', 1003),
-('Coolant system inspection required', 'Radiator partially blocked', '2026-05-12', 'Flushed coolant system and replaced hoses', 1004),
-('Battery diagnostics per service plan', 'Two cells showing reduced capacity', '2026-05-15', 'Replaced faulty battery cells', 1005);
-GO
-
-INSERT INTO ServiceRequest VALUES
-('MDL-A1', 'Routine maintenance including oil and filter replacement', 1),
-('MDL-B2', 'Fuel pump repair and system diagnostics', 2),
-('MDL-C3', 'Cylinder inspection and piston ring replacement', 3),
-('MDL-D4', 'Performance tuning and spark plug upgrade', 4),
-('MDL-E5', 'Coolant system flush and hose replacement', 5),
-('MDL-F6', 'Battery diagnostics and cell replacement', 3);
-GO
-
-INSERT INTO Users (Username, UserPassword) VALUES 
-('liamjohnson@gmail.com', 'P@ssw0rd123!'),
-('sophiamiller@yahoo.com', 'Qwerty!456'),
-('noah2smith@gmail.com', 'SecurePass789#'),
-('emmabrown@yahoo.com', 'Brownie$2024'),
-('ethan1williams@gmail.com', 'Durban@321'),
-('avataylor@yahoo.com', 'WineLover!88');
-GO
-
-INSERT INTO Part VALUES
-('Check Valve', 395.00, 150.00, 100, 'Check_Valve.jpg'),
-('Clutch Dog', 1390.00, 540.00, 100, 'Clutch_Dog.jpg'),
-('Connecting Rod Bearing', 390.00, 160.00, 100, 'con_rod_bearing.jpg'),
-('Connecting Rod Kit', 1590.00, 610.00, 100, 'Connecting_Rod_Kit.png'),
-('Crank Shaft', 7500.00, 2700.00, 100, 'Crank_Shaft.jpg'),
-('Cylinder Head Gasket', 563.42, 223.42, 100, 'Cyl_Head_Gasket.png'),
-('Cylinder Liner', 1050.00, 430.00, 100, 'Cylinder_liner.webp'),
-('Cylinder', 10500.00, 3700.00, 100, 'Cylider.jpg'),
-('Engine Camshaft', 0.00, 0.00, 100, 'Engine_Camshaft.png'),
-('Fuel Filter', 295.00, 120.00, 100, 'Fuel_Filter.jpg'),
-('Fuel Pump Assembly', 1350.00, 520.00, 100, 'Fuel_Pump_Assy.jpg'),
-('Gasket Kit', 1850.00, 700.00, 100, 'Gasket_Kit.jpg'),
-('Gear Set', 4950.00, 1850.00, 100, 'Gear.jpg'),
-('Ignition Coil', 555.00, 210.00, 100, 'Ignition_Coil.jpg'),
-('Impeller', 200.00, 90.00, 100, 'Impeller.jpg'),
-('Inner Cover, Exhaust', 1480.00, 530.00, 100, 'Inner_Cover_Exhaust.jpg'),
-('Needle Bearing', 180.00, 85.00, 0, 'Needle_Bearing.jpg'),
-('Nozzle', 145.00, 70.00, 100, 'Nozzle.jpg'),
-('Oil Seal', 195.00, 105.00, 100, 'Oil_seal.jpg'),
-('Piston Pin Clips', 35.00, 25.00, 100, 'Piston_Pin_Clips.jpg'),
-('Piston Ring Set', 450.00, 185.00, 100, 'piston_ringset.jpg'),
-('Reed Valve', 320.00, 130.00, 100, 'Reed_valve.jpg'),
-('Skeg', 950.00, 400.00, 100, 'Skeg.jpeg'),
-('Solenoid', 540.00, 220.00, 100, 'Solenoid.jpg');
-GO
-
--- INSERT INTO Part VALUES ('Battery',2400.00, 2800.00,10,);
--- GO
-
-
-INSERT INTO PartUsed VALUES 
-(100,200019,1), (100, 200012, 1), (100, 200005,1), (102, 200003,1), (102, 200004, 1), (102, 200020,1), (102, 200021,1) , (103, 200016,1),
-(104, 200006, 1), (104, 200015,1);
-GO
-
-
-
----  ======================== 004
-
-
 -- =========================
 -- Adding a dateLastUpdated column in the Service table in order to keep track of when the update of a service status last occured
 -- =========================
@@ -378,57 +269,12 @@ ALTER TABLE ServiceDocket
 Add servicePrice DECIMAL(10,2), serviceTypePerformed VARCHAR(50);;
 GO
 
-INSERT INTO Invoice VALUES
-('MarineCore Auto Workshop',      'MCW-2026-001', '2026-07-01', 5000.00, 1, 750.00, 5750.00, 1, 1000, 'Cash', 5750.00),
-('MarineCore Auto Workshop', 'MCW-2026-005', '2026-07-10', 2700.00, 0,  405.00, 3105.00, 5, 1004, NULL, 0.00),
-('MarineCore Auto Workshop',      'MCW-2026-006', '2026-07-12', 5000.00, 1, 750.00, 5750.00, 3, 1005, 'Debit Card',  5750.00);
-GO
-
--- =========================
--- Rename problemSolvable column
--- =========================
-EXEC sp_rename 'ServiceDocket.problemSolvable', 'problemSolved', 'COLUMN';
-GO
-
-UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', problemSolved='Oil leak repaired'  WHERE docketID=100;
-UPDATE ServiceDocket SET serviceTypePerformed='Repair', problemSolved='Fuel pump replaced' WHERE docketID=101;
-UPDATE ServiceDocket SET serviceTypePerformed='Inspection', problemSolved='Resolved cylinder knocking' WHERE docketID=102;
-UPDATE ServiceDocket SET serviceTypePerformed='Upgrade', problemSolved='Performance tuning completed' WHERE docketID=103;
-UPDATE ServiceDocket SET serviceTypePerformed='Repair', problemSolved='Cleared coolant system blockage' WHERE docketID=104;
-UPDATE ServiceDocket SET serviceTypePerformed='Routine Maintenance', problemSolved='Replaced faulty battery' WHERE docketID=105;
-GO
-
--- ==========================
--- Populating prices in the service table
--- ===========================
-
-UPDATE ServiceDocket SET servicePrice = 5000.00 WHERE serviceTypePerformed = 'Routine Maintenance';
-UPDATE ServiceDocket SET servicePrice = 1500.00 WHERE serviceTypePerformed = 'Repair';
-UPDATE ServiceDocket SET servicePrice = 2000.00 WHERE serviceTypePerformed = 'Inspection';
-UPDATE ServiceDocket SET servicePrice = 3500.00 WHERE serviceTypePerformed = 'Upgrade'; 
-UPDATE ServiceDocket SET servicePrice = 1200.00 WHERE serviceTypePerformed = 'Overhaul';
-GO
-
-
-
 -- =======================
 -- remove the typeOfService in the Service table
 -- =========================
 ALTER TABLE Service
 DROP COLUMN typeOfService;
 GO
-
--- ====================
--- Some additional info
--- ====================
-
-INSERT INTO ServiceDocket VALUES ('There were no additional problems except the ones stated.',1004,'2026-07-27','Overhauling','2026-07-31','96','1200.00','Overhaul');
-INSERT INTO ServiceDocket VALUES ('There were no additional problems except the ones stated.',1004,'2026-07-28','Repaired','2026-07-29','24','1234.00','Repair');
-GO
-
-
---- ===================006
-
 
 ALTER TABLE ServiceRequest
 ADD serviceRequestStatus VARCHAR(50) DEFAULT 'Pending';
@@ -437,56 +283,6 @@ GO
 ALTER TABLE ServiceRequest
 ADD comment VARCHAR(500);
 GO
-
-/*Setting service requests that are already in the service table to "Accepted"*/
-UPDATE ServiceRequest
-SET serviceRequestStatus = 'Accepted'
-WHERE serviceID IN (SELECT serviceID FROM Service);
-GO
-
-
----  ======================== 007
-
-
-
-/* Four new customers that will have unaccepted requests*/
-INSERT INTO Customer (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress)
-VALUES 
-('John', 'Doe', 'john.doe@email.com', '+27 82 111 1111', '123 Main Street, Cape Town'),
-('Jane', 'Smith', 'jane.smith@email.com', '+27 83 222 2222', '456 Oak Avenue, Durban'),
-('Bob', 'Johnson', 'bob.johnson@email.com', '+27 84 333 3333', '789 Pine Road, Johannesburg'),
-('Alice', 'Williams', 'alice.williams@email.com', '+27 85 444 4444', '321 Beach Drive, Port Elizabeth');
-GO
-
-/*Service requests for the new customers*/
-INSERT INTO ServiceRequest (engineModel, serviceDescription, customerID, serviceRequestStatus, comment)
-VALUES
-('MDL-A1', 'Engine overheating on startup', 7, 'Pending', NULL),
-('MDL-B2', 'Fuel injector not firing', 8, 'Pending', NULL),
-('MDL-C3', 'Strange knocking noise', 9, 'Pending', NULL),
-('MDL-D4', 'Loss of power at high RPM', 10, 'Pending', NULL);
-GO
-
-UPDATE ServiceRequest
-SET comment = 'Approved by Mr Marais'
-WHERE serviceRequestStatus = 'Accepted' AND comment IS NULL;
-GO
-
-
----  ======================== 008
-
-
-
-INSERT INTO Engine (engineSerialNo, modelNo, yearOfManufacture, horsePower, fuelType, notes, customerID, enginePictureFileName)
-VALUES
-('7X8Y9Z-001', 'MDL-A1', 2018, 150, 'Petrol', 'Reliable 4-stroke petrol engine, ideal for leisure and light commercial use', 7, 'engine_picture.png'),
-('8A1B2C-002', 'MDL-B2', 2020, 220, 'Diesel', 'Heavy-duty diesel engine with excellent torque for marine applications', 8, 'engine_picture.png'),
-('9D3E4F-003', 'MDL-C3', 2019, 180, 'Hybrid', 'Advanced hybrid powertrain offering fuel efficiency and reduced emissions', 9, 'engine_picture.png'),
-('0G5H6I-004', 'MDL-D4', 2021, 300, 'Petrol', 'High-performance petrol engine designed for speed and reliability', 10, 'engine_picture.png');
-GO
-
-
----  ======================== 009
 
 
 -- =========================
@@ -516,7 +312,6 @@ END
 GO
 
 
----  ======================== 010
 
 SET NOCOUNT ON;
 GO
@@ -680,43 +475,8 @@ BEGIN
 END;
 
 
----  ======================== 013
-
---  DELETE INVOICES FOR INCOMPLETE SERVICES
-
-DELETE i
-FROM Invoice i
-INNER JOIN Service s ON i.serviceID = s.serviceID
-WHERE s.serviceStatus NOT IN ('Completed', 'Collected');
-GO
-
--- SET PASSWORDS FOR CUSTOMERS WITH NULL PASSWORDS
-
-UPDATE Customer SET password = 'AvaTaylor@123' WHERE customerID = 6 AND password IS NULL;
-UPDATE Customer SET password = 'JohnDoe@123' WHERE customerID = 7 AND password IS NULL;
-UPDATE Customer SET password = 'JaneSmith@123' WHERE customerID = 8 AND password IS NULL;
-UPDATE Customer SET password = 'BobJohnson@123' WHERE customerID = 9 AND password IS NULL;
-UPDATE Customer SET password = 'AliceW@123' WHERE customerID = 10 AND password IS NULL;
-GO
-
-
----  ======================== 014
-
-
-INSERT INTO Customer VALUES ('Naas','Marais','adminGitWreckers@gmail.com','072 123 4567','WEST. 2009  CAPE TOWN, SOUTH AFRICA', 'GitWreckers',1,0,NULL);
-
-
 ALTER TABLE dbo.Customer
 ADD UserRole NVARCHAR(50) NOT NULL CONSTRAINT DF_Customer_Role DEFAULT 'Customer'; 
-
----  ======================== 015
-EXEC sp_executesql N'
-    UPDATE dbo.Customer
-SET UserRole = ''Admin''
-WHERE EmailAddress = ''adminGitWreckers@gmail.com''; 
-';
-GO
-
 
 
 ---  ======================== 016
@@ -876,400 +636,379 @@ ALTER TABLE CommunityAnnouncement DROP COLUMN UpdatedAt;
 ALTER TABLE CommunityForumMember
 ADD TermsAccepted BIT NOT NULL DEFAULT 0;
 
----  ======================== 019
-EXEC sp_executesql N'
-    UPDATE CommunityForumMember
-    SET TermsAccepted = 1;
-';
-GO
-
-
----  ======================== 020
-
 ALTER TABLE ServiceRequest
 ADD engineSerialNo VARCHAR(50) NULL;
 GO
-
-UPDATE sr
-SET sr.engineSerialNo = e.engineSerialNo
-FROM ServiceRequest sr
-INNER JOIN Engine e ON e.customerID = sr.customerID
-WHERE sr.engineSerialNo IS NULL;
-GO
-
 ALTER TABLE ServiceRequest
 ADD CONSTRAINT FK_ServiceRequest_Engine
 FOREIGN KEY (engineSerialNo) REFERENCES Engine(engineSerialNo);
 GO
 
-
-
----  ======================== 021 _ NEW ONES
-
-UPDATE Part
-SET markupPercentage = ROUND(unitCost * (CASE
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 <  7.5 THEN 0.05
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 12.5 THEN 0.10
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 17.5 THEN 0.15
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 22.5 THEN 0.20
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 27.5 THEN 0.25
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 32.5 THEN 0.30
-    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 52.5 THEN 0.50
-    ELSE 0.55
-END), 2)
-WHERE unitCost > 0 AND markupPercentage IS NOT NULL;
+-- =========================
+-- Rename problemSolvable column
+-- =========================
+EXEC sp_rename 'ServiceDocket.problemSolvable', 'problemSolved', 'COLUMN';
 GO
 
-INSERT INTO CommunityForum(ForumName, Description, Status, CreatedBy, CreatedAt)
+SET IDENTITY_INSERT Customer ON;
+
+INSERT INTO Customer
+    (customerID, customerFname, customerLname, emailAddress, cellphoneNo,
+     physicalAddress, password, portalAccess, isInactive,
+     dateFlaggedInactive, UserRole)
 VALUES
-(
-    'Boat Engine Troubleshooting',
-    'A forum for boat owners to ask questions and get help diagnosing engine problems such as hard starting, overheating, and unusual noises.',
-    'active',
-    11,
-    '2026-10-01 09:00:00'
-),
-(
-    'Outboard Engine Maintenance',
-    'Discuss routine outboard engine maintenance, including oil changes, spark plug replacement, fuel filter cleaning, and impeller inspections.',
-    'active',
-    11,
-    '2026-10-02 10:30:00'
-),
-(
-    'Inboard Engine Repairs',
-    'Share advice and ask questions about repairing inboard boat engines, including cooling systems, belts, exhaust systems, and engine components.',
-    'paused',
-    11,
-    '2026-10-03 11:00:00'
-),
-(
-    'Boat Engine Overheating Issues',
-    'A dedicated space for discussing boat engine overheating, restricted water flow, faulty thermostats, damaged impellers, and cooling system repairs.',
-    'paused',
-    11,
-    '2026-10-04 08:45:00'
-),
-(
-    'Fuel System Problems and Solutions',
-    'Discuss fuel-related engine issues, including clogged fuel filters, contaminated petrol or diesel, injector problems, and fuel pump failures.',
-    'closed',
-    11,
-    '2026-10-05 13:15:00'
-),
-(
-    'Engine Oil and Lubrication Advice',
-    'Ask questions about choosing the correct engine oil, checking oil levels, identifying oil leaks, and maintaining proper engine lubrication.',
-    'closed',
-    11,
-    '2026-10-06 09:20:00'
-),
-(
-    'Workshop Closure Announcement: October Weekend',
-    'NOTICE: The boat engine workshop will be closed on Saturday 24 October and Sunday 25 October 2026 because the owner will be away. Normal business hours will resume on Monday 26 October 2026.',
-    'paused',
-    11,
-    '2026-10-07 14:00:00'
-),
-(
-    'Engine Starting and Battery Problems',
-    'A forum for troubleshooting engines that will not start, weak batteries, faulty starter motors, electrical connections, and ignition system faults.',
-    'deleted',
-    11,
-    '2026-10-08 10:00:00'
-),
-(
-    'Boat Engine Servicing Bookings',
-    'Customers can ask questions about booking engine services, service intervals, estimated repair costs, and preparing their boats for scheduled maintenance.',
-    'active',
-    11,
-    '2026-10-09 12:30:00'
-),
-(
-    'Winter Preparation and Engine Storage',
-    'Discuss how to prepare boat engines for extended storage, including fuel stabilisation, corrosion prevention, cooling system protection, and battery maintenance.',
-    'active',
-    11,
-    '2026-10-10 15:45:00'
-);
+(1,  'Naas',     'Marais',        'adminGitWreckers@gmail.com',   '072 123 4567',   'WEST. 2009 CAPE TOWN, SOUTH AFRICA',                                    'GitWreckers',    1, 0, NULL, 'Admin'),
+(2,  'Liam',     'Johnson',       'liamjohnson@gmail.com',        '+27 82 345 6789','45 Ocean View Drive, Summerstrand, Port Elizabeth, South Africa',       'P@ssw0rd123!',   1, 0, NULL, 'Customer'),
+(3,  'Sophia',   'Miller',        'sophiamiller@yahoo.com',       '+27 83 987 6543','12 Greenfields Avenue, Rondebosch, Cape Town, South Africa',           'Qwerty!456',     1, 0, NULL, 'Customer'),
+(4,  'Noah',     'Smith',         'noah2smith@gmail.com',         '+27 81 234 5670','89 Maple Street, Hatfield, Pretoria, South Africa',                    'SecurePass789#', 1, 0, NULL, 'Customer'),
+(5,  'Emma',     'Brown',         'emmabrown@yahoo.com',          '+27 84 765 4321','77 Rosebank Road, Sandton, Johannesburg, South Africa',                'Brownie$2024',   1, 0, NULL, 'Customer'),
+(6,  'Ethan',    'Williams',      'ethan1williams@gmail.com',     '+27 82 111 2233','21 Blue Lagoon Street, Durban North, Durban, South Africa',            'Durban@321',     1, 0, NULL, 'Customer'),
+(7,  'Ava',      'Taylor',        'avataylor@gmail.com',          '+27 83 555 6677','10 Olive Grove, Stellenbosch, Western Cape, South Africa',             'AvaTaylor@123',  1, 0, NULL, 'Customer'),
+(8,  'John',     'Doe',           'john.doe@email.com',           '+27 82 111 1111','123 Main Street, Cape Town, South Africa',                             'JohnDoe@123',    1, 0, NULL, 'Customer'),
+(9,  'Jane',     'Smith',         'jane.smith@email.com',         '+27 83 222 2222','456 Oak Avenue, Durban, South Africa',                                 'JaneSmith@123',  1, 0, NULL, 'Customer'),
+(10, 'Bob',      'Johnson',       'bob.johnson@email.com',        '+27 84 333 3333','789 Pine Road, Johannesburg, South Africa',                            'BobJohnson@123', 1, 0, NULL, 'Customer'),
+(11, 'Alice',    'Williams',      'alice.williams@email.com',     '+27 85 444 4444','321 Beach Drive, Port Elizabeth, South Africa',                        'AliceW@123',     1, 0, NULL, 'Customer'),
+(12, 'Thandiwe', 'Naidoo',        'thandiwe.naidoo@gmail.com',    '+27 82 447 8891','18 Umhlanga Rocks Drive, Umhlanga, Durban, South Africa',              'Thandi#2026',    1, 0, NULL, 'Customer'),
+(13, 'Sipho',    'van der Merwe', 'sipho.vdmerwe@outlook.com',    '+27 83 512 3344','7 Vineyard Close, Newlands, Cape Town, South Africa',                  'Sipho@Secure9',  1, 0, NULL, 'Customer'),
+(14, 'Lerato',   'Pillay',        'lerato.pillay@yahoo.com',      '+27 84 668 7702','42 Lynnwood Road, Menlyn, Pretoria, South Africa',                     'Lerato!2026',    1, 0, NULL, 'Customer'),
+(15, 'Bongani',  'Botha',         'bongani.botha@webmail.co.za',  '+27 81 339 2210','63 Bosmansdam Road, Milnerton, Cape Town, South Africa',               'Bongani$2026',   1, 0, NULL, 'Customer'),
+(16, 'Zanele',   'Adams',         'zanele.adams@gmail.com',       '+27 82 774 5566','25 Florida Road, Morningside, Durban, South Africa',                   'Zanele@Adams7',  1, 0, NULL, 'Customer'),
+(17, 'Kagiso',   'Pretorius',     'kagiso.pretorius@outlook.com', '+27 83 901 4422','5 Nelson Mandela Drive, Bloemfontein, Free State, South Africa',       'Kagiso#2026',    1, 0, NULL, 'Customer'),
+(18, 'Nomvula',  'Fourie',        'nomvula.fourie@gmail.com',     '+27 84 218 6633','9 Richefond Circle, Ridgeside, Umhlanga, KwaZulu-Natal, South Africa', 'Nomvula!88',     1, 0, NULL, 'Customer'),
+(19, 'Tshepo',   'Daniels',       'tshepo.daniels@yahoo.com',     '+27 81 556 7788','112 Govan Mbeki Avenue, Port Elizabeth, Eastern Cape, South Africa',   'Tshepo@D2026',   1, 0, NULL, 'Customer'),
+(20, 'Ayanda',   'Chetty',        'ayanda.chetty@gmail.com',      '+27 82 330 1199','34 Peter Place, Bryanston, Johannesburg, South Africa',                'Ayanda#2026',    1, 0, NULL, 'Customer');
+
+SET IDENTITY_INSERT Customer OFF;
+GO
+
+
+INSERT INTO Engine
+    (engineSerialNo, modelNo, yearOfManufacture, horsePower, fuelType, notes, customerID, enginePictureFileName)
+VALUES
+('0T123456',      'MDL-A1', 2018, 150, 'Petrol',   'Compact engine, reliable for small cars',             2, 'engine_picture.png'),
+('6G4-X-1005452', 'MDL-B2', 2020, 220, 'Diesel',   'High torque, suitable for trucks',                    3, 'honda.webp'),
+('1A234567',      'MDL-C3', 2019, 180, 'Hybrid',   'Fuel efficient, eco-friendly design',                 4, 'engine_picture.png'),
+('0F765432',      'MDL-D4', 2021, 300, 'Petrol',   'Performance engine for sports cars',                  5, 'main_d.jpg'),
+('6H5-Y-2006789', 'MDL-E5', 2017, 120, 'Diesel',   'Durable engine, used in utility vehicles',            6, 'engine_picture.png'),
+('0R987654',      'MDL-F6', 2022, 200, 'Electric', 'Zero emissions, advanced battery system',             4, 'Mercury-Boat.webp'),
+('7X8Y9Z-001',    'MDL-A1', 2018, 150, 'Petrol',   'Reliable 4-stroke, ideal for leisure and light use',  7, 'engine_picture.png'),
+('8A1B2C-002',    'MDL-B2', 2020, 220, 'Diesel',   'Heavy-duty diesel, excellent torque for marine use',  8, 'yamaha.jpg'),
+('9D3E4F-003',    'MDL-C3', 2019, 180, 'Hybrid',   'Advanced hybrid powertrain, low emissions',           9, 'engine_picture.png'),
+('0G5H6I-004',    'MDL-D4', 2021, 300, 'Petrol',   'High-performance petrol engine for speed and power', 10, NULL);
+GO
+
+
+SET IDENTITY_INSERT ServiceRequest ON;
+
+INSERT INTO ServiceRequest
+    (serviceID, engineModel, serviceDescription, customerID, serviceRequestStatus, comment, engineSerialNo)
+VALUES
+(1000, 'MDL-A1', 'Annual routine maintenance and oil change.',                            2,  'Accepted', 'Approved by Mr Marais', '0T123456'),
+(1001, 'MDL-B2', 'Fuel pump repair and system diagnostics.',                              3,  'Accepted', 'Approved by Mr Marais', '6G4-X-1005452'),
+(1002, 'MDL-C3', 'Cylinder head inspection for knocking noise.',                          4,  'Accepted', 'Approved by Mr Marais', '1A234567'),
+(1003, 'MDL-D4', 'Performance tuning and ignition system upgrade.',                       5,  'Accepted', 'Approved by Mr Marais', '0F765432'),
+(1004, 'MDL-E5', 'Cooling system flush and hose replacement.',                            6,  'Accepted', 'Approved by Mr Marais', '6H5-Y-2006789'),
+(1005, 'MDL-F6', 'Battery diagnostics and cell replacement.',                             4,  'Accepted', 'Approved by Mr Marais', '0R987654'),
+(1006, 'MDL-A1', 'Gearbox vibration at cruise. Requires inspection.',                     2,  'Accepted', 'Approved by Mr Marais', '0T123456'),
+(1007, 'MDL-B2', 'Overheating after 30 minutes of use. Cooling system check.',            3,  'Accepted', 'Approved by Mr Marais', '6G4-X-1005452'),
+(1008, 'MDL-C3', 'Pre-trip full inspection before long voyage.',                          4,  'Accepted', 'Approved by Mr Marais', '1A234567'),
+(1009, 'MDL-D4', 'Extended storage preparation and winterisation.',                       5,  'Accepted', 'Approved by Mr Marais', '0F765432'),
+(1010, 'MDL-A1', 'Engine stalls at idle after warming up. Diagnostic inspection needed.', 7,  'Accepted', 'Approved by Mr Marais', '7X8Y9Z-001'),
+(1011, 'MDL-D4', 'Storage preparation before extended winter lay-up.',                   10,  'Accepted', 'Approved by Mr Marais', '0G5H6I-004'),
+(1012, 'MDL-C3', 'Unusual rattle at low RPM. Internal inspection required.',              9,  'Pending',  NULL,                    '9D3E4F-003'),
+(1013, 'MDL-D4', 'Fuel consumption higher than normal. Injector and filter check.',       5,  'Pending',  NULL,                    '0F765432'),
+(1014, 'MDL-E5', 'Engine refuses to start after long storage. Ignition diagnostics.',     6,  'Pending',  NULL,                    '6H5-Y-2006789');
+
+SET IDENTITY_INSERT ServiceRequest OFF;
+GO
+
+
+SET IDENTITY_INSERT Service ON;
+
+INSERT INTO Service
+    (serviceID, dateReceived, reasonForService, estimatedCompletionDate, serviceStatus, engineSerialNo, dateLastUpdated)
+VALUES
+(1000, '2026-05-01', 'Annual check-up and oil change',                             '2026-05-05', 'Completed',      '0T123456',      '2026-05-05 16:00:00'),
+(1001, '2026-05-03', 'Fuel pump malfunction',                                      '2026-05-10', 'Completed',      '6G4-X-1005452', '2026-05-10 14:30:00'),
+(1002, '2026-05-07', 'Customer reported unusual knocking noise',                   '2026-05-09', 'Completed',      '1A234567',      '2026-05-09 11:00:00'),
+(1003, '2026-05-10', 'Performance tuning requested',                               '2026-05-15', 'Completed',      '0F765432',      '2026-05-15 17:00:00'),
+(1004, '2026-05-12', 'Overheating issue',                                          '2026-05-18', 'Completed',      '6H5-Y-2006789', '2026-05-18 12:00:00'),
+(1005, '2026-05-15', 'Battery system diagnostics',                                 '2026-05-20', 'Completed',      '0R987654',      '2026-05-20 09:00:00'),
+(1006, '2026-10-01', 'Annual routine maintenance and oil change',                  '2026-10-05', 'Completed',      '0T123456',      '2026-10-05 14:30:00'),
+(1007, '2026-10-02', 'Fuel pump replacement and system diagnostics',                '2026-10-08', 'Completed',      '6G4-X-1005452', '2026-10-08 10:00:00'),
+(1008, '2026-10-03', 'Cylinder head inspection for knocking noise',                '2026-10-10', 'In Progress',    '1A234567',      '2026-10-09 09:15:00'),
+(1009, '2026-10-04', 'Performance tuning and ignition system upgrade',             '2026-10-12', 'Completed',      '0F765432',      '2026-10-12 16:45:00'),
+(1010, '2026-10-08', 'Gearbox inspection for vibration at cruise',                 '2026-10-15', 'Awaiting Parts', '7X8Y9Z-001',    '2026-10-10 08:30:00'),
+(1011, '2026-10-12', 'Extended storage preparation and winterisation',             '2026-10-20', 'Received',       '0G5H6I-004',    '2026-10-12 10:00:00');
+
+SET IDENTITY_INSERT Service OFF;
+GO
+
+
+SET IDENTITY_INSERT ServiceDocket ON;
+
+INSERT INTO ServiceDocket
+    (docketID, problemEncountered, serviceID, startedDate, problemSolved, endDate,
+     totalTime, servicePrice, serviceTypePerformed)
+VALUES
+(100, 'Oil leakage detected during inspection',                        1000, '2026-05-01', 'Oil leak repaired',                                    '2026-05-03', 24, 5000.00, 'Routine Maintenance'),
+(101, 'Fuel pump failure causing engine stall',                        1001, '2026-05-03', 'Fuel pump replaced',                                   '2026-05-10', 36, 1500.00, 'Repair'),
+(102, 'Unusual knocking noise in cylinder',                            1002, '2026-05-07', 'Resolved cylinder knocking',                           '2026-05-08', 18, 2000.00, 'Inspection'),
+(103, 'Performance tuning adjustments required',                       1003, '2026-05-10', 'Performance tuning completed',                         '2026-05-15', 30, 3500.00, 'Upgrade'),
+(104, 'Overheating due to coolant system blockage',                    1004, '2026-05-12', 'Cleared coolant system blockage',                      '2026-05-15', 26, 1500.00, 'Repair'),
+(105, 'Battery diagnostics revealed faulty cells',                     1005, '2026-05-15', 'Replaced faulty battery',                              '2026-05-17', 20, 5000.00, 'Routine Maintenance'),
+(106, 'Routine maintenance requested; no specific fault reported.',    1006, '2026-10-01', 'Service completed; oil and filter replaced.',          '2026-10-05', 24, 5000.00, 'Routine Maintenance'),
+(107, 'Fuel pump failing to deliver consistent pressure.',             1007, '2026-10-02', 'Fuel pump replaced; system pressure tested.',          '2026-10-08', 36, 1500.00, 'Repair'),
+(108, 'Knocking noise traced to worn cylinder head.',                  1008, '2026-10-03', NULL,                                                   NULL,         18, 2000.00, 'Inspection'),
+(109, 'Customer requested performance tuning and spark plug upgrade.', 1009, '2026-10-04', 'Tuning completed; ignition components upgraded.',      '2026-10-12', 30, 3500.00, 'Upgrade'),
+(110, 'Vibration at cruise traced to gearbox misalignment.',           1010, '2026-10-08', NULL,                                                   NULL,          8, 1200.00, 'Inspection'),
+(111, 'Storage preparation requested by customer.',                    1011, '2026-10-12', NULL,                                                   NULL,          0, 1200.00, 'Overhaul');
+
+SET IDENTITY_INSERT ServiceDocket OFF;
+GO
+
+
+SET IDENTITY_INSERT ServiceNote ON;
+
+INSERT INTO ServiceNote
+    (noteCode, guideline, observations, serviceDate, workPerformed, serviceID)
+VALUES
+(1,  'Follow the manufacturers recommended maintenance schedule.', 'Oil levels low, filter dirty',                        '2026-05-01', 'Oil and filter replaced',                                        1000),
+(2,  'Check fuel system thoroughly',                               'Fuel pump not delivering pressure',                   '2026-05-03', 'Fuel pump removed and tested',                                   1001),
+(3,  'Inspect cylinder and piston assembly',                       'Knocking noise traced to worn piston ring',           '2026-05-07', 'Replaced piston rings',                                          1002),
+(4,  'Performance tuning per customer request',                    'Engine response slightly delayed',                    '2026-05-10', 'Adjusted timing and upgraded spark plugs',                       1003),
+(5,  'Coolant system inspection required',                         'Radiator partially blocked',                          '2026-05-12', 'Flushed coolant system and replaced hoses',                      1004),
+(6,  'Battery diagnostics per service plan',                       'Two cells showing reduced capacity',                  '2026-05-15', 'Replaced faulty battery cells',                                  1005),
+(7,  'Follow the manufacturers recommended maintenance schedule.', 'Oil level low; filter heavily contaminated.',         '2026-10-01', 'Replaced oil and oil filter; topped up coolant.',                1006),
+(8,  'Inspect fuel system for leaks and pressure drops.',          'Fuel pump pressure below specification.',             '2026-10-02', 'Replaced fuel pump assembly; system pressure tested.',           1007),
+(9,  'Inspect cylinder head for wear and damage.',                 'Worn valve seat identified during inspection.',       '2026-10-03', 'Removed cylinder head for machining; awaiting parts.',           1008),
+(10, 'Tune ignition timing per performance specification.',        'Timing slightly retarded; spark plugs fouled.',       '2026-10-04', 'Adjusted timing; replaced spark plugs with upgraded set.',       1009),
+(11, 'Inspect gearbox mounts and shaft alignment.',                'Gearbox mounts showing signs of wear.',               '2026-10-08', 'Replaced worn mounts; alignment to be checked on reassembly.',   1010),
+(12, 'Prepare engine for extended storage.',                       'Fuel stabiliser and corrosion protection required.',  '2026-10-12', 'Storage procedure in progress; awaiting completion.',            1011);
+
+SET IDENTITY_INSERT ServiceNote OFF;
+GO
+
+
+SET IDENTITY_INSERT Part ON;
+
+INSERT INTO Part
+    (partID, partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
+VALUES
+(200001, 'Check Valve',             395.00,  150.00, 100, 'Check_Valve.jpg'),
+(200002, 'Clutch Dog',             1390.00,  540.00, 100, 'Clutch_Dog.jpg'),
+(200003, 'Connecting Rod Bearing',  390.00,  160.00, 100, 'con_rod_bearing.jpg'),
+(200004, 'Connecting Rod Kit',     1590.00,  610.00, 100, 'Connecting_Rod_Kit.png'),
+(200005, 'Crank Shaft',            7500.00, 2700.00, 100, 'Crank_Shaft.jpg'),
+(200006, 'Cylinder Head Gasket',    563.42,  223.42, 100, 'Cyl_Head_Gasket.png'),
+(200007, 'Cylinder Liner',         1050.00,  430.00, 100, 'Cylinder_liner.webp'),
+(200008, 'Cylinder',              10500.00, 3700.00, 100, 'Cylider.jpg'),
+(200009, 'Engine Camshaft',            0.00,    0.00, 100, 'Engine_Camshaft.png'),
+(200010, 'Fuel Filter',              295.00,  120.00, 100, 'Fuel_Filter.jpg'),
+(200011, 'Fuel Pump Assembly',      1350.00,  520.00, 100, 'Fuel_Pump_Assy.jpg'),
+(200012, 'Gasket Kit',              1850.00,  700.00, 100, 'Gasket_Kit.jpg'),
+(200013, 'Gear Set',                4950.00, 1850.00, 100, 'Gear.jpg'),
+(200014, 'Ignition Coil',            555.00,  210.00, 100, 'Ignition_Coil.jpg'),
+(200015, 'Impeller',                 200.00,   90.00, 100, 'Impeller.jpg'),
+(200016, 'Inner Cover, Exhaust',    1480.00,  530.00, 100, 'Inner_Cover_Exhaust.jpg'),
+(200017, 'Needle Bearing',           180.00,   85.00,   0, 'Needle_Bearing.jpg'),
+(200018, 'Nozzle',                   145.00,   70.00, 100, 'Nozzle.jpg'),
+(200019, 'Oil Seal',                 195.00,  105.00, 100, 'Oil_seal.jpg'),
+(200020, 'Piston Pin Clips',          35.00,   25.00, 100, 'Piston_Pin_Clips.jpg'),
+(200021, 'Piston Ring Set',          450.00,  185.00, 100, 'piston_ringset.jpg'),
+(200022, 'Reed Valve',               320.00,  130.00, 100, 'Reed_valve.jpg'),
+(200023, 'Skeg',                     950.00,  400.00, 100, 'Skeg.jpeg'),
+(200024, 'Solenoid',                 540.00,  220.00, 100, 'Solenoid.jpg');
+
+SET IDENTITY_INSERT Part OFF;
+GO
+
+
+INSERT INTO PartUsed (docketID, partID, quantityUsed)
+VALUES
+(100, 200019, 2), (100, 200010, 1), (100, 200012, 1),
+(101, 200011, 1), (101, 200019, 1),
+(102, 200003, 1), (102, 200004, 1), (102, 200020, 1), (102, 200021, 1),
+(103, 200016, 1),
+(104, 200006, 1), (104, 200015, 1),
+(105, 200012, 1),
+(106, 200019, 2), (106, 200010, 1),
+(107, 200011, 1), (107, 200019, 1),
+(108, 200006, 1), (108, 200007, 1),
+(109, 200014, 4), (109, 200018, 1),
+(110, 200001, 1),
+(111, 200015, 1);
+GO
+
+
+SET IDENTITY_INSERT Invoice ON;
+
+INSERT INTO Invoice
+    (invoiceID, workshopName, jobNumberReference, invoiceDate, subTotal, isPayed, VAT,
+     totalAmount, customerID, serviceID, method, amount)
+VALUES
+(1001, 'MarineCore Auto Workshop', 'MCW-2026-001', '2026-05-06', 5000.00, 1, 750.00, 5750.00, 2, 1000, 'Cash',        5750.00),
+(1002, 'MarineCore Auto Workshop', 'MCW-2026-002', '2026-05-11', 1500.00, 1, 225.00, 1725.00, 3, 1001, 'EFT',         1725.00),
+(1003, 'MarineCore Auto Workshop', 'MCW-2026-003', '2026-05-10', 2000.00, 1, 300.00, 2300.00, 4, 1002, 'Cash',        2300.00),
+(1004, 'MarineCore Auto Workshop', 'MCW-2026-004', '2026-05-16', 3500.00, 1, 525.00, 4025.00, 5, 1003, 'Debit Card',  4025.00),
+(1005, 'MarineCore Auto Workshop', 'MCW-2026-005', '2026-05-19', 1500.00, 1, 225.00, 1725.00, 6, 1004, 'EFT',         1725.00),
+(1006, 'MarineCore Auto Workshop', 'MCW-2026-006', '2026-05-21', 5000.00, 1, 750.00, 5750.00, 4, 1005, 'Cash',        5750.00),
+(1007, 'MarineCore Auto Workshop', 'MCW-2026-007', '2026-10-06', 5000.00, 1, 750.00, 5750.00, 2, 1006, 'Cash',        5750.00),
+(1008, 'MarineCore Auto Workshop', 'MCW-2026-008', '2026-10-09', 1500.00, 1, 225.00, 1725.00, 3, 1007, 'EFT',         1725.00),
+(1009, 'MarineCore Auto Workshop', 'MCW-2026-009', '2026-10-13', 3500.00, 0, 525.00, 4025.00, 5, 1009, NULL,            NULL);
+
+SET IDENTITY_INSERT Invoice OFF;
+GO
+
+INSERT INTO Notification
+    (jobNumber, workCompletedSummary, invoiceAmountDue, customerID,
+     notificationDate, isRead, notificationType)
+VALUES
+('INVFIN-1001', 'Invoice MCW-2026-001 for R5750.00 is ready to download.', 5750.00,  2, '2026-05-06 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1002', 'Invoice MCW-2026-002 for R1725.00 is ready to download.', 1725.00,  3, '2026-05-11 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1003', 'Invoice MCW-2026-003 for R2300.00 is ready to download.', 2300.00,  4, '2026-05-10 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1004', 'Invoice MCW-2026-004 for R4025.00 is ready to download.', 4025.00,  5, '2026-05-16 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1005', 'Invoice MCW-2026-005 for R1725.00 is ready to download.', 1725.00,  6, '2026-05-19 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1006', 'Invoice MCW-2026-006 for R5750.00 is ready to download.', 5750.00,  4, '2026-05-21 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1007', 'Invoice MCW-2026-007 for R5750.00 is ready to download.', 5750.00,  2, '2026-10-06 16:00:00', 1, 'Invoice Finalized'),
+('INVFIN-1008', 'Invoice MCW-2026-008 for R1725.00 is ready to download.', 1725.00,  3, '2026-10-09 16:00:00', 0, 'Invoice Finalized'),
+('INVFIN-1009', 'Invoice MCW-2026-009 for R4025.00 is ready to download.', 4025.00,  5, '2026-10-13 16:00:00', 0, 'Invoice Finalized'),
+('AGING-SRV-1010', 'Service SRV-1010 (7X8Y9Z-001) has been ''Awaiting Parts'' for over 3 days.', 0.00,  7, '2026-10-14 08:00:00', 0, 'Service Aging'),
+('AGING-SRV-1008', 'Service SRV-1008 (1A234567) has been ''In Progress'' for over 3 days.',     0.00,  4, '2026-10-14 08:00:00', 0, 'Service Aging'),
+('AGING-SRV-1011', 'Service SRV-1011 (0G5H6I-004) has been in ''Received'' for over 3 days.',   0.00, 10, '2026-10-15 08:00:00', 0, 'Service Aging'),
+('REQ-1012', 'Your service request for engine 9D3E4F-003 has been received and is pending review.', 0.00, 9, '2026-10-14 09:00:00', 0, 'Service Request'),
+('REQ-1013', 'Your service request for engine 0F765432 has been received and is pending review.',   0.00, 5, '2026-10-14 09:15:00', 0, 'Service Request'),
+('REQ-1014', 'Your service request for engine 6H5-Y-2006789 has been received and is pending review.', 0.00, 6, '2026-10-15 09:30:00', 0, 'Service Request');
+GO
+
+
+SET IDENTITY_INSERT CommunityForum ON;
+
+INSERT INTO CommunityForum
+    (ForumID, ForumName, Description, Status, CreatedBy, CreatedAt)
+VALUES
+(1,  'Boat Engine Troubleshooting',       'A forum for boat owners to ask questions and get help diagnosing engine problems such as hard starting, overheating, and unusual noises.', 'active',  1, '2026-10-01 09:00:00'),
+(2,  'Outboard Engine Maintenance',       'Discuss routine outboard engine maintenance, including oil changes, spark plug replacement, fuel filter cleaning, and impeller inspections.',   'active',  1, '2026-10-02 10:30:00'),
+(3,  'Inboard Engine Repairs',            'Share advice and ask questions about repairing inboard boat engines, including cooling systems, belts, exhaust systems, and engine components.', 'paused',  1, '2026-10-03 11:00:00'),
+(4,  'Boat Engine Overheating Issues',    'A dedicated space for discussing boat engine overheating, restricted water flow, faulty thermostats, damaged impellers, and cooling system repairs.', 'paused',  1, '2026-10-04 08:45:00'),
+(5,  'Fuel System Problems and Solutions','Discuss fuel-related engine issues, including clogged fuel filters, contaminated petrol or diesel, injector problems, and fuel pump failures.',   'closed',  1, '2026-10-05 13:15:00'),
+(6,  'Engine Oil and Lubrication Advice', 'Ask questions about choosing the correct engine oil, checking oil levels, identifying oil leaks, and maintaining proper engine lubrication.',       'closed',  1, '2026-10-06 09:20:00'),
+(7,  'Workshop Closure Announcements',    'NOTICE: Workshop closure announcements, holiday schedules, and important dates. Read-only for customers.',                                           'active',  1, '2026-10-07 14:00:00'),
+(8,  'Engine Starting and Battery Problems','A forum for troubleshooting engines that will not start, weak batteries, faulty starter motors, electrical connections, and ignition system faults.','deleted', 1, '2026-10-08 10:00:00'),
+(9,  'Boat Engine Servicing Bookings',    'Customers can ask questions about booking engine services, service intervals, estimated repair costs, and preparing their boats for scheduled maintenance.', 'active', 1, '2026-10-09 12:30:00'),
+(10, 'Winter Preparation and Engine Storage','Discuss how to prepare boat engines for extended storage, including fuel stabilisation, corrosion prevention, cooling system protection, and battery maintenance.', 'active', 1, '2026-10-10 15:45:00');
+
+SET IDENTITY_INSERT CommunityForum OFF;
 GO
 
 
 INSERT INTO CommunityForumMember
     (ForumID, CustomerID, JoinedAt, TermsAccepted)
 VALUES
-    (1, 1, '2026-10-01 09:15:00', 1),
-    (1, 2, '2026-10-01 10:30:00', 1),
-
-    (2, 3, '2026-10-02 11:00:00', 1),
-    (2, 4, '2026-10-02 13:45:00', 1),
-
-    (3, 5, '2026-10-03 08:30:00', 1),
-    (3, 6, '2026-10-03 14:00:00', 1),
-
-    (4, 7, '2026-10-04 09:00:00', 1),
-
-    (5, 8, '2026-10-05 10:15:00', 1),
-    (5, 9, '2026-10-05 15:30:00', 1),
-
-    (6, 10, '2026-10-06 11:20:00', 1),
-    (6, 11, '2026-10-06 16:00:00', 1),
-
-    (7, 1, '2026-10-07 14:30:00', 1),
-
-    (8, 3, '2026-10-08 10:45:00', 1),
-
-    (9, 5, '2026-10-09 12:00:00', 1),
-
-    (10, 11, '2026-10-10 16:15:00', 1);
-
+(1,  2,  '2026-10-01 09:15:00', 1),
+(1,  3,  '2026-10-01 10:30:00', 1),
+(2,  4,  '2026-10-02 11:00:00', 1),
+(2,  5,  '2026-10-02 13:45:00', 1),
+(3,  6,  '2026-10-03 08:30:00', 1),
+(3,  7,  '2026-10-03 14:00:00', 1),
+(4,  8,  '2026-10-04 09:00:00', 1),
+(5,  9,  '2026-10-05 10:15:00', 1),
+(5,  10, '2026-10-05 15:30:00', 1),
+(6,  11, '2026-10-06 11:20:00', 1),
+(7,  12, '2026-10-07 14:30:00', 1),
+(9,  13, '2026-10-09 12:00:00', 1),
+(10, 14, '2026-10-10 16:15:00', 1),
+(10, 15, '2026-10-10 16:30:00', 1),
+(10, 16, '2026-10-10 16:45:00', 1);
 GO
 
 
 INSERT INTO CommunityAnnouncement
-    (ForumID, CustomerID, [Content], AttachmentName, CreatedAt)
+    (ForumID, CustomerID, Content, AttachmentName, CreatedAt)
 VALUES
-(
-    1,
-    11,
-    'Welcome to the Boat Engine Troubleshooting forum! Post your engine problems here, including starting difficulties, unusual noises, smoke, and loss of power. Please include your engine make and model when asking for assistance.',
-    'Troubleshoot.jpg',
-    '2026-10-11 09:00:00'
-),
-(
-    2,
-    11,
-    'MAINTENANCE REMINDER: Regularly inspect your outboard engine oil, spark plugs, fuel filters, and cooling water outlets. Routine maintenance can help prevent unexpected breakdowns while out on the water.',
-    'Maintanance.jpg',
-    '2026-10-11 10:15:00'
-),
-(
-    3,
-    11,
-    'INBOARD ENGINE REPAIRS: If your inboard engine is vibrating excessively or making unusual noises, stop the engine if it is safe to do so and arrange an inspection. Possible causes include worn mounts, damaged components, or alignment issues.',
-    'Inspections.webp',
-    '2026-10-11 11:30:00'
-),
-(
-    4,
-    11,
-    'ENGINE OVERHEATING WARNING: If your boat engine temperature rises above its normal operating range, reduce the risk of damage by stopping the engine when safe. Check for cooling water flow and arrange a professional inspection if the problem persists.',
-    'Temperature_rises.webp',
-    '2026-10-11 13:00:00'
-),
-(
-    5,
-    11,
-    'FUEL SYSTEM ADVICE: Difficulty starting your boat engine may be caused by contaminated fuel, clogged filters, or fuel delivery problems. Check your maintenance records and consult a qualified mechanic if the cause is unclear.',
-    'Starting_engine_problem.png',
-    '2026-10-12 08:45:00'
-),
-(
-    6,
-    11,
-    'ENGINE OIL REMINDER: Always use the oil specification recommended by your engine manufacturer. Check oil levels according to the owners manual and investigate any unexpected drop in oil level or signs of leakage.',
-    'engine_Oil.webp',
-    '2026-10-12 10:00:00'
-),
-(
-    7,
-    11,
-    'WORKSHOP CLOSURE NOTICE: The boat engine workshop will be closed on Saturday 24 October and Sunday 25 October 2026 because the owner will be away. The workshop will reopen on Monday 26 October 2026. Please arrange servicing and repairs accordingly.',
-    'WorkshopClosure.png',
-    '2026-10-12 12:00:00'
-),
-(
-    8,
-    11,
-    'BATTERY AND STARTING ISSUES: Before requesting repairs for an engine that will not start, check for obvious battery terminal corrosion and loose electrical connections. Ensure all checks are performed safely, and contact a technician if the engine still fails to start.',
-    'batteryIssue.webp',
-    '2026-10-12 14:20:00'
-),
-(
-    9,
-    11,
-    'SERVICING BOOKINGS: Customers who need an engine service are encouraged to book in advance. Please provide your boat engine make, model, and a brief description of any existing problems when making your booking.',
-    'bookingInAdvance.png',
-    '2026-10-13 09:30:00'
-),
-(
-    10,
-    11,
-    'ENGINE STORAGE TIP: Before storing your boat for an extended period, follow the manufacturers recommended storage procedure. This may include fuel system preparation, corrosion protection, battery care, and cooling system maintenance.',
-    'boat_checkup.jpg',
-    '2026-10-13 11:45:00'
-);
+(1,  1, 'Welcome to the Boat Engine Troubleshooting forum! Post your engine problems here, including starting difficulties, unusual noises, smoke, and loss of power.',  'Troubleshoot.jpg',            '2026-10-11 09:00:00'),
+(2,  1, 'MAINTENANCE REMINDER: Regularly inspect your outboard engine oil, spark plugs, fuel filters, and cooling water outlets.',                                        'Maintanance.jpg',             '2026-10-11 10:15:00'),
+(3,  1, 'INBOARD ENGINE REPAIRS: If your inboard engine is vibrating excessively or making unusual noises, stop the engine if safe and arrange an inspection.',          'Inspections.webp',            '2026-10-11 11:30:00'),
+(4,  1, 'ENGINE OVERHEATING WARNING: If your boat engine temperature rises above normal, reduce the risk of damage by stopping the engine when safe.',                   'Temperature_rises.webp',      '2026-10-11 13:00:00'),
+(5,  1, 'FUEL SYSTEM ADVICE: Difficulty starting your boat engine may be caused by contaminated fuel, clogged filters, or fuel delivery problems.',                      'Starting_engine_problem.png', '2026-10-12 08:45:00'),
+(6,  1, 'ENGINE OIL REMINDER: Always use the oil specification recommended by your engine manufacturer.',                                                               'engine_Oil.webp',             '2026-10-12 10:00:00'),
+(7,  1, 'WORKSHOP CLOSURE NOTICE: The workshop will be closed on Saturday 24 October and Sunday 25 October 2026.',                                                       'WorkshopClosure.png',         '2026-10-12 12:00:00'),
+(8,  1, 'BATTERY AND STARTING ISSUES: Before requesting repairs for an engine that will not start, check for obvious battery terminal corrosion and loose connections.', 'batteryIssue.webp',           '2026-10-12 14:20:00'),
+(9,  1, 'SERVICING BOOKINGS: Customers who need an engine service are encouraged to book in advance. Please provide your boat engine make and model when booking.',       'bookingInAdvance.jpg',        '2026-10-13 09:30:00'),
+(10, 1, 'ENGINE STORAGE TIP: Before storing your boat for an extended period, follow the manufacturers recommended storage procedure.',                                  'boat_checkup.jpg',            '2026-10-13 11:45:00');
 GO
+
+
+SET IDENTITY_INSERT CommunityPost ON;
 
 INSERT INTO CommunityPost
-    (ForumID, CustomerID, [Content], AttachmentName, IsPinned, CreatedAt, UpdatedAt)
+    (PostID, ForumID, CustomerID, Content, AttachmentName, IsPinned, CreatedAt, UpdatedAt)
 VALUES
-(
-    1, 1,
-    'My outboard engine has difficulty starting when it has been sitting overnight. The engine eventually starts but takes several attempts. What could be causing this?',
-    NULL, 0, '2026-10-11 09:30:00', NULL
-),
-(
-    1, 2,
-    'Check the spark plugs and fuel supply first. Old fuel or dirty spark plugs can cause starting problems. Does the engine start normally after it has warmed up?',
-    NULL, 0, '2026-10-11 10:00:00', NULL
-),
+(1,  1,  2,  'My outboard engine has difficulty starting when it has been sitting overnight. What could be causing this?', NULL, 0, '2026-10-11 09:30:00', NULL),
+(2,  1,  3,  'Check the spark plugs and fuel supply first. Old fuel or dirty spark plugs can cause starting problems.',    NULL, 0, '2026-10-11 10:00:00', NULL),
+(3,  2,  4,  'How often should I replace the spark plugs on my outboard engine?',                                          NULL, 0, '2026-10-11 11:00:00', NULL),
+(4,  2,  5,  'The replacement interval depends on the engine manufacturer and model. Check the owners manual.',             NULL, 0, '2026-10-11 11:30:00', NULL),
+(5,  3,  6,  'My inboard engine has started vibrating more than usual. What should I inspect?',                             NULL, 0, '2026-10-11 12:00:00', NULL),
+(6,  3,  7,  'Possible causes include worn engine mounts, shaft misalignment, or a damaged propeller.',                     NULL, 0, '2026-10-11 12:30:00', NULL),
+(7,  4,  8,  'My boat engine temperature rises after about 20 minutes. The cooling water flow seems weaker than usual.',    NULL, 0, '2026-10-11 13:15:00', NULL),
+(8,  4,  9,  'A blocked water intake, damaged impeller, or cooling system restriction could cause this.',                   NULL, 0, '2026-10-11 13:45:00', NULL),
+(9,  5,  10, 'My engine loses power when I accelerate. Could a clogged fuel filter cause this problem?',                    NULL, 0, '2026-10-12 09:00:00', NULL),
+(10, 5,  11, 'Yes, a restricted fuel filter can reduce fuel delivery and cause power loss.',                                NULL, 0, '2026-10-12 09:30:00', NULL),
+(11, 6,  12, 'I noticed that my engine oil level has dropped since the previous service. What should I check?',             NULL, 0, '2026-10-12 10:30:00', NULL),
+(12, 6,  13, 'Check the oil level using the procedure in your owners manual and look for signs of leaks.',                  NULL, 0, '2026-10-12 11:00:00', NULL),
+(13, 7,  14, 'Thank you for the notice. Can I arrange an engine service for Friday 23 October before the closure?',         NULL, 0, '2026-10-12 12:30:00', NULL),
+(14, 8,  15, 'My starter motor clicks when I turn the key, but the engine does not turn over. Could the battery be weak?',  NULL, 0, '2026-10-12 14:30:00', NULL),
+(15, 8,  16, 'Yes, the battery may have enough power for the dashboard but not enough for the starter.',                    NULL, 0, '2026-10-12 15:00:00', NULL),
+(16, 9,  17, 'I would like to book a routine service. What information should I provide when requesting a booking?',        NULL, 0, '2026-10-13 10:00:00', NULL),
+(17, 9,  18, 'Provide the engine make, model, approximate age, last service date, and a description of any problems.',      NULL, 0, '2026-10-13 10:30:00', NULL),
+(18, 10, 19, 'I plan to store my boat for several months. What steps should I take to protect the engine?',                NULL, 0, '2026-10-13 12:00:00', NULL);
 
-(
-    2, 3,
-    'How often should I replace the spark plugs on my outboard engine? I use my boat mainly on weekends.',
-    NULL, 0, '2026-10-11 11:00:00', NULL
-),
-(
-    2, 4,
-    'The replacement interval depends on the engine manufacturer and model. Check the owners manual and inspect the plugs regularly for wear or deposits.',
-    NULL, 0, '2026-10-11 11:30:00', NULL
-),
-
-(
-    3, 5,
-    'My inboard engine has started vibrating more than usual. The vibration becomes stronger when I increase the engine speed. What should I inspect?',
-    NULL, 0, '2026-10-11 12:00:00', NULL
-),
-(
-    3, 6,
-    'Possible causes include worn engine mounts, shaft misalignment, or a damaged propeller. Avoid operating the engine if the vibration is severe and arrange an inspection.',
-    NULL, 0, '2026-10-11 12:30:00', NULL
-),
-
-(
-    4, 7,
-    'My boat engine temperature rises after about 20 minutes of operation. The cooling water flow also seems weaker than usual. What might be wrong?',
-    NULL, 0, '2026-10-11 13:15:00', NULL
-),
-(
-    4, 8,
-    'A blocked water intake, damaged impeller, or cooling system restriction could cause this. Stop the engine when safe and have the cooling system checked before using the boat again.',
-    NULL, 0, '2026-10-11 13:45:00', NULL
-),
-
-(
-    5, 9,
-    'My engine loses power when I accelerate. Could a clogged fuel filter cause this problem?',
-    NULL, 0, '2026-10-12 09:00:00', NULL
-),
-(
-    5, 10,
-    'Yes, a restricted fuel filter can reduce fuel delivery and cause power loss. Contaminated fuel or a faulty fuel pump can cause similar symptoms, so inspect the system safely.',
-    NULL, 0, '2026-10-12 09:30:00', NULL
-),
-
-(
-    6, 1,
-    'I noticed that my engine oil level has dropped since the previous service. There are no obvious oil stains underneath the engine. What should I check?',
-    NULL, 0, '2026-10-12 10:30:00', NULL
-),
-(
-    6, 2,
-    'Check the oil level using the procedure in your owners manual and look for signs of leaks around seals and connections. If the level keeps dropping, have the engine inspected.',
-    NULL, 0, '2026-10-12 11:00:00', NULL
-),
-
-(
-    7, 3,
-    'Thank you for the notice. Can I arrange an engine service for Friday 23 October before the workshop closes for the weekend?',
-    NULL, 0, '2026-10-12 12:30:00', NULL
-),
-
-(
-    8, 4,
-    'My starter motor clicks when I turn the key, but the engine does not turn over. Could the battery be weak even if the dashboard lights work?',
-    NULL, 0, '2026-10-12 14:30:00', NULL
-),
-(
-    8, 5,
-    'Yes, the battery may have enough power for the dashboard but not enough to operate the starter. Check the battery charge and connections safely, and have the battery and starter tested.',
-    NULL, 0, '2026-10-12 15:00:00', NULL
-),
-
-(
-    9, 6,
-    'I would like to book a routine service for my outboard engine. What information should I provide when requesting a booking?',
-    NULL, 0, '2026-10-13 10:00:00', NULL
-),
-(
-    9, 7,
-    'Provide the engine make, model, approximate age, last service date, and a description of any problems. This will help the workshop prepare for the service.',
-    NULL, 0, '2026-10-13 10:30:00', NULL
-),
-
-(
-    10, 8,
-    'I plan to store my boat for several months. What steps should I take to protect the engine while it is not being used?',
-    NULL, 0, '2026-10-13 12:00:00', NULL
-),
-(
-    10, 9,
-    'Follow the manufacturers storage instructions. Depending on the engine, preparation may include fuel stabilisation, corrosion protection, cooling system care, and battery maintenance.',
-    NULL, 0, '2026-10-13 12:30:00', NULL
-);
+SET IDENTITY_INSERT CommunityPost OFF;
 GO
 
+SET IDENTITY_INSERT CommunityReply ON;
 
 INSERT INTO CommunityReply
-    (PostID, CustomerID, [Content], CreatedAt, UpdatedAt)
+    (ReplyID, PostID, CustomerID, Content, CreatedAt, UpdatedAt)
 VALUES
-(1, 3, 'Does the engine start more easily when you pump the fuel primer before starting? This may help identify a fuel delivery problem.', '2026-10-11 10:15:00', NULL),
-(1, 1, 'I tried using the fuel primer, and it seems to help. I will also inspect the spark plugs.', '2026-10-11 10:45:00', NULL),
+(1,  1,  4,  'Does the engine start more easily when you pump the fuel primer before starting?',         '2026-10-11 10:15:00', NULL),
+(2,  1,  2,  'I tried using the fuel primer, and it seems to help. I will also inspect the spark plugs.', '2026-10-11 10:45:00', NULL),
+(3,  3,  6,  'You should also check whether the spark plugs are fouled or worn.',                         '2026-10-11 11:45:00', NULL),
+(4,  5,  8,  'Does the vibration change when the boat is in neutral? That may help identify the cause.',  '2026-10-11 12:45:00', NULL),
+(5,  7,  10, 'Weak cooling water flow can indicate a blocked intake or a damaged impeller.',              '2026-10-11 14:00:00', NULL),
+(6,  9,  3,  'Yes, a clogged fuel filter can restrict fuel delivery. When was it last replaced?',         '2026-10-12 09:45:00', NULL),
+(7,  9,  10, 'It has not been replaced for quite some time. I will arrange to have the filter inspected.','2026-10-12 10:15:00', NULL),
+(8,  11, 5,  'Check for leaks around the oil filter, drain plug, and seals.',                              '2026-10-12 11:15:00', NULL),
+(9,  13, 7,  'It is best to contact the workshop directly to confirm availability for Friday 23 October.','2026-10-12 13:00:00', NULL),
+(10, 14, 9,  'A weak battery can still power the dashboard but fail to turn the starter motor.',          '2026-10-12 15:15:00', NULL),
+(11, 14, 15, 'Thank you. I will have the battery tested and check the connections.',                       '2026-10-12 15:45:00', NULL),
+(12, 16, 20, 'Remember to mention any unusual noises, overheating, or starting problems when arranging.', '2026-10-13 10:45:00', NULL),
+(13, 18, 20, 'Also check the manufacturers instructions for protecting the cooling and fuel systems.',    '2026-10-13 13:00:00', NULL),
+(14, 18, 19, 'Thank you for the advice. I will check the manual and prepare the engine before storing.',   '2026-10-13 13:30:00', NULL);
 
-(3, 5, 'You should also check whether the spark plugs are fouled or worn. The recommended replacement interval depends on your engine model.', '2026-10-11 11:45:00', NULL),
-
-(5, 7, 'Does the vibration change when the boat is in neutral? That information may help the mechanic identify the cause.', '2026-10-11 12:45:00', NULL),
-
-(7, 9, 'Weak cooling water flow can indicate a blocked intake or a damaged impeller. Avoid running the engine until the issue has been checked.', '2026-10-11 14:00:00', NULL),
-
-(9, 2, 'Yes, a clogged fuel filter can restrict fuel delivery. When was the fuel filter last replaced?', '2026-10-12 09:45:00', NULL),
-(9, 9, 'It has not been replaced for quite some time. I will arrange to have the filter inspected.', '2026-10-12 10:15:00', NULL),
-
-(11, 4, 'Check for leaks around the oil filter, drain plug, and seals. If the oil level continues to drop, arrange a professional inspection.', '2026-10-12 11:15:00', NULL),
-
-(13, 6, 'It is best to contact the workshop directly to confirm availability for Friday 23 October.', '2026-10-12 13:00:00', NULL),
-
-(14, 8, 'A weak battery can still power the dashboard but fail to provide enough current to turn the starter motor.', '2026-10-12 15:15:00', NULL),
-(14, 4, 'Thank you. I will have the battery tested and check the connections.', '2026-10-12 15:45:00', NULL),
-
-(16, 10, 'Remember to mention any unusual noises, overheating, or starting problems when arranging the service.', '2026-10-13 10:45:00', NULL),
-
-
-(18, 10, 'Also check the manufacturers instructions for protecting the cooling system and fuel system during long-term storage.', '2026-10-13 13:00:00', NULL),
-(18, 8, 'Thank you for the advice. I will check the manual and prepare the engine before storing the boat.', '2026-10-13 13:30:00', NULL);
+SET IDENTITY_INSERT CommunityReply OFF;
 GO
 
+SET IDENTITY_INSERT DirectMessage ON;
+
 INSERT INTO DirectMessage
-    (SenderCustomerID, ReceiverCustomerID, MessageText, SentAt, IsRead, IsSystemMessage)
+    (MessageID, SenderCustomerID, ReceiverCustomerID, MessageText, SentAt, IsRead, IsSystemMessage)
 VALUES
-(1, 11, 'Good morning. I would like to enquire about diagnosing an outboard engine that struggles to start in the morning. Do you offer diagnostic services?', '2026-10-11 08:30:00', 0, 0),
+(1,  2,  1, 'Good morning. I would like to enquire about diagnosing an outboard engine that struggles to start.', '2026-10-11 08:30:00', 0, 0),
+(2,  3,  1, 'Hello, I need to book a routine service for my boat engine. What information do you require?',       '2026-10-11 09:15:00', 0, 0),
+(3,  4,  1, 'I would like to know how much it costs to replace spark plugs and inspect the fuel filter.',         '2026-10-11 10:00:00', 0, 0),
+(4,  5,  1, 'My boat engine has been overheating recently. Can I bring the boat in for an inspection?',           '2026-10-11 11:20:00', 0, 0),
+(5,  6,  1, 'I have noticed unusual vibration from my inboard engine. Do you inspect engine mounts?',             '2026-10-11 13:00:00', 1, 0),
+(6,  7,  1, 'Good afternoon. Should I bring my boat in or remove the engine before a scheduled service?',         '2026-10-12 08:45:00', 0, 0),
+(7,  8,  1, 'I saw the workshop closure announcement. Will the workshop be open on Friday 23 October?',          '2026-10-12 09:30:00', 1, 0),
+(8,  9,  1, 'My starter motor clicks when I turn the key. Can your workshop test the battery?',                   '2026-10-12 11:15:00', 0, 0),
+(9,  10, 1, 'I would like to arrange an engine inspection before taking my boat out for a long trip.',            '2026-10-12 14:00:00', 0, 0),
+(10, 11, 1, 'I plan to store my boat for several months. Do you provide long-term storage preparation?',         '2026-10-13 09:00:00', 0, 0),
+(11, 2,  1, 'Could you also check the fuel pump during the diagnostic inspection?',                               '2026-10-13 10:30:00', 0, 0),
+(12, 4,  1, 'Thank you for the maintenance advice. I would like to arrange an inspection of the cooling system.', '2026-10-13 11:45:00', 1, 0),
+(13, 6,  1, 'Please let me know if I should stop using the boat until the vibration issue has been diagnosed.',   '2026-10-14 08:20:00', 0, 0),
+(14, 8,  1, 'Could you please confirm your normal operating hours and whether appointments are required?',       '2026-10-14 10:00:00', 0, 0),
+(15, 10, 1, 'I am following up on my service booking enquiry. Please let me know what dates are available.',      '2026-10-15 09:15:00', 0, 0);
 
-(2, 11, 'Hello, I need to book a routine service for my boat engine. Could you please let me know what information you require?', '2026-10-11 09:15:00', 0, 0),
-
-(3, 11, 'I would like to know how much it generally costs to replace spark plugs and inspect the fuel filter on an outboard engine.', '2026-10-11 10:00:00', 0, 0),
-
-(4, 11, 'My boat engine has been overheating recently. Can I bring the boat in for an inspection, and how soon could it be checked?', '2026-10-11 11:20:00', 0, 0),
-
-(5, 11, 'I have noticed unusual vibration from my inboard engine. Do you inspect engine mounts and shaft alignment?', '2026-10-11 13:00:00', 1, 0),
-
-(6, 11, 'Good afternoon. I would like to confirm whether I should bring my boat in or remove the engine before a scheduled service.', '2026-10-12 08:45:00', 0, 0),
-
-(7, 11, 'I saw the workshop closure announcement for 24 and 25 October. Will the workshop be open on Friday 23 October?', '2026-10-12 09:30:00', 1, 0),
-
-(8, 11, 'My starter motor clicks when I turn the key, but the engine does not start. Can your workshop test the battery and starter motor?', '2026-10-12 11:15:00', 0, 0),
-
-(9, 11, 'I would like to arrange an engine inspection before taking my boat out for a long trip. Please advise on available booking dates.', '2026-10-12 14:00:00', 0, 0),
-
-(10, 11, 'I plan to store my boat for several months. Do you provide engine winterisation or long-term storage preparation services?', '2026-10-13 09:00:00', 0, 0),
-
-(1, 11, 'Could you also check the fuel pump during the diagnostic inspection? I suspect the engine may not be receiving enough fuel.', '2026-10-13 10:30:00', 0, 0),
-
-(3, 11, 'Thank you for the maintenance advice. I would like to arrange an inspection of the cooling system as well.', '2026-10-13 11:45:00', 1, 0),
-
-(5, 11, 'Please let me know if I should stop using the boat until the vibration issue has been diagnosed.', '2026-10-14 08:20:00', 0, 0),
-
-(7, 11, 'Could you please confirm your normal operating hours and whether appointments are required before bringing in a boat?', '2026-10-14 10:00:00', 0, 0),
-
-(9, 11, 'I am following up on my service booking enquiry. Please let me know what dates are available.', '2026-10-15 09:15:00', 0, 0);
+SET IDENTITY_INSERT DirectMessage OFF;
 GO

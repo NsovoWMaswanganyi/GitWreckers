@@ -76,10 +76,7 @@ nav a.selected {
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
-.container {
-    display: flex;
-    /*margin: 0 auto;*/
-}
+
 .mainContent {
     flex: 1;
     width: 68%;
