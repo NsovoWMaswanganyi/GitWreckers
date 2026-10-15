@@ -87,13 +87,13 @@ namespace MarineCore.Pages.Admin
         protected global::System.Web.UI.HtmlControls.HtmlInputGenericControl txtUnitCost;
 
         /// <summary>
-        /// txtMarkup control.
+        /// ddlMarkup control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlInputGenericControl txtMarkup;
+        protected global::System.Web.UI.WebControls.DropDownList ddlMarkup;
 
         /// <summary>
         /// txtQuantity control.
