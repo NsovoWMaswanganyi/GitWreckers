@@ -20,17 +20,17 @@
             <div class="customer-usecase-hero__copy">
                 <span class="customer-usecase-kicker">Account setup</span>
                 <h2>Account created.</h2>
-                <p>Check your email, then sign in to continue.</p>
+                <p>Continue to login to access your account.</p>
             </div>
             <div class="customer-usecase-pill">
-                <i class="bi bi-envelope-check"></i>
+                <i class="bi bi-check-circle"></i>
                 <div>
-                    <strong>Check email</strong>
-                    <span>Your login details are waiting in your inbox.</span>
+                    <strong>Ready to sign in</strong>
+                    <span>Your account is ready.</span>
                 </div>
             </div>
             <div class="customer-usecase-hero__actions">
-                <button type="button" class="customer-back" aria-label="Go back" onclick="if (history.length > 1) { history.back(); } else { window.location.href='<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>'; }"><i class="bi bi-arrow-left"></i></button>
+                <button type="button" class="customer-back" aria-label="Go back" onclick="if (history.length > 1) { history.back(); } else { window.location.href='<%= ResolveUrl("~/Pages/Authentication/Login.aspx?registered=1") %>'; }"><i class="bi bi-arrow-left"></i></button>
             </div>
         </section>
 
@@ -52,7 +52,7 @@
             </div>
 
             <div class="d-flex justify-content-center mt-4">
-                <a href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>" class="btn btn-primary">Go to Login</a>
+                <a href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx?registered=1") %>" class="btn btn-primary">Go to Login</a>
             </div>
         </div>
     </div>

@@ -1,6 +1,5 @@
 using MarineCore.DataAccess;
 using MarineCore.Models;
-using MarineCore.Services;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -75,26 +74,9 @@ namespace MarineCore.Pages.Authentication
                 int customerId = customerDataAccess.CreateCustomer(
                     firstName, lastName, email, cellPhone, physicalAddress, password);
 
-                try
-                {
-                    EmailNotificationService.SendWelcomeEmail(
-                        Server.MapPath("~/App_Data"), customerId, email, password, email);
-
-                    NotificationDataAccess.AddNotification(
-                        "WELCOME-" + customerId,
-                        "Registration confirmation sent to " + email,
-                        0m,
-                        customerId,
-                        "Registration");
-                }
-                catch (Exception ex)
-                {
-                    lblMessage.Text = "Your account was created, but the confirmation email could not be sent. " +
-                        "Please ask the team to check the email setup. Details: " + Server.HtmlEncode(ex.Message);
-                    return;
-                }
-
-                Session["RegistrationConfirmationEmail"] = email;
+                Session["RegistrationLoginEmail"] = email;
+                Session["RegistrationLoginPassword"] = password;
+                Session["RegistrationLoginExpires"] = DateTime.UtcNow.AddMinutes(5);
                 Response.Redirect("~/Pages/Customer/RegistrationConfirmation.aspx");
             }
             catch (InvalidOperationException ex)

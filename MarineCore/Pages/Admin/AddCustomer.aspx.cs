@@ -2,7 +2,6 @@ using System;
 using System.Data.SqlClient;
 using System.Net.Mail;
 using MarineCore.DataAccess;
-using MarineCore.Services;
 
 namespace MarineCore.Pages.Admin
 {
@@ -43,16 +42,7 @@ namespace MarineCore.Pages.Admin
             catch (SqlException ex) { System.Diagnostics.Trace.TraceError(ex.ToString()); Message.Text = "The customer could not be added. Please try again."; return; }
             Fields.Visible = false;
             Message.Text = "Customer #" + customerId + " added successfully.";
-            try
-            {
-                EmailNotificationService.SendWelcomeEmail(Server.MapPath("~/App_Data"), customerId, email, Password.Text, email);
-                NotificationDataAccess.AddNotification("WELCOME-" + customerId, "Registration confirmation sent to " + email, 0m, customerId, "Registration");
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Trace.TraceError(ex.ToString());
-                Message.Text += " The confirmation email could not be sent. Please check the email configuration.";
-            }
+
         }
     }
 }

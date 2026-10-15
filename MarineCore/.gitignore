@@ -8,6 +8,7 @@ bin/
 obj/
 
 # Temporary files
+Smtp.local.config
 *.log
 *.tmp
 *.temp

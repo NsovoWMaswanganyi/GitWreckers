@@ -16,6 +16,22 @@ namespace MarineCore.Pages.Authentication
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            txtPassword_text.EnableViewState = false;
+            if (!IsPostBack)
+            {
+                object expiry = Session["RegistrationLoginExpires"];
+                if (Request.QueryString["registered"] == "1" && expiry is DateTime &&
+                    (DateTime)expiry > DateTime.UtcNow)
+                {
+                    txtUsername_text.Text = Session["RegistrationLoginEmail"] as string ?? "";
+                    txtPassword_text.Attributes["value"] = Session["RegistrationLoginPassword"] as string ?? "";
+                }
+                Session.Remove("RegistrationLoginEmail");
+                Session.Remove("RegistrationLoginPassword");
+                Session.Remove("RegistrationLoginExpires");
+            }
             SetSelectedMenuItem();
         }
         private void SetSelectedMenuItem()

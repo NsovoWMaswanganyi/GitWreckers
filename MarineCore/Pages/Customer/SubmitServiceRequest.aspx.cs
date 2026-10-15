@@ -1,6 +1,5 @@
 ﻿using MarineCore.DataAccess;
 using MarineCore.Models;
-using MarineCore.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -111,23 +110,9 @@ namespace MarineCore.Pages.Customer
             }
             new CustomerDataAccess().ClearInactiveFlag(customerId);
 
-            // The booking is already saved; email failure must not invite a duplicate retry.
-            bool emailSent = true;
-            try
-            {
-                EmailNotificationService.SendServiceRequestAcknowledgement(
-                    Server.MapPath("~/App_Data"), customerId, newServiceId, engine.ModelNo);
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Trace.TraceError(ex.ToString());
-                emailSent = false;
-            }
-
             litConfirmationMessage.Text =
                 "Your service request has been submitted (Reference: #" + newServiceId + "). " +
-                "The workshop will review your request soon." +
-                (emailSent ? "" : " The confirmation email could not be sent, but your booking is saved.");
+                "The workshop will review your request soon.";
 
             pnlForm.Visible = false;
             pnlConfirmation.Visible = true;
