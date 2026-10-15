@@ -2,13 +2,13 @@ USE MarineCoreDB;
 GO
 
 
-INSERT INTO Customer (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress, password) VALUES
-('Liam', 'Johnson', 'liamjohnson@gmail.com', '+27 82 345 6789', '45 Ocean View Drive, Summerstrand, Port Elizabeth, South Africa', 'P@ssw0rd123!'),
-('Sophia', 'Miller', 'sophiamiller@yahoo.com', '+27 83 987 6543', '12 Greenfields Avenue, Rondebosch, Cape Town, South Africa', 'Qwerty!456'),
-('Noah', 'Smith', 'noah2smith@gmail.com', '+27 81 234 5670', '89 Maple Street, Hatfield, Pretoria, South Africa', 'SecurePass789#'),
-('Emma', 'Brown', 'emmabrown@yahoo.com', '+27 84 765 4321', '77 Rosebank Road, Sandton, Johannesburg, South Africa', 'Brownie$2024'),
-('Ethan', 'Williams', 'ethan1williams@gmail.com', '+27 82 111 2233', '21 Blue Lagoon Street, Durban North, Durban, South Africa', 'Durban@321'),
-('Ava', 'Taylor', 'avataylor@gmail.com', '+27 83 555 6677', '10 Olive Grove, Stellenbosch, Western Cape, South Africa', 'WineLover!88');
+INSERT INTO Customer (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress) VALUES
+('Liam', 'Johnson', 'liamjohnson@gmail.com', '+27 82 345 6789', '45 Ocean View Drive, Summerstrand, Port Elizabeth, South Africa'),
+('Sophia', 'Miller', 'sophiamiller@yahoo.com', '+27 83 987 6543', '12 Greenfields Avenue, Rondebosch, Cape Town, South Africa'),
+('Noah', 'Smith', 'noah2smith@gmail.com', '+27 81 234 5670', '89 Maple Street, Hatfield, Pretoria, South Africa'),
+('Emma', 'Brown', 'emmabrown@yahoo.com', '+27 84 765 4321', '77 Rosebank Road, Sandton, Johannesburg, South Africa'),
+('Ethan', 'Williams', 'ethan1williams@gmail.com', '+27 82 111 2233', '21 Blue Lagoon Street, Durban North, Durban, South Africa'),
+('Ava', 'Taylor', 'avataylor@gmail.com', '+27 83 555 6677', '10 Olive Grove, Stellenbosch, Western Cape, South Africa');
 GO
 
 

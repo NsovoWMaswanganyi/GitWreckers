@@ -1,7 +1,7 @@
 USE MarineCoreDB;
 GO
 
-INSERT INTO Customer VALUES ('Admin','GitWreckers','adminGitWreckers@gmail.com','+27 123 266 7897','12 Oak Avenue, Durban','GitWreckers',0,NULL,1);
+INSERT INTO Customer VALUES ('Naas','Marais','adminGitWreckers@gmail.com','072 123 4567','WEST. 2009  CAPE TOWN, SOUTH AFRICA', 'GitWreckers',1,0,NULL);
 
 
 ALTER TABLE dbo.Customer

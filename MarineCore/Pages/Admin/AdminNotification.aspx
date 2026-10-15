@@ -14,8 +14,7 @@
 </asp:Content>
 <asp:Content ID="Content5" ContentPlaceHolderID="CustomCSS" runat="server">
 
-    <link rel="stylesheet" type="text/css"
-        href="<%= ResolveUrl("~/Assets/CSS/CustomerMaster.css") %>" />
+    <link rel="stylesheet" type="text/css" href="<%= ResolveUrl("~/Assets/CSS/CustomerMaster.css") %>" />
 
 
 
@@ -25,24 +24,8 @@
 
     <div class="customer-usecase-page">
 
-        <!-- ============================================================
-             HERO
-             ============================================================ -->
-
         <section class="customer-usecase-hero">
 
-            <div class="customer-usecase-hero__actions">
-
-                <button type="button"
-                        class="customer-back"
-                        aria-label="Go back"
-                        onclick="if (history.length > 1) { history.back(); } else { window.location.href='<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>'; }">
-
-                    <i class="bi bi-arrow-left"></i>
-
-                </button>
-
-            </div>
 
             <div class="customer-usecase-hero__copy">
 

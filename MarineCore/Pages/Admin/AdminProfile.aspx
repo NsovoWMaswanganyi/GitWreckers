@@ -13,13 +13,11 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="customer-usecase-page">
         <section class="customer-usecase-hero">
-            <div class="customer-usecase-hero__actions">
-                <button type="button" class="customer-back" aria-label="Go back" onclick="if (history.length > 1) { history.back(); } else { window.location.href='<%= ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") %>'; }"><i class="bi bi-arrow-left"></i></button>
-            </div>
+            
             <div class="customer-usecase-hero__copy">
                 <span class="customer-usecase-kicker"><i class="bi bi-person-circle"></i> Account</span>
                 <h2>Your MarineCore profile.</h2>
-                <p>Keep your contact details fresh for service updates.</p>
+                <p>Keep your contact details fresh for customers to access them easily</p>
             </div>
             <div class="customer-usecase-pill">
                 <i class="bi bi-shield-check"></i>
@@ -33,7 +31,7 @@
             <i class="bi bi-calendar-check"></i>
             <div>
                 <strong>Want to reactivate?</strong>
-                <span>Book a service and MarineCore will remove the inactive flag automatically.</span>
+                <span>Book a service and MarineCore will remove the inactive flag automatically and as an admin, remove the flag manually from the Database.</span>
             </div>
             <a class="dashboard-primary-action" href="SubmitServiceRequest.aspx">Book a service</a>
         </asp:Panel>
@@ -41,7 +39,7 @@
         <section class="customer-profile-status-grid">
             <article class="customer-status-card">
                 <i class="bi bi-person-badge"></i>
-                <small>Customer</small>
+                <small>Admin</small>
                 <strong><asp:Literal ID="litFullName" runat="server" /></strong>
             </article>
             <article class="customer-status-card">
@@ -73,6 +71,7 @@
                         <label for="<%= txtCellphone.ClientID %>">Cellphone number <span class="required-asterisk">*</span></label>
                         <asp:TextBox ID="txtCellphone" runat="server" CssClass="form-control" placeholder="e.g. +27 82 123 4567" />
                         <asp:RequiredFieldValidator ID="rfvCellphone" runat="server" ControlToValidate="txtCellphone" ErrorMessage="Cellphone number is required." Display="Dynamic" CssClass="text-danger" />
+                    <span class="customer-form-help">Used for passwords recovery.</span>
                     </div>
 
                     <div class="customer-form-field customer-form-field--full">
