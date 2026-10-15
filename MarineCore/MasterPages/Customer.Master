@@ -64,9 +64,13 @@
                 <span class="engine-visual__eyebrow"><i class="bi bi-shield-check"></i> Service you can trust</span>
                 <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/Engine-placeholder.png" CssClass="engine-visual__image" AlternateText="Marine engine" />
             </div>
-            <div class="customer-help">
-                <i class="bi bi-headset"></i>
+            <div>
+                <asp:LinkButton ID="linkButtonMessages" runat="server" OnClick="linkButtonMessages_Click" class="customer-help" style="text-decoration: none;">
+<i class="bi bi-headset"></i>
                 <div><strong>Need a hand?</strong><span>Our service team is ready to help.</span></div>
+
+                </asp:LinkButton>
+                
             </div>
         </aside>
         </div>

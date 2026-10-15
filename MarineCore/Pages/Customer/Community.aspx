@@ -787,7 +787,7 @@
             <div class="popup-actions">
 
                 <button type="button"
-                        class="functioning_button_purple"
+                        class="functioning_button_grey"
                         onclick="document.getElementById('popupOverlay').style.display='none';">
 
                     Close
@@ -824,7 +824,7 @@
                     ID="btnConfirmYes"
                     runat="server"
                     Text="Yes, continue"
-                    CssClass="functioning_button_purple"
+                    CssClass="btn btn-primary"
                     OnClientClick="fillHiddenFields();"
                     OnClick="btnConfirmYes_Community" />
 

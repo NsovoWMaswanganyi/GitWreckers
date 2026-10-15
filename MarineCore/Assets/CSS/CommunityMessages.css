@@ -378,10 +378,9 @@
 }
 
 .post-content {
-    margin: 8px 0;
+    margin: 12px 0;
     color: #354052;
     line-height: 1.55;
-    white-space: pre-wrap;
     overflow-wrap: anywhere;
     text-align: left;
 }
@@ -428,7 +427,6 @@
 .reply-content {
     margin: 0 0 4px 0;
     color: #4c5967;
-    white-space: pre-wrap;
     line-height: 1.5;
     overflow-wrap: anywhere;
     text-align: left;
@@ -845,7 +843,6 @@ button.btn-warning.btn-announcement:disabled {
     margin: 0;
     padding: 0;
     font-size: 0.9rem;
-    white-space: pre-wrap;
     line-height: 1.35;
     text-align: left;
     font-weight: normal;

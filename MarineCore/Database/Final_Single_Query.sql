@@ -901,3 +901,375 @@ ALTER TABLE ServiceRequest
 ADD CONSTRAINT FK_ServiceRequest_Engine
 FOREIGN KEY (engineSerialNo) REFERENCES Engine(engineSerialNo);
 GO
+
+
+
+---  ======================== 021 _ NEW ONES
+
+UPDATE Part
+SET markupPercentage = ROUND(unitCost * (CASE
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 <  7.5 THEN 0.05
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 12.5 THEN 0.10
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 17.5 THEN 0.15
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 22.5 THEN 0.20
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 27.5 THEN 0.25
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 32.5 THEN 0.30
+    WHEN markupPercentage / NULLIF(unitCost, 0) * 100 < 52.5 THEN 0.50
+    ELSE 0.55
+END), 2)
+WHERE unitCost > 0 AND markupPercentage IS NOT NULL;
+GO
+
+INSERT INTO CommunityForum(ForumName, Description, Status, CreatedBy, CreatedAt)
+VALUES
+(
+    'Boat Engine Troubleshooting',
+    'A forum for boat owners to ask questions and get help diagnosing engine problems such as hard starting, overheating, and unusual noises.',
+    'active',
+    11,
+    '2026-10-01 09:00:00'
+),
+(
+    'Outboard Engine Maintenance',
+    'Discuss routine outboard engine maintenance, including oil changes, spark plug replacement, fuel filter cleaning, and impeller inspections.',
+    'active',
+    11,
+    '2026-10-02 10:30:00'
+),
+(
+    'Inboard Engine Repairs',
+    'Share advice and ask questions about repairing inboard boat engines, including cooling systems, belts, exhaust systems, and engine components.',
+    'paused',
+    11,
+    '2026-10-03 11:00:00'
+),
+(
+    'Boat Engine Overheating Issues',
+    'A dedicated space for discussing boat engine overheating, restricted water flow, faulty thermostats, damaged impellers, and cooling system repairs.',
+    'paused',
+    11,
+    '2026-10-04 08:45:00'
+),
+(
+    'Fuel System Problems and Solutions',
+    'Discuss fuel-related engine issues, including clogged fuel filters, contaminated petrol or diesel, injector problems, and fuel pump failures.',
+    'closed',
+    11,
+    '2026-10-05 13:15:00'
+),
+(
+    'Engine Oil and Lubrication Advice',
+    'Ask questions about choosing the correct engine oil, checking oil levels, identifying oil leaks, and maintaining proper engine lubrication.',
+    'closed',
+    11,
+    '2026-10-06 09:20:00'
+),
+(
+    'Workshop Closure Announcement: October Weekend',
+    'NOTICE: The boat engine workshop will be closed on Saturday 24 October and Sunday 25 October 2026 because the owner will be away. Normal business hours will resume on Monday 26 October 2026.',
+    'paused',
+    11,
+    '2026-10-07 14:00:00'
+),
+(
+    'Engine Starting and Battery Problems',
+    'A forum for troubleshooting engines that will not start, weak batteries, faulty starter motors, electrical connections, and ignition system faults.',
+    'deleted',
+    11,
+    '2026-10-08 10:00:00'
+),
+(
+    'Boat Engine Servicing Bookings',
+    'Customers can ask questions about booking engine services, service intervals, estimated repair costs, and preparing their boats for scheduled maintenance.',
+    'active',
+    11,
+    '2026-10-09 12:30:00'
+),
+(
+    'Winter Preparation and Engine Storage',
+    'Discuss how to prepare boat engines for extended storage, including fuel stabilisation, corrosion prevention, cooling system protection, and battery maintenance.',
+    'active',
+    11,
+    '2026-10-10 15:45:00'
+);
+GO
+
+
+INSERT INTO CommunityForumMember
+    (ForumID, CustomerID, JoinedAt, TermsAccepted)
+VALUES
+    (1, 1, '2026-10-01 09:15:00', 1),
+    (1, 2, '2026-10-01 10:30:00', 1),
+
+    (2, 3, '2026-10-02 11:00:00', 1),
+    (2, 4, '2026-10-02 13:45:00', 1),
+
+    (3, 5, '2026-10-03 08:30:00', 1),
+    (3, 6, '2026-10-03 14:00:00', 1),
+
+    (4, 7, '2026-10-04 09:00:00', 1),
+
+    (5, 8, '2026-10-05 10:15:00', 1),
+    (5, 9, '2026-10-05 15:30:00', 1),
+
+    (6, 10, '2026-10-06 11:20:00', 1),
+    (6, 11, '2026-10-06 16:00:00', 1),
+
+    (7, 1, '2026-10-07 14:30:00', 1),
+
+    (8, 3, '2026-10-08 10:45:00', 1),
+
+    (9, 5, '2026-10-09 12:00:00', 1),
+
+    (10, 11, '2026-10-10 16:15:00', 1);
+
+GO
+
+
+INSERT INTO CommunityAnnouncement
+    (ForumID, CustomerID, [Content], AttachmentName, CreatedAt)
+VALUES
+(
+    1,
+    11,
+    'Welcome to the Boat Engine Troubleshooting forum! Post your engine problems here, including starting difficulties, unusual noises, smoke, and loss of power. Please include your engine make and model when asking for assistance.',
+    'Troubleshoot.jpg',
+    '2026-10-11 09:00:00'
+),
+(
+    2,
+    11,
+    'MAINTENANCE REMINDER: Regularly inspect your outboard engine oil, spark plugs, fuel filters, and cooling water outlets. Routine maintenance can help prevent unexpected breakdowns while out on the water.',
+    'Maintanance.jpg',
+    '2026-10-11 10:15:00'
+),
+(
+    3,
+    11,
+    'INBOARD ENGINE REPAIRS: If your inboard engine is vibrating excessively or making unusual noises, stop the engine if it is safe to do so and arrange an inspection. Possible causes include worn mounts, damaged components, or alignment issues.',
+    'Inspections.webp',
+    '2026-10-11 11:30:00'
+),
+(
+    4,
+    11,
+    'ENGINE OVERHEATING WARNING: If your boat engine temperature rises above its normal operating range, reduce the risk of damage by stopping the engine when safe. Check for cooling water flow and arrange a professional inspection if the problem persists.',
+    'Temperature_rises.webp',
+    '2026-10-11 13:00:00'
+),
+(
+    5,
+    11,
+    'FUEL SYSTEM ADVICE: Difficulty starting your boat engine may be caused by contaminated fuel, clogged filters, or fuel delivery problems. Check your maintenance records and consult a qualified mechanic if the cause is unclear.',
+    'Starting_engine_problem.png',
+    '2026-10-12 08:45:00'
+),
+(
+    6,
+    11,
+    'ENGINE OIL REMINDER: Always use the oil specification recommended by your engine manufacturer. Check oil levels according to the owners manual and investigate any unexpected drop in oil level or signs of leakage.',
+    'engine_Oil.webp',
+    '2026-10-12 10:00:00'
+),
+(
+    7,
+    11,
+    'WORKSHOP CLOSURE NOTICE: The boat engine workshop will be closed on Saturday 24 October and Sunday 25 October 2026 because the owner will be away. The workshop will reopen on Monday 26 October 2026. Please arrange servicing and repairs accordingly.',
+    'WorkshopClosure.png',
+    '2026-10-12 12:00:00'
+),
+(
+    8,
+    11,
+    'BATTERY AND STARTING ISSUES: Before requesting repairs for an engine that will not start, check for obvious battery terminal corrosion and loose electrical connections. Ensure all checks are performed safely, and contact a technician if the engine still fails to start.',
+    'batteryIssue.webp',
+    '2026-10-12 14:20:00'
+),
+(
+    9,
+    11,
+    'SERVICING BOOKINGS: Customers who need an engine service are encouraged to book in advance. Please provide your boat engine make, model, and a brief description of any existing problems when making your booking.',
+    'bookingInAdvance.png',
+    '2026-10-13 09:30:00'
+),
+(
+    10,
+    11,
+    'ENGINE STORAGE TIP: Before storing your boat for an extended period, follow the manufacturers recommended storage procedure. This may include fuel system preparation, corrosion protection, battery care, and cooling system maintenance.',
+    'boat_checkup.jpg',
+    '2026-10-13 11:45:00'
+);
+GO
+
+INSERT INTO CommunityPost
+    (ForumID, CustomerID, [Content], AttachmentName, IsPinned, CreatedAt, UpdatedAt)
+VALUES
+(
+    1, 1,
+    'My outboard engine has difficulty starting when it has been sitting overnight. The engine eventually starts but takes several attempts. What could be causing this?',
+    NULL, 0, '2026-10-11 09:30:00', NULL
+),
+(
+    1, 2,
+    'Check the spark plugs and fuel supply first. Old fuel or dirty spark plugs can cause starting problems. Does the engine start normally after it has warmed up?',
+    NULL, 0, '2026-10-11 10:00:00', NULL
+),
+
+(
+    2, 3,
+    'How often should I replace the spark plugs on my outboard engine? I use my boat mainly on weekends.',
+    NULL, 0, '2026-10-11 11:00:00', NULL
+),
+(
+    2, 4,
+    'The replacement interval depends on the engine manufacturer and model. Check the owners manual and inspect the plugs regularly for wear or deposits.',
+    NULL, 0, '2026-10-11 11:30:00', NULL
+),
+
+(
+    3, 5,
+    'My inboard engine has started vibrating more than usual. The vibration becomes stronger when I increase the engine speed. What should I inspect?',
+    NULL, 0, '2026-10-11 12:00:00', NULL
+),
+(
+    3, 6,
+    'Possible causes include worn engine mounts, shaft misalignment, or a damaged propeller. Avoid operating the engine if the vibration is severe and arrange an inspection.',
+    NULL, 0, '2026-10-11 12:30:00', NULL
+),
+
+(
+    4, 7,
+    'My boat engine temperature rises after about 20 minutes of operation. The cooling water flow also seems weaker than usual. What might be wrong?',
+    NULL, 0, '2026-10-11 13:15:00', NULL
+),
+(
+    4, 8,
+    'A blocked water intake, damaged impeller, or cooling system restriction could cause this. Stop the engine when safe and have the cooling system checked before using the boat again.',
+    NULL, 0, '2026-10-11 13:45:00', NULL
+),
+
+(
+    5, 9,
+    'My engine loses power when I accelerate. Could a clogged fuel filter cause this problem?',
+    NULL, 0, '2026-10-12 09:00:00', NULL
+),
+(
+    5, 10,
+    'Yes, a restricted fuel filter can reduce fuel delivery and cause power loss. Contaminated fuel or a faulty fuel pump can cause similar symptoms, so inspect the system safely.',
+    NULL, 0, '2026-10-12 09:30:00', NULL
+),
+
+(
+    6, 1,
+    'I noticed that my engine oil level has dropped since the previous service. There are no obvious oil stains underneath the engine. What should I check?',
+    NULL, 0, '2026-10-12 10:30:00', NULL
+),
+(
+    6, 2,
+    'Check the oil level using the procedure in your owners manual and look for signs of leaks around seals and connections. If the level keeps dropping, have the engine inspected.',
+    NULL, 0, '2026-10-12 11:00:00', NULL
+),
+
+(
+    7, 3,
+    'Thank you for the notice. Can I arrange an engine service for Friday 23 October before the workshop closes for the weekend?',
+    NULL, 0, '2026-10-12 12:30:00', NULL
+),
+
+(
+    8, 4,
+    'My starter motor clicks when I turn the key, but the engine does not turn over. Could the battery be weak even if the dashboard lights work?',
+    NULL, 0, '2026-10-12 14:30:00', NULL
+),
+(
+    8, 5,
+    'Yes, the battery may have enough power for the dashboard but not enough to operate the starter. Check the battery charge and connections safely, and have the battery and starter tested.',
+    NULL, 0, '2026-10-12 15:00:00', NULL
+),
+
+(
+    9, 6,
+    'I would like to book a routine service for my outboard engine. What information should I provide when requesting a booking?',
+    NULL, 0, '2026-10-13 10:00:00', NULL
+),
+(
+    9, 7,
+    'Provide the engine make, model, approximate age, last service date, and a description of any problems. This will help the workshop prepare for the service.',
+    NULL, 0, '2026-10-13 10:30:00', NULL
+),
+
+(
+    10, 8,
+    'I plan to store my boat for several months. What steps should I take to protect the engine while it is not being used?',
+    NULL, 0, '2026-10-13 12:00:00', NULL
+),
+(
+    10, 9,
+    'Follow the manufacturers storage instructions. Depending on the engine, preparation may include fuel stabilisation, corrosion protection, cooling system care, and battery maintenance.',
+    NULL, 0, '2026-10-13 12:30:00', NULL
+);
+GO
+
+
+INSERT INTO CommunityReply
+    (PostID, CustomerID, [Content], CreatedAt, UpdatedAt)
+VALUES
+(1, 3, 'Does the engine start more easily when you pump the fuel primer before starting? This may help identify a fuel delivery problem.', '2026-10-11 10:15:00', NULL),
+(1, 1, 'I tried using the fuel primer, and it seems to help. I will also inspect the spark plugs.', '2026-10-11 10:45:00', NULL),
+
+(3, 5, 'You should also check whether the spark plugs are fouled or worn. The recommended replacement interval depends on your engine model.', '2026-10-11 11:45:00', NULL),
+
+(5, 7, 'Does the vibration change when the boat is in neutral? That information may help the mechanic identify the cause.', '2026-10-11 12:45:00', NULL),
+
+(7, 9, 'Weak cooling water flow can indicate a blocked intake or a damaged impeller. Avoid running the engine until the issue has been checked.', '2026-10-11 14:00:00', NULL),
+
+(9, 2, 'Yes, a clogged fuel filter can restrict fuel delivery. When was the fuel filter last replaced?', '2026-10-12 09:45:00', NULL),
+(9, 9, 'It has not been replaced for quite some time. I will arrange to have the filter inspected.', '2026-10-12 10:15:00', NULL),
+
+(11, 4, 'Check for leaks around the oil filter, drain plug, and seals. If the oil level continues to drop, arrange a professional inspection.', '2026-10-12 11:15:00', NULL),
+
+(13, 6, 'It is best to contact the workshop directly to confirm availability for Friday 23 October.', '2026-10-12 13:00:00', NULL),
+
+(14, 8, 'A weak battery can still power the dashboard but fail to provide enough current to turn the starter motor.', '2026-10-12 15:15:00', NULL),
+(14, 4, 'Thank you. I will have the battery tested and check the connections.', '2026-10-12 15:45:00', NULL),
+
+(16, 10, 'Remember to mention any unusual noises, overheating, or starting problems when arranging the service.', '2026-10-13 10:45:00', NULL),
+
+
+(18, 10, 'Also check the manufacturers instructions for protecting the cooling system and fuel system during long-term storage.', '2026-10-13 13:00:00', NULL),
+(18, 8, 'Thank you for the advice. I will check the manual and prepare the engine before storing the boat.', '2026-10-13 13:30:00', NULL);
+GO
+
+INSERT INTO DirectMessage
+    (SenderCustomerID, ReceiverCustomerID, MessageText, SentAt, IsRead, IsSystemMessage)
+VALUES
+(1, 11, 'Good morning. I would like to enquire about diagnosing an outboard engine that struggles to start in the morning. Do you offer diagnostic services?', '2026-10-11 08:30:00', 0, 0),
+
+(2, 11, 'Hello, I need to book a routine service for my boat engine. Could you please let me know what information you require?', '2026-10-11 09:15:00', 0, 0),
+
+(3, 11, 'I would like to know how much it generally costs to replace spark plugs and inspect the fuel filter on an outboard engine.', '2026-10-11 10:00:00', 0, 0),
+
+(4, 11, 'My boat engine has been overheating recently. Can I bring the boat in for an inspection, and how soon could it be checked?', '2026-10-11 11:20:00', 0, 0),
+
+(5, 11, 'I have noticed unusual vibration from my inboard engine. Do you inspect engine mounts and shaft alignment?', '2026-10-11 13:00:00', 1, 0),
+
+(6, 11, 'Good afternoon. I would like to confirm whether I should bring my boat in or remove the engine before a scheduled service.', '2026-10-12 08:45:00', 0, 0),
+
+(7, 11, 'I saw the workshop closure announcement for 24 and 25 October. Will the workshop be open on Friday 23 October?', '2026-10-12 09:30:00', 1, 0),
+
+(8, 11, 'My starter motor clicks when I turn the key, but the engine does not start. Can your workshop test the battery and starter motor?', '2026-10-12 11:15:00', 0, 0),
+
+(9, 11, 'I would like to arrange an engine inspection before taking my boat out for a long trip. Please advise on available booking dates.', '2026-10-12 14:00:00', 0, 0),
+
+(10, 11, 'I plan to store my boat for several months. Do you provide engine winterisation or long-term storage preparation services?', '2026-10-13 09:00:00', 0, 0),
+
+(1, 11, 'Could you also check the fuel pump during the diagnostic inspection? I suspect the engine may not be receiving enough fuel.', '2026-10-13 10:30:00', 0, 0),
+
+(3, 11, 'Thank you for the maintenance advice. I would like to arrange an inspection of the cooling system as well.', '2026-10-13 11:45:00', 1, 0),
+
+(5, 11, 'Please let me know if I should stop using the boat until the vibration issue has been diagnosed.', '2026-10-14 08:20:00', 0, 0),
+
+(7, 11, 'Could you please confirm your normal operating hours and whether appointments are required before bringing in a boat?', '2026-10-14 10:00:00', 0, 0),
+
+(9, 11, 'I am following up on my service booking enquiry. Please let me know what dates are available.', '2026-10-15 09:15:00', 0, 0);
+GO

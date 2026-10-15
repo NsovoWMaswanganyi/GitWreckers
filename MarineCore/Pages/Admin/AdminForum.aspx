@@ -587,7 +587,7 @@
                     ID="btnConfirmYes"
                     runat="server"
                     Text="Yes, continue"
-                    CssClass="functioning_button_purple"
+                    CssClass="btn btn-primary"
                     OnClientClick="fillHiddenFields();"
                     OnClick="btnConfirmYes_AdminForum" />
 

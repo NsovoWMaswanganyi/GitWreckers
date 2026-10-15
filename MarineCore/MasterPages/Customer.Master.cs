@@ -41,6 +41,11 @@ namespace MarineCore.MasterPages
             notificationDot.Visible = NotificationDataAccess.GetUnreadNotificationCount(customerId) > 0;
             notificationDot.InnerText = ""+NotificationDataAccess.GetUnreadNotificationCount(customerId);
         }
+        protected void linkButtonMessages_Click(object sender, EventArgs e)
+        {
+            // Optional: Add backend logic here (e.g., logging, saving data)
+            Response.Redirect("/Pages/Customer/Messages.aspx");
+        }
 
     }
 }
