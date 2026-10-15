@@ -103,7 +103,7 @@
                             <div class="dashboard-row__copy">
                                 <span class="dashboard-chip">#REQ <%# Eval("ServiceID") %></span>
                                 <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
-                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · <%# Server.HtmlEncode(Eval("ServiceDescription").ToString()) %></small>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> | <%# Server.HtmlEncode(Eval("ServiceDescription").ToString()) %></small>
                                 <small class="dashboard-row__note"><%# Server.HtmlEncode(Eval("Comment").ToString()) %></small>
                             </div>
                             <span class='<%# GetRequestStatusClass(Eval("ServiceRequestStatus").ToString()) %>'>
@@ -137,7 +137,7 @@
                             <div class="dashboard-row__copy">
                                 <span class="dashboard-chip dashboard-chip--muted">#<%# Eval("ServiceID") %></span>
                                 <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
-                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · Serial <%# Server.HtmlEncode(Eval("EngineSerialNo").ToString()) %></small>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> | Serial <%# Server.HtmlEncode(Eval("EngineSerialNo").ToString()) %></small>
                                 <small class="dashboard-row__note">Received <%# Eval("DateReceived", "{0:dd MMM yyyy}") %></small>
                             </div>
                             <div class="dashboard-row__meta">
@@ -176,7 +176,7 @@
                             <div class="dashboard-row__copy">
                                 <span class="dashboard-chip dashboard-chip--money">Invoice #<%# Eval("InvoiceID") %></span>
                                 <strong><%# Server.HtmlEncode(Eval("CustomerName").ToString()) %></strong>
-                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> · <%# Server.HtmlEncode(Eval("JobNumberReference").ToString()) %></small>
+                                <small><%# Server.HtmlEncode(Eval("EngineModel").ToString()) %> | <%# Server.HtmlEncode(Eval("JobNumberReference").ToString()) %></small>
                                 <small class="dashboard-row__note">Due from <%# Eval("InvoiceDate", "{0:dd MMM yyyy}") %></small>
                             </div>
                             <div class="dashboard-row__meta">

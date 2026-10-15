@@ -78,15 +78,6 @@ namespace MarineCore.Pages.Customer
         protected global::System.Web.UI.WebControls.Literal litSerialNo;
 
         /// <summary>
-        /// litServiceType control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litServiceType;
-
-        /// <summary>
         /// litReason control.
         /// </summary>
         /// <remarks>

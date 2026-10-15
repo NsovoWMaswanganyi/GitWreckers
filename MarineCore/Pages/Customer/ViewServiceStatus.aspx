@@ -88,10 +88,10 @@
                             <small>Serial number</small>
                             <strong><asp:Literal ID="litSerialNo" runat="server" /></strong>
                         </div>
-                        <div class="customer-summary-item">
+                        <%--<div class="customer-summary-item">
                             <small>Service type</small>
                             <strong><asp:Literal ID="litServiceType" runat="server" /></strong>
-                        </div>
+                        </div>--%>
                     </div>
 
                     <dl class="row mb-0 customer-detail-list">
