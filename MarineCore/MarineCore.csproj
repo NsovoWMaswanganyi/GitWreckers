@@ -4686,7 +4686,6 @@
     <Content Include="Database\02Migrations\011_add_customer_inactive_tracking.sql" />
     <Content Include="Database\02Migrations\012_add_notifications_and_portal_access_support.sql" />
     <Content Include="Handlers\InvoiceDownloadHandler.ashx" />
-    <Content Include="SharpZipLib\ReadMe.txt" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -5093,11 +5092,6 @@
   <ItemGroup>
     <Content Include="MasterPages\Customer.Master" />
     <Content Include="MasterPages\Admin.Master" />
-    <Content Include="Docs\01Setup.md" />
-    <Content Include="Docs\02Database.md" />
-    <Content Include="Docs\03Decisions.md" />
-    <Content Include="Docs\04GitWorkflow.md" />
-    <Content Include="Docs\05MeetingNotes.md" />
     <Content Include="Content\bootstrap-icons\bootstrap-icons.json" />
     <Content Include="Content\bootstrap-icons\bootstrap-icons.scss" />
     <Content Include="Content\bootstrap-icons\fonts\bootstrap-icons.woff" />
@@ -5244,6 +5238,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Assets\Images\Uploads\Announcements\" />
+    <Folder Include="Docs\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

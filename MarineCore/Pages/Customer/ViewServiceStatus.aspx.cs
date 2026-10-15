@@ -94,7 +94,6 @@ namespace MarineCore.Pages.Customer
 
             if (service == null)
             {
-                //litServiceType.Text = "-";
                 litReason.Text = "-";
                 litDateReceived.Text = "-";
                 litEstCompletion.Text = "-";
@@ -104,7 +103,6 @@ namespace MarineCore.Pages.Customer
             }
             else
             {
-                //litServiceType.Text = service.TypeOfService;
                 litReason.Text = service.ReasonForService;
                 litDateReceived.Text = service.DateReceived.ToString("dd MMM yyyy");
                 litEstCompletion.Text = service.EstimatedCompletionDate.HasValue

@@ -7,10 +7,7 @@
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="menuLinks" runat="server">
     <div class="search_bar_menu_links">
-        <!--<div class="search-container">
-            <asp:TextBox ID="TextBox1" runat="server" placeholder="Service ID" TextMode="Search"></asp:TextBox>
-            <button onclick="searchEngine()"><i class="bi bi-search"></i></button>
-        </div>-->
+        
         <asp:Menu ID="Menu1" runat="server" Orientation="Horizontal" CssClass="second_action_purple_menu_links" StaticDisplayLevels="1">
             <Items>
                 <asp:MenuItem Text="Open Service Docket" ToolTip="Open Service Docket" Value="Open Service Docket"></asp:MenuItem>

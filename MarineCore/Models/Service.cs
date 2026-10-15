@@ -34,7 +34,7 @@ namespace MarineCore.Models
         public DateTime? EstimatedCompletionDate { get; set; }
         public string ServiceStatus { get; set; }
 
-        // This represent the changes made by  SQL Script 004
+     
         public DateTime? DateLastUpdated { get; set; }
     }
 }
