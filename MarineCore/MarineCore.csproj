@@ -5087,7 +5087,6 @@
       <DependentUpon>ManageCustomer.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Services\EmailNotificationService.cs" />
     <Compile Include="Services\ExportInvoiceRenderer.cs" />
     <Compile Include="Services\InvoicePdfService.cs" />
   </ItemGroup>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using MarineCore.DataAccess;
-using MarineCore.Services;
 
 namespace MarineCore.Pages.Admin
 {
@@ -25,13 +24,6 @@ namespace MarineCore.Pages.Admin
             int sent = 0;
             foreach (PaymentReminderListItem reminder in reminders)
             {
-                EmailNotificationService.SendPaymentReminder(
-                    Server.MapPath("~/App_Data"),
-                    reminder.EmailAddress,
-                    reminder.CustomerName,
-                    reminder.JobNumberReference,
-                    reminder.TotalAmount,
-                    reminder.DaysOutstanding);
 
                 NotificationDataAccess.AddNotification(
                     reminder.ReminderKey,
