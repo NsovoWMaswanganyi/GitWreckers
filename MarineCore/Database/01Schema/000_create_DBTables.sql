@@ -176,3 +176,10 @@ CREATE TABLE PartUsed (
     FOREIGN KEY (partID) REFERENCES Part(partID)
 );
 GO
+
+ALTER TABLE Engine
+ADD enginePictureFileName NVARCHAR(255) NULL;
+ALTER TABLE Part
+ADD partPictureFileName NVARCHAR(255) NULL;
+
+GO

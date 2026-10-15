@@ -13,12 +13,12 @@ GO
 
 
 INSERT INTO Engine VALUES
-('0T123456', 'MDL-A1', 2018, 150, 'Petrol', 'Compact engine, reliable for small cars', 1,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture)),
-('6G4-X-1005452', 'MDL-B2', 2020, 220, 'Diesel', 'High torque, suitable for trucks', 2,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture)),
-('1A234567', 'MDL-C3', 2019, 180, 'Hybrid', 'Fuel efficient, eco-friendly design', 3,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture)),
-('0F765432', 'MDL-D4', 2021, 300, 'Petrol', 'Performance engine for sports cars', 4,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture)),
-('6H5-Y-2006789', 'MDL-E5', 2017, 120, 'Diesel', 'Durable engine, used in utility vehicles', 5,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture)),
-('0R987654', 'MDL-F6', 2022, 200, 'Electric', 'Zero emissions, advanced battery system', 3,(SELECT * FROM openrowset(bulk 'C:\engine_picture.png', single_blob) as engine_picture));
+('0T123456', 'MDL-A1', 2018, 150, 'Petrol', 'Compact engine, reliable for small cars', 1,'engine_picture.png'),
+('6G4-X-1005452', 'MDL-B2', 2020, 220, 'Diesel', 'High torque, suitable for trucks', 2,'engine_picture.png'),
+('1A234567', 'MDL-C3', 2019, 180, 'Hybrid', 'Fuel efficient, eco-friendly design', 3,'engine_picture.png'),
+('0F765432', 'MDL-D4', 2021, 300, 'Petrol', 'Performance engine for sports cars', 4,'engine_picture.png'),
+('6H5-Y-2006789', 'MDL-E5', 2017, 120, 'Diesel', 'Durable engine, used in utility vehicles', 5,'engine_picture.png'),
+('0R987654', 'MDL-F6', 2022, 200, 'Electric', 'Zero emissions, advanced battery system', 3,'engine_picture.png');
 GO
 
 INSERT INTO Service VALUES
@@ -67,30 +67,30 @@ INSERT INTO Users (Username, UserPassword) VALUES
 GO
 
 INSERT INTO Part VALUES
-('Check Valve', 395.00, 150.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Check_Valve.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Clutch Dog', 1390.00, 540.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Clutch_Dog.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Connecting Rod Bearing', 390.00, 160.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\con_rod_bearing.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Connecting Rod Kit', 1590.00, 610.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Connecting_Rod_Kit.png', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Crank Shaft', 7500.00, 2700.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Crank_Shaft.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Cylinder Head Gasket', 563.42, 223.42, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Cyl_Head_Gasket.png', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Cylinder Liner', 1050.00, 430.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Cylinder liner.webp', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Cylinder', 10500.00, 3700.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Cylider.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Engine Camshaft', 0.00, 0.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Engine_Camshaft.png', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Fuel Filter', 295.00, 120.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Fuel_Filter.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Fuel Pump Assembly', 1350.00, 520.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Fuel_Pump_Assy.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Gasket Kit', 1850.00, 700.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Gasket_Kit.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Gear Set', 4950.00, 1850.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Gear.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Ignition Coil', 555.00, 210.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Ignition_Coil.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Impeller', 200.00, 90.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Impeller.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Inner Cover, Exhaust', 1480.00, 530.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Inner_Cover_Exhaust.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Needle Bearing', 180.00, 85.00, 0, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Needle_Bearing.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Nozzle', 145.00, 70.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Nozzle.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Oil Seal', 195.00, 105.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Oil_seal.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Piston Pin Clips', 35.00, 25.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Piston_Pin_Clips.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Piston Ring Set', 450.00, 185.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\piston_ringset.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Reed Valve', 320.00, 130.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Reed_valve.jpg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Skeg', 950.00, 400.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Skeg.jpeg', SINGLE_BLOB) AS Engine_Part_Picture)),
-('Solenoid', 540.00, 220.00, 10, (SELECT * FROM OPENROWSET(BULK 'C:\Engine_Parts\Solenoid.jpg', SINGLE_BLOB) AS Engine_Part_Picture));
+('Check Valve', 395.00, 150.00, 10, 'Check_Valve.jpg'),
+('Clutch Dog', 1390.00, 540.00, 10, 'Clutch_Dog.jpg'),
+('Connecting Rod Bearing', 390.00, 160.00, 10, 'con_rod_bearing.jpg'),
+('Connecting Rod Kit', 1590.00, 610.00, 10, 'Connecting_Rod_Kit.png'),
+('Crank Shaft', 7500.00, 2700.00, 10, 'Crank_Shaft.jpg'),
+('Cylinder Head Gasket', 563.42, 223.42, 10, 'Cyl_Head_Gasket.png'),
+('Cylinder Liner', 1050.00, 430.00, 10, 'Cylinder liner.webp'),
+('Cylinder', 10500.00, 3700.00, 10, 'Cylider.jpg'),
+('Engine Camshaft', 0.00, 0.00, 10, 'Engine_Camshaft.png'),
+('Fuel Filter', 295.00, 120.00, 10, 'Fuel_Filter.jpg'),
+('Fuel Pump Assembly', 1350.00, 520.00, 10, 'Fuel_Pump_Assy.jpg'),
+('Gasket Kit', 1850.00, 700.00, 10, 'Gasket_Kit.jpg'),
+('Gear Set', 4950.00, 1850.00, 10, 'Gear.jpg'),
+('Ignition Coil', 555.00, 210.00, 10, 'Ignition_Coil.jpg'),
+('Impeller', 200.00, 90.00, 10, 'Impeller.jpg'),
+('Inner Cover, Exhaust', 1480.00, 530.00, 10, 'Inner_Cover_Exhaust.jpg'),
+('Needle Bearing', 180.00, 85.00, 0, 'Needle_Bearing.jpg'),
+('Nozzle', 145.00, 70.00, 10, 'Nozzle.jpg'),
+('Oil Seal', 195.00, 105.00, 10, 'Oil_seal.jpg'),
+('Piston Pin Clips', 35.00, 25.00, 10, 'Piston_Pin_Clips.jpg'),
+('Piston Ring Set', 450.00, 185.00, 10, 'piston_ringset.jpg'),
+('Reed Valve', 320.00, 130.00, 10, 'Reed_valve.jpg'),
+('Skeg', 950.00, 400.00, 10, 'Skeg.jpeg'),
+('Solenoid', 540.00, 220.00, 10, 'Solenoid.jpg');
 GO
 
 -- INSERT INTO Part VALUES ('Battery',2400.00, 2800.00,10,);
