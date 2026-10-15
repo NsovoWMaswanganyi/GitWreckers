@@ -39,13 +39,9 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static DataTable GetAllPartsWithImages(string[] exceptionOccur)
         {
-            const string sqlCommand = @"
-        SELECT
-            partID              AS PartID,
-            partName            AS PartName,
-            partPictureFileName AS partPictureFileName
-        FROM Part
-        ORDER BY partName";
+            const string sqlCommand = @" SELECT partID AS PartID,partName AS PartName, partPictureFileName AS partPictureFileName
+                                      FROM Part
+                                      ORDER BY partName";
 
             DataTable dt = new DataTable();
 
@@ -110,33 +106,23 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static int AddPart(string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
-            const string sqlCommand = @"
-                INSERT INTO Part
-                    (partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
-                VALUES
-                    (@partName, @unitCost, @markup, @quantity, @partPictureFileName)";
+            const string sqlCommand = @"INSERT INTO Part(partName, unitCost, markupPercentage, quantityInHand, partPictureFileName)
+                VALUES(@partName, @unitCost, @markup, @quantity, @partPictureFileName)";
 
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
-                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100)
-                        .Value = partName;
+                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100).Value = partName;
 
-                    command.Parameters.Add("@unitCost", SqlDbType.Decimal)
-                        .Value = Convert.ToDecimal(unitCost);
+                    command.Parameters.Add("@unitCost", SqlDbType.Decimal).Value = Convert.ToDecimal(unitCost);
 
-                    command.Parameters.Add("@markup", SqlDbType.Decimal)
-                        .Value = Convert.ToDecimal(markup);
+                    command.Parameters.Add("@markup", SqlDbType.Decimal).Value = Convert.ToDecimal(markup);
 
-                    command.Parameters.Add("@quantity", SqlDbType.Int)
-                        .Value = Convert.ToInt32(quantity);
+                    command.Parameters.Add("@quantity", SqlDbType.Int).Value = Convert.ToInt32(quantity);
 
-                    command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255)
-                        .Value = string.IsNullOrWhiteSpace(partPictureFileName)
-                            ? (object)DBNull.Value
-                            : partPictureFileName;
+                    command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255).Value = string.IsNullOrWhiteSpace(partPictureFileName)? (object)DBNull.Value: partPictureFileName;
 
                     conn.Open();
                     int code = command.ExecuteNonQuery();
@@ -160,12 +146,11 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static int UpdatePart(string partID,string partName,string unitCost,string markup,string quantity,string partPictureFileName,string[] exceptionOccur)
         {
-            string sqlCommand = @"
-                UPDATE Part
-                SET partName = @partName,
-                    unitCost = @unitCost,
-                    markupPercentage = @markup,
-                    quantityInHand = @quantity";
+            string sqlCommand = @"UPDATE Part
+                                SET partName = @partName,
+                                unitCost = @unitCost,
+                                markupPercentage = @markup,
+                                quantityInHand = @quantity";
 
             bool hasNewImage = !string.IsNullOrWhiteSpace(partPictureFileName);
 
@@ -181,25 +166,19 @@ namespace MarineCore.DataAccess
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
-                    command.Parameters.Add("@partID", SqlDbType.Int)
-                        .Value = Convert.ToInt32(partID);
+                    command.Parameters.Add("@partID", SqlDbType.Int).Value = Convert.ToInt32(partID);
 
-                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100)
-                        .Value = partName;
+                    command.Parameters.Add("@partName", SqlDbType.VarChar, 100).Value = partName;
 
-                    command.Parameters.Add("@unitCost", SqlDbType.Decimal)
-                        .Value = Convert.ToDecimal(unitCost);
+                    command.Parameters.Add("@unitCost", SqlDbType.Decimal).Value = Convert.ToDecimal(unitCost);
 
-                    command.Parameters.Add("@markup", SqlDbType.Decimal)
-                        .Value = Convert.ToDecimal(markup);
+                    command.Parameters.Add("@markup", SqlDbType.Decimal).Value = Convert.ToDecimal(markup);
 
-                    command.Parameters.Add("@quantity", SqlDbType.Int)
-                        .Value = Convert.ToInt32(quantity);
+                    command.Parameters.Add("@quantity", SqlDbType.Int).Value = Convert.ToInt32(quantity);
 
                     if (hasNewImage)
                     {
-                        command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255)
-                            .Value = partPictureFileName;
+                        command.Parameters.Add("@partPictureFileName", SqlDbType.NVarChar, 255).Value = partPictureFileName;
                     }
 
                     conn.Open();
@@ -220,15 +199,11 @@ namespace MarineCore.DataAccess
         /// </summary>
         public static DataTable SearchParts(string searchTerm, string[] exceptionOccur)
         {
-            const string sqlCommand = @"
-        SELECT
-            partID              AS PartID,
-            partName            AS PartName,
-            partPictureFileName AS partPictureFileName
-        FROM Part
-        WHERE partName LIKE @searchTerm
-           OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
-        ORDER BY partName";
+            const string sqlCommand = @"SELECT partID AS PartID, partName AS PartName,partPictureFileName AS partPictureFileName
+                                     FROM Part
+                                     WHERE partName LIKE @searchTerm
+                                     OR CAST(partID AS VARCHAR(20)) LIKE @searchTerm
+                                     ORDER BY partName";
 
             DataTable dt = new DataTable();
 

@@ -23,6 +23,7 @@ namespace MarineCore.Pages.Admin
 
         protected void ddlStatusFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
+            txtSearch.Value = "";
             LoadServiceRequests();
         }
 

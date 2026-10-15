@@ -363,7 +363,7 @@ namespace MarineCore.DataAccess
             string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
                           FROM Invoice i
                           INNER JOIN Customer c ON i.customerID = c.customerID
-                          WHERE i.isPayed = 0
+                          WHERE i.isPayed = 0 OR i.isPayed IS NULL
                           ORDER BY i.invoiceDate DESC";
 
             DataTable dt = new DataTable();
@@ -393,7 +393,7 @@ namespace MarineCore.DataAccess
             string sqlCommand = @"SELECT i.invoiceID AS InvoiceID, c.customerFname + ' ' + c.customerLname AS Customer, i.subTotal AS SubTotal, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
                           FROM Invoice i
                           INNER JOIN Customer c ON i.customerID = c.customerID
-                          WHERE i.isPayed = 0
+                          WHERE i.isPayed = 0 OR i.isPayed IS NULL
                             AND (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm)
                           ORDER BY i.invoiceDate DESC";
 

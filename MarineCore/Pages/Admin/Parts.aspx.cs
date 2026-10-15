@@ -124,8 +124,22 @@ namespace MarineCore.Pages.Admin
             txtPartID.Value = row["PartID"].ToString();
             txtPartName.Value = row["PartName"].ToString();
             txtUnitCost.Value = row["UnitCost"].ToString();
-            txtMarkup.Value = row["MarkupPercentage"].ToString();
             txtQuantity.Value = row["QuantityInHand"].ToString();
+
+            decimal unitCostValue = Convert.ToDecimal(row["UnitCost"]);
+            decimal storedMarkupAmount = Convert.ToDecimal(row["MarkupPercentage"]);
+            decimal computedPercent = unitCostValue > 0 ? Math.Round((storedMarkupAmount / unitCostValue) * 100m, 0, MidpointRounding.AwayFromZero) : 0m;
+
+            string percentText = computedPercent.ToString("0");
+
+            if (ddlMarkup.Items.FindByValue(percentText) != null)
+            {
+                ddlMarkup.SelectedValue = percentText;
+            }
+            else
+            {
+                ddlMarkup.SelectedIndex = 0; 
+            }
 
             divPartID.Visible = true;
             txtPartID.Attributes["readonly"] = "readonly";
@@ -148,14 +162,10 @@ namespace MarineCore.Pages.Admin
 
             string partName = txtPartName.Value.Trim();
             string unitCost = txtUnitCost.Value.Trim();
-            string markup = txtMarkup.Value.Trim();
+            string markupPercentText = ddlMarkup.SelectedValue;
             string quantity = txtQuantity.Value.Trim();
 
-            if (string.IsNullOrEmpty(partName) &&
-                string.IsNullOrEmpty(unitCost) &&
-                string.IsNullOrEmpty(markup) &&
-                string.IsNullOrEmpty(quantity) &&
-                !divPartID.Visible)
+            if (string.IsNullOrEmpty(partName) && string.IsNullOrEmpty(unitCost) && string.IsNullOrEmpty(quantity) && !divPartID.Visible)
             {
                 ShowMessage("Nothing to save. Add a new part or select an existing one.", "danger");
                 return;
@@ -188,12 +198,16 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            if (string.IsNullOrEmpty(markup) || !decimal.TryParse(markup, out decimal markupValue) || markupValue < 0)
+            if (string.IsNullOrEmpty(markupPercentText))
             {
-                ShowMessage("Markup must be a valid positive number.", "danger");
-                txtMarkup.Focus();
+                ShowMessage("Please select a markup percentage.", "danger");
+                ddlMarkup.Focus();
                 return;
             }
+
+            decimal markupPercent = decimal.Parse(markupPercentText);
+            decimal markupValue = unitCostValue * (markupPercent / 100m);
+            string markup = markupValue.ToString("F2");
 
             if (string.IsNullOrEmpty(quantity) || !int.TryParse(quantity, out int quantityValue) || quantityValue < 0)
             {
@@ -303,20 +317,14 @@ namespace MarineCore.Pages.Admin
             using (var sha = System.Security.Cryptography.SHA256.Create())
             {
                 byte[] hashBytes = sha.ComputeHash(bytes);
-                hash = BitConverter.ToString(hashBytes)
-                    .Replace("-", "")
-                    .Substring(0, 16)
-                    .ToLowerInvariant();
+                hash = BitConverter.ToString(hashBytes).Replace("-", "").Substring(0, 16).ToLowerInvariant();
             }
 
             // 4. Build the filename from the original name + content hash
             string originalName = System.IO.Path
                 .GetFileNameWithoutExtension(upload.FileName);
 
-            string safeName = System.Text.RegularExpressions.Regex.Replace(
-                originalName,
-                @"[^A-Za-z0-9_\-]",
-                "_");
+            string safeName = System.Text.RegularExpressions.Regex.Replace(originalName,@"[^A-Za-z0-9_\-]","_");
 
             if (string.IsNullOrWhiteSpace(safeName))
             {
@@ -376,9 +384,7 @@ namespace MarineCore.Pages.Admin
                 return null;
             }
 
-            return row["partPictureFileName"] == DBNull.Value
-                ? null
-                : row["partPictureFileName"].ToString();
+            return row["partPictureFileName"] == DBNull.Value ? null : row["partPictureFileName"].ToString();
         }
 
 
@@ -432,7 +438,7 @@ namespace MarineCore.Pages.Admin
             txtPartID.Value = "";
             txtPartName.Value = "";
             txtUnitCost.Value = "";
-            txtMarkup.Value = "";
+            ddlMarkup.SelectedIndex = 0;
             txtQuantity.Value = "";
         }
 

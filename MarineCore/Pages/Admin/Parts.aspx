@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Manage Parts" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Parts.aspx.cs" Inherits="MarineCore.Pages.Admin.Parts" MaintainScrollPositionOnPostback="true" EnableEventValidation="false" %>
+﻿<%@ Page Title="Manage Parts" Language="C#" MasterPageFile="~/MasterPages/Admin.Master" AutoEventWireup="true" CodeBehind="Parts.aspx.cs" Inherits="MarineCore.Pages.Admin.Parts" EnableEventValidation="false" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="title" runat="server">
     Manage Parts
@@ -52,13 +52,23 @@
 
                         <div class="form-group">
                             <label class="form-label">Unit Cost (ZAR)</label>
-                            <input type="number" id="txtUnitCost" runat="server" class="form-control" placeholder="e.g. 295.00" min="0" step="0.01" />
+                            <input type="number" id="txtUnitCost" runat="server" class="form-control" placeholder="e.g. 295.00" min="0" step="20" />
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label">Markup (ZAR)</label>
-                            <input type="number" id="txtMarkup" runat="server" class="form-control" placeholder="e.g. 120.00" min="0" step="0.01" />
-                        </div>
+                         <label class="form-label">Markup Percentage</label>
+                           <asp:DropDownList ID="ddlMarkup" runat="server" CssClass="form-control">
+                              <asp:ListItem Text="-- Select markup --" Value="" />
+                              <asp:ListItem Text="5%"  Value="5" />
+                              <asp:ListItem Text="10%" Value="10" />
+                              <asp:ListItem Text="15%" Value="15" />
+                              <asp:ListItem Text="20%" Value="20" />
+                              <asp:ListItem Text="25%" Value="25" />
+                              <asp:ListItem Text="30%" Value="30" />
+                              <asp:ListItem Text="50%" Value="50" />
+                               <asp:ListItem Text="55%" Value="55" />
+                           </asp:DropDownList>
+                       </div>
 
                         <div class="form-group">
                             <label class="form-label">Quantity</label>
@@ -89,11 +99,7 @@
                                 <div class='<%# GetPartItemCss(Eval("PartID")) %>'>
                                     <asp:LinkButton ID="lbtnPart" runat="server" CommandName="SelectPart" CommandArgument='<%# Eval("PartID") %>' style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 0; width: 100%;">
 
-                                        <asp:Image ID="imgPart" runat="server"
-                                            ImageUrl='<%# GetPartImageUrl(Eval("partPictureFileName")) %>'
-                                            CssClass="part-image"
-                                            AlternateText='<%# Eval("PartName") %>' 
-                                            OnError="this.onerror=null; this.src='/Assets/Images/Engine_Parts/Parts_Image_Placeholder.jpg';" />
+                                        <asp:Image ID="imgPart" runat="server" ImageUrl='<%# GetPartImageUrl(Eval("partPictureFileName")) %>'  CssClass="part-image"  AlternateText='<%# Eval("PartName") %>'   OnError="this.onerror=null; this.src='/Assets/Images/Engine_Parts/Parts_Image_Placeholder.jpg';" />
 
                                         <span class="part-name"><%# Eval("PartName") %></span>
                                     </asp:LinkButton>
