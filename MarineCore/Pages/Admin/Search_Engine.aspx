@@ -54,7 +54,7 @@
                                         Text="View"
                                         CommandName="SelectEngine"
                                         CommandArgument='<%# Eval("EngineSerialNo") %>'
-                                        CssClass="btn btn-primary">
+                                        CssClass="btn btn-outline-primary">
                                     </asp:LinkButton>
 
                                 </ItemTemplate>
