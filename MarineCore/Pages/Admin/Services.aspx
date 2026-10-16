@@ -44,58 +44,58 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
     <div class="services-engine-list">
         <asp:ListView ID="ListViewService" runat="server" DataSourceID="service_div_engine" DataKeyNames="serviceID" OnItemCommand="ListViewService_ItemCommand" OnSelectedIndexChanged="ListViewService_SelectedIndexChanged">
-                <LayoutTemplate>
-            <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
-        </LayoutTemplate>
-        <ItemTemplate>
-            <div class="small_div_engine_picture">
-                <p>
-                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("engineSerialNo")  %></span> &emsp;
-                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%#GetStatusCssClass(Eval("serviceStatus").ToString())%>'></asp:Label>
+            <LayoutTemplate>
+                <asp:PlaceHolder ID="itemPlaceholder" runat="server"></asp:PlaceHolder>
+            </LayoutTemplate>
+            <ItemTemplate>
+                <div class="small_div_engine_picture">
+                    <p>
+                        <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("engineSerialNo")  %></span> &emsp;
+                        <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%#GetStatusCssClass(Eval("serviceStatus").ToString())%>'></asp:Label>
 
-                </p>
+                    </p>
 
-                <section>
+                    <section>
                     
-                    <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
-                        <article class="service_article">
-<asp:Image ID="imgEngine"
+                        <asp:LinkButton ID="btnSelect1" runat="server" CommandName="Select" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
+                            <article class="service_article">
+                                <asp:Image ID="imgEngine"
     runat="server"
     ImageUrl='<%# MarineCore.Models.ImageHelper.GetEngineImageUrl(Page, Eval("enginePictureFileName")) %>'
     Width="100px"
     AlternateText="Engine Image"
 OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" />                    </asp:LinkButton>
-                </section>
-            </div>
+                    </section>
+                </div>
             
-        </ItemTemplate>
+            </ItemTemplate>
             <SelectedItemTemplate>
                 <div class="selction_of_service">
-                     <div class="small_div_engine_picture">
-                <p>
-                    <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("engineSerialNo")  %></span> &emsp; 
-                    <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
-                </p>
-                <section>
-                     <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
-                     <article class="service_article">
-<asp:Image ID="imgEngine"
+                    <div class="small_div_engine_picture">
+                        <p>
+                            <span>#<%# Container.DataItemIndex +1+"  |  "+Eval("engineSerialNo")  %></span> &emsp; 
+                            <asp:Label ID="lblStatus" runat="server" Text='<%# Eval("serviceStatus") %>' CssClass='<%# GetStatusCssClass(Eval("serviceStatus").ToString()) %>'></asp:Label>
+                        </p>
+                        <section>
+                            <asp:LinkButton ID="Button21" runat="server" CommandName="Deselect" CommandArgument='<%# Eval("serviceID") %>' CssClass="div_select_service">
+                                <article class="service_article">
+                                    <asp:Image ID="imgEngine"
     runat="server"
     ImageUrl='<%# MarineCore.Models.ImageHelper.GetEngineImageUrl(Page, Eval("enginePictureFileName")) %>'
     Width="100px"
     AlternateText="Engine Image"
     OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png';" />                     </article>
-                     </asp:LinkButton>
-                </section>
+                            </asp:LinkButton>
+                        </section>
                 
-            </div>   
+                    </div>   
                 </div>
                     
             </SelectedItemTemplate>
             <EmptyDataTemplate>
                 <div class="col-12">
-<div class="alert alert-info mb-0">No services were found for the selected search text and status.</div>
-</div>
+                    <div class="alert alert-info mb-0">No services were found for the selected search text and status.</div>
+                </div>
             </EmptyDataTemplate>
 
             
@@ -104,7 +104,7 @@ OnError="this.onerror=null; this.src='/Assets/Images/Engines/engine_picture.png'
         <asp:SqlDataSource ID="service_div_engine" runat="server" ConnectionString="<%$ ConnectionStrings:MarineCoreDB %>" ProviderName="<%$ ConnectionStrings:MarineCoreDB.ProviderName %>" SelectCommand="SELECT Engine.engineSerialNo, Engine.enginePictureFileName, Service.serviceID, Service.serviceStatus FROM Engine INNER JOIN Service ON Engine.engineSerialNo=Service.engineSerialNo WHERE ((Engine.engineSerialNo LIKE '%' + @SearchService + '%') OR (Service.serviceID LIKE '%' + @SearchService + '%')) AND (@FilterStatus = '' OR Service.serviceStatus = @FilterStatus);" OnSelecting="service_div_engine_Selecting">
             <SelectParameters>
                 <asp:ControlParameter ControlID="menuLinks$txtSearchService" Name="SearchService" PropertyName="Text" Type="String" ConvertEmptyStringToNull="false" />
-            <asp:SessionParameter Name="FilterStatus" SessionField="SelectedServiceStatus" Type="String" DefaultValue="" />
+                <asp:SessionParameter Name="FilterStatus" SessionField="SelectedServiceStatus" Type="String" DefaultValue="" />
             </SelectParameters>
         </asp:SqlDataSource>
     </div>

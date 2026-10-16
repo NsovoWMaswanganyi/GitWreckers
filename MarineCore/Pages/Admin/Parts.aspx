@@ -29,9 +29,9 @@
             <div class="search-bar-wrapper mb-3">
                 <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
                     <input type="search" class="form-control border-0" placeholder="Search by part name" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
-                      <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
-                         <i class="bi bi-search animated-icon"></i>
-                      </button>
+                    <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
+                        <i class="bi bi-search animated-icon"></i>
+                    </button>
                 </div>
             </div>
 
@@ -39,7 +39,7 @@
 
                 <div class="part-details-container">
                     <div class="border rounded p-3">
-                           <div id="lblMessage" runat="server" class="part-alert" style="display: none;"></div>
+                        <div id="lblMessage" runat="server" class="part-alert" style="display: none;"></div>
                         <div class="form-group" id="divPartID" runat="server">
                             <label class="form-label">Part ID</label>
                             <input type="text" id="txtPartID" runat="server" class="form-control" readonly="readonly" />
@@ -56,19 +56,19 @@
                         </div>
 
                         <div class="form-group">
-                         <label class="form-label">Markup Percentage</label>
-                           <asp:DropDownList ID="ddlMarkup" runat="server" CssClass="form-control">
-                              <asp:ListItem Text="-- Select markup --" Value="" />
-                              <asp:ListItem Text="5%"  Value="5" />
-                              <asp:ListItem Text="10%" Value="10" />
-                              <asp:ListItem Text="15%" Value="15" />
-                              <asp:ListItem Text="20%" Value="20" />
-                              <asp:ListItem Text="25%" Value="25" />
-                              <asp:ListItem Text="30%" Value="30" />
-                              <asp:ListItem Text="50%" Value="50" />
-                               <asp:ListItem Text="55%" Value="55" />
-                           </asp:DropDownList>
-                       </div>
+                            <label class="form-label">Markup Percentage</label>
+                            <asp:DropDownList ID="ddlMarkup" runat="server" CssClass="form-control">
+                                <asp:ListItem Text="-- Select markup --" Value="" />
+                                <asp:ListItem Text="5%"  Value="5" />
+                                <asp:ListItem Text="10%" Value="10" />
+                                <asp:ListItem Text="15%" Value="15" />
+                                <asp:ListItem Text="20%" Value="20" />
+                                <asp:ListItem Text="25%" Value="25" />
+                                <asp:ListItem Text="30%" Value="30" />
+                                <asp:ListItem Text="50%" Value="50" />
+                                <asp:ListItem Text="55%" Value="55" />
+                            </asp:DropDownList>
+                        </div>
 
                         <div class="form-group">
                             <label class="form-label">Quantity</label>

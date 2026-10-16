@@ -1,10 +1,6 @@
 ﻿using MarineCore.DataAccess;
 using MarineCore.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Customer
@@ -16,7 +12,6 @@ namespace MarineCore.Pages.Customer
             if (!IsPostBack)
             {
                 string serialNo = Request.QueryString["serialNo"];
-
                 if (!string.IsNullOrEmpty(serialNo))
                 {
                     // Reached via the "View Service Status" button on A300 - go
@@ -39,9 +34,7 @@ namespace MarineCore.Pages.Customer
         private void LoadActiveServicesList()
         {
             int customerId = GetCurrentCustomerId();
-
             var services = ServiceDataAccess.GetActiveServicesByCustomer(customerId);
-
             if (services == null || services.Count == 0)
             {
                 pnlEmptyState.Visible = true;
@@ -78,7 +71,6 @@ namespace MarineCore.Pages.Customer
         private void ShowServiceStatus(string engineSerialNo)
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
-
             if (engine == null || engine.CustomerID != GetCurrentCustomerId())
             {
                 // Unknown/invalid serial number - fall back to the list rather than
@@ -88,10 +80,8 @@ namespace MarineCore.Pages.Customer
             }
 
             Service service = ServiceDataAccess.GetLatestServiceForEngine(engineSerialNo);
-
             litModel.Text = engine.ModelNo;
             litSerialNo.Text = engine.EngineSerialNo;
-
             if (service == null)
             {
                 litReason.Text = "-";
@@ -105,12 +95,8 @@ namespace MarineCore.Pages.Customer
             {
                 litReason.Text = service.ReasonForService;
                 litDateReceived.Text = service.DateReceived.ToString("dd MMM yyyy");
-                litEstCompletion.Text = service.EstimatedCompletionDate.HasValue
-                    ? service.EstimatedCompletionDate.Value.ToString("dd MMM yyyy")
-                    : "To be confirmed";
-                litLastUpdated.Text = service.DateLastUpdated.HasValue
-                    ? service.DateLastUpdated.Value.ToString("dd MMM yyyy, HH:mm")
-                    : "-";
+                litEstCompletion.Text = service.EstimatedCompletionDate.HasValue ? service.EstimatedCompletionDate.Value.ToString("dd MMM yyyy") : "To be confirmed";
+                litLastUpdated.Text = service.DateLastUpdated.HasValue ? service.DateLastUpdated.Value.ToString("dd MMM yyyy, HH:mm") : "-";
                 lblStatusBadge.Text = service.ServiceStatus;
                 lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 " + GetStatusBadgeClass(service.ServiceStatus);
             }
@@ -144,20 +130,25 @@ namespace MarineCore.Pages.Customer
         {
             switch (status)
             {
-                case "Received": return "bg-secondary";
-                case "In Progress": return "bg-primary";
-                case "Awaiting parts": return "bg-warning text-dark";
-                case "Completed": return "bg-success";
-                case "Collected": return "bg-dark";
-                default: return "bg-secondary";
+                case "Received":
+                    return "bg-secondary";
+                case "In Progress":
+                    return "bg-primary";
+                case "Awaiting parts":
+                    return "bg-warning text-dark";
+                case "Completed":
+                    return "bg-success";
+                case "Collected":
+                    return "bg-dark";
+                default:
+                    return "bg-secondary";
             }
         }
 
         private int GetCurrentCustomerId()
         {
             int customerId;
-            if (Session["CustomerID"] != null &&
-                int.TryParse(Session["CustomerID"].ToString(), out customerId))
+            if (Session["CustomerID"] != null && int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
                 return customerId;
             }

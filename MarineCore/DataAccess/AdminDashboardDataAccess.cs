@@ -89,7 +89,6 @@ namespace MarineCore.DataAccess
         public static List<AdminServiceRequestListItem> GetRecentServiceRequests(int take)
         {
             var requests = new List<AdminServiceRequestListItem>();
-
             const string query = @"
                 SELECT TOP (@Top)
                     sr.serviceID,
@@ -102,26 +101,16 @@ namespace MarineCore.DataAccess
                 FROM ServiceRequest sr
                 INNER JOIN Customer c ON c.customerID = sr.customerID
                 ORDER BY sr.serviceID DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@Top", SqlDbType.Int).Value = take;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        requests.Add(new AdminServiceRequestListItem
-                        {
-                            ServiceID = Convert.ToInt32(reader["serviceID"]),
-                            EngineModel = reader["engineModel"].ToString(),
-                            ServiceDescription = reader["serviceDescription"].ToString(),
-                            ServiceRequestStatus = reader["serviceRequestStatus"].ToString(),
-                            Comment = reader["comment"].ToString(),
-                            CustomerName = reader["customerFname"] + " " + reader["customerLname"]
-                        });
+                        requests.Add(new AdminServiceRequestListItem { ServiceID = Convert.ToInt32(reader["serviceID"]), EngineModel = reader["engineModel"].ToString(), ServiceDescription = reader["serviceDescription"].ToString(), ServiceRequestStatus = reader["serviceRequestStatus"].ToString(), Comment = reader["comment"].ToString(), CustomerName = reader["customerFname"] + " " + reader["customerLname"] });
                     }
                 }
             }
@@ -132,7 +121,6 @@ namespace MarineCore.DataAccess
         public static List<AdminActiveServiceListItem> GetActiveServices(int take)
         {
             var services = new List<AdminActiveServiceListItem>();
-
             const string query = @"
                 SELECT TOP (@Top)
                     s.serviceID,
@@ -148,29 +136,16 @@ namespace MarineCore.DataAccess
                 INNER JOIN Customer c ON c.customerID = e.customerID
                 WHERE ISNULL(s.serviceStatus, '') NOT IN ('Completed', 'Collected')
                 ORDER BY COALESCE(s.dateLastUpdated, s.dateReceived) DESC, s.serviceID DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@Top", SqlDbType.Int).Value = take;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        services.Add(new AdminActiveServiceListItem
-                        {
-                            ServiceID = Convert.ToInt32(reader["serviceID"]),
-                            EngineSerialNo = reader["engineSerialNo"].ToString(),
-                            EngineModel = reader["modelNo"].ToString(),
-                            CustomerName = reader["customerFname"] + " " + reader["customerLname"],
-                            ServiceStatus = reader["serviceStatus"].ToString(),
-                            DateReceived = Convert.ToDateTime(reader["dateReceived"]),
-                            DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(reader["dateLastUpdated"])
-                        });
+                        services.Add(new AdminActiveServiceListItem { ServiceID = Convert.ToInt32(reader["serviceID"]), EngineSerialNo = reader["engineSerialNo"].ToString(), EngineModel = reader["modelNo"].ToString(), CustomerName = reader["customerFname"] + " " + reader["customerLname"], ServiceStatus = reader["serviceStatus"].ToString(), DateReceived = Convert.ToDateTime(reader["dateReceived"]), DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value ? (DateTime? )null : Convert.ToDateTime(reader["dateLastUpdated"]) });
                     }
                 }
             }
@@ -181,7 +156,6 @@ namespace MarineCore.DataAccess
         public static List<AdminInvoiceListItem> GetOutstandingInvoices(int take)
         {
             var invoices = new List<AdminInvoiceListItem>();
-
             const string query = @"
                 SELECT TOP (@Top)
                     i.invoiceID,
@@ -199,28 +173,16 @@ namespace MarineCore.DataAccess
                 INNER JOIN Customer c ON c.customerID = i.customerID
                 WHERE ISNULL(i.isPayed, 0) = 0
                 ORDER BY i.invoiceDate DESC, i.invoiceID DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@Top", SqlDbType.Int).Value = take;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        invoices.Add(new AdminInvoiceListItem
-                        {
-                            InvoiceID = Convert.ToInt32(reader["invoiceID"]),
-                            JobNumberReference = reader["jobNumberReference"].ToString(),
-                            InvoiceDate = Convert.ToDateTime(reader["invoiceDate"]),
-                            TotalAmount = Convert.ToDecimal(reader["totalAmount"]),
-                            IsPayed = reader["isPayed"] != DBNull.Value && Convert.ToBoolean(reader["isPayed"]),
-                            CustomerName = reader["customerFname"] + " " + reader["customerLname"],
-                            EngineModel = reader["modelNo"].ToString(),
-                            EngineSerialNo = reader["engineSerialNo"].ToString()
-                        });
+                        invoices.Add(new AdminInvoiceListItem { InvoiceID = Convert.ToInt32(reader["invoiceID"]), JobNumberReference = reader["jobNumberReference"].ToString(), InvoiceDate = Convert.ToDateTime(reader["invoiceDate"]), TotalAmount = Convert.ToDecimal(reader["totalAmount"]), IsPayed = reader["isPayed"] != DBNull.Value && Convert.ToBoolean(reader["isPayed"]), CustomerName = reader["customerFname"] + " " + reader["customerLname"], EngineModel = reader["modelNo"].ToString(), EngineSerialNo = reader["engineSerialNo"].ToString() });
                     }
                 }
             }
@@ -231,7 +193,6 @@ namespace MarineCore.DataAccess
         public static List<AdminPartListItem> GetLowStockParts(int take)
         {
             var parts = new List<AdminPartListItem>();
-
             const string query = @"
                 SELECT TOP (@Top)
                     partID,
@@ -241,24 +202,16 @@ namespace MarineCore.DataAccess
                 FROM Part
                 WHERE ISNULL(quantityInHand, 0) <= 5
                 ORDER BY quantityInHand ASC, partName ASC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@Top", SqlDbType.Int).Value = take;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        parts.Add(new AdminPartListItem
-                        {
-                            PartID = Convert.ToInt32(reader["partID"]),
-                            PartName = reader["partName"].ToString(),
-                            UnitCost = Convert.ToDecimal(reader["unitCost"]),
-                            QuantityInHand = Convert.ToInt32(reader["quantityInHand"])
-                        });
+                        parts.Add(new AdminPartListItem { PartID = Convert.ToInt32(reader["partID"]), PartName = reader["partName"].ToString(), UnitCost = Convert.ToDecimal(reader["unitCost"]), QuantityInHand = Convert.ToInt32(reader["quantityInHand"]) });
                     }
                 }
             }

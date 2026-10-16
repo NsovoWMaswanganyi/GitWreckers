@@ -35,7 +35,6 @@ namespace MarineCore.DataAccess
         public static List<Invoice> GetOutstandingInvoicesByCustomer(int customerId)
         {
             var invoices = new List<Invoice>();
-
             const string query = @"
                 SELECT invoiceID, workshopName, jobNumberReference, invoiceDate, subTotal,
                        VAT, totalAmount, isPayed, customerID, serviceID, method, amount
@@ -43,12 +42,10 @@ namespace MarineCore.DataAccess
                 WHERE customerID = @CustomerID
                   AND ISNULL(isPayed, 0) = 0
                 ORDER BY invoiceDate DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
@@ -75,12 +72,10 @@ namespace MarineCore.DataAccess
                        VAT, totalAmount, isPayed, customerID, serviceID, method, amount
                 FROM Invoice
                 WHERE invoiceID = @InvoiceID";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@InvoiceID", SqlDbType.Int).Value = invoiceId;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
@@ -110,13 +105,11 @@ namespace MarineCore.DataAccess
                     isPayed = 1
                 WHERE invoiceID = @InvoiceID
                   AND ISNULL(isPayed, 0) = 0";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@Method", SqlDbType.VarChar, 50).Value = method;
                 cmd.Parameters.Add("@InvoiceID", SqlDbType.Int).Value = invoiceId;
-
                 conn.Open();
                 int rowsAffected = cmd.ExecuteNonQuery();
                 return rowsAffected > 0;
@@ -135,11 +128,9 @@ namespace MarineCore.DataAccess
         /// C400 inserts a draft row before finalisation, this will show unfinalised
         /// invoices to customers - confirm with whoever builds C400/C500.
         /// </summary>
-        public static List<CustomerInvoiceListItem> GetFinalizedInvoicesByCustomer(
-            int customerId, string engineSerialNoFilter)
+        public static List<CustomerInvoiceListItem> GetFinalizedInvoicesByCustomer(int customerId, string engineSerialNoFilter)
         {
             var results = new List<CustomerInvoiceListItem>();
-
             string query = @"
                 SELECT i.invoiceID, i.jobNumberReference, i.invoiceDate, i.totalAmount, i.isPayed,
                        e.modelNo, e.engineSerialNo
@@ -147,19 +138,16 @@ namespace MarineCore.DataAccess
                 INNER JOIN Service s ON s.serviceID = i.serviceID
                 INNER JOIN Engine e ON e.engineSerialNo = s.engineSerialNo
                 WHERE i.customerID = @CustomerID";
-
             if (!string.IsNullOrEmpty(engineSerialNoFilter))
             {
                 query += " AND e.engineSerialNo = @EngineSerialNo";
             }
 
             query += " ORDER BY i.invoiceDate DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
-
                 if (!string.IsNullOrEmpty(engineSerialNoFilter))
                 {
                     cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNoFilter;
@@ -170,16 +158,7 @@ namespace MarineCore.DataAccess
                 {
                     while (reader.Read())
                     {
-                        results.Add(new CustomerInvoiceListItem
-                        {
-                            InvoiceID = GetInt32(reader, "invoiceID"),
-                            JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(),
-                            InvoiceDate = GetDateTime(reader, "invoiceDate"),
-                            TotalAmount = GetDecimal(reader, "totalAmount"),
-                            IsPayed = GetBoolean(reader, "isPayed"),
-                            EngineModel = reader["modelNo"] == DBNull.Value ? "" : reader["modelNo"].ToString(),
-                            EngineSerialNo = reader["engineSerialNo"] == DBNull.Value ? "" : reader["engineSerialNo"].ToString()
-                        });
+                        results.Add(new CustomerInvoiceListItem { InvoiceID = GetInt32(reader, "invoiceID"), JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(), InvoiceDate = GetDateTime(reader, "invoiceDate"), TotalAmount = GetDecimal(reader, "totalAmount"), IsPayed = GetBoolean(reader, "isPayed"), EngineModel = reader["modelNo"] == DBNull.Value ? "" : reader["modelNo"].ToString(), EngineSerialNo = reader["engineSerialNo"] == DBNull.Value ? "" : reader["engineSerialNo"].ToString() });
                     }
                 }
             }
@@ -202,7 +181,7 @@ namespace MarineCore.DataAccess
                 CustomerID = GetInt32(reader, "customerID"),
                 ServiceID = GetInt32(reader, "serviceID"),
                 Method = reader["method"] == DBNull.Value ? "" : reader["method"].ToString(),
-                Amount = reader["amount"] == DBNull.Value ? (decimal?)null : Convert.ToDecimal(reader["amount"])
+                Amount = reader["amount"] == DBNull.Value ? (decimal? )null : Convert.ToDecimal(reader["amount"])
             };
         }
 
@@ -236,9 +215,7 @@ namespace MarineCore.DataAccess
                           FROM Invoice i
                           INNER JOIN Customer c ON i.customerID = c.customerID
                           ORDER BY i.invoiceDate DESC";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
@@ -250,6 +227,7 @@ namespace MarineCore.DataAccess
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -266,9 +244,7 @@ namespace MarineCore.DataAccess
                           INNER JOIN Customer c ON i.customerID = c.customerID
                           WHERE (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm OR CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END = @searchTermExact)
                           ORDER BY i.invoiceDate DESC";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
@@ -276,13 +252,13 @@ namespace MarineCore.DataAccess
                 {
                     command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 300).Value = "%" + (searchTerm ?? "") + "%";
                     command.Parameters.Add("@searchTermExact", SqlDbType.VarChar, 100).Value = searchTerm ?? "";
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -301,22 +277,20 @@ namespace MarineCore.DataAccess
                           LEFT JOIN Engine e ON s.engineSerialNo = e.engineSerialNo
                           LEFT JOIN ServiceRequest sr ON s.serviceID = sr.serviceID
                           WHERE i.invoiceID = @invoiceID";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = Convert.ToInt32(invoiceID);
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -333,22 +307,20 @@ namespace MarineCore.DataAccess
                           INNER JOIN Service s ON sd.serviceID = s.serviceID
                           INNER JOIN Invoice i ON s.serviceID = i.serviceID
                           WHERE i.invoiceID = @invoiceID";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = Convert.ToInt32(invoiceID);
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -365,9 +337,7 @@ namespace MarineCore.DataAccess
                           INNER JOIN Customer c ON i.customerID = c.customerID
                           WHERE i.isPayed = 0 OR i.isPayed IS NULL
                           ORDER BY i.invoiceDate DESC";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
@@ -379,6 +349,7 @@ namespace MarineCore.DataAccess
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -396,22 +367,20 @@ namespace MarineCore.DataAccess
                           WHERE i.isPayed = 0 OR i.isPayed IS NULL
                             AND (i.invoiceID LIKE @searchTerm OR c.customerFname LIKE @searchTerm OR c.customerLname LIKE @searchTerm)
                           ORDER BY i.invoiceDate DESC";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 300).Value = "%" + (searchTerm ?? "") + "%";
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace MarineCore.Models
+﻿namespace MarineCore.Models
 {
     /// <summary>
     /// Represents a row in the PartUsed table.
@@ -16,7 +14,7 @@ namespace MarineCore.Models
     {
         public string DocketID { get; set; }
         public string PartID { get; set; }
-        public string PartName { get; set; }   
+        public string PartName { get; set; }
         public int QuantityUsed { get; set; }
     }
 }

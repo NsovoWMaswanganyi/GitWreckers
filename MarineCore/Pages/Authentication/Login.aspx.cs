@@ -1,12 +1,5 @@
-﻿using MarineCore.Models;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Data.OleDb;
-using System.Linq;
+﻿using System;
 using System.Web;
-using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -22,22 +15,23 @@ namespace MarineCore.Pages.Authentication
             if (!IsPostBack)
             {
                 object expiry = Session["RegistrationLoginExpires"];
-                if (Request.QueryString["registered"] == "1" && expiry is DateTime &&
-                    (DateTime)expiry > DateTime.UtcNow)
+                if (Request.QueryString["registered"] == "1" && expiry is DateTime && (DateTime)expiry > DateTime.UtcNow)
                 {
                     txtUsername_text.Text = Session["RegistrationLoginEmail"] as string ?? "";
                     txtPassword_text.Attributes["value"] = Session["RegistrationLoginPassword"] as string ?? "";
                 }
+
                 Session.Remove("RegistrationLoginEmail");
                 Session.Remove("RegistrationLoginPassword");
                 Session.Remove("RegistrationLoginExpires");
             }
+
             SetSelectedMenuItem();
         }
+
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
-
             foreach (MenuItem item in loginSignUpNavBar.Items)
             {
                 SetSelectedRecursively(item, currentPage);
@@ -54,7 +48,6 @@ namespace MarineCore.Pages.Authentication
             foreach (MenuItem child in item.ChildItems)
             {
                 SetSelectedRecursively(child, currentPage);
-
                 // Keep parent selected when child is active
                 if (child.Selected)
                 {
@@ -65,15 +58,11 @@ namespace MarineCore.Pages.Authentication
 
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid) return;
-
+            if (!Page.IsValid)
+                return;
             string username = txtUsername_text.Text;
             string password = txtPassword_text.Text;
-
-            MarineCore.Models.Customer customer =
-                new MarineCore.DataAccess.CustomerDataAccess()
-                    .AuthenticateCustomer(username, password);
-
+            MarineCore.Models.Customer customer = new MarineCore.DataAccess.CustomerDataAccess().AuthenticateCustomer(username, password);
             if (customer == null)
             {
                 lblMessage.Text = "Invalid login credentials";
@@ -90,11 +79,8 @@ namespace MarineCore.Pages.Authentication
             Session["CustomerID"] = customer.CustomerID;
             Session["CustomerName"] = customer.CustomerFname;
             Session["UserRole"] = customer.UserRole;
-
             string role = (customer.UserRole ?? "").Trim();
-
-            if (role.Equals("Admin", StringComparison.OrdinalIgnoreCase) ||
-                role.Equals("Owner", StringComparison.OrdinalIgnoreCase))
+            if (role.Equals("Admin", StringComparison.OrdinalIgnoreCase) || role.Equals("Owner", StringComparison.OrdinalIgnoreCase))
             {
                 Response.Redirect("~/Pages/Admin/AdminDashboard.aspx");
             }

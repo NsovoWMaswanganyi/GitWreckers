@@ -72,10 +72,10 @@
                                 </div>
                                 <div class="mt-1">
                                     #<asp:Label ID="lblInvoiceNumber" runat="server" />
+                                    </div>
+                                    <asp:Label ID="lblStatus" runat="server" CssClass="badge mt-1" />
                                 </div>
-                                <asp:Label ID="lblStatus" runat="server" CssClass="badge mt-1" />
                             </div>
-                        </div>
 
                         <hr class="my-4" />
 
@@ -102,7 +102,7 @@
                             </div>
                         </div>
 
-                        <hr class="my-4" />
+                            <hr class="my-4" />
 
                         <!-- SERVICES WITH PARTS -->
                         <h5 class="section-title mb-3">Services Performed</h5>
@@ -141,33 +141,33 @@
                         </asp:Repeater>
 
                         <!-- TOTALS -->
-                        <div class="row justify-content-end">
-                            <div class="col-md-5">
-                                <table class="table table-borderless mb-0">
-                                    <tr>
-                                        <td>Subtotal</td>
-                                        <td class="text-end"><asp:Label ID="lblSubtotal" runat="server" /></td>
-                                    </tr>
-                                    <tr>
-                                        <td>VAT (15%)</td>
-                                        <td class="text-end"><asp:Label ID="lblVAT" runat="server" /></td>
-                                    </tr>
-                                    <tr class="border-top">
-                                        <td><strong>Total</strong></td>
-                                        <td class="text-end"><strong><asp:Label ID="lblTotal" runat="server" /></strong></td>
-                                    </tr>
-                                </table>
+                            <div class="row justify-content-end">
+                                <div class="col-md-5">
+                                    <table class="table table-borderless mb-0">
+                                        <tr>
+                                            <td>Subtotal</td>
+                                            <td class="text-end"><asp:Label ID="lblSubtotal" runat="server" /></td>
+                                        </tr>
+                                        <tr>
+                                            <td>VAT (15%)</td>
+                                            <td class="text-end"><asp:Label ID="lblVAT" runat="server" /></td>
+                                        </tr>
+                                        <tr class="border-top">
+                                            <td><strong>Total</strong></td>
+                                            <td class="text-end"><strong><asp:Label ID="lblTotal" runat="server" /></strong></td>
+                                        </tr>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
 
                         <hr class="my-4" />
 
                         <div class="text-center mt-5 invoice-footer">
                             Thank you for choosing MarineCore. We appreciate your business.
-                        </div>
+                            </div>
 
+                        </div>
                     </div>
-                </div>
 
             </div>
         </div>

@@ -1,11 +1,7 @@
 namespace MarineCore.Models
 {
     /// <summary>
-    /// Minimal representation of a row in the Customer table - only the fields A200
-    /// needs for read-only display on the service request form (the customer's own
-    /// name/contact/email, shown back to them for confirmation; none of this is
-    /// actually stored on ServiceRequest itself).
-    ///
+    /// Customer contact details, account role, and portal access status.
     /// </summary>
     public class Customer
     {
@@ -18,6 +14,6 @@ namespace MarineCore.Models
         public bool IsInactive { get; set; }
         public System.DateTime? DateFlaggedInactive { get; set; }
         public bool PortalAccess { get; set; } = true;
-        public string UserRole { get; set; }   // e.g. "Customer" or "Admin"
+        public string UserRole { get; set; } // e.g. "Customer" or "Admin"
     }
 }

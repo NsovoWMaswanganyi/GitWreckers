@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -18,7 +18,6 @@ namespace MarineCore.Pages.Admin
             {
                 string invoiceID = Request.QueryString["id"];
                 string mode = Request.QueryString["mode"];
-
                 if (string.IsNullOrEmpty(invoiceID))
                 {
                     Response.Redirect("~/Pages/Admin/Invoices.aspx");
@@ -26,7 +25,6 @@ namespace MarineCore.Pages.Admin
                 }
 
                 pnlExportActions.Visible = (mode == "export");
-
                 LoadInvoiceDetails(invoiceID);
             }
         }
@@ -34,9 +32,7 @@ namespace MarineCore.Pages.Admin
         private void LoadInvoiceDetails(string invoiceID)
         {
             string[] exceptionOccur = new string[1];
-
             DataTable dt = InvoiceDataAccess.GetInvoiceDetails(invoiceID, exceptionOccur);
-
             if (dt == null || dt.Rows.Count == 0)
             {
                 lblMessage.Text = "Invoice not found.";

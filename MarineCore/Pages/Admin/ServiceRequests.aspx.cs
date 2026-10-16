@@ -1,10 +1,6 @@
-﻿using MarineCore.Models;
-using MarineCore.DataAccess;
+﻿using MarineCore.DataAccess;
 using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -30,10 +26,8 @@ namespace MarineCore.Pages.Admin
         private void LoadServiceRequests()
         {
             string[] exceptionOccur = new string[1];
-
             string status = ddlStatusFilter.SelectedValue;
             DataTable dt = ServiceRequestDataAccess.GetAllServiceRequests(status, exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error loading requests: {exceptionOccur[0]}');</script>");
@@ -50,7 +44,6 @@ namespace MarineCore.Pages.Admin
             {
                 e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvRequests, "Select$" + e.Row.RowIndex);
                 e.Row.Style["cursor"] = "pointer";
-
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
                 e.Row.Attributes["onmouseout"] = "this.style.backgroundColor='';";
             }
@@ -68,7 +61,6 @@ namespace MarineCore.Pages.Admin
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Value;
-
             if (string.IsNullOrEmpty(searchTerm))
             {
                 LoadServiceRequests();
@@ -76,9 +68,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             DataTable dt = ServiceRequestDataAccess.SearchAllServiceRequests(searchTerm, exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error searching: {exceptionOccur[0]}');</script>");

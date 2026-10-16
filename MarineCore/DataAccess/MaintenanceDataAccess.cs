@@ -32,7 +32,6 @@ namespace MarineCore.DataAccess
         public static List<InactiveCustomerListItem> GetInactiveCustomerCandidates(DateTime cutoffDate)
         {
             var customers = new List<InactiveCustomerListItem>();
-
             const string query = @"
                 SELECT c.customerID,
                        c.customerFname + ' ' + c.customerLname AS customerName,
@@ -46,27 +45,16 @@ namespace MarineCore.DataAccess
                 HAVING ISNULL(c.isInactive, 0) = 0
                    AND (MAX(s.dateReceived) IS NULL OR MAX(s.dateReceived) < @CutoffDate)
                 ORDER BY lastServiceDate ASC, customerName ASC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CutoffDate", SqlDbType.Date).Value = cutoffDate.Date;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        customers.Add(new InactiveCustomerListItem
-                        {
-                            CustomerID = Convert.ToInt32(reader["customerID"]),
-                            CustomerName = reader["customerName"].ToString(),
-                            EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString(),
-                            LastServiceDate = reader["lastServiceDate"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(reader["lastServiceDate"]),
-                            IsInactive = reader["isInactive"] != DBNull.Value && Convert.ToBoolean(reader["isInactive"])
-                        });
+                        customers.Add(new InactiveCustomerListItem { CustomerID = Convert.ToInt32(reader["customerID"]), CustomerName = reader["customerName"].ToString(), EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString(), LastServiceDate = reader["lastServiceDate"] == DBNull.Value ? (DateTime? )null : Convert.ToDateTime(reader["lastServiceDate"]), IsInactive = reader["isInactive"] != DBNull.Value && Convert.ToBoolean(reader["isInactive"]) });
                     }
                 }
             }
@@ -97,12 +85,10 @@ namespace MarineCore.DataAccess
                           WHERE e.customerID = c.customerID
                       )
                    );";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CutoffDate", SqlDbType.Date).Value = cutoffDate.Date;
-
                 conn.Open();
                 return cmd.ExecuteNonQuery();
             }
@@ -111,7 +97,6 @@ namespace MarineCore.DataAccess
         public static List<PaymentReminderListItem> GetPaymentReminderCandidates(DateTime cutoffDate)
         {
             var invoices = new List<PaymentReminderListItem>();
-
             const string query = @"
                 SELECT i.invoiceID,
                        'PAYREM-' + CAST(i.invoiceID AS VARCHAR(20)) AS reminderKey,
@@ -133,29 +118,16 @@ namespace MarineCore.DataAccess
                         AND n.customerID = c.customerID
                   )
                 ORDER BY i.invoiceDate ASC, i.invoiceID ASC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CutoffDate", SqlDbType.Date).Value = cutoffDate.Date;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        invoices.Add(new PaymentReminderListItem
-                        {
-                            InvoiceID = Convert.ToInt32(reader["invoiceID"]),
-                            ReminderKey = reader["reminderKey"].ToString(),
-                            JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(),
-                            InvoiceDate = reader["invoiceDate"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["invoiceDate"]),
-                            TotalAmount = reader["totalAmount"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["totalAmount"]),
-                            DaysOutstanding = reader["daysOutstanding"] == DBNull.Value ? 0 : Convert.ToInt32(reader["daysOutstanding"]),
-                            CustomerID = Convert.ToInt32(reader["customerID"]),
-                            CustomerName = reader["customerName"].ToString(),
-                            EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString()
-                        });
+                        invoices.Add(new PaymentReminderListItem { InvoiceID = Convert.ToInt32(reader["invoiceID"]), ReminderKey = reader["reminderKey"].ToString(), JobNumberReference = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString(), InvoiceDate = reader["invoiceDate"] == DBNull.Value ? DateTime.MinValue : Convert.ToDateTime(reader["invoiceDate"]), TotalAmount = reader["totalAmount"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["totalAmount"]), DaysOutstanding = reader["daysOutstanding"] == DBNull.Value ? 0 : Convert.ToInt32(reader["daysOutstanding"]), CustomerID = Convert.ToInt32(reader["customerID"]), CustomerName = reader["customerName"].ToString(), EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString() });
                     }
                 }
             }

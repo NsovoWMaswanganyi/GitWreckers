@@ -6,13 +6,10 @@ using MarineCore.Models;
 namespace MarineCore.DataAccess
 {
     /// <summary>
-    /// Handles database access for the ServiceRequest entity.
-    /// Used by A200 (Submit service request) and, later, by D500/D600/D700
-    /// (Review/Accept/Decline service request).
+    /// Stores customer bookings and exposes service request review operations.
     /// </summary>
     public static class ServiceRequestDataAccess
     {
-
         public static DataTable GetAllServiceRequests(string status, string[] exceptionOccur)
         {
             string sqlCommand = @"SELECT sr.serviceID AS RequestID, sr.serviceDescription AS Issue, c.customerFname + ' ' + c.customerLname AS Customer, e.modelNo AS EngineModel, sr.serviceRequestStatus AS Status
@@ -21,22 +18,20 @@ namespace MarineCore.DataAccess
                           LEFT JOIN Engine e ON sr.engineSerialNo = e.engineSerialNo
                           WHERE (@status = '' OR sr.serviceRequestStatus = @status)
                           ORDER BY sr.serviceID";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@status", SqlDbType.VarChar, 50).Value = status ?? "";
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -60,22 +55,20 @@ namespace MarineCore.DataAccess
                              OR e.engineSerialNo LIKE @searchTerm
                              OR sr.serviceRequestStatus LIKE @searchTerm)
                           ORDER BY sr.serviceID";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@searchTerm", SqlDbType.VarChar, 300).Value = "%" + (searchTerm ?? "") + "%";
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -92,22 +85,20 @@ namespace MarineCore.DataAccess
                           INNER JOIN Customer c ON sr.customerID = c.customerID
                           LEFT JOIN Engine e ON sr.engineSerialNo = e.engineSerialNo
                           WHERE sr.serviceID = @requestId";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@requestId", SqlDbType.VarChar, 20).Value = requestId;
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
                         adapter.Fill(dt);
                     }
                 }
+
                 return dt;
             }
             catch (SqlException ex)
@@ -140,20 +131,16 @@ namespace MarineCore.DataAccess
                           WHERE serviceID = @requestId;
 
                           SELECT @customerID;";
-
             try
             {
                 int customerId;
-
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@requestId", SqlDbType.VarChar, 20).Value = requestId;
                     command.Parameters.Add("@reason", SqlDbType.VarChar, 500).Value = reason;
-
                     conn.Open();
                     object customerIdResult = command.ExecuteScalar();
-
                     if (customerIdResult == null || customerIdResult == DBNull.Value)
                     {
                         return -1;
@@ -162,8 +149,7 @@ namespace MarineCore.DataAccess
                     customerId = Convert.ToInt32(customerIdResult);
                 }
 
-                NotificationDataAccess.AddNotification(requestId,"Your service request " + requestId + " has been ACCEPTED. Comment: " + reason,0m,customerId,"Service Request - Accepted");
-
+                NotificationDataAccess.AddNotification(requestId, "Your service request " + requestId + " has been ACCEPTED. Comment: " + reason, 0m, customerId, "Service Request - Accepted");
                 return 1;
             }
             catch (SqlException ex)
@@ -187,20 +173,16 @@ namespace MarineCore.DataAccess
                           WHERE serviceID = @requestId;
 
                           SELECT @customerID;";
-
             try
             {
                 int customerId;
-
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@requestId", SqlDbType.VarChar, 20).Value = requestId;
                     command.Parameters.Add("@reason", SqlDbType.VarChar, 500).Value = reason;
-
                     conn.Open();
                     object customerIdResult = command.ExecuteScalar();
-
                     if (customerIdResult == null || customerIdResult == DBNull.Value)
                     {
                         return -1;
@@ -209,8 +191,7 @@ namespace MarineCore.DataAccess
                     customerId = Convert.ToInt32(customerIdResult);
                 }
 
-                NotificationDataAccess.AddNotification(requestId,"Your service request " + requestId + " has been DECLINED. Comment: " + reason,0m,customerId,"Service Request - Declined");
-
+                NotificationDataAccess.AddNotification(requestId, "Your service request " + requestId + " has been DECLINED. Comment: " + reason, 0m, customerId, "Service Request - Declined");
                 return 1;
             }
             catch (SqlException ex)
@@ -229,7 +210,6 @@ namespace MarineCore.DataAccess
                 throw new ArgumentNullException(nameof(request));
             if (string.IsNullOrWhiteSpace(request.EngineSerialNo))
                 throw new ArgumentException("An engine serial number is required.", nameof(request));
-
             const string query = @"
                 DECLARE @LockedCustomer int;
                 SELECT @LockedCustomer = customerID FROM Customer WITH (UPDLOCK, HOLDLOCK)
@@ -249,7 +229,6 @@ namespace MarineCore.DataAccess
                 VALUES (@EngineModel, @EngineSerialNo, @ServiceDescription, @CustomerID, 'Pending');
                 SELECT CAST(SCOPE_IDENTITY() AS INT);
                 END;";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
@@ -257,7 +236,6 @@ namespace MarineCore.DataAccess
                 cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = request.EngineSerialNo;
                 cmd.Parameters.Add("@ServiceDescription", SqlDbType.VarChar, 1000).Value = request.ServiceDescription;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = request.CustomerID;
-
                 conn.Open();
                 using (SqlTransaction transaction = conn.BeginTransaction(IsolationLevel.Serializable))
                 {

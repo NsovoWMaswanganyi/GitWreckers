@@ -1,5 +1,4 @@
 ﻿using MarineCore.Models;
-using MarineCore.Pages.Admin;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -17,16 +16,13 @@ namespace MarineCore.DataAccess
             string sqlCommand = @"SELECT i.invoiceID, i.totalAmount AS TotalAmount, i.isPayed AS IsPayed, i.method AS PaymentMethod, CASE WHEN i.isPayed = 1 THEN 'Paid' ELSE 'Unpaid' END AS Status
                                 FROM Invoice i
                                 WHERE i.invoiceID = @invoiceID;";
-
             DataTable dt = new DataTable();
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
                 using (SqlCommand command = new SqlCommand(sqlCommand, conn))
                 {
                     command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = Convert.ToInt32(invoiceID);
-
                     conn.Open();
                     using (SqlDataAdapter adapter = new SqlDataAdapter(command))
                     {
@@ -66,7 +62,6 @@ namespace MarineCore.DataAccess
                                 amount = @amount,
                                 method = @method
                                 WHERE invoiceID = @invoiceID;";
-
             try
             {
                 using (SqlConnection conn = DbHelper.GetConnection())
@@ -76,10 +71,8 @@ namespace MarineCore.DataAccess
                     command.Parameters.Add("@invoiceID", SqlDbType.Int).Value = payment.InvoiceID;
                     command.Parameters.Add("@amount", SqlDbType.Decimal).Value = payment.Amount;
                     command.Parameters.Add("@method", SqlDbType.VarChar, 50).Value = payment.Method.Trim();
-
                     conn.Open();
                     int rows = command.ExecuteNonQuery();
-
                     if (rows == 1)
                     {
                         return OperationResult.Success("Payment recorded successfully.");
@@ -90,7 +83,7 @@ namespace MarineCore.DataAccess
             }
             catch (Exception ex)
             {
-                return OperationResult.ExceptionResult( -2, "The payment could not be recorded.", ex);
+                return OperationResult.ExceptionResult(-2, "The payment could not be recorded.", ex);
             }
         }
     }

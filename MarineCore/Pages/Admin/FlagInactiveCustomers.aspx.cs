@@ -8,7 +8,6 @@ namespace MarineCore.Pages.Admin
     public partial class FlagInactiveCustomers : System.Web.UI.Page
     {
         private readonly DateTime inactiveCutoffDate = DateTime.Today.AddYears(-2);
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -21,21 +20,14 @@ namespace MarineCore.Pages.Admin
         {
             try
             {
-                List<InactiveCustomerListItem> candidates =
-                    MaintenanceDataAccess.GetInactiveCustomerCandidates(inactiveCutoffDate);
-
+                List<InactiveCustomerListItem> candidates = MaintenanceDataAccess.GetInactiveCustomerCandidates(inactiveCutoffDate);
                 int updated = MaintenanceDataAccess.FlagInactiveCustomers(inactiveCutoffDate);
                 foreach (InactiveCustomerListItem customer in candidates)
                 {
                     string notificationKey = "INACTIVE-" + customer.CustomerID;
                     if (!NotificationDataAccess.NotificationExists(notificationKey, customer.CustomerID))
                     {
-                        NotificationDataAccess.AddNotification(
-                            notificationKey,
-                            "Your account has been flagged inactive. Please contact MarineCore if this looks wrong.",
-                            0m,
-                            customer.CustomerID,
-                            "Inactive Account");
+                        NotificationDataAccess.AddNotification(notificationKey, "Your account has been flagged inactive. Please contact MarineCore if this looks wrong.", 0m, customer.CustomerID, "Inactive Account");
                     }
                 }
 
@@ -54,9 +46,7 @@ namespace MarineCore.Pages.Admin
         {
             try
             {
-                List<InactiveCustomerListItem> candidates =
-                    MaintenanceDataAccess.GetInactiveCustomerCandidates(inactiveCutoffDate);
-
+                List<InactiveCustomerListItem> candidates = MaintenanceDataAccess.GetInactiveCustomerCandidates(inactiveCutoffDate);
                 lblCandidateCount.Text = candidates.Count.ToString();
                 rptInactiveCustomers.DataSource = candidates;
                 rptInactiveCustomers.DataBind();
@@ -76,9 +66,7 @@ namespace MarineCore.Pages.Admin
             }
 
             DateTime date;
-            return DateTime.TryParse(value.ToString(), out date)
-                ? date.ToString("dd MMM yyyy")
-                : "No service recorded";
+            return DateTime.TryParse(value.ToString(), out date) ? date.ToString("dd MMM yyyy") : "No service recorded";
         }
 
         private void ShowMigrationMessage()

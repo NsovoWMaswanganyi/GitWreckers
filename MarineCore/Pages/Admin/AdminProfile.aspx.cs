@@ -1,17 +1,12 @@
 ﻿using MarineCore.DataAccess;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Admin
 {
     public partial class AdminProfile : System.Web.UI.Page
     {
         private readonly CustomerDataAccess customerDataAccess = new CustomerDataAccess();
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -28,11 +23,7 @@ namespace MarineCore.Pages.Admin
             }
 
             int customerId = GetCurrentCustomerId();
-            bool saved = customerDataAccess.UpdateCustomerProfile(
-                customerId,
-                txtCellphone.Text.Trim(),
-                txtPhysicalAddress.Text.Trim());
-
+            bool saved = customerDataAccess.UpdateCustomerProfile(customerId, txtCellphone.Text.Trim(), txtPhysicalAddress.Text.Trim());
             ShowMessage(saved ? "Profile updated successfully." : "We could not update your profile right now.", saved);
             BindProfile();
         }
@@ -51,11 +42,8 @@ namespace MarineCore.Pages.Admin
             txtEmail.Text = customer.EmailAddress;
             txtCellphone.Text = customer.CellphoneNo;
             txtPhysicalAddress.Text = customer.PhysicalAddress;
-
             litInactiveStatus.Text = customer.IsInactive ? "Flagged inactive" : "Active";
-            litInactiveDate.Text = customer.DateFlaggedInactive.HasValue
-                ? "Since " + customer.DateFlaggedInactive.Value.ToString("dd MMM yyyy")
-                : "No inactive flag";
+            litInactiveDate.Text = customer.DateFlaggedInactive.HasValue ? "Since " + customer.DateFlaggedInactive.Value.ToString("dd MMM yyyy") : "No inactive flag";
             litPortalStatus.Text = customer.PortalAccess ? "Allowed" : "Removed";
             pnlInactiveAction.Visible = customer.IsInactive;
         }
@@ -75,9 +63,7 @@ namespace MarineCore.Pages.Admin
         private void ShowMessage(string message, bool success)
         {
             lblMessage.Text = Server.HtmlEncode(message);
-            lblMessage.CssClass = success
-                ? "maintenance-message maintenance-message--success"
-                : "maintenance-message maintenance-message--danger";
+            lblMessage.CssClass = success ? "maintenance-message maintenance-message--success" : "maintenance-message maintenance-message--danger";
             lblMessage.Visible = true;
         }
     }

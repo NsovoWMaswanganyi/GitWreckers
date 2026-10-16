@@ -1,20 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using MarineCore.DataAccess;
-using MarineCore.Models;
 
 namespace MarineCore.Models
 {
     public class CommunityController
     {
         private readonly CommunityRepository repository;
-
         public CommunityController()
         {
             repository = new CommunityRepository();
         }
 
-      
         public List<Forum> GetForums(int customerID, bool isOwner)
         {
             return repository.GetForums(customerID, isOwner);
@@ -70,11 +66,7 @@ namespace MarineCore.Models
             return repository.AddPost(forumID, customerID, content, null);
         }
 
-        public void UpdatePost(
-            int postID,
-            int customerID,
-            bool isOwner,
-            string content)
+        public void UpdatePost(int postID, int customerID, bool isOwner, string content)
         {
             repository.UpdatePost(postID, customerID, isOwner, content);
         }
@@ -89,7 +81,6 @@ namespace MarineCore.Models
             repository.TogglePin(postID);
         }
 
-        
         public List<ForumReply> GetReplies(int postID)
         {
             return repository.GetReplies(postID);
@@ -107,11 +98,7 @@ namespace MarineCore.Models
             return repository.AddReply(postID, customerID, true, content);
         }
 
-        public void UpdateReply(
-            int replyID,
-            int customerID,
-            bool isOwner,
-            string content)
+        public void UpdateReply(int replyID, int customerID, bool isOwner, string content)
         {
             repository.UpdateReply(replyID, customerID, isOwner, content);
         }
@@ -121,24 +108,21 @@ namespace MarineCore.Models
             repository.DeleteReply(replyID, customerID, isOwner);
         }
 
-       
         public List<ForumAnnouncement> GetAnnouncements(int forumID)
         {
             return repository.GetAnnouncements(forumID);
         }
 
-        public int AddAnnouncement(int forumID,int customerID,string content,string attachmentName)
+        public int AddAnnouncement(int forumID, int customerID, string content, string attachmentName)
         {
             return repository.AddAnnouncement(forumID, customerID, content, attachmentName);
         }
 
-        public void DeleteAnnouncement(
-            int announcementID,
-            int customerID,
-            bool isOwner)
+        public void DeleteAnnouncement(int announcementID, int customerID, bool isOwner)
         {
             repository.DeleteAnnouncement(announcementID, customerID, isOwner);
         }
+
         public bool HasAcceptedTerms(int forumID, int customerID)
         {
             return repository.HasAcceptedTerms(forumID, customerID);

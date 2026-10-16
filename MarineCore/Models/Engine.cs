@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace MarineCore.Models
+﻿namespace MarineCore.Models
 {
-
     public class Engine
     {
         public string EngineSerialNo { get; set; }
@@ -22,6 +16,6 @@ namespace MarineCore.Models
         /// to render the image or a fallback icon.
         /// </summary>
         public bool HasPicture { get; set; }
-        public string enginePictureFileName { get; set; }  
+        public string enginePictureFileName { get; set; }
     }
 }

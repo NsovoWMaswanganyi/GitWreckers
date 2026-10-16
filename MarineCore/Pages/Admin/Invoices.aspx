@@ -13,24 +13,24 @@
     
     <div class="search_bar_menu_links mb-3">
 
-         <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
-             <input type="search" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
-               <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
-                 <i class="bi bi-search animated-icon"></i>
-              </button>
+        <div class="input-group shadow-sm rounded-pill overflow-hidden search-bar">
+            <input type="search" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
+            <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
+                <i class="bi bi-search animated-icon"></i>
+            </button>
         </div>
 
-    <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
-        <Items>
+        <asp:Menu ID="PaymentSubMenu" runat="server" Orientation="Horizontal" CssClass="capture_menu_links" StaticDisplayLevels="1">
+            <Items>
 
-            <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
-            <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
-            <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" />
+                <asp:MenuItem Text="Outstanding Invoices" NavigateUrl="~/Pages/Admin/OutstandingInvoices.aspx" />
+                <asp:MenuItem Text="Export Invoice" NavigateUrl="~/Pages/Admin/ExportInvoice.aspx" />
+                <asp:MenuItem Text="Capture Payment" NavigateUrl="~/Pages/Admin/Capture_Payment.aspx" />
 
-        </Items>
-    </asp:Menu>
+            </Items>
+        </asp:Menu>
 
-</div>
+    </div>
 </asp:Content>
 
 <asp:Content ID="Content4" ContentPlaceHolderID="mainPlaceHolder" runat="server">
@@ -42,22 +42,22 @@
     <div class="white-background">
 
         <div class="dashboard-card-heading mb-3">
-          <div>
-            <span>Invoice Records</span>
-            <h3>All registered invoices</h3>
-          </div>
-          <i class="bi bi-receipt fs-4 text-secondary"></i>
-       </div>
-
-       <asp:GridView ID="gvInvoices" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvInvoices_RowDataBound" OnSelectedIndexChanged="gvInvoices_SelectedIndexChanged" EmptyDataText="No invoices found." DataKeyNames="InvoiceID">
-
-              <Columns>
-                 <asp:BoundField DataField="InvoiceID" HeaderText="Invoice ID" />
-                 <asp:BoundField DataField="Customer" HeaderText="Customer" />
-                 <asp:BoundField DataField="SubTotal" HeaderText="Sub Total" DataFormatString="{0:C2}" />
-                 <asp:BoundField DataField="Status" HeaderText="Status" />
-             </Columns>
-      </asp:GridView>
+            <div>
+                <span>Invoice Records</span>
+                <h3>All registered invoices</h3>
+            </div>
+            <i class="bi bi-receipt fs-4 text-secondary"></i>
         </div>
+
+        <asp:GridView ID="gvInvoices" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvInvoices_RowDataBound" OnSelectedIndexChanged="gvInvoices_SelectedIndexChanged" EmptyDataText="No invoices found." DataKeyNames="InvoiceID">
+
+            <Columns>
+                <asp:BoundField DataField="InvoiceID" HeaderText="Invoice ID" />
+                <asp:BoundField DataField="Customer" HeaderText="Customer" />
+                <asp:BoundField DataField="SubTotal" HeaderText="Sub Total" DataFormatString="{0:C2}" />
+                <asp:BoundField DataField="Status" HeaderText="Status" />
+            </Columns>
+        </asp:GridView>
+    </div>
        
 </asp:Content>

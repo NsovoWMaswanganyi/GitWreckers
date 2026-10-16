@@ -1,12 +1,7 @@
-using MarineCore.MasterPages;
-using MarineCore.Models;
 using System;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using CustomerModel = MarineCore.Models.Customer;
-
-
 
 namespace MarineCore.DataAccess
 {
@@ -26,13 +21,11 @@ namespace MarineCore.DataAccess
                 FROM Customer
                 WHERE emailAddress = @EmailAddress
                   AND password = @Password";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
                 cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
@@ -41,21 +34,18 @@ namespace MarineCore.DataAccess
             }
         }
 
-        public int CreateCustomer(string firstName, string lastName, string emailAddress,
-            string cellphoneNo, string physicalAddress, string password)
+        public int CreateCustomer(string firstName, string lastName, string emailAddress, string cellphoneNo, string physicalAddress, string password)
         {
             const string duplicateCheckQuery = @"
                 SELECT COUNT(1)
                 FROM Customer WITH (UPDLOCK, HOLDLOCK)
                 WHERE LOWER(emailAddress) = LOWER(@EmailAddress)";
-
             const string query = @"
                 INSERT INTO Customer
                     (customerFname, customerLname, emailAddress, cellphoneNo, physicalAddress, password)
                 OUTPUT INSERTED.customerID
                 VALUES
                     (@FirstName, @LastName, @EmailAddress, @CellphoneNo, @PhysicalAddress, @Password)";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             {
                 conn.Open();
@@ -78,7 +68,6 @@ namespace MarineCore.DataAccess
                         cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
                         cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
                         cmd.Parameters.Add("@Password", SqlDbType.VarChar, 255).Value = password;
-
                         int customerId = Convert.ToInt32(cmd.ExecuteScalar());
                         transaction.Commit();
                         return customerId;
@@ -93,12 +82,10 @@ namespace MarineCore.DataAccess
                 SELECT COUNT(1)
                 FROM Customer
                 WHERE LOWER(emailAddress) = LOWER(@EmailAddress)";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@EmailAddress", SqlDbType.VarChar, 100).Value = emailAddress;
-
                 conn.Open();
                 return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
             }
@@ -112,16 +99,15 @@ namespace MarineCore.DataAccess
                        ISNULL(portalAccess, 1) AS portalAccess, UserRole
                 FROM Customer
                 WHERE customerID = @CustomerID";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    if (reader.Read()) return MapCustomer(reader);
+                    if (reader.Read())
+                        return MapCustomer(reader);
                 }
             }
 
@@ -139,18 +125,15 @@ namespace MarineCore.DataAccess
                 CellphoneNo = reader["cellphoneNo"] == DBNull.Value ? "" : reader["cellphoneNo"].ToString(),
                 EmailAddress = reader["emailAddress"] == DBNull.Value ? "" : reader["emailAddress"].ToString(),
                 IsInactive = reader["isInactive"] != DBNull.Value && Convert.ToBoolean(reader["isInactive"]),
-                DateFlaggedInactive = reader["dateFlaggedInactive"] == DBNull.Value
-                    ? (DateTime?)null
-                    : Convert.ToDateTime(reader["dateFlaggedInactive"]),
+                DateFlaggedInactive = reader["dateFlaggedInactive"] == DBNull.Value ? (DateTime? )null : Convert.ToDateTime(reader["dateFlaggedInactive"]),
                 PortalAccess = reader["portalAccess"] == DBNull.Value || Convert.ToBoolean(reader["portalAccess"]),
                 UserRole = reader.GetOrdinal("UserRole") >= 0 && reader["UserRole"] != DBNull.Value ? Convert.ToString(reader["UserRole"]) : null
-
             };
         }
+
         public DataTable getAllCustomers()
         {
             DataTable allCustomers = new DataTable();
-
             using (SqlConnection conn = DbHelper.GetConnection())
             {
                 string query = @"
@@ -158,19 +141,17 @@ namespace MarineCore.DataAccess
 FROM Customer
 WHERE ISNULL(UserRole, '') <> 'Admin'
 ORDER BY customerID";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
-                
                 SqlDataAdapter adapter = new SqlDataAdapter(cmd);
                 adapter.Fill(allCustomers);
             }
 
             return allCustomers;
         }
+
         public DataTable searchCustomer(string searchText)
         {
             DataTable matchingCustomers = new DataTable();
-
             using (SqlConnection conn = DbHelper.GetConnection())
             {
                 string query = @"
@@ -179,16 +160,15 @@ FROM Customer
 WHERE (customerFname LIKE @Search
     OR customerLname LIKE @Search)
   AND ISNULL(UserRole, '') <> 'Admin'";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@Search", "%" + searchText + "%");
-
                 SqlDataAdapter adapter = new SqlDataAdapter(cmd);
                 adapter.Fill(matchingCustomers);
             }
 
             return matchingCustomers;
         }
+
         public bool updateCustomer(int customerID, string cellphoneNo, string emailAddress)
         {
             using (SqlConnection conn = DbHelper.GetConnection())
@@ -197,15 +177,11 @@ WHERE (customerFname LIKE @Search
                          SET cellphoneNo = @cellphoneNo,
                              emailAddress = @emailAddress
                          WHERE customerID = @customerID";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
-
                 cmd.Parameters.AddWithValue("@cellphoneNo", cellphoneNo);
                 cmd.Parameters.AddWithValue("@emailAddress", emailAddress);
                 cmd.Parameters.AddWithValue("@customerID", customerID);
-
                 conn.Open();
-
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
@@ -219,12 +195,10 @@ WHERE (customerFname LIKE @Search
                     SET cellphoneNo = @CellphoneNo,
                         physicalAddress = @PhysicalAddress
                     WHERE customerID = @CustomerID";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.Add("@CellphoneNo", SqlDbType.VarChar, 20).Value = cellphoneNo;
                 cmd.Parameters.Add("@PhysicalAddress", SqlDbType.VarChar, 255).Value = physicalAddress;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -238,11 +212,9 @@ WHERE (customerFname LIKE @Search
                     UPDATE Customer
                     SET portalAccess = @PortalAccess
                     WHERE customerID = @CustomerID";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.Add("@PortalAccess", SqlDbType.Bit).Value = portalAccess;
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -258,10 +230,8 @@ WHERE (customerFname LIKE @Search
                         dateFlaggedInactive = NULL
                     WHERE customerID = @CustomerID
                       AND ISNULL(isInactive, 0) = 1";
-
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                 conn.Open();
                 return cmd.ExecuteNonQuery() > 0;
             }

@@ -32,9 +32,7 @@ namespace MarineCore.Handlers
             }
 
             int customerId = GetCurrentCustomerId(context);
-
             Invoice invoice = InvoiceDataAccess.GetInvoiceById(invoiceId);
-
             // Ownership check - if this invoice doesn't belong to the logged-in
             // customer, respond as if it doesn't exist at all (don't reveal that a
             // different customer's invoice exists at this ID).
@@ -44,18 +42,11 @@ namespace MarineCore.Handlers
                 return;
             }
 
-            
-
             MarineCore.Models.Customer customer = new CustomerDataAccess().GetCustomerById(customerId);
             Service service = ServiceDataAccess.GetServiceById(invoice.ServiceID);
             Engine engine = service != null ? EngineDataAccess.GetEngineBySerial(service.EngineSerialNo) : null;
-
             byte[] pdfBytes = InvoicePdfService.GenerateInvoicePdf(invoice, customer, engine, service);
-
-            string fileName = "Invoice-" + (string.IsNullOrEmpty(invoice.JobNumberReference)
-                ? invoice.InvoiceID.ToString()
-                : invoice.JobNumberReference) + ".pdf";
-
+            string fileName = "Invoice-" + (string.IsNullOrEmpty(invoice.JobNumberReference) ? invoice.InvoiceID.ToString() : invoice.JobNumberReference) + ".pdf";
             context.Response.Clear();
             context.Response.ContentType = "application/pdf";
             context.Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);
