@@ -4478,17 +4478,6 @@
     <Content Include="Content\node_modules\bootstrap-icons\icons\youtube.svg" />
     <Content Include="Content\node_modules\bootstrap-icons\icons\zoom-in.svg" />
     <Content Include="Content\node_modules\bootstrap-icons\icons\zoom-out.svg" />
-    <Content Include="Database\01Schema\000_create_DBTables.sql" />
-    <Content Include="Database\02Migrations\001_update_DBTables.sql" />
-    <Content Include="Database\02Migrations\002_update_ServiceDocket_Table.sql" />
-    <Content Include="Database\02Migrations\004_update_Service_Table.sql" />
-    <Content Include="Database\02Migrations\005_update_InvoiceRelated.sql" />
-    <Content Include="Database\02Migrations\006_update_ServiceRequest_Table.sql" />
-    <Content Include="Database\02Migrations\009_add_Customer_password.sql" />
-    <Content Include="Database\03Seed\003_populate_dataDBTables.sql" />
-    <Content Include="Database\03Seed\007_addCustomers_and_ServiceRequests.sql" />
-    <Content Include="Database\03Seed\008_addEngines for the new customers.sql" />
-    <Content Include="Database\03Seed\010_make_invoice_test_data.sql" />
     <Content Include="Home.aspx" />
     <Content Include="packages\bootstrap.5.3.8\bootstrap.png" />
     <Content Include="packages\bootstrap.5.3.8\contentFiles\any\any\wwwroot\css\bootstrap-grid.css" />
@@ -4683,8 +4672,6 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include=".gitignore" />
-    <Content Include="Database\02Migrations\011_add_customer_inactive_tracking.sql" />
-    <Content Include="Database\02Migrations\012_add_notifications_and_portal_access_support.sql" />
     <Content Include="Handlers\InvoiceDownloadHandler.ashx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -5120,6 +5107,8 @@
     <Content Include="bin\roslyn\vbc.rsp" />
     <Content Include="bin\roslyn\VBCSCompiler.exe.config" />
     <Content Include="Handlers\ExportInvoicePdf.ashx" />
+    <Content Include="Database\Backup_DB\MarineCoreDB" />
+    <Content Include="Database\Backup_DB\MarineCoreDB %281_Old%29" />
     <None Include="packages.config" />
     <Content Include="Scripts\bootstrap.min.js.map" />
     <Content Include="Scripts\bootstrap.js.map" />

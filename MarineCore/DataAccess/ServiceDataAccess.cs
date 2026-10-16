@@ -236,7 +236,6 @@ namespace MarineCore.DataAccess
                 ServiceID = Convert.ToInt32(reader["serviceID"]),
                 EngineSerialNo = reader["engineSerialNo"].ToString(),
                 DateReceived = Convert.ToDateTime(reader["dateReceived"]),
-                //TypeOfService = reader["typeOfService"] == DBNull.Value ? "" : reader["typeOfService"].ToString(),
                 ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
                 EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
                     ? (DateTime?)null
