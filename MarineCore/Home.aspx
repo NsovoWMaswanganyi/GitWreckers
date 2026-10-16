@@ -44,7 +44,9 @@
                 <div class="hero-content">
                     <div class="hero-label">
                         <span class="line"></span>
-                        <p>EST. 2009 • CAPE TOWN, SOUTH AFRICA</p>
+                        <p>1234 Harbor Drive,
+Marina Bay •
+(555) 123-4567</p>
                     </div>
                     <h1>
                         Welcome Aboard
@@ -456,6 +458,7 @@
                 <div class="contact-card">
                     <h4>Phone</h4>
                     <p>+27 21 555 1234</p>
+                    <p>(555) 123-4567</p>
                 </div>
                 <div class="contact-card">
                     <h4>Business Hours</h4>
