@@ -11,6 +11,8 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            SetSelectedMenuItem();
+
             if (!IsPostBack)
             {
                 string invoiceId = Request.QueryString["id"];
@@ -45,6 +47,22 @@ namespace MarineCore.Pages.Admin
 
             gvOutstanding.DataSource = dt;
             gvOutstanding.DataBind();
+        }
+
+        private void SetSelectedMenuItem()
+        {
+            string current = Request.Url.AbsolutePath.ToLower();
+
+            foreach (MenuItem item in PaymentSubMenu.Items)
+            {
+                if (item.NavigateUrl != null &&
+                    current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1)
+                        .Replace(".aspx", "").ToLower()))
+                {
+                    item.Selected = true;
+                    break;
+                }
+            }
         }
 
         protected void gvOutstanding_RowDataBound(object sender, GridViewRowEventArgs e)

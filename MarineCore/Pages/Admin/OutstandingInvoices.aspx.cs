@@ -11,6 +11,7 @@ namespace MarineCore.Pages.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            SetSelectedMenuItem();
             if (!IsPostBack)
             {
                 LoadOutstandingInvoices();
@@ -43,6 +44,21 @@ namespace MarineCore.Pages.Admin
 
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
                 e.Row.Attributes["onmouseout"] = "this.style.backgroundColor='';";
+            }
+        }
+        private void SetSelectedMenuItem()
+        {
+            string current = Request.Url.AbsolutePath.ToLower();
+
+            foreach (MenuItem item in PaymentSubMenu.Items)
+            {
+                if (item.NavigateUrl != null &&
+                    current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1)
+                        .Replace(".aspx", "").ToLower()))
+                {
+                    item.Selected = true;
+                    break;
+                }
             }
         }
 
