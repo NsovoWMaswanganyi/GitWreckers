@@ -44,7 +44,7 @@
                     <div class="hero-content">
                         <div class="hero-label">
                             <span class="line"></span>
-                            <p>EST. 2009 • CAPE TOWN, SOUTH AFRICA</p>
+                            <p> 1234 Harbor Drive, Marina Bay • +27 21 555 1234</p>
                         </div>
                         <h1>
                         Welcome Aboard
