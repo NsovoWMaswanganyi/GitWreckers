@@ -342,7 +342,6 @@
                         Let our team prepare your engines before your next departure.
                     </p>
                     <div class="cta-buttons">
-                        <a href="#contact" class="btn-primary">Book a Service Today</a>
                         <a href="Pages\Authentication\Login.aspx" class="btn-secondary">Access Portal</a>
                     </div>
                 </div>
@@ -459,7 +458,8 @@
                 </div>
                 <div class="contact-card">
                     <h4>Business Hours</h4>
-                    <p>Monday - Friday<br/>08:00 - 17:00</p>
+                    <p>Monday - Sunday<br/>08:00</p>
+                    <p>Response team available 24/7</p>
                 </div>
             </div>
             
