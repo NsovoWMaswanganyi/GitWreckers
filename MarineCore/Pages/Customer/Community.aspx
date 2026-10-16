@@ -45,17 +45,17 @@
         <a class="community-tab"
    href="<%= ResolveUrl("~/Pages/Customer/Messages.aspx") %>">
 
-    <i class="bi bi-chat-dots"></i>
+            <i class="bi bi-chat-dots"></i>
 
     Messages
 
-    <asp:Label
+            <asp:Label
         ID="lblMessagesTabBadge"
         runat="server"
         CssClass="community-tab-badge"
         Visible="false" />
 
-</a>
+        </a>
 
     </div>
 
@@ -383,17 +383,17 @@
     Visible="false"
     CssClass="announcement-attachment mt-2">
 
-    <a ID="lnkAnnouncementAttachment"
+                                    <a ID="lnkAnnouncementAttachment"
        runat="server"
        target="_blank"
        class="announcement-attachment-link">
 
-        <i class="bi bi-paperclip"></i>
-        <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
+                                        <i class="bi bi-paperclip"></i>
+                                        <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
 
-    </a>
+                                    </a>
 
-</asp:Panel>
+                                </asp:Panel>
 
                             </div>
 
@@ -597,7 +597,7 @@
                                                         CssClass="reply-delete-link"
                                                         OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
-<i class="bi bi-trash"></i>
+                                                        <i class="bi bi-trash"></i>
                                                     </asp:LinkButton>
 
                                                 </div>
@@ -838,69 +838,69 @@
         </div>
     </div>
   
-<div class="modal fade" id="forumRulesModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content rounded-4 border-0 shadow">
+    <div class="modal fade" id="forumRulesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0 shadow">
 
-            <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">
                     Forum Rules
-                </h5>
-                <button type="button"
+                    </h5>
+                    <button type="button"
                         class="btn-close"
                         data-bs-dismiss="modal"
                         aria-label="Close">
-                </button>
-            </div>
+                    </button>
+                </div>
 
-            <div class="modal-body">
+                <div class="modal-body">
 
-                <p class="mb-3">
+                    <p class="mb-3">
                     Before joining this forum, please read and accept the
                     community rules.
-                </p>
+                    </p>
 
-                <ul class="small">
-                    <li>Be respectful to other members.</li>
-                    <li>No advertising or spam.</li>
-                    <li>Keep posts relevant to marine engines and the forum topic.</li>
-                    <li>Do not share personal or sensitive information.</li>
-                    <li>MarineCore may remove content that breaks these rules.</li>
-                </ul>
+                    <ul class="small">
+                        <li>Be respectful to other members.</li>
+                        <li>No advertising or spam.</li>
+                        <li>Keep posts relevant to marine engines and the forum topic.</li>
+                        <li>Do not share personal or sensitive information.</li>
+                        <li>MarineCore may remove content that breaks these rules.</li>
+                    </ul>
 
-                <div class="form-check mt-3">
-                    <input class="form-check-input"
+                    <div class="form-check mt-3">
+                        <input class="form-check-input"
                            type="checkbox"
                            id="chkAcceptRules"
                            onclick="toggleJoinConfirm();" />
 
-                    <label class="form-check-label" for="chkAcceptRules">
+                        <label class="form-check-label" for="chkAcceptRules">
                         I have read and accept the forum rules.
-                    </label>
+                        </label>
+                    </div>
+
                 </div>
 
-            </div>
+                <div class="modal-footer border-0">
 
-            <div class="modal-footer border-0">
-
-                <button type="button"
+                    <button type="button"
                         class="btn btn-secondary rounded-3"
                         data-bs-dismiss="modal">
                     Cancel
-                </button>
+                    </button>
 
-                <asp:Button ID="btnConfirmJoin"
+                    <asp:Button ID="btnConfirmJoin"
                     runat="server"
                     Text="Join forum"
                     CssClass="btn btn-primary rounded-3"
                     Enabled="false"
                     OnClick="btnConfirmJoin_Click" />
 
-            </div>
+                </div>
 
+            </div>
         </div>
     </div>
-</div>
 
     <script>
         function toggleJoinConfirm() {

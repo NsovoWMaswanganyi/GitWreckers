@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace MarineCore.Models
+﻿namespace MarineCore.Models
 {
     /// <summary>
     /// Represents a row in the Notification table.

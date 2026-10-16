@@ -22,7 +22,6 @@ namespace MarineCore.Models
         public int Code { get; set; }
         public string Message { get; set; }
         public Exception Error { get; set; }
-
         public bool IsSuccess => Code > 0;
         public bool IsFailure => !IsSuccess;
 
@@ -39,8 +38,7 @@ namespace MarineCore.Models
         {
             if (code <= 0)
             {
-                throw new ArgumentException(
-                    "SuccessWithCode requires a positive code.", nameof(code));
+                throw new ArgumentException("SuccessWithCode requires a positive code.", nameof(code));
             }
 
             return new OperationResult
@@ -69,10 +67,7 @@ namespace MarineCore.Models
             };
         }
 
-        public static OperationResult ExceptionResult(
-            int code,
-            string message,
-            Exception error)
+        public static OperationResult ExceptionResult(int code, string message, Exception error)
         {
             return new OperationResult
             {

@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 
 namespace MarineCore.Models
 {
@@ -25,7 +21,6 @@ namespace MarineCore.Models
     /// There is chance that the service class may need to be updated due to changes in the DB schema. 
     public class Service
     {
-        
         public int ServiceID { get; set; }
         public string EngineSerialNo { get; set; }
         public DateTime DateReceived { get; set; }
@@ -33,8 +28,6 @@ namespace MarineCore.Models
         public string ReasonForService { get; set; }
         public DateTime? EstimatedCompletionDate { get; set; }
         public string ServiceStatus { get; set; }
-
-     
         public DateTime? DateLastUpdated { get; set; }
     }
 }

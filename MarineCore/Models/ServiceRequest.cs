@@ -18,6 +18,5 @@ namespace MarineCore.Models
         public string EngineSerialNo { get; set; }
         public string ServiceDescription { get; set; }
         public int CustomerID { get; set; }
-
     }
 }

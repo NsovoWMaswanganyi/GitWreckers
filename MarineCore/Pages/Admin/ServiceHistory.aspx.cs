@@ -2,12 +2,6 @@
 using MarineCore.Models;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Admin
 {
@@ -17,16 +11,13 @@ namespace MarineCore.Pages.Admin
         {
             if (!IsPostBack)
             {
-                
                 string serialNo = Request.QueryString["serialNo"];
-
                 if (!string.IsNullOrEmpty(serialNo))
                 {
                     // Reached via the "View Service Status" button on A300 - go
                     // straight to that engine's status, skipping the list.
                     ShowServiceStatus(serialNo);
                 }
-                
             }
         }
 
@@ -65,15 +56,11 @@ namespace MarineCore.Pages.Admin
                 lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 " + GetStatusBadgeClass(service.ServiceStatus);
             }
 
-            //pnlList.Visible = false;
             pnlDetails.Visible = true;
         }*/
-
-
         private void ShowServiceStatus(string engineSerialNo)
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
-
             if (engine == null)
             {
                 pnlDetails.Visible = false;
@@ -81,34 +68,24 @@ namespace MarineCore.Pages.Admin
             }
 
             // Get all services for this engine
-            List<Service> services =
-                ServiceDataAccess.GetAllServicesForEngine(engineSerialNo);
-
+            List<Service> services = ServiceDataAccess.GetAllServicesForEngine(engineSerialNo);
             // Display engine details
             litModel.Text = Server.HtmlEncode(engine.ModelNo);
             litSerialNo.Text = Server.HtmlEncode(engine.EngineSerialNo);
-
             // Bind all services to the GridView
             gvServiceHistory.DataSource = services;
             gvServiceHistory.DataBind();
-
             // Display the latest service status in the badge
             if (services.Count == 0)
             {
                 lblStatusBadge.Text = "No service on record";
-                lblStatusBadge.CssClass =
-                    "badge fs-6 px-3 py-2 bg-secondary";
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 bg-secondary";
             }
             else
             {
                 Service latestService = services[0];
-
-                lblStatusBadge.Text =
-                    Server.HtmlEncode(latestService.ServiceStatus);
-
-                lblStatusBadge.CssClass =
-                    "badge fs-6 px-3 py-2 " +
-                    GetStatusBadgeClass(latestService.ServiceStatus);
+                lblStatusBadge.Text = Server.HtmlEncode(latestService.ServiceStatus);
+                lblStatusBadge.CssClass = "badge fs-6 px-3 py-2 " + GetStatusBadgeClass(latestService.ServiceStatus);
             }
 
             pnlDetails.Visible = true;
@@ -118,12 +95,18 @@ namespace MarineCore.Pages.Admin
         {
             switch (status)
             {
-                case "Received": return "bg-secondary";
-                case "In Progress": return "bg-primary";
-                case "Awaiting parts": return "bg-warning text-dark";
-                case "Completed": return "bg-success";
-                case "Collected": return "bg-dark";
-                default: return "bg-secondary";
+                case "Received":
+                    return "bg-secondary";
+                case "In Progress":
+                    return "bg-primary";
+                case "Awaiting parts":
+                    return "bg-warning text-dark";
+                case "Completed":
+                    return "bg-success";
+                case "Collected":
+                    return "bg-dark";
+                default:
+                    return "bg-secondary";
             }
         }
     }

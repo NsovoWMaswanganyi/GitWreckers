@@ -15,7 +15,6 @@ namespace MarineCore.Pages.Customer
             }
 
             int customerId = GetCurrentCustomerId();
-
             int year;
             int horsepower;
             if (!int.TryParse(txtYear.Text.Trim(), out year) || !int.TryParse(txtHorsepower.Text.Trim(), out horsepower))
@@ -46,11 +45,9 @@ namespace MarineCore.Pages.Customer
             // ---- Save the uploaded image to disk (if any) ----
             string pictureFileName = null;
             string uploadError = null;
-
             if (enginePicture.HasFile)
             {
                 pictureFileName = TrySaveEngineImage(enginePicture, out uploadError);
-
                 if (uploadError != null)
                 {
                     ShowMessage(uploadError, false);
@@ -69,7 +66,6 @@ namespace MarineCore.Pages.Customer
                 CustomerID = customerId,
                 enginePictureFileName = pictureFileName
             };
-
             if (EngineDataAccess.AddEngine(engine))
             {
                 ShowMessage("Engine registered successfully. You can now use it for service requests.", true);
@@ -95,9 +91,7 @@ namespace MarineCore.Pages.Customer
         private void ShowMessage(string message, bool success)
         {
             lblMessage.Text = Server.HtmlEncode(message);
-            lblMessage.CssClass = success
-                ? "maintenance-message maintenance-message--success"
-                : "maintenance-message maintenance-message--danger";
+            lblMessage.CssClass = success ? "maintenance-message maintenance-message--success" : "maintenance-message maintenance-message--danger";
             lblMessage.Visible = true;
         }
 
@@ -110,21 +104,25 @@ namespace MarineCore.Pages.Customer
             ddlFuelType.SelectedIndex = 0;
             txtNotes.Text = "";
         }
+
         private string TrySaveEngineImage(FileUpload upload, out string errorMessage)
         {
             errorMessage = null;
-
             if (upload == null || !upload.HasFile)
             {
                 return null;
             }
 
-            string extension = System.IO.Path
-                .GetExtension(upload.FileName)
-                .ToLowerInvariant();
-
-            string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
-
+            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+            string[] allowed =
+            {
+                ".png",
+                ".jpg",
+                ".jpeg",
+                ".gif",
+                ".webp",
+                ".bmp"
+            };
             if (Array.IndexOf(allowed, extension) < 0)
             {
                 errorMessage = "Unsupported image format. Allowed: PNG, JPG, JPEG, GIF, WEBP, BMP.";
@@ -132,7 +130,6 @@ namespace MarineCore.Pages.Customer
             }
 
             const int MaxBytes = 5 * 1024 * 1024;
-
             if (upload.PostedFile.ContentLength > MaxBytes)
             {
                 errorMessage = "Image is too large. Maximum size is 5 MB.";
@@ -140,35 +137,22 @@ namespace MarineCore.Pages.Customer
             }
 
             byte[] bytes = upload.FileBytes;
-
             string hash;
-
             using (var sha = System.Security.Cryptography.SHA256.Create())
             {
                 byte[] hashBytes = sha.ComputeHash(bytes);
-                hash = BitConverter.ToString(hashBytes)
-                    .Replace("-", "")
-                    .Substring(0, 16)
-                    .ToLowerInvariant();
+                hash = BitConverter.ToString(hashBytes).Replace("-", "").Substring(0, 16).ToLowerInvariant();
             }
 
-            string originalName = System.IO.Path
-                .GetFileNameWithoutExtension(upload.FileName);
-
-            string safeName = System.Text.RegularExpressions.Regex.Replace(
-                originalName,
-                @"[^A-Za-z0-9_\-]",
-                "_");
-
+            string originalName = System.IO.Path.GetFileNameWithoutExtension(upload.FileName);
+            string safeName = System.Text.RegularExpressions.Regex.Replace(originalName, @"[^A-Za-z0-9_\-]", "_");
             if (string.IsNullOrWhiteSpace(safeName))
             {
                 safeName = "engine";
             }
 
             string finalFileName = safeName + "_" + hash + extension;
-
             string folder = Server.MapPath("~/Assets/Images/Engines/");
-
             try
             {
                 if (!System.IO.Directory.Exists(folder))
@@ -177,7 +161,6 @@ namespace MarineCore.Pages.Customer
                 }
 
                 string fullPath = System.IO.Path.Combine(folder, finalFileName);
-
                 if (!System.IO.File.Exists(fullPath))
                 {
                     System.IO.File.WriteAllBytes(fullPath, bytes);

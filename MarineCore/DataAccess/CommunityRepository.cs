@@ -8,11 +8,9 @@ namespace MarineCore.DataAccess
 {
     public class CommunityRepository
     {
-        
         public List<Forum> GetForums(int customerID, bool isOwner)
         {
             List<Forum> forums = new List<Forum>();
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -58,20 +56,15 @@ namespace MarineCore.DataAccess
                       AND f.Status <> 'closed'
 
                     ORDER BY f.CreatedAt DESC;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@CustomerID", SqlDbType.Int).Value = customerID;
-
+                    command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             Forum forum = new Forum();
-
                             forum.ForumID = Convert.ToInt32(reader["ForumID"]);
                             forum.ForumName = Convert.ToString(reader["ForumName"]);
                             forum.Description = Convert.ToString(reader["Description"]);
@@ -83,7 +76,6 @@ namespace MarineCore.DataAccess
                             forum.PostCount = Convert.ToInt32(reader["PostCount"]);
                             forum.AnnouncementCount = Convert.ToInt32(reader["AnnouncementCount"]);
                             forum.IsMember = Convert.ToBoolean(reader["IsMember"]);
-
                             forums.Add(forum);
                         }
                     }
@@ -93,11 +85,9 @@ namespace MarineCore.DataAccess
             return forums;
         }
 
-
         public Forum GetForum(int forumID, int customerID, bool isOwner)
         {
             Forum forum = null;
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -142,24 +132,17 @@ namespace MarineCore.DataAccess
                             @IsOwner = 1
                             OR f.Status <> 'closed'
                           );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@ForumID", SqlDbType.Int).Value = forumID;
-                    command.Parameters.Add(
-                        "@CustomerID", SqlDbType.Int).Value = customerID;
-                    command.Parameters.Add(
-                        "@IsOwner", SqlDbType.Bit).Value = isOwner;
-
+                    command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
+                    command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+                    command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         if (reader.Read())
                         {
                             forum = new Forum();
-
                             forum.ForumID = Convert.ToInt32(reader["ForumID"]);
                             forum.ForumName = Convert.ToString(reader["ForumName"]);
                             forum.Description = Convert.ToString(reader["Description"]);
@@ -178,11 +161,9 @@ namespace MarineCore.DataAccess
             return forum;
         }
 
-
         public List<Forum> GetAllForumsForAdmin()
         {
             List<Forum> forums = new List<Forum>();
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -217,17 +198,14 @@ namespace MarineCore.DataAccess
                     WHERE f.Status <> 'deleted'
 
                     ORDER BY f.CreatedAt DESC;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             Forum forum = new Forum();
-
                             forum.ForumID = Convert.ToInt32(reader["ForumID"]);
                             forum.ForumName = Convert.ToString(reader["ForumName"]);
                             forum.Description = Convert.ToString(reader["Description"]);
@@ -239,7 +217,6 @@ namespace MarineCore.DataAccess
                             forum.PostCount = Convert.ToInt32(reader["PostCount"]);
                             forum.AnnouncementCount = Convert.ToInt32(reader["AnnouncementCount"]);
                             forum.IsMember = false;
-
                             forums.Add(forum);
                         }
                     }
@@ -248,7 +225,6 @@ namespace MarineCore.DataAccess
 
             return forums;
         }
-
 
         public int CreateForum(string name, string description, int customerID)
         {
@@ -270,30 +246,16 @@ namespace MarineCore.DataAccess
                         'active',
                         @CreatedBy
                     );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@ForumName",
-                        SqlDbType.NVarChar, 150).Value = name;
-
-                    command.Parameters.Add(
-                        "@Description",
-                        SqlDbType.NVarChar, 1000).Value =
-                        string.IsNullOrWhiteSpace(description)
-                            ? (object)DBNull.Value
-                            : description;
-
-                    command.Parameters.Add(
-                        "@CreatedBy", SqlDbType.Int).Value = customerID;
-
+                    command.Parameters.Add("@ForumName", SqlDbType.NVarChar, 150).Value = name;
+                    command.Parameters.Add("@Description", SqlDbType.NVarChar, 1000).Value = string.IsNullOrWhiteSpace(description) ? (object)DBNull.Value : description;
+                    command.Parameters.Add("@CreatedBy", SqlDbType.Int).Value = customerID;
                     connection.Open();
-
                     return Convert.ToInt32(command.ExecuteScalar());
                 }
             }
         }
-
 
         public void UpdateForum(int forumID, string name, string description)
         {
@@ -305,29 +267,16 @@ namespace MarineCore.DataAccess
                         ForumName = @ForumName,
                         Description = @Description
                     WHERE ForumID = @ForumID;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@ForumName",
-                        SqlDbType.NVarChar, 150).Value = name;
-
-                    command.Parameters.Add(
-                        "@Description",
-                        SqlDbType.NVarChar, 1000).Value =
-                        string.IsNullOrWhiteSpace(description)
-                            ? (object)DBNull.Value
-                            : description;
-
-                    command.Parameters.Add(
-                        "@ForumID", SqlDbType.Int).Value = forumID;
-
+                    command.Parameters.Add("@ForumName", SqlDbType.NVarChar, 150).Value = name;
+                    command.Parameters.Add("@Description", SqlDbType.NVarChar, 1000).Value = string.IsNullOrWhiteSpace(description) ? (object)DBNull.Value : description;
+                    command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
-
 
         public void ChangeForumStatus(int forumID, string status)
         {
@@ -337,21 +286,15 @@ namespace MarineCore.DataAccess
                     UPDATE CommunityForum
                     SET Status = @Status
                     WHERE ForumID = @ForumID;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
-                    command.Parameters.Add(
-                        "@Status", SqlDbType.VarChar, 20).Value = status;
-
-                    command.Parameters.Add(
-                        "@ForumID", SqlDbType.Int).Value = forumID;
-
+                    command.Parameters.Add("@Status", SqlDbType.VarChar, 20).Value = status;
+                    command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
-
 
         public bool IsForumActiveForPost(int postID)
         {
@@ -363,23 +306,15 @@ namespace MarineCore.DataAccess
                     INNER JOIN CommunityForum f
                         ON f.ForumID = p.ForumID
                     WHERE p.PostID = @PostID;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
                     connection.Open();
-
                     object result = command.ExecuteScalar();
-
-                    return result != null
-                        && string.Equals(
-                            Convert.ToString(result),
-                            "active",
-                            StringComparison.OrdinalIgnoreCase);
+                    return result != null && string.Equals(Convert.ToString(result), "active", StringComparison.OrdinalIgnoreCase);
                 }
             }
         }
-
 
         public void JoinForum(int forumID, int customerID)
         {
@@ -412,17 +347,16 @@ namespace MarineCore.DataAccess
                       AND Status = 'active'
                 );
             END;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
+
         public bool HasAcceptedTerms(int forumID, int customerID)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
@@ -433,19 +367,15 @@ namespace MarineCore.DataAccess
             WHERE ForumID = @ForumID
               AND CustomerID = @CustomerID
               AND TermsAccepted = 1;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                     connection.Open();
-
                     return Convert.ToInt32(command.ExecuteScalar()) > 0;
                 }
             }
         }
-
 
         public void LeaveForum(int forumID, int customerID)
         {
@@ -455,27 +385,20 @@ namespace MarineCore.DataAccess
                     DELETE FROM CommunityForumMember
                     WHERE ForumID = @ForumID
                       AND CustomerID = @CustomerID;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
 
-
-        // =========================================================
         // POSTS
-        // =========================================================
-
         public List<ForumPost> GetPosts(int forumID)
         {
             List<ForumPost> posts = new List<ForumPost>();
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -505,34 +428,24 @@ namespace MarineCore.DataAccess
                     WHERE p.ForumID = @ForumID
 
                     ORDER BY p.IsPinned DESC, p.CreatedAt DESC;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
-
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             ForumPost post = new ForumPost();
-
                             post.PostID = Convert.ToInt32(reader["PostID"]);
                             post.ForumID = Convert.ToInt32(reader["ForumID"]);
                             post.CustomerID = Convert.ToInt32(reader["CustomerID"]);
                             post.AuthorName = Convert.ToString(reader["AuthorName"]);
                             post.AuthorRole = Convert.ToString(reader["AuthorRole"]);
                             post.Content = Convert.ToString(reader["Content"]);
-
-                            post.AttachmentName =
-                                reader["AttachmentName"] == DBNull.Value
-                                    ? null
-                                    : Convert.ToString(reader["AttachmentName"]);
-
+                            post.AttachmentName = reader["AttachmentName"] == DBNull.Value ? null : Convert.ToString(reader["AttachmentName"]);
                             post.IsPinned = Convert.ToBoolean(reader["IsPinned"]);
                             post.CreatedAt = Convert.ToDateTime(reader["CreatedAt"]);
-
                             if (reader["UpdatedAt"] != DBNull.Value)
                             {
                                 post.UpdatedAt = Convert.ToDateTime(reader["UpdatedAt"]);
@@ -547,12 +460,7 @@ namespace MarineCore.DataAccess
             return posts;
         }
 
-
-        public int AddPost(
-            int forumID,
-            int customerID,
-            string content,
-            string attachmentName)
+        public int AddPost(int forumID, int customerID, string content, string attachmentName)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -584,46 +492,31 @@ namespace MarineCore.DataAccess
                         WHERE ForumID = @ForumID
                           AND Status = 'active'
                     );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@Content", SqlDbType.NVarChar).Value = content;
-
-                    command.Parameters.Add(
-                        "@AttachmentName",
-                        SqlDbType.NVarChar, 255).Value =
-                        string.IsNullOrWhiteSpace(attachmentName)
-                            ? (object)DBNull.Value
-                            : attachmentName;
-
+                    command.Parameters.Add("@AttachmentName", SqlDbType.NVarChar, 255).Value = string.IsNullOrWhiteSpace(attachmentName) ? (object)DBNull.Value : attachmentName;
                     connection.Open();
-
                     object result = command.ExecuteScalar();
-
                     if (result == null || result == DBNull.Value)
                     {
                         return 0;
                     }
+
                     // Check the new post count for this forum
                     const string countQuery = @"
     SELECT COUNT(*) FROM CommunityPost WHERE ForumID = @ForumID";
-
                     using (var conn = DbHelper.GetConnection())
                     using (var cmd = new System.Data.SqlClient.SqlCommand(countQuery, conn))
                     {
                         cmd.Parameters.Add("@ForumID", System.Data.SqlDbType.Int).Value = forumID;
                         conn.Open();
-
                         int count = Convert.ToInt32(cmd.ExecuteScalar());
-
                         if (count == 50)
                         {
-                            NotificationDataAccess.AddAdminNotification(
-                                "FORUMACTIVE-" + forumID,
-                                "Forum #" + forumID + " has reached 50 posts. Consider pausing or closing it.",
-                                "Forum Activity");
+                            NotificationDataAccess.AddAdminNotification("FORUMACTIVE-" + forumID, "Forum #" + forumID + " has reached 50 posts. Consider pausing or closing it.", "Forum Activity");
                         }
                     }
 
@@ -632,12 +525,7 @@ namespace MarineCore.DataAccess
             }
         }
 
-
-        public void UpdatePost(
-            int postID,
-            int customerID,
-            bool isOwner,
-            string content)
+        public void UpdatePost(int postID, int customerID, bool isOwner, string content)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -652,19 +540,16 @@ namespace MarineCore.DataAccess
                           CustomerID = @CustomerID
                           
                       ;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@Content", SqlDbType.NVarChar).Value = content;
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
-
 
         public void DeletePost(int postID, int customerID, bool isOwner)
         {
@@ -685,19 +570,16 @@ namespace MarineCore.DataAccess
                           WHERE f.ForumID = CommunityPost.ForumID
                             AND f.Status = 'active'
                       );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
-
 
         public void TogglePin(int postID)
         {
@@ -718,26 +600,19 @@ namespace MarineCore.DataAccess
                           WHERE f.ForumID = CommunityPost.ForumID
                             AND f.Status = 'active'
                       );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
 
-
-        // =========================================================
         // REPLIES
-        // =========================================================
-
         public List<ForumReply> GetReplies(int postID)
         {
             List<ForumReply> replies = new List<ForumReply>();
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -764,19 +639,15 @@ namespace MarineCore.DataAccess
 
                     WHERE r.PostID = @PostID
                     ORDER BY r.CreatedAt ASC;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
-
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             ForumReply reply = new ForumReply();
-
                             reply.ReplyID = Convert.ToInt32(reader["ReplyID"]);
                             reply.PostID = Convert.ToInt32(reader["PostID"]);
                             reply.CustomerID = Convert.ToInt32(reader["CustomerID"]);
@@ -784,7 +655,6 @@ namespace MarineCore.DataAccess
                             reply.AuthorRole = Convert.ToString(reader["AuthorRole"]);
                             reply.Content = Convert.ToString(reader["Content"]);
                             reply.CreatedAt = Convert.ToDateTime(reader["CreatedAt"]);
-
                             if (reader["UpdatedAt"] != DBNull.Value)
                             {
                                 reply.UpdatedAt = Convert.ToDateTime(reader["UpdatedAt"]);
@@ -799,14 +669,8 @@ namespace MarineCore.DataAccess
             return replies;
         }
 
-
         // ---- THE ONLY AddReply METHOD ----
-
-        public int AddReply(
-            int postID,
-            int customerID,
-            bool isOwner,
-            string content)
+        public int AddReply(int postID, int customerID, bool isOwner, string content)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -846,18 +710,14 @@ namespace MarineCore.DataAccess
                               )
                           )
                     );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@PostID", SqlDbType.Int).Value = postID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
                     command.Parameters.Add("@Content", SqlDbType.NVarChar).Value = content;
-
                     connection.Open();
-
                     object result = command.ExecuteScalar();
-
                     if (result == null || result == DBNull.Value)
                     {
                         return 0;
@@ -868,12 +728,7 @@ namespace MarineCore.DataAccess
             }
         }
 
-
-        public void UpdateReply(
-            int replyID,
-            int customerID,
-            bool isOwner,
-            string content)
+        public void UpdateReply(int replyID, int customerID, bool isOwner, string content)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -888,19 +743,16 @@ namespace MarineCore.DataAccess
                           CustomerID = @CustomerID
                           
                       ;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@Content", SqlDbType.NVarChar).Value = content;
                     command.Parameters.Add("@ReplyID", SqlDbType.Int).Value = replyID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
-
 
         public void DeleteReply(int replyID, int customerID, bool isOwner)
         {
@@ -923,28 +775,21 @@ namespace MarineCore.DataAccess
                           WHERE p.PostID = CommunityReply.PostID
                             AND f.Status = 'active'
                       );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ReplyID", SqlDbType.Int).Value = replyID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
             }
         }
 
-
-        // =========================================================
         // ANNOUNCEMENTS
-        // =========================================================
-
         public List<ForumAnnouncement> GetAnnouncements(int forumID)
         {
             List<ForumAnnouncement> announcements = new List<ForumAnnouncement>();
-
             using (SqlConnection connection = DbHelper.GetConnection())
             {
                 string sql = @"
@@ -971,33 +816,23 @@ namespace MarineCore.DataAccess
 
                     WHERE a.ForumID = @ForumID
                     ORDER BY a.CreatedAt DESC;";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
-
                     connection.Open();
-
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
                             ForumAnnouncement announcement = new ForumAnnouncement();
-
                             announcement.AnnouncementID = Convert.ToInt32(reader["AnnouncementID"]);
                             announcement.ForumID = Convert.ToInt32(reader["ForumID"]);
                             announcement.CustomerID = Convert.ToInt32(reader["CustomerID"]);
                             announcement.AuthorName = Convert.ToString(reader["AuthorName"]);
                             announcement.AuthorRole = Convert.ToString(reader["AuthorRole"]);
                             announcement.Content = Convert.ToString(reader["Content"]);
-
-                            announcement.AttachmentName =
-                                reader["AttachmentName"] == DBNull.Value
-                                    ? null
-                                    : Convert.ToString(reader["AttachmentName"]);
-
+                            announcement.AttachmentName = reader["AttachmentName"] == DBNull.Value ? null : Convert.ToString(reader["AttachmentName"]);
                             announcement.CreatedAt = Convert.ToDateTime(reader["CreatedAt"]);
-
                             announcements.Add(announcement);
                         }
                     }
@@ -1007,12 +842,7 @@ namespace MarineCore.DataAccess
             return announcements;
         }
 
-
-        public int AddAnnouncement(
-            int forumID,
-            int customerID,
-            string content,
-            string attachmentName)
+        public int AddAnnouncement(int forumID, int customerID, string content, string attachmentName)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -1032,32 +862,19 @@ namespace MarineCore.DataAccess
                         @Content,
                         @AttachmentName
                     );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@ForumID", SqlDbType.Int).Value = forumID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@Content", SqlDbType.NVarChar).Value = content;
-
-                    command.Parameters.Add(
-                        "@AttachmentName",
-                        SqlDbType.NVarChar, 255).Value =
-                        string.IsNullOrWhiteSpace(attachmentName)
-                            ? (object)DBNull.Value
-                            : attachmentName;
-
+                    command.Parameters.Add("@AttachmentName", SqlDbType.NVarChar, 255).Value = string.IsNullOrWhiteSpace(attachmentName) ? (object)DBNull.Value : attachmentName;
                     connection.Open();
-
                     return Convert.ToInt32(command.ExecuteScalar());
                 }
             }
         }
 
-
-        public void DeleteAnnouncement(
-            int announcementID,
-            int customerID,
-            bool isOwner)
+        public void DeleteAnnouncement(int announcementID, int customerID, bool isOwner)
         {
             using (SqlConnection connection = DbHelper.GetConnection())
             {
@@ -1069,13 +886,11 @@ namespace MarineCore.DataAccess
                           CustomerID = @CustomerID
                           OR @IsOwner = 1
                       );";
-
                 using (SqlCommand command = new SqlCommand(sql, connection))
                 {
                     command.Parameters.Add("@AnnouncementID", SqlDbType.Int).Value = announcementID;
                     command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
                     command.Parameters.Add("@IsOwner", SqlDbType.Bit).Value = isOwner;
-
                     connection.Open();
                     command.ExecuteNonQuery();
                 }

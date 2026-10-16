@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Authentication
 {
@@ -16,6 +11,7 @@ namespace MarineCore.Pages.Authentication
                 cancel_logout.PostBackUrl = DashboardUrl;
             }
         }
+
         protected string DashboardUrl
         {
             get
@@ -28,17 +24,10 @@ namespace MarineCore.Pages.Authentication
                     return ResolveUrl("~/Pages/Authentication/Login.aspx");
                 }
 
-                bool isAdmin =
-                    role.Equals("Admin", StringComparison.OrdinalIgnoreCase) ||
-                    role.Equals("Owner", StringComparison.OrdinalIgnoreCase);
-
-                return isAdmin
-                    ? ResolveUrl("~/Pages/Admin/AdminDashboard.aspx")
-                    : ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx");
+                bool isAdmin = role.Equals("Admin", StringComparison.OrdinalIgnoreCase) || role.Equals("Owner", StringComparison.OrdinalIgnoreCase);
+                return isAdmin ? ResolveUrl("~/Pages/Admin/AdminDashboard.aspx") : ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx");
             }
         }
-
-        
 
         protected void logging_out_Click(object sender, EventArgs e)
         {

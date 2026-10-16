@@ -1,9 +1,6 @@
 ﻿using MarineCore.DataAccess;
 using MarineCore.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -37,7 +34,6 @@ namespace MarineCore.Pages.Customer
             }
 
             var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
-
             if (engines == null || engines.Count == 0)
             {
                 pnlNoEngines.Visible = true;
@@ -49,9 +45,7 @@ namespace MarineCore.Pages.Customer
             ddlEngine.Items.Add(new ListItem("-- Select an engine --", ""));
             foreach (Engine engine in engines)
             {
-                ddlEngine.Items.Add(new ListItem(
-                    engine.ModelNo + " (Serial: " + engine.EngineSerialNo + ")",
-                    engine.EngineSerialNo));
+                ddlEngine.Items.Add(new ListItem(engine.ModelNo + " (Serial: " + engine.EngineSerialNo + ")", engine.EngineSerialNo));
             }
 
             pnlNoEngines.Visible = false;
@@ -72,7 +66,6 @@ namespace MarineCore.Pages.Customer
 
             int customerId = GetCurrentCustomerId();
             string selectedSerialNo = ddlEngine.SelectedValue;
-
             // Look up the selected engine and verify ownership before saving its link.
             Engine engine = EngineDataAccess.GetEngineBySerial(selectedSerialNo);
             if (engine == null || engine.CustomerID != customerId)
@@ -89,7 +82,6 @@ namespace MarineCore.Pages.Customer
                 ServiceDescription = txtDescription.Text.Trim(),
                 CustomerID = customerId
             };
-
             int newServiceId;
             try
             {
@@ -102,18 +94,16 @@ namespace MarineCore.Pages.Customer
                 bookingError.ErrorMessage = "We could not submit your request. Please try again.";
                 return;
             }
+
             if (newServiceId == -1)
             {
                 bookingError.IsValid = false;
                 bookingError.ErrorMessage = "You already have an active service request. You can book again once the service is completed. Check Service Status for updates.";
                 return;
             }
+
             new CustomerDataAccess().ClearInactiveFlag(customerId);
-
-            litConfirmationMessage.Text =
-                "Your service request has been submitted (Reference: #" + newServiceId + "). " +
-                "The workshop will review your request soon.";
-
+            litConfirmationMessage.Text = "Your service request has been submitted (Reference: #" + newServiceId + "). " + "The workshop will review your request soon.";
             pnlForm.Visible = false;
             pnlConfirmation.Visible = true;
         }
@@ -121,8 +111,7 @@ namespace MarineCore.Pages.Customer
         private int GetCurrentCustomerId()
         {
             int customerId;
-            if (Session["CustomerID"] != null &&
-                int.TryParse(Session["CustomerID"].ToString(), out customerId))
+            if (Session["CustomerID"] != null && int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
                 return customerId;
             }

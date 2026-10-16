@@ -75,7 +75,7 @@
                         <asp:DataList ID="DataList_engine_parts" runat="server" RepeatDirection="Horizontal" RepeatColumns="4" OnItemCommand="DataList_engine_parts_ItemCommand" CssClass="engine_parts_datalist">
                             <ItemTemplate>
                                 <asp:LinkButton ID="lbtnCell" runat="server" CausesValidation="false" CommandName="CellClick" CommandArgument='<%# Eval("partID") + "," + Eval("partName") %>' CssClass="engine_part_btn">
-<asp:Image ID="imgEnginePart"
+                                    <asp:Image ID="imgEnginePart"
     runat="server"
     ImageUrl='<%# MarineCore.Models.ImageHelper.GetPartImageUrl(Page, Eval("partPictureFileName")) %>'
     Width="80px"
@@ -183,15 +183,15 @@
                 </ItemTemplate>
 
                 <FooterTemplate>
-                    </div>
-                </FooterTemplate>
-            </asp:Repeater>
-
-            <asp:Panel ID="pnlNoPartsUsed" runat="server" Visible="false" CssClass="text-center text-muted py-4">
-                <p class="mb-0">No parts have been recorded for this service.</p>
-            </asp:Panel>
-
         </div>
+        </FooterTemplate>
+        </asp:Repeater>
+
+        <asp:Panel ID="pnlNoPartsUsed" runat="server" Visible="false" CssClass="text-center text-muted py-4">
+            <p class="mb-0">No parts have been recorded for this service.</p>
+        </asp:Panel>
+
+    </div>
     </div>
 
     <script type="text/javascript">

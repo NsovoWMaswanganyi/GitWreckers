@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Web.UI.WebControls;
 
 namespace MarineCore.Models
 {
@@ -10,7 +8,6 @@ namespace MarineCore.Models
     {
         private readonly static string cs = ConfigurationManager.ConnectionStrings["MarineCoreDB"].ConnectionString;
         private readonly static SqlConnection connection = new SqlConnection(cs);
-
         public int Update_service_request(string serviceID, string dateUpdated, string time_update, string service_status, string[] exception)
         {
             string sqlCommand = "UPDATE Service SET dateLastUpdated=@updateDate, serviceStatus=@serviceStatus WHERE serviceID=@serviceID";
@@ -20,8 +17,8 @@ namespace MarineCore.Models
                 command.Parameters.AddWithValue("@updateDate", dateUpdated + " " + time_update);
                 if (service_status == "Collectedd")
                     command.Parameters.AddWithValue("@serviceStatus", "Collected");
-                else command.Parameters.AddWithValue("@serviceStatus", service_status);
-
+                else
+                    command.Parameters.AddWithValue("@serviceStatus", service_status);
                 if (service_status == "Completed" || service_status == "Collected")
                 {
                     try
@@ -30,23 +27,22 @@ namespace MarineCore.Models
                         {
                             connection.Open();
                         }
+
                         int code = command.ExecuteNonQuery();
                         if (connection.State == System.Data.ConnectionState.Open)
                         {
                             connection.Close();
                         }
+
                         if (code == 1)
                             return 1;
                         else
                             return -1;
-
-
                     }
                     catch (SqlException ex)
                     {
                         exception[0] = ex.Message;
                         return -2;
-
                     }
                 }
                 else
@@ -57,48 +53,40 @@ namespace MarineCore.Models
                         {
                             connection.Open();
                         }
+
                         int code = command.ExecuteNonQuery();
                         if (connection.State == System.Data.ConnectionState.Open)
                         {
                             connection.Close();
                         }
+
                         if (code == 1)
                             return 2;
                         else
                             return -1;
-
                     }
                     catch (SqlException ex)
                     {
-
                         exception[0] = ex.Message;
                         return -2;
-
                     }
                 }
-
-
             }
         }
 
-        // =====================================
         // INVOICE GENERATION
-        // =====================================
         public int Invoice_Generation(string serviceID, string jobRefNum, string invoiceDate, string[] exceptionOccur)
         {
             string[] InvoiceValues = InvoiceGenerateInfo(serviceID);
             if (InvoiceValues[0] == "-1") //if the customer ID was not found
                 return -1;
-            else if (InvoiceValues[0] == "-11")//this is an exception
+            else if (InvoiceValues[0] == "-11") //this is an exception
                 return -2;
-            else//if customerID was found
+            else //if customerID was found
             {
                 string sqlCommand = "INSERT INTO [Invoice] (workshopName, jobNumberReference, invoiceDate, subTotal, isPayed, VAT, totalAmount, customerID, serviceID)  VALUES ('MarineCore Auto Workshop', @jobRefNum, @date, @subTotal, 0, @VAT , @total, @customerID, @serviceID)";
-
-
                 using (SqlCommand command = new SqlCommand(sqlCommand, connection))
                 {
-
                     double subTotal = double.Parse(InvoiceValues[1]) + double.Parse(InvoiceValues[2]);
                     double vat = subTotal * 0.15;
                     double total = subTotal + vat;
@@ -115,27 +103,27 @@ namespace MarineCore.Models
                         {
                             connection.Open();
                         }
+
                         int code = command.ExecuteNonQuery();
                         if (connection.State == System.Data.ConnectionState.Open)
                         {
                             connection.Close();
                         }
+
                         if (code == 1)
                             return 1;
                         else
                             return -1;
-
                     }
                     catch (SqlException ex)
                     {
                         exceptionOccur[0] = ex.Message;
                         return -2;
-
                     }
                 }
             }
-
         }
+
         private string[] InvoiceGenerateInfo(string serviceID)
         {
             string[] values = new string[3];
@@ -149,30 +137,32 @@ namespace MarineCore.Models
                     {
                         connection.Open();
                     }
+
                     object result = command.ExecuteScalar();
                     if (connection.State == System.Data.ConnectionState.Open)
                     {
                         connection.Close();
                     }
+
                     if (result != null && result != DBNull.Value)
                     {
-                        values[0] = result.ToString();//store the customer ID
-                        CalculatingTotal(values, serviceID);//calculate the subtotal
+                        values[0] = result.ToString(); //store the customer ID
+                        CalculatingTotal(values, serviceID); //calculate the subtotal
                     }
                     else
                     {
-                        values[0] = "-1";//no customerID
+                        values[0] = "-1"; //no customerID
                     }
-
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    // Handle database exceptions/log errors here
                     values[0] = "-11";
                 }
+
                 return values;
             }
         }
+
         private void CalculatingTotal(string[] values, string serviceID)
         {
             string sqlCommand = "SELECT (SELECT SUM(servicePrice) FROM ServiceDocket WHERE serviceID = @serviceID) AS ServicePrice, (SELECT SUM(Parts.unitCost * PartsUsed.quantityUsed) FROM PartUsed PartsUsed INNER JOIN Part Parts ON PartsUsed.partID = Parts.partID INNER JOIN ServiceDocket ServiceDock ON PartsUsed.docketID = ServiceDock.docketID WHERE ServiceDock.serviceID = @serviceID) AS PartPrice";
@@ -183,28 +173,29 @@ namespace MarineCore.Models
                 {
                     connection.Open();
                 }
+
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
-
                     while (reader.Read())
                     {
-                        if (Convert.ToString(reader["ServicePrice"]) != "")//if the is no service that has been performed
+                        if (Convert.ToString(reader["ServicePrice"]) != "") //if the is no service that has been performed
                             values[1] = Convert.ToString(reader["ServicePrice"]);
                         else
                             values[1] = "0";
-                        if (Convert.ToString(reader["PartPrice"])!= "")//if there are no parts that have been used
+                        if (Convert.ToString(reader["PartPrice"]) != "") //if there are no parts that have been used
                             values[2] = Convert.ToString(reader["PartPrice"]);
                         else
                             values[2] = "0";
                     }
+
                     if (connection.State == System.Data.ConnectionState.Open)
                     {
                         connection.Close();
                     }
                 }
-
             }
         }
+
         public string[] Invoice_Info_Query(string[] invoiceDetails, string serviceID)
         {
             string sqlCommand = "SELECT Customer.customerFname, Customer.customerLname, Customer.physicalAddress, Engine.modelNo, Engine.fuelType, Invoice.invoiceID, Invoice.workshopName, Invoice.invoiceDate, Invoice.subTotal, Invoice.totalAmount, Invoice.isPayed, Invoice.VAT FROM Customer INNER JOIN Engine ON Customer.customerID=Engine.customerID INNER JOIN Invoice ON Customer.customerID=Invoice.customerID WHERE Engine.engineSerialNo=@engineNumber AND Invoice.serviceID=@serviceID";
@@ -219,9 +210,9 @@ namespace MarineCore.Models
                     {
                         connection.Open();
                     }
+
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
-
                         while (reader.Read())
                         {
                             //customer
@@ -230,7 +221,6 @@ namespace MarineCore.Models
                             //Engine
                             invoiceDetails[2] = reader["modelNo"].ToString();
                             invoiceDetails[3] = reader["fuelType"].ToString();
-
                             //invoice
                             invoiceDetails[4] = reader["invoiceID"].ToString();
                             invoiceDetails[5] = reader["workshopName"].ToString();
@@ -239,9 +229,8 @@ namespace MarineCore.Models
                             invoiceDetails[8] = Convert.ToString(reader["totalAmount"]);
                             invoiceDetails[9] = reader["isPayed"].ToString();
                             invoiceDetails[10] = Convert.ToString(reader["VAT"]);
-
-
                         }
+
                         if (connection.State == System.Data.ConnectionState.Open)
                         {
                             connection.Close();
@@ -254,8 +243,10 @@ namespace MarineCore.Models
                     invoiceDetails = null;
                 }
             }
+
             return invoiceDetails;
         }
+
         private string EngineSerialNumber(string serviceID)
         {
             string sqlCommand = "SELECT engineSerialNo FROM Service WHERE serviceID=@serviceID";
@@ -268,24 +259,21 @@ namespace MarineCore.Models
                     {
                         connection.Open();
                     }
+
                     object result = command.ExecuteScalar();
                     connection.Close();
                     if (result != null && result != DBNull.Value)
                         return result.ToString();
                     return "0";
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    // Handle database exceptions/log errors here
                     return "0";
                 }
-                //return invoiceDetails;
             }
         }
 
-        // =====================================
         // NOTIFICATIONS. 1. INSERT INVOICE  2. GENERATE A NOTIFICATION SAMPLE
-        // =====================================
         public int GenerateNotification(string serviceID, string[] exceptionOccur)
         {
             string[] notification = NotificationDetails(serviceID);
@@ -307,33 +295,32 @@ namespace MarineCore.Models
                         {
                             connection.Open();
                         }
+
                         int code = command.ExecuteNonQuery();
                         if (connection.State == System.Data.ConnectionState.Open)
                         {
                             connection.Close();
                         }
+
                         if (code == 1)
                             return 1;
                         else
                             return -1;
-
                     }
                     catch (SqlException ex)
                     {
                         exceptionOccur[0] = ex.Message;
                         return -2;
-
                     }
-
                 }
             }
-            return -1;
 
+            return -1;
         }
+
         public string[] NotificationDetails(string serviceID)
         {
             string[] values = new string[4];
-
             const string sqlCommand = @"
         SELECT
             ServiceNote.workPerformed,
@@ -344,12 +331,10 @@ namespace MarineCore.Models
         INNER JOIN Service ON ServiceNote.serviceID = Service.serviceID
         INNER JOIN Invoice ON Service.serviceID = Invoice.serviceID
         WHERE Service.serviceID = @serviceID
-        ORDER BY ServiceNote.noteCode";  
-
+        ORDER BY ServiceNote.noteCode";
             using (SqlCommand command = new SqlCommand(sqlCommand, connection))
             {
                 command.Parameters.AddWithValue("@serviceID", serviceID);
-
                 if (connection.State == System.Data.ConnectionState.Closed)
                 {
                     connection.Open();
@@ -359,33 +344,20 @@ namespace MarineCore.Models
                 {
                     var workPerformedParts = new System.Collections.Generic.List<string>();
                     bool firstRow = true;
-
                     while (reader.Read())
                     {
                         if (firstRow)
                         {
                             // These columns come from Invoice — same value on every row.
                             // Grab them once.
-                            values[0] = reader["jobNumberReference"] == DBNull.Value
-                                ? ""
-                                : reader["jobNumberReference"].ToString();
-
-                            values[1] = reader["totalAmount"] == DBNull.Value
-                                ? "0"
-                                : Convert.ToString(reader["totalAmount"]);
-
-                            values[3] = reader["customerID"] == DBNull.Value
-                                ? ""
-                                : reader["customerID"].ToString();
-
+                            values[0] = reader["jobNumberReference"] == DBNull.Value ? "" : reader["jobNumberReference"].ToString();
+                            values[1] = reader["totalAmount"] == DBNull.Value ? "0" : Convert.ToString(reader["totalAmount"]);
+                            values[3] = reader["customerID"] == DBNull.Value ? "" : reader["customerID"].ToString();
                             firstRow = false;
                         }
 
                         // Accumulate all workPerformed values
-                        string part = reader["workPerformed"] == DBNull.Value
-                            ? ""
-                            : reader["workPerformed"].ToString().Trim();
-
+                        string part = reader["workPerformed"] == DBNull.Value ? "" : reader["workPerformed"].ToString().Trim();
                         if (!string.IsNullOrEmpty(part))
                         {
                             workPerformedParts.Add(part);
@@ -394,7 +366,6 @@ namespace MarineCore.Models
 
                     // Join them into one combined summary
                     values[2] = string.Join(" | ", workPerformedParts);
-
                     // cap it to fit the notification summary column
                     const int maxLength = 255;
                     if (values[2].Length > maxLength)

@@ -43,22 +43,22 @@
         </asp:Label>
 
         <div class="notification-bell-wrap">
-    <asp:LinkButton ID="LbtnNotification"
+            <asp:LinkButton ID="LbtnNotification"
         runat="server"
         ToolTip="View Sent Notification"
         CssClass="notification_sample"
         Visible="false"
         PostBackUrl="~/Pages/Admin/Notification_Sample.aspx">
 
-        <span class="mini-envelope">
-            <span class="mini-envelope-body"></span>
-            <span class="mini-envelope-paper"></span>
-            <span class="mini-envelope-flap"></span>
-            <span class="mini-envelope-dot"></span>
-        </span>
+                <span class="mini-envelope">
+                    <span class="mini-envelope-body"></span>
+                    <span class="mini-envelope-paper"></span>
+                    <span class="mini-envelope-flap"></span>
+                    <span class="mini-envelope-dot"></span>
+                </span>
 
-    </asp:LinkButton>
-</div>
+            </asp:LinkButton>
+        </div>
         <asp:TextBox ID="txtServiceID"
             runat="server"
             ReadOnly="True">

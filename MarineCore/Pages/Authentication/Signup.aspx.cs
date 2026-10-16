@@ -1,5 +1,4 @@
 using MarineCore.DataAccess;
-using MarineCore.Models;
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -16,7 +15,6 @@ namespace MarineCore.Pages.Authentication
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
-
             foreach (MenuItem item in loginSignUpNavBar.Items)
             {
                 SetSelectedRecursively(item, currentPage);
@@ -33,7 +31,6 @@ namespace MarineCore.Pages.Authentication
             foreach (MenuItem child in item.ChildItems)
             {
                 SetSelectedRecursively(child, currentPage);
-
                 if (child.Selected)
                 {
                     item.Selected = true;
@@ -55,7 +52,6 @@ namespace MarineCore.Pages.Authentication
             string physicalAddress = txtPhysical_Address.Text.Trim();
             string password = txtPassword.Text;
             string confirmPassword = txtConfirmPassword.Text;
-
             if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
             {
                 lblMessage.Text = "Passwords do not match.";
@@ -71,9 +67,7 @@ namespace MarineCore.Pages.Authentication
                     return;
                 }
 
-                int customerId = customerDataAccess.CreateCustomer(
-                    firstName, lastName, email, cellPhone, physicalAddress, password);
-
+                int customerId = customerDataAccess.CreateCustomer(firstName, lastName, email, cellPhone, physicalAddress, password);
                 Session["RegistrationLoginEmail"] = email;
                 Session["RegistrationLoginPassword"] = password;
                 Session["RegistrationLoginExpires"] = DateTime.UtcNow.AddMinutes(5);

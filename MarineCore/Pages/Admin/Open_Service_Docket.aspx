@@ -253,29 +253,29 @@
                             </ItemTemplate>
 
                             <FooterTemplate>
-                                </div>
-                            </FooterTemplate>
+                    </div>
+                    </FooterTemplate>
 
-                        </asp:Repeater>
+                    </asp:Repeater>
 
-                        <asp:Panel ID="pnlNoPreviousDockets"
+                    <asp:Panel ID="pnlNoPreviousDockets"
                             runat="server"
                             Visible="false"
                             CssClass="text-center text-muted py-5">
 
-                            <p class="mb-0">
+                        <p class="mb-0">
                                 No previous service dockets found for this service.
-                            </p>
+                        </p>
 
-                        </asp:Panel>
-
-                    </div>
+                    </asp:Panel>
 
                 </div>
 
             </div>
 
         </div>
+
+    </div>
 
     </div>
 

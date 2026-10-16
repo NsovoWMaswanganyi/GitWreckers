@@ -7,7 +7,6 @@ namespace MarineCore.Pages.Admin
     public partial class SendPaymentReminders : System.Web.UI.Page
     {
         private readonly DateTime reminderCutoffDate = DateTime.Today.AddDays(-30);
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -18,20 +17,11 @@ namespace MarineCore.Pages.Admin
 
         protected void btnSendReminders_Click(object sender, EventArgs e)
         {
-            List<PaymentReminderListItem> reminders =
-                MaintenanceDataAccess.GetPaymentReminderCandidates(reminderCutoffDate);
-
+            List<PaymentReminderListItem> reminders = MaintenanceDataAccess.GetPaymentReminderCandidates(reminderCutoffDate);
             int sent = 0;
             foreach (PaymentReminderListItem reminder in reminders)
             {
-
-                NotificationDataAccess.AddNotification(
-                    reminder.ReminderKey,
-                    "Payment reminder sent for invoice " + reminder.JobNumberReference,
-                    reminder.TotalAmount,
-                    reminder.CustomerID,
-                    "Payment Reminder");
-
+                NotificationDataAccess.AddNotification(reminder.ReminderKey, "Payment reminder sent for invoice " + reminder.JobNumberReference, reminder.TotalAmount, reminder.CustomerID, "Payment Reminder");
                 sent++;
             }
 
@@ -43,9 +33,7 @@ namespace MarineCore.Pages.Admin
 
         private void BindReminderQueue()
         {
-            List<PaymentReminderListItem> reminders =
-                MaintenanceDataAccess.GetPaymentReminderCandidates(reminderCutoffDate);
-
+            List<PaymentReminderListItem> reminders = MaintenanceDataAccess.GetPaymentReminderCandidates(reminderCutoffDate);
             lblReminderCount.Text = reminders.Count.ToString();
             rptReminders.DataSource = reminders;
             rptReminders.DataBind();

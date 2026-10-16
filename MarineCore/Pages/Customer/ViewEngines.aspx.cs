@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using MarineCore.Models;
 using MarineCore.DataAccess;
@@ -26,9 +22,7 @@ namespace MarineCore.Pages.Customer
         private void LoadEngineList()
         {
             int customerId = GetCurrentCustomerId();
-
             var engines = EngineDataAccess.GetEnginesByCustomer(customerId);
-
             if (engines == null || engines.Count == 0)
             {
                 pnlEmptyState.Visible = true;
@@ -64,7 +58,6 @@ namespace MarineCore.Pages.Customer
         private void ShowEngineDetails(string engineSerialNo)
         {
             Engine engine = EngineDataAccess.GetEngineBySerial(engineSerialNo);
-
             if (engine == null || engine.CustomerID != GetCurrentCustomerId())
             {
                 // Shouldn't normally happen, but guard against a stale/invalid serial number
@@ -86,12 +79,12 @@ namespace MarineCore.Pages.Customer
             {
                 ddlEditFuelType.SelectedValue = engine.FuelType;
             }
+
             txtEditNotes.Text = engine.Notes;
             lblEngineUpdateMessage.Visible = false;
-
             if (engine.HasPicture)
             {
-                imgEngineDetail.ImageUrl = MarineCore.Models.ImageHelper.GetEngineImageUrl(this.Page, engine.enginePictureFileName); 
+                imgEngineDetail.ImageUrl = MarineCore.Models.ImageHelper.GetEngineImageUrl(this.Page, engine.enginePictureFileName);
                 imgEngineDetail.Visible = true;
                 iconEngineDetail.Visible = false;
             }
@@ -102,9 +95,7 @@ namespace MarineCore.Pages.Customer
             }
 
             // A400 (View service status) takes the engine serial number as a query string parameter
-            lnkViewServiceStatus.NavigateUrl = "ViewServiceStatus.aspx?serialNo=" +
-                Server.UrlEncode(engine.EngineSerialNo);
-
+            lnkViewServiceStatus.NavigateUrl = "ViewServiceStatus.aspx?serialNo=" + Server.UrlEncode(engine.EngineSerialNo);
             pnlList.Visible = false;
             pnlDetails.Visible = true;
         }
@@ -119,7 +110,6 @@ namespace MarineCore.Pages.Customer
             string serialNo = hfSelectedSerialNo.Value;
             int customerId = GetCurrentCustomerId();
             Engine existingEngine = EngineDataAccess.GetEngineBySerial(serialNo);
-
             if (existingEngine == null || existingEngine.CustomerID != customerId)
             {
                 ShowEngineUpdateMessage("We could not find that engine under your account.", false);
@@ -128,8 +118,7 @@ namespace MarineCore.Pages.Customer
 
             int year;
             int horsepower;
-            if (!int.TryParse(txtEditYear.Text.Trim(), out year) ||
-                !int.TryParse(txtEditHorsepower.Text.Trim(), out horsepower))
+            if (!int.TryParse(txtEditYear.Text.Trim(), out year) || !int.TryParse(txtEditHorsepower.Text.Trim(), out horsepower))
             {
                 ShowEngineUpdateMessage("Please enter valid numbers for year and horsepower.", false);
                 return;
@@ -146,22 +135,20 @@ namespace MarineCore.Pages.Customer
                 ShowEngineUpdateMessage("Horsepower cannot be negative.", false);
                 return;
             }
+
             string oldPictureFileName = existingEngine.enginePictureFileName;
             string newPictureFileName = null;
             string uploadError = null;
-
             if (uploadEditEnginePicture.HasFile)
             {
-                newPictureFileName = TrySaveEngineImage(
-                    uploadEditEnginePicture,
-                    out uploadError);
-
+                newPictureFileName = TrySaveEngineImage(uploadEditEnginePicture, out uploadError);
                 if (uploadError != null)
                 {
                     ShowEngineUpdateMessage(uploadError, false);
                     return;
                 }
             }
+
             Engine updatedEngine = new Engine
             {
                 EngineSerialNo = existingEngine.EngineSerialNo,
@@ -173,7 +160,6 @@ namespace MarineCore.Pages.Customer
                 Notes = txtEditNotes.Text.Trim(),
                 enginePictureFileName = newPictureFileName
             };
-
             if (!EngineDataAccess.UpdateEngineDetails(updatedEngine, uploadEditEnginePicture.HasFile))
             {
                 ShowEngineUpdateMessage("Unable to update this engine right now. Please try again.", false);
@@ -181,10 +167,10 @@ namespace MarineCore.Pages.Customer
             }
 
             TryDeleteEngineImageIfReplaced(oldPictureFileName, newPictureFileName);
-
             ShowEngineDetails(serialNo);
             ShowEngineUpdateMessage("Engine details updated successfully.", true);
         }
+
         /// <summary>
         /// Saves the uploaded file to ~/Assets/Images/Engines/ and returns
         /// the resulting filename (without path). On failure, errorMessage is set
@@ -193,19 +179,22 @@ namespace MarineCore.Pages.Customer
         private string TrySaveEngineImage(FileUpload upload, out string errorMessage)
         {
             errorMessage = null;
-
             if (upload == null || !upload.HasFile)
             {
                 return null;
             }
 
             // 1. Validate extension
-            string extension = System.IO.Path
-                .GetExtension(upload.FileName)
-                .ToLowerInvariant();
-
-            string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
-
+            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+            string[] allowed =
+            {
+                ".png",
+                ".jpg",
+                ".jpeg",
+                ".gif",
+                ".webp",
+                ".bmp"
+            };
             if (Array.IndexOf(allowed, extension) < 0)
             {
                 errorMessage = "Unsupported image format. Allowed: PNG, JPG, JPEG, GIF, WEBP, BMP.";
@@ -214,7 +203,6 @@ namespace MarineCore.Pages.Customer
 
             // 2. Validate size
             const int MaxBytes = 5 * 1024 * 1024;
-
             if (upload.PostedFile.ContentLength > MaxBytes)
             {
                 errorMessage = "Image is too large. Maximum size is 5 MB.";
@@ -223,39 +211,26 @@ namespace MarineCore.Pages.Customer
 
             // 3. Read bytes once
             byte[] bytes = upload.FileBytes;
-
             // 4. Hash the content — SHA-256, first 16 hex chars
             string hash;
-
             using (var sha = System.Security.Cryptography.SHA256.Create())
             {
                 byte[] hashBytes = sha.ComputeHash(bytes);
-                hash = BitConverter.ToString(hashBytes)
-                    .Replace("-", "")
-                    .Substring(0, 16)
-                    .ToLowerInvariant();
+                hash = BitConverter.ToString(hashBytes).Replace("-", "").Substring(0, 16).ToLowerInvariant();
             }
 
             // 5. Build the filename from original name + hash
-            string originalName = System.IO.Path
-                .GetFileNameWithoutExtension(upload.FileName);
-
-            string safeName = System.Text.RegularExpressions.Regex.Replace(
-                originalName,
-                @"[^A-Za-z0-9_\-]",
-                "_");
-
+            string originalName = System.IO.Path.GetFileNameWithoutExtension(upload.FileName);
+            string safeName = System.Text.RegularExpressions.Regex.Replace(originalName, @"[^A-Za-z0-9_\-]", "_");
             if (string.IsNullOrWhiteSpace(safeName))
             {
                 safeName = "image";
             }
 
             string finalFileName = safeName + "_" + hash + extension;
-
             // 6. If the file already exists with this hash, skip writing.
             //    The name is content-addressed, so same content = same name = no duplicate.
             string folder = Server.MapPath("~/Assets/Images/Engines/");
-
             try
             {
                 if (!System.IO.Directory.Exists(folder))
@@ -264,7 +239,6 @@ namespace MarineCore.Pages.Customer
                 }
 
                 string fullPath = System.IO.Path.Combine(folder, finalFileName);
-
                 if (!System.IO.File.Exists(fullPath))
                 {
                     System.IO.File.WriteAllBytes(fullPath, bytes);
@@ -278,6 +252,7 @@ namespace MarineCore.Pages.Customer
                 return null;
             }
         }
+
         /// <summary>
         /// Deletes the previous image file from disk if a new one was uploaded and
         /// the filename actually changed. Does nothing if the filenames match
@@ -286,9 +261,10 @@ namespace MarineCore.Pages.Customer
         /// </summary>
         private void TryDeleteEngineImageIfReplaced(string oldFileName, string newFileName)
         {
-            if (string.IsNullOrWhiteSpace(oldFileName)) return;
-            if (string.IsNullOrWhiteSpace(newFileName)) return;
-
+            if (string.IsNullOrWhiteSpace(oldFileName))
+                return;
+            if (string.IsNullOrWhiteSpace(newFileName))
+                return;
             if (string.Equals(oldFileName, newFileName, StringComparison.OrdinalIgnoreCase))
             {
                 return;
@@ -297,7 +273,6 @@ namespace MarineCore.Pages.Customer
             // Check: is any other engine still using this file?
             // We need a method that counts references — add to EngineDataAccess.
             int refs = EngineDataAccess.CountEnginesWithPicture(oldFileName);
-
             if (refs > 0)
             {
                 return; // still in use, do not delete
@@ -307,29 +282,27 @@ namespace MarineCore.Pages.Customer
             {
                 string folder = Server.MapPath("~/Assets/Images/Engines/");
                 string fullPath = System.IO.Path.Combine(folder, oldFileName);
-
                 if (System.IO.File.Exists(fullPath))
                 {
                     System.IO.File.Delete(fullPath);
                 }
             }
-            catch { }
+            catch
+            {
+            }
         }
 
         private void ShowEngineUpdateMessage(string message, bool success)
         {
             lblEngineUpdateMessage.Text = Server.HtmlEncode(message);
-            lblEngineUpdateMessage.CssClass = success
-                ? "maintenance-message maintenance-message--success"
-                : "maintenance-message maintenance-message--danger";
+            lblEngineUpdateMessage.CssClass = success ? "maintenance-message maintenance-message--success" : "maintenance-message maintenance-message--danger";
             lblEngineUpdateMessage.Visible = true;
         }
 
         private int GetCurrentCustomerId()
         {
             int customerId;
-            if (Session["CustomerID"] != null &&
-                int.TryParse(Session["CustomerID"].ToString(), out customerId))
+            if (Session["CustomerID"] != null && int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
                 return customerId;
             }

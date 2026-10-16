@@ -28,15 +28,11 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
             List<Engine> engines = EngineDataAccess.GetEnginesByCustomer(customerId);
-
             ddlEngineFilter.Items.Clear();
             ddlEngineFilter.Items.Add(new ListItem("All engines", ""));
-
             foreach (Engine engine in engines)
             {
-                ddlEngineFilter.Items.Add(new ListItem(
-                    engine.ModelNo + " (" + engine.EngineSerialNo + ")",
-                    engine.EngineSerialNo));
+                ddlEngineFilter.Items.Add(new ListItem(engine.ModelNo + " (" + engine.EngineSerialNo + ")", engine.EngineSerialNo));
             }
         }
 
@@ -44,37 +40,28 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
             string engineSerialNo = ddlEngineFilter.SelectedValue;
-            List<CustomerInvoiceListItem> invoices =
-                InvoiceDataAccess.GetFinalizedInvoicesByCustomer(customerId, engineSerialNo);
-
+            List<CustomerInvoiceListItem> invoices = InvoiceDataAccess.GetFinalizedInvoicesByCustomer(customerId, engineSerialNo);
             rptInvoices.DataSource = invoices;
             rptInvoices.DataBind();
             pnlEmptyState.Visible = invoices.Count == 0;
-
             decimal total = invoices.Sum(invoice => invoice.TotalAmount);
-            lblInvoiceSummary.Text = invoices.Count == 0
-                ? "No matching invoices."
-                : invoices.Count + " invoice" + (invoices.Count == 1 ? "" : "s") + " · R" + total.ToString("N2");
+            lblInvoiceSummary.Text = invoices.Count == 0 ? "No matching invoices." : invoices.Count + " invoice" + (invoices.Count == 1 ? "" : "s") + " · R" + total.ToString("N2");
         }
 
         protected string GetDownloadUrl(object invoiceId)
         {
-            return ResolveUrl("~/Handlers/InvoiceDownloadHandler.ashx?invoiceId=" +
-                HttpUtility.UrlEncode(invoiceId.ToString()));
+            return ResolveUrl("~/Handlers/InvoiceDownloadHandler.ashx?invoiceId=" + HttpUtility.UrlEncode(invoiceId.ToString()));
         }
 
         protected string GetPaymentStatusClass(bool isPayed)
         {
-            return isPayed
-                ? "dashboard-status dashboard-status--success"
-                : "dashboard-status dashboard-status--warning";
+            return isPayed ? "dashboard-status dashboard-status--success" : "dashboard-status dashboard-status--warning";
         }
 
         private int GetCurrentCustomerId()
         {
             int customerId;
-            if (Session["CustomerID"] != null &&
-                int.TryParse(Session["CustomerID"].ToString(), out customerId))
+            if (Session["CustomerID"] != null && int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
                 return customerId;
             }
