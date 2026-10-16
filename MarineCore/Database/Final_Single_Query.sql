@@ -1012,3 +1012,8 @@ VALUES
 
 SET IDENTITY_INSERT DirectMessage OFF;
 GO
+
+UPDATE Part
+SET markupPercentage = ROUND(unitCost * 0.50, 2)
+WHERE unitCost > 0;
+GO
