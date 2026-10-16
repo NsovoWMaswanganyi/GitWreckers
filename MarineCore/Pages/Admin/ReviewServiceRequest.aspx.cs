@@ -83,18 +83,61 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
+            if (ViewState["ActionTaken"] != null)
+            {
+                string prevMsg = ViewState["ActionMessage"].ToString();
+                string prevClass = ViewState["ActionClass"].ToString();
+                lblMessage.Text = prevMsg;
+                lblMessage.CssClass = prevClass;
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+                return;
+            }
+
             string[] exceptionOccur = new string[1];
+
+            DataTable dt = ServiceRequestDataAccess.GetServiceRequestDetails(requestId, exceptionOccur);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                lblMessage.Text = "Request not found.";
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+                return;
+            }
+
+            string currentStatus = dt.Rows[0]["Status"].ToString();
+
+            if (currentStatus != "Pending")
+            {
+                lblMessage.Text = $"This request has already been {currentStatus.ToLower()}.";
+                lblMessage.CssClass = "alert alert-warning";
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+                return;
+            }
 
             int result = ServiceRequestDataAccess.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
 
             if (result == 1)
             {
-                lblMessage.Text = $"Service request {requestId} has been ACCEPTED successfully!";
-                lblMessage.CssClass = "alert alert-success";
+                string msg = $"Service request {requestId} has been ACCEPTED successfully!";
+                string cls = "alert alert-success";
+
+                lblMessage.Text = msg;
+                lblMessage.CssClass = cls;
                 lblMessage.Visible = true;
                 btnAccept.Enabled = false;
                 btnDecline.Enabled = false;
                 txtReason.Enabled = false;
+
+                ViewState["ActionTaken"] = true;
+                ViewState["ActionMessage"] = msg;
+                ViewState["ActionClass"] = cls;
             }
             else if (result == -2)
             {
@@ -120,18 +163,61 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
+            if (ViewState["ActionTaken"] != null)
+            {
+                string prevMsg = ViewState["ActionMessage"].ToString();
+                string prevClass = ViewState["ActionClass"].ToString();
+                lblMessage.Text = prevMsg;
+                lblMessage.CssClass = prevClass;
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+                return;
+            }
+
             string[] exceptionOccur = new string[1];
 
-            int result = ServiceRequestDataAccess.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
+            DataTable dt = ServiceRequestDataAccess.GetServiceRequestDetails(requestId, exceptionOccur);
 
-            if (result == 1)
+            if (dt == null || dt.Rows.Count == 0)
             {
-                lblMessage.Text = $"Service request {requestId} has been DECLINED.";
+                lblMessage.Text = "Request not found.";
+                lblMessage.CssClass = "alert alert-danger";
+                lblMessage.Visible = true;
+                return;
+            }
+
+            string currentStatus = dt.Rows[0]["Status"].ToString();
+
+            if (currentStatus != "Pending")
+            {
+                lblMessage.Text = $"This request has already been {currentStatus.ToLower()}.";
                 lblMessage.CssClass = "alert alert-warning";
                 lblMessage.Visible = true;
                 btnAccept.Enabled = false;
                 btnDecline.Enabled = false;
                 txtReason.Enabled = false;
+                return;
+            }
+
+            int result = ServiceRequestDataAccess.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
+
+            if (result == 1)
+            {
+                string msg = $"Service request {requestId} has been DECLINED.";
+                string cls = "alert alert-warning";
+
+                lblMessage.Text = msg;
+                lblMessage.CssClass = cls;
+                lblMessage.Visible = true;
+                btnAccept.Enabled = false;
+                btnDecline.Enabled = false;
+                txtReason.Enabled = false;
+
+                ViewState["ActionTaken"] = true;
+                ViewState["ActionMessage"] = msg;
+                ViewState["ActionClass"] = cls;
             }
             else if (result == -2)
             {

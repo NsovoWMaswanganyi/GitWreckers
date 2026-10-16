@@ -639,3 +639,136 @@ body.tip-modal-open {
     color: #0b4f6c;
     border-bottom: 2px solid #0b4f6c;
 }
+
+/* ============================================================
+   INVOICE PRINT STYLES
+   Hide site chrome + show only the invoice card when printing
+   ============================================================ */
+
+@media print {
+
+    /* Hide all master-page chrome */
+    .admin-header,
+    .admin-nav,
+    .admin-actions,
+    .admin-search,
+    .admin-icon-action,
+    .admin-icon-wrapper,
+    .admin-profile,
+    .admin-logout,
+    .admin-aside,
+    .admin-help,
+    .admin-engine-visual,
+    .admin-page-heading,
+    .admin-back,
+    .search_bar_menu_links,
+    .capture_menu_links,
+    .page-message,
+    .action-buttons,
+    .btn,
+    button,
+    #pnlExportActions,
+    .btn-export-send,
+    .search-btn,
+    .input-group,
+    .footer,
+    .invoice-footer,
+    .no-print,
+    .corner_footer,
+    .tip-modal {
+        display: none !important;
+    }
+
+    /* Show invoice card + its children */
+    .invoice-card,
+    .invoice-card * {
+        visibility: visible !important;
+    }
+
+    /* Flatten the card for printing */
+    .invoice-card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+        border-radius: 0 !important;
+    }
+
+        .invoice-card .card-body {
+            padding: 0 !important;
+        }
+
+    /* Ensure the layout wrapper doesn't collapse the card */
+    .admin-main,
+    .admin-layout,
+    .admin-content,
+    .similar_background_div,
+    .bg-light,
+    .container,
+    .white-background,
+    .mainContainer,
+    .content-card,
+    .mainContent {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: white !important;
+        color: black !important;
+        flex: none !important;
+    }
+
+    /* Force text to black on white */
+    .company-name,
+    .company-address,
+    .invoice-title,
+    .section-title,
+    .details-label,
+    .details-value,
+    .text-muted,
+    h2, h3, h4, h5, h6, p, span, small, strong, label {
+        color: black !important;
+    }
+
+    /* Badges keep their colour */
+    .badge,
+    .badge-parts {
+        border: 1px solid #333 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    hr,
+    .border-top,
+    .border-bottom {
+        border-color: #ccc !important;
+    }
+
+    /* Remove shadows */
+    .card,
+    .shadow-sm {
+        box-shadow: none !important;
+    }
+
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+}
+
+/* Print button — outline style with a solid hover/focus state */
+.btn-print-invoice {
+    color: #0b4f6c;
+    background-color: #fff;
+    border-color: #0b4f6c;
+}
+
+.admin-content .btn-print-invoice:hover,
+.admin-content .btn-print-invoice:focus,
+.admin-content .btn-print-invoice:active {
+    color: #fff !important;
+    background-color: #0b4f6c !important;
+    border-color: #0b4f6c !important;
+}

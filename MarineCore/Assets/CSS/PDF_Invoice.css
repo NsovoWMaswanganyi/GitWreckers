@@ -1,6 +1,5 @@
 ﻿@media print {
 
-
     .panel,
     .admin-page-heading,
     .panel *,
@@ -26,6 +25,7 @@
     nav,
     .navbar,
     .search_bar_menu_links,
+    .capture_menu_links,
     .menuLinks,
     .profile,
     .logo,
@@ -44,7 +44,7 @@
     .no-print,
     .invoice-footer,
     .footer,
-    #pnlExportActions,
+     [id*="pnlExportActions"]s,
     .sendToEmail,
     .btn-export-send,
     .search-btn,
@@ -93,8 +93,6 @@
     .details-label,
     .details-value,
     .text-muted,
-    .invoice-footer,
-    .badge,
     h2, h3, h4, h5, h6, p, span, small, strong, label {
         color: black !important;
     }
@@ -121,17 +119,23 @@
         background: white !important;
     }
 
+    /* Badges keep their colour when printed */
     .badge {
-        border: 1px solid #000 !important;
-        background: white !important;
-        color: black !important;
+        border: 1px solid #333 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .badge-parts {
+        border: 1px solid #333 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     @page {
         margin: 1.5cm;
         size: A4;
     }
-
 
     .mainContainer,
     .content-card,
@@ -150,7 +154,6 @@
         flex: none !important;
     }
 
-
     div[id*="pnl"],
     div[class*="panel"] {
         display: none !important;
@@ -166,6 +169,10 @@
         .invoice-card .card-body {
             padding-top: 0 !important;
         }
+
+    .invoice-page .card {
+        box-shadow: none !important;
+    }
 
     .mainContainer,
     .content-card,
@@ -185,24 +192,6 @@
     color: #fff;
 }
 
-.status-paid {
-    background: #10B981 !important; 
-    color: #fff !important;
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-}
-
-.status-unpaid {
-    background: #DC2626 !important;
-    color: #fff !important;
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-}
-
 .btn-print-invoice {
     color: #0b4f6c;
     background-color: #fff;
@@ -217,3 +206,11 @@
     border-color: #0b4f6c !important;
 }
 
+.invoice-wrapper {
+    max-width: 810px;
+    width: 100%;
+}
+
+.bg-light {
+    box-shadow: none !important;
+}

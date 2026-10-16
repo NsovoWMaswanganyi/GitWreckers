@@ -290,12 +290,10 @@
     padding: 7px 18px;
 }
 
-.cancelButton {
-    background: #f3f3f3;
-    color: #444;
-    border: 3px solid #d1d5db;
-    border-radius: 20px;
-    padding: 7px 22px;
+.admin-content .cancelButton {
+    border: 1px solid #cbdde5 !important;
+    background: #fff !important;
+    color: #486581 !important;
 }
 
 .search_bar_menu_links {
