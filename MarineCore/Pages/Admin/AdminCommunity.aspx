@@ -361,98 +361,98 @@ Delete
      ============================================================ -->
 
 <!-- The tab that sits on the left edge -->
-<button
+    <button
     type="button"
     id="supportTab"
     class='<%= SupportTabCssClass %>'
     onclick="toggleSupportSidebar();">
 
-    <i class="bi bi-chat-dots-fill"></i>
-    <span class="support-tab-label">Support</span>
+        <i class="bi bi-chat-dots-fill"></i>
+        <span class="support-tab-label">Support</span>
 
-    <asp:Label
+        <asp:Label
         ID="lblSupportBadge"
         runat="server"
         CssClass="support-tab-badge"
         Visible="false" />
 
-</button>
+    </button>
 
 
 <!-- The sidebar itself -->
-<div id="supportSidebar" class='<%= SupportSidebarCssClass %>'>
+    <div id="supportSidebar" class='<%= SupportSidebarCssClass %>'>
 
-    <div class="support-sidebar-header">
-        <h4>Support Inbox</h4>
-        <button type="button"
+        <div class="support-sidebar-header">
+            <h4>Support Inbox</h4>
+            <button type="button"
                 class="support-sidebar-close"
                 onclick="toggleSupportSidebar();">
 
-            <i class="bi bi-x-lg"></i>
+                <i class="bi bi-x-lg"></i>
 
-        </button>
-    </div>
+            </button>
+        </div>
 
 
     <!-- Inbox -->
-    <asp:Panel
+        <asp:Panel
     ID="pnlSupportInbox"
     runat="server"
     CssClass="support-sidebar-inbox">
 
-        <asp:Repeater
+            <asp:Repeater
             ID="rptSupportContacts"
             runat="server"
             OnItemCommand="rptSupportContacts_ItemCommand"
             OnItemDataBound="rptSupportContacts_ItemDataBound">
 
-            <ItemTemplate>
+                <ItemTemplate>
 
-                <asp:LinkButton
+                    <asp:LinkButton
                     ID="btnSupportContact"
                     runat="server"
                     CommandName="OpenSupportConversation"
                     CommandArgument='<%# Eval("ReceiverCustomerID") %>'
                     CssClass="contact-item">
 
-                    <div class="avatar">
-                        <asp:Literal ID="litSupportContactInitials" runat="server" />
-                    </div>
+                        <div class="avatar">
+                            <asp:Literal ID="litSupportContactInitials" runat="server" />
+                        </div>
 
-                    <div class="contact-details">
+                        <div class="contact-details">
 
-                        <strong>
+                            <strong>
                             <%# Server.HtmlEncode(
                                 Convert.ToString(Eval("ReceiverName"))) %>
-                        </strong>
+                            </strong>
 
-                        <span>
+                            <span>
                             <%# Server.HtmlEncode(
                                 Convert.ToString(Eval("MessageText"))) %>
-                        </span>
+                            </span>
 
-                        <small>
+                            <small>
                             <%# Eval("SentAt", "{0:dd MMM HH:mm}") %>
-                        </small>
+                            </small>
 
-                    </div>
+                        </div>
 
-                </asp:LinkButton>
+                    </asp:LinkButton>
 
-            </ItemTemplate>
+                </ItemTemplate>
 
-        </asp:Repeater>
+            </asp:Repeater>
 
-        <asp:Panel
+            <asp:Panel
             ID="pnlNoSupportContacts"
             runat="server"
             Visible="false"
             CssClass="support-sidebar-empty">
 
-            <i class="bi bi-inbox"></i>
-            <p>No customer messages yet.</p>
+                <i class="bi bi-inbox"></i>
+                <p>No customer messages yet.</p>
 
-        </asp:Panel>
+            </asp:Panel>
         </asp:Panel>
 
 
@@ -477,20 +477,20 @@ Delete
             CssClass="support-conversation-panel">
 
             <div class="support-conversation-header">
-    <asp:LinkButton
+                <asp:LinkButton
         ID="btnBackToInbox"
         runat="server"
         CssClass="support-back-button"
         OnClick="btnBackToInbox_Click">
 
-        <i class="bi bi-arrow-left"></i>
+                    <i class="bi bi-arrow-left"></i>
 
-    </asp:LinkButton>
+                </asp:LinkButton>
 
-    <strong>
-        <asp:Label ID="lblSupportConversationName" runat="server" />
-    </strong>
-</div>
+                <strong>
+                    <asp:Label ID="lblSupportConversationName" runat="server" />
+                </strong>
+            </div>
 
        
 

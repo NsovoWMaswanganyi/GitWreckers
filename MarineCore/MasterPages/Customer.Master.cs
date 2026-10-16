@@ -10,7 +10,6 @@ namespace MarineCore.MasterPages
         {
             lnkNotifications.HRef = ResolveUrl("~/Pages/Customer/CustomerNotifications.aspx");
             lnkProfile.HRef = ResolveUrl("~/Pages/Customer/CustomerProfile.aspx");
-
             int customerId;
             if (!int.TryParse(Convert.ToString(Session["CustomerID"]), out customerId))
             {
@@ -20,13 +19,11 @@ namespace MarineCore.MasterPages
 
             string currentPath = Request.Url.AbsolutePath.ToLowerInvariant();
             bool isAccessRevokedPage = currentPath.EndsWith("/pages/customer/portalaccessrevoked.aspx");
-
             CustomerDataAccess customerDataAccess = new CustomerDataAccess();
             MarineCore.Models.Customer customer = customerDataAccess.GetCustomerById(customerId);
             if (customer != null)
             {
                 Label1.Text = Server.HtmlEncode(customer.CustomerFname);
-
                 if (!customer.PortalAccess && !isAccessRevokedPage)
                 {
                     string emailAddress = customer.EmailAddress;
@@ -39,13 +36,13 @@ namespace MarineCore.MasterPages
 
             NotificationDataAccess.EnsureFinalizedInvoiceNotificationsForCustomer(customerId);
             notificationDot.Visible = NotificationDataAccess.GetUnreadNotificationCount(customerId) > 0;
-            notificationDot.InnerText = ""+NotificationDataAccess.GetUnreadNotificationCount(customerId);
+            notificationDot.InnerText = "" + NotificationDataAccess.GetUnreadNotificationCount(customerId);
         }
+
         protected void linkButtonMessages_Click(object sender, EventArgs e)
         {
             // Optional: Add backend logic here (e.g., logging, saving data)
             Response.Redirect("/Pages/Customer/Messages.aspx");
         }
-
     }
 }

@@ -3,84 +3,84 @@
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-    <title>Sign out</title>
-         <link rel="icon" type="image/png" href="/Assets/Images/Logo.png"/>
+    <head runat="server">
+        <title>Sign out</title>
+        <link rel="icon" type="image/png" href="/Assets/Images/Logo.png"/>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
-<link href="/Assets/CSS/Stylesheet.css" rel="Stylesheet"type="text/css" />
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div class="auth-page auth-page--logout">
-            <div class="auth-topline auth-logout-header">
-                <a class="auth-back-link" href="<%= ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx") %>" aria-label="Back to dashboard"><i class="bi bi-arrow-left"></i></a>
-            <div class="logo_login auth-brand">
-                <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
-                <h2>MarineCore</h2>
-            </div>  
-            </div>
-            <div class="white_door_slate auth-logout-card">
-                <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/out_door.png" CssClass="logout_image_door" />
-                <div class="auth-card-heading">
-                    <span>Sign out</span>
-                    <h2>Leave MarineCore?</h2>
-                    <p>You can come back anytime.</p>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+        <link href="/Assets/CSS/Stylesheet.css" rel="Stylesheet"type="text/css" />
+    </head>
+    <body>
+        <form id="form1" runat="server">
+            <div class="auth-page auth-page--logout">
+                <div class="auth-topline auth-logout-header">
+                    <a class="auth-back-link" href="<%= ResolveUrl("~/Pages/Customer/CustomerDashboard.aspx") %>" aria-label="Back to dashboard"><i class="bi bi-arrow-left"></i></a>
+                    <div class="logo_login auth-brand">
+                        <asp:Image ID="Logo" runat="server" ImageUrl="~/Assets/Images/Logo.png" CssClass="imageLogo"/>
+                        <h2>MarineCore</h2>
+                    </div>  
+                </div>
+                <div class="white_door_slate auth-logout-card">
+                    <asp:Image ID="Image1" runat="server" ImageUrl="~/Assets/Images/out_door.png" CssClass="logout_image_door" />
+                    <div class="auth-card-heading">
+                        <span>Sign out</span>
+                        <h2>Leave MarineCore?</h2>
+                        <p>You can come back anytime.</p>
+                    </div>
+
+                    <asp:Button ID="cancel_logout" runat="server" Text="Cancel" CssClass="logout-buttons auth-cancel"/><br />
+                    <asp:Button ID="logging_out" runat="server" Text="Yes, log me out" CssClass="logout-buttons auth-confirm" OnClick="logging_out_Click"/>
                 </div>
 
-                <asp:Button ID="cancel_logout" runat="server" Text="Cancel" CssClass="logout-buttons auth-cancel"/><br />
-                <asp:Button ID="logging_out" runat="server" Text="Yes, log me out" CssClass="logout-buttons auth-confirm" OnClick="logging_out_Click"/>
-            </div>
-
-<div class="corner_footer">
-    <button type="button"
+                <div class="corner_footer">
+                    <button type="button"
             class="corner_footer__btn"
             aria-label="Show tips"
             aria-haspopup="dialog"
             aria-expanded="false"
             data-context="logout"
             onclick="openTipModal(this);">
-        <i class="bi bi-question-circle"></i>
-    </button>
-</div>
+                        <i class="bi bi-question-circle"></i>
+                    </button>
+                </div>
 
 
-<div class="tip-modal"
+                <div class="tip-modal"
      id="tipModal"
      role="dialog"
      aria-modal="true"
      aria-labelledby="tipModalTitle"
      hidden>
 
-    <div class="tip-modal__backdrop" onclick="closeTipModal();"></div>
+                    <div class="tip-modal__backdrop" onclick="closeTipModal();"></div>
 
-    <div class="tip-modal__panel" role="document">
+                    <div class="tip-modal__panel" role="document">
 
-        <button type="button"
+                        <button type="button"
                 class="tip-modal__close"
                 aria-label="Close"
                 onclick="closeTipModal();">
             &times;
-        </button>
+                        </button>
 
-        <div class="tip-modal__icon">
-            <i class="bi bi-lightbulb"></i>
-        </div>
+                        <div class="tip-modal__icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
 
-        <h3 class="tip-modal__title" id="tipModalTitle">
+                        <h3 class="tip-modal__title" id="tipModalTitle">
             Tips
-        </h3>
+                        </h3>
 
-        <div class="tip-modal__body" id="tipModalBody">
+                        <div class="tip-modal__body" id="tipModalBody">
             <!-- Content injected by JS based on data-context -->
-        </div>
+                        </div>
 
-    </div>
-</div>
+                    </div>
+                </div>
              
-        </div>
+            </div>
         
-    </form>
+        </form>
         <script>
             (function () {
 
@@ -174,5 +174,5 @@
                 });
             })();
         </script>
-</body>
+    </body>
 </html>

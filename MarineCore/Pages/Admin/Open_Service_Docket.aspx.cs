@@ -13,18 +13,15 @@ namespace MarineCore.Pages.Admin
             // Keep the menu active state from session
             if (Session["IsMenuActive"] != null && (bool)Session["IsMenuActive"] == true)
             {
-                Inside_Service_Menu.Attributes["class"] =
-                    "second_action_purple_menu_links active";
+                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links active";
             }
             else
             {
-                Inside_Service_Menu.Attributes["class"] =
-                    "second_action_purple_menu_links";
+                Inside_Service_Menu.Attributes["class"] = "second_action_purple_menu_links";
             }
 
             // Restore the service ID
             string receivedValue = "";
-
             if (Session["Service_SpecificID"] != null)
             {
                 receivedValue = Session["Service_SpecificID"].ToString().Trim();
@@ -32,21 +29,17 @@ namespace MarineCore.Pages.Admin
             }
 
             SetSelectedMenuItem();
-
             if (!IsPostBack)
             {
                 // Allow ?serviceID= to override the session value
                 string serviceID = Request.QueryString["serviceID"];
-
                 if (!string.IsNullOrWhiteSpace(serviceID))
                 {
                     txtServiceID.Text = serviceID.Trim();
                 }
 
                 LoadPreviousDockets();
-
                 SetDateFinishedConstraints();
-
                 // Workflow guard
                 ApplyDocketWorkflow();
             }
@@ -57,22 +50,18 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         private void SetSelectedMenuItem()
         {
             string currentPage = Request.Url.AbsolutePath.ToLower();
-
             foreach (MenuItem item in Inside_Service_Menu.Items)
             {
                 SetSelectedRecursively(item, currentPage);
             }
         }
 
-
         private void SetSelectedRecursively(MenuItem item, string currentPage)
         {
-            if (item.NavigateUrl != null
-                && item.NavigateUrl.ToLower().Contains(currentPage))
+            if (item.NavigateUrl != null && item.NavigateUrl.ToLower().Contains(currentPage))
             {
                 item.Selected = true;
             }
@@ -80,7 +69,6 @@ namespace MarineCore.Pages.Admin
             foreach (MenuItem child in item.ChildItems)
             {
                 SetSelectedRecursively(child, currentPage);
-
                 if (child.Selected)
                 {
                     item.Selected = true;
@@ -91,13 +79,11 @@ namespace MarineCore.Pages.Admin
         private void ApplyDocketWorkflow()
         {
             string serviceID = txtServiceID.Text.Trim();
-
             // 1. Service ID required
             if (string.IsNullOrWhiteSpace(serviceID) || serviceID == "0")
             {
                 ToggleWorkflowForm("pnlWorkflowForm", false);
-                ShowWorkflowPopup(
-                    "A service ID is required before a service docket can be created.");
+                ShowWorkflowPopup("A service ID is required before a service docket can be created.");
                 return;
             }
 
@@ -108,10 +94,7 @@ namespace MarineCore.Pages.Admin
             }
 
             // 3. Must be In Progress
-            if (GuardRequiresInProgress(
-                    serviceID,
-                    "pnlWorkflowForm",
-                    "Update the service status to In Progress before creating a service docket."))
+            if (GuardRequiresInProgress(serviceID, "pnlWorkflowForm", "Update the service status to In Progress before creating a service docket."))
             {
                 return;
             }
@@ -122,13 +105,11 @@ namespace MarineCore.Pages.Admin
 
         protected void Open_Docket_Service_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid) return;
-
+            if (!Page.IsValid)
+                return;
             // Server-side re-check — blocks crafted POSTs
             ApplyDocketWorkflow();
-
             Panel pnl = FindControlRecursive(this, "pnlWorkflowForm") as Panel;
-
             if (pnl == null || !pnl.Enabled)
             {
                 return;
@@ -137,14 +118,10 @@ namespace MarineCore.Pages.Admin
             string serviceID = txtServiceID.Text.Trim();
             string dFinished = txtDateFinished.Text;
             string serviceType = DropDownListService.SelectedValue;
-
             if (serviceType == "Other")
                 serviceType = txtOtherService.Text;
-
             string addProblem = txtAddProblems.Text;
-
             decimal servicePrice;
-
             if (!decimal.TryParse(txtServicePrice.Text, out servicePrice))
             {
                 ShowWorkflowPopup("Please enter a valid number for the service price.");
@@ -152,25 +129,16 @@ namespace MarineCore.Pages.Admin
             }
 
             string probSolved = txtProbSolved.Text;
-
             // Parse the finished date once
             DateTime parsedFinished;
-
-            if (!DateTime.TryParseExact(
-                    dFinished,
-                    "yyyy-MM-dd",
-                    CultureInfo.InvariantCulture,
-                    DateTimeStyles.None,
-                    out parsedFinished))
+            if (!DateTime.TryParseExact(dFinished, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedFinished))
             {
                 ShowWorkflowPopup("Please enter a valid finished date.");
                 return;
             }
 
             // Compute total hours between today and the finished date
-            int totalHours =
-                (int)(parsedFinished.Date - DateTime.Today).TotalHours;
-
+            int totalHours = (int)(parsedFinished.Date - DateTime.Today).TotalHours;
             // Build the docket object
             ServiceDocket docket = new ServiceDocket
             {
@@ -181,26 +149,16 @@ namespace MarineCore.Pages.Admin
                 servicePrice = servicePrice,
                 dateFinished = parsedFinished
             };
-
             // Save it
-            OperationResult result =
-                serviceController.OpenServiceDocket(docket, totalHours);
-
+            OperationResult result = serviceController.OpenServiceDocket(docket, totalHours);
             if (result.IsSuccess)
             {
                 LoadPreviousDockets();
-                ShowWorkflowPopup(
-                    string.IsNullOrWhiteSpace(result.Message)
-                        ? "Service docket created successfully"
-                        : result.Message);
+                ShowWorkflowPopup(string.IsNullOrWhiteSpace(result.Message) ? "Service docket created successfully" : result.Message);
             }
             else
             {
-                string errorMessage =
-                    string.IsNullOrWhiteSpace(result.Message)
-                        ? "Something went wrong, service docket not created"
-                        : result.Message;
-
+                string errorMessage = string.IsNullOrWhiteSpace(result.Message) ? "Something went wrong, service docket not created" : result.Message;
                 ShowWorkflowPopup(errorMessage);
             }
         }
@@ -225,34 +183,26 @@ namespace MarineCore.Pages.Admin
             lblMessage.Text = "";
             LoadPreviousDockets();
             ClearDocketFields();
-
-            string hideScript =
-                "document.getElementById('popupOverlay').style.display='none';";
-
-            ClientScript.RegisterStartupScript(
-                this.GetType(),
-                "HidePopupScript_" + Guid.NewGuid().ToString("N"),
-                hideScript,
-                true);
+            string hideScript = "document.getElementById('popupOverlay').style.display='none';";
+            ClientScript.RegisterStartupScript(this.GetType(), "HidePopupScript_" + Guid.NewGuid().ToString("N"), hideScript, true);
         }
-
 
         private string CurrentServiceID
         {
             get
             {
-                return ViewState["CurrentServiceID"] == null
-                    ? ""
-                    : ViewState["CurrentServiceID"].ToString();
+                return ViewState["CurrentServiceID"] == null ? "" : ViewState["CurrentServiceID"].ToString();
             }
-            set { ViewState["CurrentServiceID"] = value; }
-        }
 
+            set
+            {
+                ViewState["CurrentServiceID"] = value;
+            }
+        }
 
         private void LoadPreviousDockets()
         {
             string serviceID = CurrentServiceID;
-
             if (string.IsNullOrWhiteSpace(serviceID))
             {
                 serviceID = txtServiceID.Text.Trim();
@@ -267,12 +217,9 @@ namespace MarineCore.Pages.Admin
             }
 
             var docketTable = serviceController.GetDocketsByServiceID(serviceID);
-
             bool hasDockets = docketTable != null && docketTable.Rows.Count > 0;
-
             rptPreviousDockets.Visible = hasDockets;
             pnlNoPreviousDockets.Visible = !hasDockets;
-
             if (hasDockets)
             {
                 rptPreviousDockets.DataSource = docketTable;
@@ -280,34 +227,20 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
-        protected void rptPreviousDockets_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+        protected void rptPreviousDockets_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName != "ViewDocket") return;
-
-            string docketCode =
-                e.CommandArgument == null ? "" : e.CommandArgument.ToString().Trim();
-
+            if (e.CommandName != "ViewDocket")
+                return;
+            string docketCode = e.CommandArgument == null ? "" : e.CommandArgument.ToString().Trim();
             string serviceID = txtServiceID.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(docketCode)
-                || string.IsNullOrWhiteSpace(serviceID))
+            if (string.IsNullOrWhiteSpace(docketCode) || string.IsNullOrWhiteSpace(serviceID))
             {
-                ShowWorkflowPopup(
-                    "Could not open the docket. Docket ID: [" + docketCode +
-                    "] | Service ID: [" + serviceID + "]");
+                ShowWorkflowPopup("Could not open the docket. Docket ID: [" + docketCode + "] | Service ID: [" + serviceID + "]");
                 return;
             }
 
-            Response.Redirect(
-                "View_Service_Docket.aspx?docketID=" +
-                Server.UrlEncode(docketCode) +
-                "&serviceID=" +
-                Server.UrlEncode(serviceID));
+            Response.Redirect("View_Service_Docket.aspx?docketID=" + Server.UrlEncode(docketCode) + "&serviceID=" + Server.UrlEncode(serviceID));
         }
-
 
         private void ClearDocketFields()
         {
@@ -321,25 +254,19 @@ namespace MarineCore.Pages.Admin
             txtAddProblems.Text = "";
         }
 
-
         private void SetDateFinishedConstraints()
         {
             string serviceID = txtServiceID.Text.Trim();
-            if (string.IsNullOrWhiteSpace(serviceID)) return;
-
-            DateTime? minDate =
-                serviceController.GetMinDateForServiceUpdate(serviceID);
-
-            if (!minDate.HasValue) return;
-
+            if (string.IsNullOrWhiteSpace(serviceID))
+                return;
+            DateTime? minDate = serviceController.GetMinDateForServiceUpdate(serviceID);
+            if (!minDate.HasValue)
+                return;
             string minDateStr = minDate.Value.ToString("yyyy-MM-dd");
-
             txtDateFinished.Attributes["min"] = minDateStr;
-
             if (!string.IsNullOrEmpty(txtDateFinished.Text))
             {
                 DateTime currentValue;
-
                 if (DateTime.TryParse(txtDateFinished.Text, out currentValue))
                 {
                     if (currentValue < minDate.Value)

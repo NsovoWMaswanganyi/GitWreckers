@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Data;
-using System.Web.UI;
-using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
-using MarineCore.Models;
 using MarineCore.DataAccess;
 
 namespace MarineCore.Pages.Admin
@@ -12,8 +9,15 @@ namespace MarineCore.Pages.Admin
     {
         private string _selectedPartId
         {
-            get { return (string)(ViewState["SelectedPartId"] ?? ""); }
-            set { ViewState["SelectedPartId"] = value; }
+            get
+            {
+                return (string)(ViewState["SelectedPartId"] ?? "");
+            }
+
+            set
+            {
+                ViewState["SelectedPartId"] = value;
+            }
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -31,9 +35,7 @@ namespace MarineCore.Pages.Admin
         private void LoadParts()
         {
             string[] exceptionOccur = new string[1];
-
             DataTable dt = PartDataAccess.GetAllPartsWithImages(exceptionOccur);
-
             if (dt == null)
             {
                 ShowMessage("Error loading parts: " + exceptionOccur[0], "danger");
@@ -47,7 +49,6 @@ namespace MarineCore.Pages.Admin
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Value.Trim();
-
             if (string.IsNullOrEmpty(searchTerm))
             {
                 LoadParts();
@@ -55,9 +56,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             DataTable dt = PartDataAccess.SearchParts(searchTerm, exceptionOccur);
-
             if (dt == null)
             {
                 ShowMessage("Error searching: " + exceptionOccur[0], "danger");
@@ -66,7 +65,6 @@ namespace MarineCore.Pages.Admin
 
             rptParts.DataSource = dt;
             rptParts.DataBind();
-
             if (dt.Rows.Count == 0)
             {
                 ShowMessage($"No parts found for '{searchTerm}'.", "info");
@@ -99,7 +97,6 @@ namespace MarineCore.Pages.Admin
                 divPartID.Visible = true;
                 txtPartID.Attributes["readonly"] = "readonly";
                 imgPreview.Style["display"] = "none";
-
                 ShowMessage("Editing part " + partID + ". Update the fields on the left and click Save.", "info");
             }
         }
@@ -108,11 +105,8 @@ namespace MarineCore.Pages.Admin
         {
             lblMessage.Style["display"] = "none";
             lblMessage.InnerText = "";
-
             string[] exceptionOccur = new string[1];
-
             DataTable dt = PartDataAccess.GetPartDetails(partID, exceptionOccur);
-
             if (dt == null || dt.Rows.Count == 0)
             {
                 ShowMessage("Part not found.", "danger");
@@ -120,25 +114,21 @@ namespace MarineCore.Pages.Admin
             }
 
             DataRow row = dt.Rows[0];
-
             txtPartID.Value = row["PartID"].ToString();
             txtPartName.Value = row["PartName"].ToString();
             txtUnitCost.Value = row["UnitCost"].ToString();
             txtQuantity.Value = row["QuantityInHand"].ToString();
-
             decimal unitCostValue = Convert.ToDecimal(row["UnitCost"]);
             decimal storedMarkupAmount = Convert.ToDecimal(row["MarkupPercentage"]);
             decimal computedPercent = unitCostValue > 0 ? Math.Round((storedMarkupAmount / unitCostValue) * 100m, 0, MidpointRounding.AwayFromZero) : 0m;
-
             string percentText = computedPercent.ToString("0");
-
             if (ddlMarkup.Items.FindByValue(percentText) != null)
             {
                 ddlMarkup.SelectedValue = percentText;
             }
             else
             {
-                ddlMarkup.SelectedIndex = 0; 
+                ddlMarkup.SelectedIndex = 0;
             }
 
             divPartID.Visible = true;
@@ -159,12 +149,10 @@ namespace MarineCore.Pages.Admin
         protected void btnSave_Click(object sender, EventArgs e)
         {
             string[] exceptionOccur = new string[1];
-
             string partName = txtPartName.Value.Trim();
             string unitCost = txtUnitCost.Value.Trim();
             string markupPercentText = ddlMarkup.SelectedValue;
             string quantity = txtQuantity.Value.Trim();
-
             if (string.IsNullOrEmpty(partName) && string.IsNullOrEmpty(unitCost) && string.IsNullOrEmpty(quantity) && !divPartID.Visible)
             {
                 ShowMessage("Nothing to save. Add a new part or select an existing one.", "danger");
@@ -208,7 +196,6 @@ namespace MarineCore.Pages.Admin
             decimal markupPercent = decimal.Parse(markupPercentText);
             decimal markupValue = unitCostValue * (markupPercent / 100m);
             string markup = markupValue.ToString("F2");
-
             if (string.IsNullOrEmpty(quantity) || !int.TryParse(quantity, out int quantityValue) || quantityValue < 0)
             {
                 ShowMessage("Quantity must be a valid positive number.", "danger");
@@ -216,20 +203,18 @@ namespace MarineCore.Pages.Admin
                 return;
             }
 
-            
             string pictureFileName = null;
             if (fuPartImage.HasFile)
             {
                 string saveError;
-
                 pictureFileName = TrySavePartImage(fuPartImage, out saveError);
-
                 if (saveError != null)
                 {
                     ShowMessage(saveError, "danger");
                     return;
                 }
             }
+
             if (divPartID.Visible)
             {
                 string partID = txtPartID.Value.Trim();
@@ -237,16 +222,12 @@ namespace MarineCore.Pages.Admin
                 // delete the orphaned file after the DB write succeeds.
                 string oldPictureFileName = GetCurrentPartPictureFileName(partID);
                 int result = PartDataAccess.UpdatePart(partID, partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
-
                 if (result == 1)
                 {
                     TryDeletePartImageIfReplaced(oldPictureFileName, pictureFileName);
-
                     LoadParts();
                     LoadPartDetails(partID);
-
                     txtPartID.Attributes["readonly"] = "readonly";
-
                     ShowMessage("Part updated successfully!", "success");
                 }
                 else
@@ -257,7 +238,6 @@ namespace MarineCore.Pages.Admin
             else
             {
                 int result = PartDataAccess.AddPart(partName, unitCost, markup, quantity, pictureFileName, exceptionOccur);
-
                 if (result == 1)
                 {
                     ClearForm();
@@ -272,6 +252,7 @@ namespace MarineCore.Pages.Admin
                 }
             }
         }
+
         /// <summary>
         /// Saves the uploaded file to ~/Assets/Images/Engine_Parts/ using a
         /// hash-based content-addressed filename. Re-uploading the same file
@@ -281,19 +262,22 @@ namespace MarineCore.Pages.Admin
         private string TrySavePartImage(FileUpload upload, out string errorMessage)
         {
             errorMessage = null;
-
             if (upload == null || !upload.HasFile)
             {
                 return null;
             }
 
             // 1. Validate the extension
-            string extension = System.IO.Path
-                .GetExtension(upload.FileName)
-                .ToLowerInvariant();
-
-            string[] allowed = { ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp" };
-
+            string extension = System.IO.Path.GetExtension(upload.FileName).ToLowerInvariant();
+            string[] allowed =
+            {
+                ".png",
+                ".jpg",
+                ".jpeg",
+                ".gif",
+                ".webp",
+                ".bmp"
+            };
             if (Array.IndexOf(allowed, extension) < 0)
             {
                 errorMessage = "Unsupported image format. Allowed: PNG, JPG, JPEG, GIF, WEBP, BMP.";
@@ -302,7 +286,6 @@ namespace MarineCore.Pages.Admin
 
             // 2. Validate the size (max 5 MB)
             const int MaxBytes = 5 * 1024 * 1024;
-
             if (upload.PostedFile.ContentLength > MaxBytes)
             {
                 errorMessage = "Image is too large. Maximum size is 5 MB.";
@@ -311,9 +294,7 @@ namespace MarineCore.Pages.Admin
 
             // 3. Read bytes and compute a SHA-256 hash of the content
             byte[] bytes = upload.FileBytes;
-
             string hash;
-
             using (var sha = System.Security.Cryptography.SHA256.Create())
             {
                 byte[] hashBytes = sha.ComputeHash(bytes);
@@ -321,21 +302,16 @@ namespace MarineCore.Pages.Admin
             }
 
             // 4. Build the filename from the original name + content hash
-            string originalName = System.IO.Path
-                .GetFileNameWithoutExtension(upload.FileName);
-
-            string safeName = System.Text.RegularExpressions.Regex.Replace(originalName,@"[^A-Za-z0-9_\-]","_");
-
+            string originalName = System.IO.Path.GetFileNameWithoutExtension(upload.FileName);
+            string safeName = System.Text.RegularExpressions.Regex.Replace(originalName, @"[^A-Za-z0-9_\-]", "_");
             if (string.IsNullOrWhiteSpace(safeName))
             {
                 safeName = "part";
             }
 
             string finalFileName = safeName + "_" + hash + extension;
-
             // 5. Save only if this exact content hasn't been saved before
             string folder = Server.MapPath("~/Assets/Images/Engine_Parts/");
-
             try
             {
                 if (!System.IO.Directory.Exists(folder))
@@ -344,7 +320,6 @@ namespace MarineCore.Pages.Admin
                 }
 
                 string fullPath = System.IO.Path.Combine(folder, finalFileName);
-
                 if (!System.IO.File.Exists(fullPath))
                 {
                     System.IO.File.WriteAllBytes(fullPath, bytes);
@@ -359,7 +334,6 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         /// <summary>
         /// Reads the current picture filename for a part from the database.
         /// Used to know which file to delete after an update replaces it.
@@ -368,16 +342,13 @@ namespace MarineCore.Pages.Admin
         {
             //Controller controller = new Controller();
             string[] exceptionOccur = new string[1];
-
             DataTable dt = PartDataAccess.GetPartDetails(partID, exceptionOccur);
-
             if (dt == null || dt.Rows.Count == 0)
             {
                 return null;
             }
 
             DataRow row = dt.Rows[0];
-
             // Guard: only read the column if it exists in the result.
             if (!dt.Columns.Contains("partPictureFileName"))
             {
@@ -386,7 +357,6 @@ namespace MarineCore.Pages.Admin
 
             return row["partPictureFileName"] == DBNull.Value ? null : row["partPictureFileName"].ToString();
         }
-
 
         /// <summary>
         /// Deletes the previous part image from disk when a new one was uploaded
@@ -398,9 +368,10 @@ namespace MarineCore.Pages.Admin
         /// </summary>
         private void TryDeletePartImageIfReplaced(string oldFileName, string newFileName)
         {
-            if (string.IsNullOrWhiteSpace(oldFileName)) return;
-            if (string.IsNullOrWhiteSpace(newFileName)) return;
-
+            if (string.IsNullOrWhiteSpace(oldFileName))
+                return;
+            if (string.IsNullOrWhiteSpace(newFileName))
+                return;
             if (string.Equals(oldFileName, newFileName, StringComparison.OrdinalIgnoreCase))
             {
                 return;
@@ -410,7 +381,6 @@ namespace MarineCore.Pages.Admin
             {
                 string folder = Server.MapPath("~/Assets/Images/Engine_Parts/");
                 string fullPath = System.IO.Path.Combine(folder, oldFileName);
-
                 if (System.IO.File.Exists(fullPath))
                 {
                     System.IO.File.Delete(fullPath);
@@ -418,7 +388,7 @@ namespace MarineCore.Pages.Admin
             }
             catch
             {
-                // Non-fatal.
+            // Non-fatal.
             }
         }
 
@@ -445,7 +415,6 @@ namespace MarineCore.Pages.Admin
         private void ShowMessage(string message, string type)
         {
             lblMessage.InnerText = message;
-
             if (!string.IsNullOrEmpty(message))
             {
                 lblMessage.Attributes["class"] = "part-alert part-alert--" + type;

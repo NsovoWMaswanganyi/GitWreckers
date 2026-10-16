@@ -1,5 +1,4 @@
-﻿using MarineCore.Models;
-using MarineCore.DataAccess;
+﻿using MarineCore.DataAccess;
 using System;
 using System.Data;
 using System.Web.UI;
@@ -12,7 +11,6 @@ namespace MarineCore.Pages.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             SetSelectedMenuItem();
-
             if (!IsPostBack)
             {
                 LoadInvoices();
@@ -22,9 +20,7 @@ namespace MarineCore.Pages.Admin
         private void LoadInvoices()
         {
             string[] exceptionOccur = new string[1];
-
             DataTable dt = InvoiceDataAccess.GetAllInvoices(exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error loading invoices: {exceptionOccur[0]}');</script>");
@@ -38,12 +34,9 @@ namespace MarineCore.Pages.Admin
         private void SetSelectedMenuItem()
         {
             string current = Request.Url.AbsolutePath.ToLower();
-
             foreach (MenuItem item in PaymentSubMenu.Items)
             {
-                if (item.NavigateUrl != null &&
-                    current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1)
-                        .Replace(".aspx", "").ToLower()))
+                if (item.NavigateUrl != null && current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1).Replace(".aspx", "").ToLower()))
                 {
                     item.Selected = true;
                     break;
@@ -55,10 +48,8 @@ namespace MarineCore.Pages.Admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(gvExport, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvExport, "Select$" + e.Row.RowIndex);
                 e.Row.Style["cursor"] = "pointer";
-
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
                 e.Row.Attributes["onmouseout"] = "this.style.backgroundColor='';";
             }
@@ -76,7 +67,6 @@ namespace MarineCore.Pages.Admin
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Value;
-
             if (string.IsNullOrEmpty(searchTerm))
             {
                 LoadInvoices();
@@ -84,9 +74,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             DataTable dt = InvoiceDataAccess.SearchInvoices(searchTerm, exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error searching: {exceptionOccur[0]}');</script>");
@@ -95,7 +83,6 @@ namespace MarineCore.Pages.Admin
 
             gvExport.DataSource = dt;
             gvExport.DataBind();
-
             if (dt.Rows.Count == 0)
             {
                 gvExport.EmptyDataText = $"No results found for '{searchTerm}'.";

@@ -75,9 +75,9 @@
                     </article>
                 </ItemTemplate>
                 <FooterTemplate>
-                    </div>
-                </FooterTemplate>
-            </asp:Repeater>
-        </asp:Panel>
+    </div>
+    </FooterTemplate>
+    </asp:Repeater>
+    </asp:Panel>
     </div>
 </asp:Content>

@@ -1,6 +1,5 @@
 ﻿using MarineCore.DataAccess;
 using MarineCore.Services;
-using System;
 using System.Data;
 using System.Web;
 using System.Web.SessionState;
@@ -19,9 +18,7 @@ namespace MarineCore.Handlers
             }
 
             string[] exceptionOccur = new string[1];
-
             DataTable invoiceTable = InvoiceDataAccess.GetInvoiceDetails(invoiceId, exceptionOccur);
-
             if (invoiceTable == null || invoiceTable.Rows.Count == 0)
             {
                 context.Response.StatusCode = 404;
@@ -29,13 +26,8 @@ namespace MarineCore.Handlers
             }
 
             DataTable servicesTable = InvoiceDataAccess.GetInvoiceServices(invoiceId, exceptionOccur);
-
-            byte[] pdfBytes = ExportInvoiceRenderer.Render(
-                invoiceTable.Rows[0],
-                servicesTable);
-
+            byte[] pdfBytes = ExportInvoiceRenderer.Render(invoiceTable.Rows[0], servicesTable);
             string fileName = "Invoice-" + invoiceId + ".pdf";
-
             context.Response.Clear();
             context.Response.ContentType = "application/pdf";
             context.Response.AddHeader("Content-Disposition", "attachment; filename=" + fileName);

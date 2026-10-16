@@ -1,31 +1,20 @@
 ﻿using MarineCore.Models;
 using System;
 using System.Collections.Generic;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace MarineCore.Pages.Customer
 {
     public partial class Messages : System.Web.UI.Page
     {
-        private readonly MessageController controller =
-            new MessageController();
-
-
-        // =========================================================
+        private readonly MessageController controller = new MessageController();
         // CURRENT CUSTOMER
-        // =========================================================
-
         public int CurrentCustomerID
         {
             get
             {
                 int customerID;
-
-                if (!int.TryParse(
-                    Convert.ToString(Session["CustomerID"]),
-                    out customerID))
+                if (!int.TryParse(Convert.ToString(Session["CustomerID"]), out customerID))
                 {
                     return 0;
                 }
@@ -34,31 +23,22 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
         private bool IsAdmin
         {
             get
             {
                 string role = Convert.ToString(Session["UserRole"]);
-                return role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
-                    || role.Equals("Owner", StringComparison.OrdinalIgnoreCase);
+                return role.Equals("Admin", StringComparison.OrdinalIgnoreCase) || role.Equals("Owner", StringComparison.OrdinalIgnoreCase);
             }
         }
 
-
-        // =========================================================
         // SELECTED CUSTOMER
-        // =========================================================
-
         private int SelectedCustomerID
         {
             get
             {
                 int customerID;
-
-                if (!int.TryParse(
-                    Convert.ToString(ViewState["SelectedCustomerID"]),
-                    out customerID))
+                if (!int.TryParse(Convert.ToString(ViewState["SelectedCustomerID"]), out customerID))
                 {
                     return 0;
                 }
@@ -72,11 +52,7 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
-        // =========================================================
         // PAGE LOAD
-        // =========================================================
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (CurrentCustomerID == 0)
@@ -87,7 +63,6 @@ namespace MarineCore.Pages.Customer
 
             // Load the tab badge count
             LoadMessagesTabBadge();
-
             if (!IsPostBack)
             {
                 if (IsAdmin)
@@ -97,9 +72,7 @@ namespace MarineCore.Pages.Customer
                 else
                 {
                     LoadAdminContact();
-
                     int adminID = controller.GetAdminCustomerID();
-
                     if (adminID > 0 && adminID != CurrentCustomerID)
                     {
                         controller.EnsureWelcomeMessage(adminID, CurrentCustomerID);
@@ -109,11 +82,9 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
         private void LoadMessagesTabBadge()
         {
             int unread = controller.GetUnreadCountForCustomer(CurrentCustomerID);
-
             if (unread > 0)
             {
                 lblMessagesTabBadge.Text = unread.ToString();
@@ -125,29 +96,18 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
-        // =========================================================
         // LOAD CONTACTS — ADMIN
-        // =========================================================
-
         private void LoadAdminInbox()
         {
-            List<DirectMessage> contacts =
-                controller.GetAdminInbox(CurrentCustomerID);
-
+            List<DirectMessage> contacts = controller.GetAdminInbox(CurrentCustomerID);
             rptContacts.DataSource = contacts;
             rptContacts.DataBind();
         }
 
-
-        // =========================================================
         // LOAD CONTACTS — CUSTOMER
-        // =========================================================
-
         private void LoadAdminContact()
         {
             int adminID = controller.GetAdminCustomerID();
-
             if (adminID <= 0)
             {
                 rptContacts.DataSource = null;
@@ -155,12 +115,9 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
-            List<DirectMessage> messages =
-                controller.GetConversation(CurrentCustomerID, adminID);
-
+            List<DirectMessage> messages = controller.GetConversation(CurrentCustomerID, adminID);
             string lastText = "";
             DateTime lastSent = DateTime.Now;
-
             if (messages.Count > 0)
             {
                 DirectMessage last = messages[messages.Count - 1];
@@ -169,29 +126,23 @@ namespace MarineCore.Pages.Customer
             }
 
             int unread = controller.GetUnreadCountForCustomer(CurrentCustomerID);
-
             var contacts = new List<DirectMessage>
-    {
-        new DirectMessage
-        {
-            ReceiverCustomerID = adminID,
-            ReceiverName = "MarineCore Support",
-            MessageText = lastText,
-            SentAt = lastSent,
-            IsRead = unread == 0,
-            HasUnread = unread > 0
-        }
-    };
-
+            {
+                new DirectMessage
+                {
+                    ReceiverCustomerID = adminID,
+                    ReceiverName = "MarineCore Support",
+                    MessageText = lastText,
+                    SentAt = lastSent,
+                    IsRead = unread == 0,
+                    HasUnread = unread > 0
+                }
+            };
             rptContacts.DataSource = contacts;
             rptContacts.DataBind();
         }
 
-
-        // =========================================================
         // OPEN CONVERSATION
-        // =========================================================
-
         private void OpenConversation(int customerID)
         {
             if (customerID == CurrentCustomerID)
@@ -203,7 +154,6 @@ namespace MarineCore.Pages.Customer
             if (!IsAdmin)
             {
                 int adminID = controller.GetAdminCustomerID();
-
                 if (adminID <= 0 || customerID != adminID)
                 {
                     return;
@@ -211,25 +161,15 @@ namespace MarineCore.Pages.Customer
             }
 
             SelectedCustomerID = customerID;
-
-            List<DirectMessage> messages =
-                controller.GetConversation(
-                    CurrentCustomerID,
-                    customerID);
-
+            List<DirectMessage> messages = controller.GetConversation(CurrentCustomerID, customerID);
             pnlNoConversation.Visible = false;
             pnlConversation.Visible = true;
-
             rptMessages.DataSource = messages;
             rptMessages.DataBind();
-
-
             string otherName = "";
-
             if (messages.Count > 0)
             {
                 DirectMessage lastMessage = messages[messages.Count - 1];
-
                 if (lastMessage.SenderCustomerID == customerID)
                 {
                     otherName = lastMessage.SenderName;
@@ -251,25 +191,13 @@ namespace MarineCore.Pages.Customer
                 otherName = "MarineCore Support";
             }
 
-            lblConversationName.Text =
-                Server.HtmlEncode(otherName);
-
-            lblConversationInitial.Text =
-                DataAccess.CommunityViewHelper.GetInitials(otherName);
-
-            controller.MarkConversationRead(
-                CurrentCustomerID,
-                customerID);
+            lblConversationName.Text = Server.HtmlEncode(otherName);
+            lblConversationInitial.Text = DataAccess.CommunityViewHelper.GetInitials(otherName);
+            controller.MarkConversationRead(CurrentCustomerID, customerID);
         }
 
-
-        // =========================================================
         // CONTACT CLICK
-        // =========================================================
-
-        protected void rptContacts_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+        protected void rptContacts_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "OpenConversation")
             {
@@ -278,15 +206,10 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
-        // =========================================================
         // SEND MESSAGE
-        // =========================================================
-
         protected void btnSendMessage_Click(object sender, EventArgs e)
         {
             string message = txtMessage.Text.Trim();
-
             if (SelectedCustomerID == 0)
             {
                 lblMessageError.Text = "Select a conversation first.";
@@ -297,11 +220,9 @@ namespace MarineCore.Pages.Customer
             if (!IsAdmin)
             {
                 int adminID = controller.GetAdminCustomerID();
-
                 if (adminID <= 0 || SelectedCustomerID != adminID)
                 {
-                    lblMessageError.Text =
-                        "You can only message MarineCore Support.";
+                    lblMessageError.Text = "You can only message MarineCore Support.";
                     return;
                 }
             }
@@ -312,14 +233,9 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
-            controller.SendMessage(
-                CurrentCustomerID,
-                SelectedCustomerID,
-                message);
-
+            controller.SendMessage(CurrentCustomerID, SelectedCustomerID, message);
             txtMessage.Text = "";
             lblMessageError.Text = "";
-
             if (IsAdmin)
             {
                 LoadAdminInbox();
@@ -332,102 +248,68 @@ namespace MarineCore.Pages.Customer
             OpenConversation(SelectedCustomerID);
         }
 
-
-        // =========================================================
         // MESSAGE ROW ITEM DATA BOUND
-        // =========================================================
-
-        protected void rptMessages_ItemDataBound(
-            object sender,
-            RepeaterItemEventArgs e)
+        protected void rptMessages_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {
-            if (e.Item.ItemType != ListItemType.Item &&
-                e.Item.ItemType != ListItemType.AlternatingItem)
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
             {
                 return;
             }
 
             DirectMessage message = e.Item.DataItem as DirectMessage;
-
             if (message == null)
             {
                 return;
             }
 
-            Panel pnlMessageRow =
-                e.Item.FindControl("pnlMessageRow") as Panel;
-
+            Panel pnlMessageRow = e.Item.FindControl("pnlMessageRow") as Panel;
             if (pnlMessageRow == null)
             {
                 return;
             }
 
-            pnlMessageRow.CssClass =
-                message.SenderCustomerID == CurrentCustomerID
-                    ? "message-row mine"
-                    : "message-row theirs";
-
-            LinkButton btnDeleteMessage =
-                e.Item.FindControl("btnDeleteMessage") as LinkButton;
-
+            pnlMessageRow.CssClass = message.SenderCustomerID == CurrentCustomerID ? "message-row mine" : "message-row theirs";
+            LinkButton btnDeleteMessage = e.Item.FindControl("btnDeleteMessage") as LinkButton;
             if (btnDeleteMessage != null)
             {
-                btnDeleteMessage.Visible =
-                    message.SenderCustomerID == CurrentCustomerID;
+                btnDeleteMessage.Visible = message.SenderCustomerID == CurrentCustomerID;
             }
         }
 
-
-        // =========================================================
         // CONTACT ITEM DATA BOUND
-        // =========================================================
-
-        protected void rptContacts_ItemDataBound(
-    object sender,
-    RepeaterItemEventArgs e)
+        protected void rptContacts_ItemDataBound(object sender, RepeaterItemEventArgs e)
         {
-            if (e.Item.ItemType != ListItemType.Item &&
-                e.Item.ItemType != ListItemType.AlternatingItem)
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
             {
                 return;
             }
 
             DirectMessage contact = e.Item.DataItem as DirectMessage;
-            if (contact == null) return;
-
+            if (contact == null)
+                return;
             Literal lit = e.Item.FindControl("litContactInitials") as Literal;
             if (lit != null)
             {
-                lit.Text = Server.HtmlEncode(
-                    DataAccess.CommunityViewHelper.GetInitials(
-                        contact.ReceiverName));
+                lit.Text = Server.HtmlEncode(DataAccess.CommunityViewHelper.GetInitials(contact.ReceiverName));
             }
 
             // Apply unread styling to the contact LinkButton
-            LinkButton btnContact =
-                e.Item.FindControl("btnContact") as LinkButton;
-
+            LinkButton btnContact = e.Item.FindControl("btnContact") as LinkButton;
             if (btnContact != null && contact.HasUnread)
             {
                 btnContact.CssClass += " contact-item-unread";
             }
         }
 
-
-        // =========================================================
         // CONFIRM POPUP — YES HANDLER
-        // =========================================================
-
         protected void btnConfirmYes_Click(object sender, EventArgs e)
         {
             string commandName = hdnCommandName.Value;
             string arg1Str = hdnCommandArgument.Value;
             string arg2Str = hdnCommandArgument2.Value;
-
             hdnCommandName.Value = "";
             hdnCommandArgument.Value = "";
             hdnCommandArgument2.Value = "";
-
             if (string.IsNullOrWhiteSpace(commandName))
             {
                 return;
@@ -437,15 +319,10 @@ namespace MarineCore.Pages.Customer
             int arg2 = 0;
             int.TryParse(arg1Str, out arg1);
             int.TryParse(arg2Str, out arg2);
-
             switch (commandName)
             {
                 case "DeleteMessage":
-
-                    controller.DeleteMessage(
-                        arg1,
-                        CurrentCustomerID);
-
+                    controller.DeleteMessage(arg1, CurrentCustomerID);
                     if (IsAdmin)
                     {
                         LoadAdminInbox();
@@ -464,11 +341,7 @@ namespace MarineCore.Pages.Customer
             }
         }
 
-
-        // =========================================================
         // INITIALS (kept for backward compatibility)
-        // =========================================================
-
         protected string GetInitials(string name)
         {
             return DataAccess.CommunityViewHelper.GetInitials(name);

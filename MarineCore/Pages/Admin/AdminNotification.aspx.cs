@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 using MarineCore.DataAccess;
 
@@ -9,20 +8,16 @@ namespace MarineCore.Pages.Admin
 {
     public partial class AdminNotification : System.Web.UI.Page
     {
-        // =========================================================
         // CURRENT ADMIN
-        // =========================================================
-
         private int CurrentAdminId
         {
-            get { return NotificationDataAccess.GetAdminCustomerId(); }
+            get
+            {
+                return NotificationDataAccess.GetAdminCustomerId();
+            }
         }
 
-
-        // =========================================================
         // PAGE LOAD
-        // =========================================================
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -31,11 +26,9 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         private void BindNotifications()
         {
             int adminId = CurrentAdminId;
-
             if (adminId == 0)
             {
                 lblNotificationCount.Text = "0";
@@ -47,25 +40,16 @@ namespace MarineCore.Pages.Admin
 
             // Run compute-on-load checks first so newly-true conditions are stored
             RunComputedChecks(adminId);
-
-            List<CustomerNotificationListItem> items =
-                NotificationDataAccess.GetNotificationsByCustomer(adminId);
-
+            List<CustomerNotificationListItem> items = NotificationDataAccess.GetNotificationsByCustomer(adminId);
             lblNotificationCount.Text = items.Count.ToString();
-
             rptNotifications.DataSource = items;
             rptNotifications.DataBind();
-
             rptNotifications.Visible = items.Count > 0;
             pnlEmptyState.Visible = items.Count == 0;
             btnMarkRead.Visible = items.Exists(n => !n.IsRead);
         }
 
-
-        // =========================================================
         // COMPUTE-ON-LOAD CHECKS
-        // =========================================================
-
         private void RunComputedChecks(int adminId)
         {
             EnsureLowStockNotifications();
@@ -73,24 +57,18 @@ namespace MarineCore.Pages.Admin
             EnsureUnreviewedRequestNotifications();
         }
 
-
         private void EnsureLowStockNotifications()
         {
             const int LowStockThreshold = 5;
-
             const string query = @"
                 SELECT partID, partName, quantityInHand
                 FROM Part
                 WHERE quantityInHand <= @Threshold";
-
             using (var conn = DbHelper.GetConnection())
             using (var cmd = new SqlCommand(query, conn))
             {
-                cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int)
-                    .Value = LowStockThreshold;
-
+                cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int).Value = LowStockThreshold;
                 conn.Open();
-
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -98,54 +76,37 @@ namespace MarineCore.Pages.Admin
                         int partId = Convert.ToInt32(reader["partID"]);
                         string partName = Convert.ToString(reader["partName"]);
                         int qty = Convert.ToInt32(reader["quantityInHand"]);
-
-                        NotificationDataAccess.AddAdminNotification(
-                            "LOWSTOCK-PART-" + partId,
-                            "Stock for '" + partName + "' is down to " + qty +
-                            " (threshold: " + LowStockThreshold + ").",
-                            "Low Stock");
+                        NotificationDataAccess.AddAdminNotification("LOWSTOCK-PART-" + partId, "Stock for '" + partName + "' is down to " + qty + " (threshold: " + LowStockThreshold + ").", "Low Stock");
                     }
                 }
             }
         }
 
-
         private void EnsureAgingServiceNotifications()
-{
-    // Services in 'Received' status for 3+ days trigger an aging notification.
-    const int AgingThresholdDays = 3;
-
-    const string query = @"
+        {
+            // Services in 'Received' status for 3+ days trigger an aging notification.
+            const int AgingThresholdDays = 3;
+            const string query = @"
         SELECT serviceID, engineSerialNo
         FROM Service
         WHERE LTRIM(RTRIM(serviceStatus)) = 'Received'
           AND DATEDIFF(DAY, dateReceived, GETDATE()) >= @Threshold";
-
-    using (var conn = DbHelper.GetConnection())
-    using (var cmd = new SqlCommand(query, conn))
-    {
-        cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int).Value = AgingThresholdDays;
-
-        conn.Open();
-
-        using (var reader = cmd.ExecuteReader())
-        {
-            while (reader.Read())
+            using (var conn = DbHelper.GetConnection())
+            using (var cmd = new SqlCommand(query, conn))
             {
-                int serviceId = Convert.ToInt32(reader["serviceID"]);
-                string engineSerial = Convert.ToString(reader["engineSerialNo"]);
-
-                NotificationDataAccess.AddAdminNotification(
-                    "AGING-SRV-" + serviceId,
-                    "Service SRV-" + serviceId + " (" + engineSerial +
-                    ") has been in 'Received' for over " +
-                    AgingThresholdDays + " days.",
-                    "Service Aging");
+                cmd.Parameters.Add("@Threshold", System.Data.SqlDbType.Int).Value = AgingThresholdDays;
+                conn.Open();
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        int serviceId = Convert.ToInt32(reader["serviceID"]);
+                        string engineSerial = Convert.ToString(reader["engineSerialNo"]);
+                        NotificationDataAccess.AddAdminNotification("AGING-SRV-" + serviceId, "Service SRV-" + serviceId + " (" + engineSerial + ") has been in 'Received' for over " + AgingThresholdDays + " days.", "Service Aging");
+                    }
+                }
             }
         }
-    }
-}
-
 
         private void EnsureUnreviewedRequestNotifications()
         {
@@ -155,38 +116,26 @@ namespace MarineCore.Pages.Admin
                 FROM ServiceRequest sr
                 INNER JOIN Customer c ON c.customerID = sr.customerID
                 WHERE sr.serviceRequestStatus NOT IN ('Accepted', 'Declined')";
-
             using (var conn = DbHelper.GetConnection())
             using (var cmd = new SqlCommand(query, conn))
             {
                 conn.Open();
-
                 using (var reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
                         int serviceId = Convert.ToInt32(reader["serviceID"]);
                         string customerName = Convert.ToString(reader["CustomerName"]);
-
-                        NotificationDataAccess.AddAdminNotification(
-                            "NEWREQUEST-" + serviceId,
-                            "New service request from " + customerName +
-                            " (request #" + serviceId + ").",
-                            "New Service Request");
+                        NotificationDataAccess.AddAdminNotification("NEWREQUEST-" + serviceId, "New service request from " + customerName + " (request #" + serviceId + ").", "New Service Request");
                     }
                 }
             }
         }
 
-
-        // =========================================================
         // MARK ALL AS READ
-        // =========================================================
-
         protected void btnMarkRead_Click(object sender, EventArgs e)
         {
             int adminId = CurrentAdminId;
-
             if (adminId != 0)
             {
                 NotificationDataAccess.MarkAllAsRead(adminId);
@@ -195,33 +144,21 @@ namespace MarineCore.Pages.Admin
             BindNotifications();
         }
 
-
-        // =========================================================
         // CLICK A NOTIFICATION — NAVIGATE TO SOURCE
-        // =========================================================
-
-        protected void rptNotifications_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+        protected void rptNotifications_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            if (e.CommandName != "OpenNotification") return;
-
+            if (e.CommandName != "OpenNotification")
+                return;
             int notificationId = Convert.ToInt32(e.CommandArgument);
             int adminId = CurrentAdminId;
-            if (adminId == 0) return;
-
-            List<CustomerNotificationListItem> all =
-                NotificationDataAccess.GetNotificationsByCustomer(adminId);
-
-            CustomerNotificationListItem item =
-                all.Find(n => n.NotificationID == notificationId);
-
-            if (item == null) return;
-
+            if (adminId == 0)
+                return;
+            List<CustomerNotificationListItem> all = NotificationDataAccess.GetNotificationsByCustomer(adminId);
+            CustomerNotificationListItem item = all.Find(n => n.NotificationID == notificationId);
+            if (item == null)
+                return;
             MarkOneAsRead(notificationId);
-
             string targetUrl = ResolveNotificationUrl(item.JobNumber);
-
             if (!string.IsNullOrEmpty(targetUrl))
             {
                 Response.Redirect(targetUrl);
@@ -232,36 +169,29 @@ namespace MarineCore.Pages.Admin
             }
         }
 
-
         private void MarkOneAsRead(int notificationId)
         {
             const string query = @"
                 UPDATE Notification
                 SET isRead = 1
                 WHERE notificationID = @ID";
-
             using (var conn = DbHelper.GetConnection())
             using (var cmd = new SqlCommand(query, conn))
             {
-                cmd.Parameters.Add("@ID", System.Data.SqlDbType.Int)
-                    .Value = notificationId;
-
+                cmd.Parameters.Add("@ID", System.Data.SqlDbType.Int).Value = notificationId;
                 conn.Open();
                 cmd.ExecuteNonQuery();
             }
         }
 
-
         private string ResolveNotificationUrl(string jobNumber)
         {
-            if (string.IsNullOrWhiteSpace(jobNumber)) return null;
-
+            if (string.IsNullOrWhiteSpace(jobNumber))
+                return null;
             if (jobNumber.StartsWith("LOWSTOCK-PART-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/Parts.aspx");
-
             if (jobNumber.StartsWith("ENGCOLLECTED-SRV-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/Services.aspx");
-
             if (jobNumber.StartsWith("FORUMACTIVE-", StringComparison.OrdinalIgnoreCase))
             {
                 string forumId = jobNumber.Substring("FORUMACTIVE-".Length);
@@ -270,36 +200,33 @@ namespace MarineCore.Pages.Admin
 
             if (jobNumber.StartsWith("NEWREQUEST-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/ServiceRequests.aspx");
-
             if (jobNumber.StartsWith("AGING-SRV-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/Services.aspx");
-
             if (jobNumber.StartsWith("INVPAID-", StringComparison.OrdinalIgnoreCase))
                 return ResolveUrl("~/Pages/Admin/Invoices.aspx");
-
             return null;
         }
 
-
         protected string GetNotificationRowClass(bool isRead)
         {
-            return isRead
-                ? "customer-notification-row"
-                : "customer-notification-row customer-notification-row--unread";
+            return isRead ? "customer-notification-row" : "customer-notification-row customer-notification-row--unread";
         }
-
 
         protected string GetNotificationIcon(string notificationType)
         {
             string type = (notificationType ?? "").ToLowerInvariant();
-
-            if (type.Contains("invoice paid")) return "bi bi-cash-coin";
-            if (type.Contains("low stock")) return "bi bi-exclamation-triangle";
-            if (type.Contains("engine collected")) return "bi bi-truck";
-            if (type.Contains("forum")) return "bi bi-people";
-            if (type.Contains("new service")) return "bi bi-inbox";
-            if (type.Contains("aging")) return "bi bi-hourglass-split";
-
+            if (type.Contains("invoice paid"))
+                return "bi bi-cash-coin";
+            if (type.Contains("low stock"))
+                return "bi bi-exclamation-triangle";
+            if (type.Contains("engine collected"))
+                return "bi bi-truck";
+            if (type.Contains("forum"))
+                return "bi bi-people";
+            if (type.Contains("new service"))
+                return "bi bi-inbox";
+            if (type.Contains("aging"))
+                return "bi bi-hourglass-split";
             return "bi bi-bell";
         }
     }

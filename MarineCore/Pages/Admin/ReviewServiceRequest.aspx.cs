@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Data;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using MarineCore.Models;
 using MarineCore.DataAccess;
 
 namespace MarineCore.Pages.Admin
@@ -14,7 +11,6 @@ namespace MarineCore.Pages.Admin
             if (!IsPostBack)
             {
                 string requestId = Request.QueryString["id"];
-
                 if (string.IsNullOrEmpty(requestId))
                 {
                     Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
@@ -28,9 +24,7 @@ namespace MarineCore.Pages.Admin
         private void LoadRequestDetails(string requestId)
         {
             string[] exceptionOccur = new string[1];
-
             DataTable dt = ServiceRequestDataAccess.GetServiceRequestDetails(requestId, exceptionOccur);
-
             if (dt == null || dt.Rows.Count == 0)
             {
                 lblMessage.Text = "Request not found or an error occurred.";
@@ -40,7 +34,6 @@ namespace MarineCore.Pages.Admin
             }
 
             DataRow row = dt.Rows[0];
-
             lblRequestID.Text = row["RequestID"].ToString();
             lblCustomer.Text = row["Customer"].ToString();
             lblEmail.Text = row["EmailAddress"].ToString();
@@ -52,9 +45,7 @@ namespace MarineCore.Pages.Admin
             lblFuelType.Text = row["FuelType"].ToString();
             lblYear.Text = row["Year"].ToString();
             lblDescription.Text = row["Description"].ToString();
-
             string status = row["Status"].ToString();
-
             if (status == "Pending")
             {
                 btnAccept.Enabled = true;
@@ -76,7 +67,6 @@ namespace MarineCore.Pages.Admin
         protected void btnAccept_Click(object sender, EventArgs e)
         {
             string requestId = Request.QueryString["id"];
-
             if (string.IsNullOrEmpty(requestId))
             {
                 Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
@@ -84,9 +74,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             int result = ServiceRequestDataAccess.AcceptServiceRequest(requestId, txtReason.Text, exceptionOccur);
-
             if (result == 1)
             {
                 lblMessage.Text = $"Service request {requestId} has been ACCEPTED successfully!";
@@ -113,7 +101,6 @@ namespace MarineCore.Pages.Admin
         protected void btnDecline_Click(object sender, EventArgs e)
         {
             string requestId = Request.QueryString["id"];
-
             if (string.IsNullOrEmpty(requestId))
             {
                 Response.Redirect("~/Pages/Admin/ServiceRequests.aspx");
@@ -121,9 +108,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             int result = ServiceRequestDataAccess.DeclineServiceRequest(requestId, txtReason.Text, exceptionOccur);
-
             if (result == 1)
             {
                 lblMessage.Text = $"Service request {requestId} has been DECLINED.";

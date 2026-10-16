@@ -15,12 +15,12 @@
     <div class="input-group mb-3 shadow-sm rounded-pill overflow-hidden search-bar">
 
 
-   <input type="search" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
-      <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
-        <i class="bi bi-search animated-icon"></i>
-      </button>
+        <input type="search" class="form-control border-0" placeholder="Search" id="txtSearch" runat="server" onkeypress="if(event.key==='Enter'){event.preventDefault();document.getElementById('btnSearch').click();}" />
+        <button class="btn btn-light py-0 search-btn" type="button" id="btnSearch" runat="server" onserverclick="btnSearch_Click" ClientIDMode="Static">
+            <i class="bi bi-search animated-icon"></i>
+        </button>
 
-   </div>
+    </div>
 </asp:Content>
 
 
@@ -34,21 +34,21 @@
 
 
 
-   <div class="white-background">
-    <div class="dashboard-card-heading mb-3">
-     <div>
-           <span>Service Requests</span>
-           <h3>Manage Service Requests</h3>
-         </div>
-       <i class="bi bi-clipboard-check fs-4 text-secondary"></i>
-    </div>
+    <div class="white-background">
+        <div class="dashboard-card-heading mb-3">
+            <div>
+                <span>Service Requests</span>
+                <h3>Manage Service Requests</h3>
+            </div>
+            <i class="bi bi-clipboard-check fs-4 text-secondary"></i>
+        </div>
 
-    <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select mb-3" AutoPostBack="true" OnSelectedIndexChanged="ddlStatusFilter_SelectedIndexChanged">
-       <asp:ListItem Text="All requests" Value="" />
-       <asp:ListItem Text="Pending"  Value="Pending"  />
-       <asp:ListItem Text="Accepted" Value="Accepted" />
-       <asp:ListItem Text="Declined" Value="Declined" />
-    </asp:DropDownList>
+        <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select mb-3" AutoPostBack="true" OnSelectedIndexChanged="ddlStatusFilter_SelectedIndexChanged">
+            <asp:ListItem Text="All requests" Value="" />
+            <asp:ListItem Text="Pending"  Value="Pending"  />
+            <asp:ListItem Text="Accepted" Value="Accepted" />
+            <asp:ListItem Text="Declined" Value="Declined" />
+        </asp:DropDownList>
 
         <asp:GridView ID="gvRequests" runat="server" CssClass="marine-table w-100" AutoGenerateColumns="false" OnRowDataBound="gvRequests_RowDataBound" OnSelectedIndexChanged="gvRequests_SelectedIndexChanged" EmptyDataText="No service requests found for this search or selected status." DataKeyNames="RequestID"> 
 
@@ -61,5 +61,5 @@
 
             </Columns>
         </asp:GridView>
-</div>
+    </div>
 </asp:Content>

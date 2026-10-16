@@ -22,22 +22,18 @@ namespace MarineCore.Services
         {
             Document document = new Document();
             document.Info.Title = "Invoice " + invoice.JobNumberReference;
-
             Section section = document.AddSection();
             section.PageSetup.TopMargin = "2cm";
             section.PageSetup.LeftMargin = "2cm";
             section.PageSetup.RightMargin = "2cm";
-
             AddHeader(section, invoice);
             AddBillToAndInvoiceInfo(section, invoice, customer);
             AddEngineAndServiceInfo(section, engine, service);
             AddTotalsTable(section, invoice);
             AddFooter(section);
-
             PdfDocumentRenderer renderer = new PdfDocumentRenderer(true);
             renderer.Document = document;
             renderer.RenderDocument();
-
             using (MemoryStream stream = new MemoryStream())
             {
                 renderer.PdfDocument.Save(stream, false);
@@ -47,12 +43,10 @@ namespace MarineCore.Services
 
         private static void AddHeader(Section section, Invoice invoice)
         {
-            Paragraph title = section.AddParagraph(
-                string.IsNullOrEmpty(invoice.WorkshopName) ? "MarineCore" : invoice.WorkshopName);
+            Paragraph title = section.AddParagraph(string.IsNullOrEmpty(invoice.WorkshopName) ? "MarineCore" : invoice.WorkshopName);
             title.Format.Font.Size = 20;
             title.Format.Font.Bold = true;
             title.Format.SpaceAfter = "0.2cm";
-
             Paragraph subtitle = section.AddParagraph("INVOICE");
             subtitle.Format.Font.Size = 14;
             subtitle.Format.Font.Color = Colors.Gray;
@@ -65,9 +59,7 @@ namespace MarineCore.Services
             headerTable.Borders.Width = 0;
             headerTable.AddColumn("9cm");
             headerTable.AddColumn("8cm");
-
             Row row = headerTable.AddRow();
-
             Cell billToCell = row.Cells[0];
             billToCell.AddParagraph("Bill To").Format.Font.Bold = true;
             if (customer != null)
@@ -77,6 +69,7 @@ namespace MarineCore.Services
                 {
                     billToCell.AddParagraph(customer.PhysicalAddress);
                 }
+
                 if (!string.IsNullOrEmpty(customer.EmailAddress))
                 {
                     billToCell.AddParagraph(customer.EmailAddress);
@@ -88,7 +81,6 @@ namespace MarineCore.Services
             invoiceInfoCell.AddParagraph("Reference: " + invoice.JobNumberReference);
             invoiceInfoCell.AddParagraph("Date: " + invoice.InvoiceDate.ToString("dd MMM yyyy"));
             invoiceInfoCell.AddParagraph("Status: " + (invoice.IsPayed ? "Paid" : "Unpaid"));
-
             section.AddParagraph().Format.SpaceAfter = "0.5cm";
         }
 
@@ -117,7 +109,6 @@ namespace MarineCore.Services
             totalsTable.Borders.Width = 0.25;
             totalsTable.AddColumn("12cm");
             totalsTable.AddColumn("5cm");
-
             AddTotalsRow(totalsTable, "Subtotal", invoice.SubTotal, false);
             AddTotalsRow(totalsTable, "VAT", invoice.VAT, false);
             AddTotalsRow(totalsTable, "Total Amount", invoice.TotalAmount, true);
@@ -126,11 +117,9 @@ namespace MarineCore.Services
         private static void AddTotalsRow(Table table, string label, decimal amount, bool bold)
         {
             Row row = table.AddRow();
-
             Cell labelCell = row.Cells[0];
             labelCell.AddParagraph(label).Format.Font.Bold = bold;
             labelCell.Format.Alignment = ParagraphAlignment.Right;
-
             Cell amountCell = row.Cells[1];
             Paragraph amountPara = amountCell.AddParagraph("R " + amount.ToString("0.00"));
             amountPara.Format.Font.Bold = bold;

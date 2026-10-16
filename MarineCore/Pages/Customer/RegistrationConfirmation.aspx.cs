@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web;
+
 namespace MarineCore.Pages.Customer
 {
     public partial class RegistrationConfirmation : System.Web.UI.Page

@@ -33,7 +33,6 @@ namespace MarineCore.DataAccess
         public DateTime CompletionDate { get; set; }
         public bool HasPicture { get; set; }
         public string enginePictureFileName { get; set; }
-
     }
 
     /// <summary>
@@ -51,7 +50,6 @@ namespace MarineCore.DataAccess
         public static List<ActiveServiceListItem> GetActiveServicesByCustomer(int customerId)
         {
             var results = new List<ActiveServiceListItem>();
-
             const string query = @"
                 SELECT s.serviceID, s.engineSerialNo, s.serviceStatus, s.dateReceived, e.modelNo
                 FROM Service s
@@ -64,25 +62,16 @@ namespace MarineCore.DataAccess
                          AND latest.LatestDate = s.dateReceived
                 WHERE e.customerID = @CustomerID
                   AND s.serviceStatus <> 'Collected'";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
                     {
-                        results.Add(new ActiveServiceListItem
-                        {
-                            ServiceID = Convert.ToInt32(reader["serviceID"]),
-                            EngineSerialNo = reader["engineSerialNo"].ToString(),
-                            ServiceStatus = reader["serviceStatus"].ToString(),
-                            DateReceived = Convert.ToDateTime(reader["dateReceived"]),
-                            ModelNo = reader["modelNo"].ToString()
-                        });
+                        results.Add(new ActiveServiceListItem { ServiceID = Convert.ToInt32(reader["serviceID"]), EngineSerialNo = reader["engineSerialNo"].ToString(), ServiceStatus = reader["serviceStatus"].ToString(), DateReceived = Convert.ToDateTime(reader["dateReceived"]), ModelNo = reader["modelNo"].ToString() });
                     }
                 }
             }
@@ -106,13 +95,11 @@ namespace MarineCore.DataAccess
                 WHERE e.customerID = @CustomerID
                   AND s.serviceStatus IN ('Completed', 'Collected')
                 ORDER BY COALESCE(s.dateLastUpdated, s.dateReceived) DESC, s.serviceID DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerId;
                 conn.Open();
-
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     if (reader.Read())
@@ -122,9 +109,7 @@ namespace MarineCore.DataAccess
                             EngineSerialNo = reader["engineSerialNo"].ToString(),
                             ModelNo = reader["modelNo"].ToString(),
                             ServiceStatus = reader["serviceStatus"].ToString(),
-                            CompletionDate = reader["dateLastUpdated"] == DBNull.Value
-                                ? Convert.ToDateTime(reader["dateReceived"])
-                                : Convert.ToDateTime(reader["dateLastUpdated"]),
+                            CompletionDate = reader["dateLastUpdated"] == DBNull.Value ? Convert.ToDateTime(reader["dateReceived"]) : Convert.ToDateTime(reader["dateLastUpdated"]),
                             HasPicture = Convert.ToInt32(reader["hasPicture"]) == 1,
                             enginePictureFileName = reader["enginePictureFileName"] == DBNull.Value ? null : reader["enginePictureFileName"].ToString()
                         };
@@ -146,12 +131,10 @@ namespace MarineCore.DataAccess
                        reasonForService, estimatedCompletionDate, serviceStatus, dateLastUpdated
                 FROM Service
                 WHERE serviceID = @ServiceID";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@ServiceID", SqlDbType.Int).Value = serviceId;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
@@ -179,12 +162,10 @@ namespace MarineCore.DataAccess
                 FROM Service
                 WHERE engineSerialNo = @EngineSerialNo
                 ORDER BY dateReceived DESC, serviceID DESC";
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
-
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
@@ -197,6 +178,7 @@ namespace MarineCore.DataAccess
 
             return null;
         }
+
         //still working on this
         public static List<Service> GetAllServicesForEngine(string engineSerialNo)
         {
@@ -207,16 +189,12 @@ namespace MarineCore.DataAccess
             FROM Service
             WHERE engineSerialNo = @EngineSerialNo
             ORDER BY dateReceived DESC, serviceID DESC";
-
             List<Service> services = new List<Service>();
-
             using (SqlConnection conn = DbHelper.GetConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@EngineSerialNo", SqlDbType.VarChar, 50).Value = engineSerialNo;
-
                 conn.Open();
-
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     while (reader.Read())
@@ -237,13 +215,9 @@ namespace MarineCore.DataAccess
                 EngineSerialNo = reader["engineSerialNo"].ToString(),
                 DateReceived = Convert.ToDateTime(reader["dateReceived"]),
                 ReasonForService = reader["reasonForService"] == DBNull.Value ? "" : reader["reasonForService"].ToString(),
-                EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value
-                    ? (DateTime?)null
-                    : Convert.ToDateTime(reader["estimatedCompletionDate"]),
+                EstimatedCompletionDate = reader["estimatedCompletionDate"] == DBNull.Value ? (DateTime? )null : Convert.ToDateTime(reader["estimatedCompletionDate"]),
                 ServiceStatus = reader["serviceStatus"].ToString(),
-                DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value
-                    ? (DateTime?)null
-                    : Convert.ToDateTime(reader["dateLastUpdated"])
+                DateLastUpdated = reader["dateLastUpdated"] == DBNull.Value ? (DateTime? )null : Convert.ToDateTime(reader["dateLastUpdated"])
             };
         }
     }

@@ -1,9 +1,6 @@
 ﻿using MarineCore.DataAccess;
 using MarineCore.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -26,9 +23,7 @@ namespace MarineCore.Pages.Customer
         private void LoadOutstandingInvoices()
         {
             int customerId = GetCurrentCustomerId();
-
             var invoices = InvoiceDataAccess.GetOutstandingInvoicesByCustomer(customerId);
-
             if (invoices == null || invoices.Count == 0)
             {
                 pnlNoInvoices.Visible = true;
@@ -66,7 +61,6 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
             Invoice invoice = InvoiceDataAccess.GetInvoiceById(invoiceId);
-
             // Guard against a tampered invoiceId (e.g. someone editing the querystring/
             // postback data to point at another customer's invoice, or an invoice
             // that's already been paid since the list was loaded).
@@ -83,14 +77,12 @@ namespace MarineCore.Pages.Customer
             litSubTotal.Text = invoice.SubTotal.ToString("0.00");
             litVat.Text = invoice.VAT.ToString("0.00");
             litTotalAmount.Text = invoice.TotalAmount.ToString("0.00");
-
             rblMethod.ClearSelection();
             txtCardName.Text = string.Empty;
             txtCardNumber.Text = string.Empty;
             txtCardExpiry.Text = string.Empty;
             txtCardCvv.Text = string.Empty;
             lblFormError.Visible = false;
-
             pnlList.Visible = false;
             pnlPaymentForm.Visible = true;
             pnlConfirmation.Visible = false;
@@ -109,7 +101,6 @@ namespace MarineCore.Pages.Customer
 
             int invoiceId = Convert.ToInt32(hfInvoiceId.Value);
             int customerId = GetCurrentCustomerId();
-
             // Re-check ownership and paid status server-side before writing anything -
             // never trust that the page state hasn't been tampered with between
             // showing the form and the postback.
@@ -143,7 +134,6 @@ namespace MarineCore.Pages.Customer
             }
 
             bool success = InvoiceDataAccess.RecordFullPayment(invoiceId, method);
-
             if (!success)
             {
                 // Only realistically happens if someone else paid it in the moment
@@ -153,21 +143,14 @@ namespace MarineCore.Pages.Customer
                 return;
             }
 
-            litConfirmationMessage.Text =
-                "Payment of R" + invoice.TotalAmount.ToString("0.00") +
-                " (" + method + ") for invoice " + invoice.JobNumberReference +
-                " was successful. Thank you!";
-
+            litConfirmationMessage.Text = "Payment of R" + invoice.TotalAmount.ToString("0.00") + " (" + method + ") for invoice " + invoice.JobNumberReference + " was successful. Thank you!";
             pnlPaymentForm.Visible = false;
             pnlConfirmation.Visible = true;
         }
 
         private bool MissingCardDetails()
         {
-            return string.IsNullOrWhiteSpace(txtCardName.Text)
-                || string.IsNullOrWhiteSpace(txtCardNumber.Text)
-                || string.IsNullOrWhiteSpace(txtCardExpiry.Text)
-                || string.IsNullOrWhiteSpace(txtCardCvv.Text);
+            return string.IsNullOrWhiteSpace(txtCardName.Text) || string.IsNullOrWhiteSpace(txtCardNumber.Text) || string.IsNullOrWhiteSpace(txtCardExpiry.Text) || string.IsNullOrWhiteSpace(txtCardCvv.Text);
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -183,8 +166,7 @@ namespace MarineCore.Pages.Customer
         private int GetCurrentCustomerId()
         {
             int customerId;
-            if (Session["CustomerID"] != null &&
-                int.TryParse(Session["CustomerID"].ToString(), out customerId))
+            if (Session["CustomerID"] != null && int.TryParse(Session["CustomerID"].ToString(), out customerId))
             {
                 return customerId;
             }

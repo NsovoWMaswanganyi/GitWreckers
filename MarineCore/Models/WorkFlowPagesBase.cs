@@ -18,52 +18,41 @@ namespace MarineCore.Models
     /// </summary>
     public class WorkflowPageBase : System.Web.UI.Page
     {
-        protected readonly ServiceController serviceController =
-            new ServiceController();
-
-
+        protected readonly ServiceController serviceController = new ServiceController();
         protected const string StatusReceived = "Received";
         protected const string StatusInProgress = "In Progress";
         protected const string StatusAwaiting = "Awaiting parts";
         protected const string StatusCompleted = "Completed";
         protected const string StatusCollected = "Collected";
-
-
         protected bool IsReceived(string status)
         {
-            return string.Equals(status, StatusReceived,
-                StringComparison.OrdinalIgnoreCase);
+            return string.Equals(status, StatusReceived, StringComparison.OrdinalIgnoreCase);
         }
 
         protected bool IsInProgress(string status)
         {
-            return string.Equals(status, StatusInProgress,
-                StringComparison.OrdinalIgnoreCase);
+            return string.Equals(status, StatusInProgress, StringComparison.OrdinalIgnoreCase);
         }
 
         protected bool IsAwaitingParts(string status)
         {
-            return string.Equals(status, StatusAwaiting,
-                StringComparison.OrdinalIgnoreCase);
+            return string.Equals(status, StatusAwaiting, StringComparison.OrdinalIgnoreCase);
         }
 
         protected bool IsCompleted(string status)
         {
-            return string.Equals(status, StatusCompleted,
-                StringComparison.OrdinalIgnoreCase);
+            return string.Equals(status, StatusCompleted, StringComparison.OrdinalIgnoreCase);
         }
 
         protected bool IsCollected(string status)
         {
-            return string.Equals(status, StatusCollected,
-                StringComparison.OrdinalIgnoreCase);
+            return string.Equals(status, StatusCollected, StringComparison.OrdinalIgnoreCase);
         }
 
         protected bool IsFinalised(string status)
         {
             return IsCompleted(status) || IsCollected(status);
         }
-
 
         /// <summary>
         /// Writes the given message into lblMessage (searched recursively)
@@ -74,27 +63,20 @@ namespace MarineCore.Models
         protected void ShowWorkflowPopup(string message)
         {
             Label lbl = FindControlRecursive(this, "lblMessage") as Label;
-
             if (lbl != null)
             {
                 lbl.Text = Server.HtmlEncode(message);
             }
 
-            const string script =
-                "var el=document.getElementById('popupOverlay');" +
-                "if(el){el.style.display='flex';}";
-
+            const string script = "var el=document.getElementById('popupOverlay');" + "if(el){el.style.display='flex';}";
             string key = "showWorkflowPopup_" + Guid.NewGuid().ToString("N");
-
             if (ScriptManager.GetCurrent(Page) != null)
             {
-                ScriptManager.RegisterStartupScript(
-                    this, GetType(), key, script, true);
+                ScriptManager.RegisterStartupScript(this, GetType(), key, script, true);
             }
             else
             {
-                ClientScript.RegisterStartupScript(
-                    GetType(), key, script, true);
+                ClientScript.RegisterStartupScript(GetType(), key, script, true);
             }
         }
 
@@ -106,7 +88,6 @@ namespace MarineCore.Models
         protected void ToggleWorkflowForm(string panelID, bool enabled)
         {
             Panel pnl = FindControlRecursive(this, panelID) as Panel;
-
             if (pnl != null)
             {
                 pnl.Enabled = enabled;
@@ -119,15 +100,15 @@ namespace MarineCore.Models
         /// </summary>
         protected Control FindControlRecursive(Control root, string id)
         {
-            if (root == null) return null;
-
-            if (root.ID == id) return root;
-
+            if (root == null)
+                return null;
+            if (root.ID == id)
+                return root;
             foreach (Control child in root.Controls)
             {
                 Control found = FindControlRecursive(child, id);
-
-                if (found != null) return found;
+                if (found != null)
+                    return found;
             }
 
             return null;
@@ -138,36 +119,26 @@ namespace MarineCore.Models
         /// Completed or Collected. Shows a popup and disables the panel
         /// if the service has already been finalised.
         /// </summary>
-        protected bool GuardAgainstFinalisedService(
-            string serviceID,
-            string workflowPanelID)
+        protected bool GuardAgainstFinalisedService(string serviceID, string workflowPanelID)
         {
             string status = serviceController.GetServiceWorkflowStatus(serviceID);
-
             if (IsFinalised(status))
             {
                 ToggleWorkflowForm(workflowPanelID, false);
-                ShowWorkflowPopup(
-                    "This service is already " + status +
-                    " and cannot be changed further.");
+                ShowWorkflowPopup("This service is already " + status + " and cannot be changed further.");
                 return true;
             }
 
             return false;
         }
 
-
         /// <summary>
         /// Returns true if the service is NOT In Progress.
         /// Shows the given "expected status" popup if so.
         /// </summary>
-        protected bool GuardRequiresInProgress(
-            string serviceID,
-            string workflowPanelID,
-            string messageIfNotInProgress)
+        protected bool GuardRequiresInProgress(string serviceID, string workflowPanelID, string messageIfNotInProgress)
         {
             string status = serviceController.GetServiceWorkflowStatus(serviceID);
-
             if (!IsInProgress(status))
             {
                 ToggleWorkflowForm(workflowPanelID, false);
@@ -177,6 +148,5 @@ namespace MarineCore.Models
 
             return false;
         }
-        
     }
 }

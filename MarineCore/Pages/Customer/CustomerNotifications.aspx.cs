@@ -24,9 +24,7 @@ namespace MarineCore.Pages.Customer
         {
             int customerId = GetCurrentCustomerId();
             NotificationDataAccess.EnsureFinalizedInvoiceNotificationsForCustomer(customerId);
-            List<CustomerNotificationListItem> notifications =
-                NotificationDataAccess.GetNotificationsByCustomer(customerId);
-
+            List<CustomerNotificationListItem> notifications = NotificationDataAccess.GetNotificationsByCustomer(customerId);
             lblNotificationCount.Text = notifications.Count.ToString();
             rptNotifications.DataSource = notifications;
             rptNotifications.DataBind();
@@ -36,20 +34,24 @@ namespace MarineCore.Pages.Customer
 
         protected string GetNotificationRowClass(bool isRead)
         {
-            return isRead
-                ? "customer-notification-row"
-                : "customer-notification-row customer-notification-row--unread";
+            return isRead ? "customer-notification-row" : "customer-notification-row customer-notification-row--unread";
         }
 
         protected string GetNotificationIcon(string notificationType)
         {
             string type = (notificationType ?? "").ToLowerInvariant();
-            if (type.Contains("payment")) return "bi bi-cash-coin";
-            if (type.Contains("invoice")) return "bi bi-receipt";
-            if (type.Contains("inactive")) return "bi bi-exclamation-triangle";
-            if (type.Contains("registration")) return "bi bi-person-check";
-            if (type.Contains("accepted")) return "bi bi-check-circle";
-            if (type.Contains("declined")) return "bi bi-x-circle";
+            if (type.Contains("payment"))
+                return "bi bi-cash-coin";
+            if (type.Contains("invoice"))
+                return "bi bi-receipt";
+            if (type.Contains("inactive"))
+                return "bi bi-exclamation-triangle";
+            if (type.Contains("registration"))
+                return "bi bi-person-check";
+            if (type.Contains("accepted"))
+                return "bi bi-check-circle";
+            if (type.Contains("declined"))
+                return "bi bi-x-circle";
             return "bi bi-bell";
         }
 

@@ -1,5 +1,4 @@
-﻿using MarineCore.Models;
-using MarineCore.DataAccess;
+﻿using MarineCore.DataAccess;
 using System;
 using System.Data;
 using System.Web.UI;
@@ -21,9 +20,7 @@ namespace MarineCore.Pages.Admin
         private void LoadOutstandingInvoices()
         {
             string[] exceptionOccur = new string[1];
-
             DataTable dt = InvoiceDataAccess.GetOutstandingInvoices(exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error loading invoices: {exceptionOccur[0]}');</script>");
@@ -38,23 +35,19 @@ namespace MarineCore.Pages.Admin
         {
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
-                e.Row.Attributes["onclick"] =
-                    Page.ClientScript.GetPostBackClientHyperlink(gvOutstanding, "Select$" + e.Row.RowIndex);
+                e.Row.Attributes["onclick"] = Page.ClientScript.GetPostBackClientHyperlink(gvOutstanding, "Select$" + e.Row.RowIndex);
                 e.Row.Style["cursor"] = "pointer";
-
                 e.Row.Attributes["onmouseover"] = "this.style.backgroundColor='#f0f0f0';";
                 e.Row.Attributes["onmouseout"] = "this.style.backgroundColor='';";
             }
         }
+
         private void SetSelectedMenuItem()
         {
             string current = Request.Url.AbsolutePath.ToLower();
-
             foreach (MenuItem item in PaymentSubMenu.Items)
             {
-                if (item.NavigateUrl != null &&
-                    current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1)
-                        .Replace(".aspx", "").ToLower()))
+                if (item.NavigateUrl != null && current.Contains(item.NavigateUrl.Substring(item.NavigateUrl.LastIndexOf('/') + 1).Replace(".aspx", "").ToLower()))
                 {
                     item.Selected = true;
                     break;
@@ -74,7 +67,6 @@ namespace MarineCore.Pages.Admin
         protected void btnSearch_Click(object sender, EventArgs e)
         {
             string searchTerm = txtSearch.Value;
-
             if (string.IsNullOrEmpty(searchTerm))
             {
                 LoadOutstandingInvoices();
@@ -82,9 +74,7 @@ namespace MarineCore.Pages.Admin
             }
 
             string[] exceptionOccur = new string[1];
-
             DataTable dt = InvoiceDataAccess.SearchOutstandingInvoices(searchTerm, exceptionOccur);
-
             if (dt == null)
             {
                 Response.Write($"<script>alert('Error searching: {exceptionOccur[0]}');</script>");
@@ -93,7 +83,6 @@ namespace MarineCore.Pages.Admin
 
             gvOutstanding.DataSource = dt;
             gvOutstanding.DataBind();
-
             if (dt.Rows.Count == 0)
             {
                 gvOutstanding.EmptyDataText = $"No results found for '{searchTerm}'.";

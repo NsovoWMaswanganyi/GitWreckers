@@ -71,7 +71,7 @@
                         <label for="<%= txtCellphone.ClientID %>">Cellphone number <span class="required-asterisk">*</span></label>
                         <asp:TextBox ID="txtCellphone" runat="server" CssClass="form-control" placeholder="e.g. +27 82 123 4567" />
                         <asp:RequiredFieldValidator ID="rfvCellphone" runat="server" ControlToValidate="txtCellphone" ErrorMessage="Cellphone number is required." Display="Dynamic" CssClass="text-danger" />
-                    <span class="customer-form-help">Used for passwords recovery.</span>
+                        <span class="customer-form-help">Used for passwords recovery.</span>
                     </div>
 
                     <div class="customer-form-field customer-form-field--full">

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace MarineCore.Models
+﻿namespace MarineCore.Models
 {
     /// <summary>
     /// Bundles the fields needed to mark an invoice as paid.

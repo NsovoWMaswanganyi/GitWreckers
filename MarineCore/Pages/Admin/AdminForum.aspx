@@ -128,17 +128,17 @@
                 CssClass="form-control"
                 placeholder="Write an official announcement for this forum..." />
             <div class="mb-3 mt-3">
-        <label class="form-label small text-secondary">
+                <label class="form-label small text-secondary">
             Attachment (optional)
-        </label>
-        <asp:FileUpload
+                </label>
+                <asp:FileUpload
             ID="fuAnnouncementAttachment"
             runat="server"
             CssClass="form-control form-control-sm" />
-        <small class="text-muted">
+                <small class="text-muted">
             Upload an image or pdf document (max 5 MB)
-        </small>
-    </div>
+                </small>
+            </div>
             <div class="announcement-composer-footer">
 
                 <asp:Label
@@ -231,17 +231,17 @@
     Visible="false"
     CssClass="announcement-attachment mt-2">
 
-    <a ID="lnkAnnouncementAttachment"
+                        <a ID="lnkAnnouncementAttachment"
        runat="server"
        target="_blank"
        class="announcement-attachment-link">
 
-        <i class="bi bi-paperclip"></i>
-        <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
+                            <i class="bi bi-paperclip"></i>
+                            <asp:Label ID="lblAnnouncementAttachmentName" runat="server" />
 
-    </a>
+                        </a>
 
-</asp:Panel>
+                    </asp:Panel>
 
                 </div>
 
@@ -438,7 +438,7 @@
                                             CssClass="reply-delete-link"
                                             OnClientClick='<%# "showConfirmPopup(\"DeleteReply\", " + Eval("ReplyID") + ", 0, \"Delete this reply? This cannot be undone.\"); return false;" %>'>
 
-<i class="bi bi-trash"></i>
+                                            <i class="bi bi-trash"></i>
                                         </asp:LinkButton>
 
                                     </div>
