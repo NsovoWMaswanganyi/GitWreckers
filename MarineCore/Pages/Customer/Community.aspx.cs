@@ -409,7 +409,13 @@ namespace MarineCore.Pages.Customer
         // REPLY COMMANDS
         protected void rptReplies_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
-            int replyID = Convert.ToInt32(e.CommandArgument);
+            // 1. Safely parse the argument. If it's empty, default to 0.
+            int replyID = 0;
+            if (!string.IsNullOrEmpty(e.CommandArgument.ToString()))
+            {
+                int.TryParse(e.CommandArgument.ToString(), out replyID);
+            }
+
             switch (e.CommandName)
             {
                 case "EditReply":
@@ -423,6 +429,7 @@ namespace MarineCore.Pages.Customer
                     EditingPostID = 0;
                     LoadPosts();
                     break;
+
                 case "SaveEditReply":
                     if (IsPaused)
                     {
@@ -433,14 +440,18 @@ namespace MarineCore.Pages.Customer
                     TextBox txtEditReply = e.Item.FindControl("txtEditReply") as TextBox;
                     if (txtEditReply == null)
                         return;
+
                     string newContent = (txtEditReply.Text ?? "").Trim();
                     if (string.IsNullOrWhiteSpace(newContent))
                         return;
+
                     controller.UpdateReply(replyID, CurrentCustomerID, false, newContent);
                     EditingReplyID = 0;
                     LoadPosts();
                     break;
+
                 case "CancelEdit":
+                    // Cancel doesn't need the replyID, so it's safe now.
                     EditingPostID = 0;
                     EditingReplyID = 0;
                     LoadPosts();

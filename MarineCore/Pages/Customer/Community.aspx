@@ -649,7 +649,8 @@
                                                             ID="btnCancelEditReply"
                                                             runat="server"
                                                             CommandName="CancelEdit"
-                                                            CssClass="btn btn-sm btn-light">
+                                                            CssClass="btn btn-sm btn-light"
+                                                            CommandArgument='<%# Eval("ReplyID") %>'>
 
                                                             Cancel
 
