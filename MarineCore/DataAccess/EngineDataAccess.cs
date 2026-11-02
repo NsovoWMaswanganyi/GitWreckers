@@ -148,9 +148,12 @@ namespace MarineCore.DataAccess
                    @customerID,
                    @enginePictureFileName)";
             conn.Open();
+
+            //First check if the engine serial number already exists
             SqlCommand checkCmd = new SqlCommand(checkSql, conn);
             checkCmd.Parameters.AddWithValue("@engineSerialNo", engine.EngineSerialNo);
             int count = (int)checkCmd.ExecuteScalar();
+
             //  If it exists, stop the insert
             if (count > 0)
             {

@@ -30,6 +30,7 @@
 
         <%-- ==================== LIST VIEW ==================== --%>
         <asp:Panel ID="pnlList" runat="server" CssClass="customer-section-card customer-list-group">
+            
             <%-- Shown only when the customer has no engines registered --%>
             <asp:Panel ID="pnlEmptyState" runat="server" Visible="false" CssClass="customer-empty-panel" role="status">
                 <i class="bi bi-gear-wide-connected"></i>
